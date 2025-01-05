@@ -1,0 +1,24 @@
+---
+export async function getStaticPaths() {
+  const matches = await import.meta.glob("../../data/markdown/notes/*.md", {
+    eager: true,
+  });
+  const blogs = Object.values(matches);
+
+  return blogs.map((blog) => {
+    return {
+      params: { slug: blog.frontmatter.slug },
+      props: { ...blog },
+    };
+  });
+}
+const { Content, frontmatter } = Astro.props;
+console.log(frontmatter);
+---
+
+<div>
+  <article>
+    <h1>{frontmatter.title}</h1>
+    <Content />
+  </article>
+</div>
