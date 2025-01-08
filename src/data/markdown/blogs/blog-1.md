@@ -1,6 +1,5 @@
 ---
 title: Blog 1
-slug: blog-1
 date: 2020-11-05 11:20:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 ---
@@ -9,7 +8,7 @@ description: Eos eu docendi tractatos sapientem, brute option menandri in vix, q
 
 ## Tractu ultor graviore Aeoliique frontis
 
-Lorem markdownum **Dulichiae** omnis _pro_, rustica Phoebum, deserit prohibete
+Lorem markdownum **Dulichiae** omnis _pro_, [red text](red) rustica Phoebum, deserit prohibete
 moderato est. Nulla silentia erit, ille mea celeres freto nec ponti tunc vir,
 et. Opus manu [currunt](http://www.ut-nati.io/templo.html) esset alma, Gange
 viri [potest](http://socios.net/per.aspx).
