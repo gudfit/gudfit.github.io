@@ -4,7 +4,7 @@ date: 2024-10-16
 description: "Episode 1: The Awakening (Becoming Cracked)"
 ---
 
-# [How to Get Rich/Smart/Successful/"Cracked" the Christian Way](gold)
+# How to Get Rich/Smart/Successful/"Cracked" the Christian Way
 
 [For those short on time, here's the TLDR (Genesis 1:28):](red)
 
@@ -19,7 +19,7 @@ Many interpret "Be fruitful and multiply" as simply having children. However, if
 
 Some believe that being fruitful requires specific "seeds" or resources, but let me tell you, that's not the case. In fact, the seeds you're looking for—your talent—are already inside you.
 
-## [Talent](gold)
+## Talent
 
 The dictionary describes talent as natural aptitude or skill. Let's pause here and consider what this really means. Talent isn't defined solely by tangible skills or measurable abilities. It's not just about how well you write code, solve complex mathematical problems ([#shaperotator](green)), or excel in linguistics ([#wordcel](green)).
 
@@ -29,7 +29,7 @@ However, from God's perspective, the initial talent you possess isn't what matte
 
 So, how does this translate to becoming rich, smart, or achieving whatever goal you have in life?
 
-## [Fruitful](gold)
+## Fruitful
 
 In the biblical sense, being fruitful always means [being productive](red). It's about having work or physical creations that demonstrate how you've used your time.
 
@@ -41,29 +41,29 @@ So what should be your goal from this? Your goal is to be productive, or more ac
 
 For example: Suppose you like mathematics, but you don't know where to start. You take the first topic you can find—Algebra—and you focus and work on algebra to get the skill of understanding. By definition, you have now been fruitful.
 
-## [Multiply](gold)
+## Multiply
 
 This step is just [reproducing what you have already produced](red). Taking the mathematics example, you can take your understanding of algebra and move to the next topic—Calculus— and so on and so forth.
 
 Suppose you want to make fruits (be productive) by creating math notes for others to learn from. Then, by order from God, you must keep creating notes and innovating on those notes, till you can write books or teach or make youtube series. The point is the path of growth is infinite and never ending.
 
-## [Replenish](gold)
+## Replenish
 
 But what use is solving a problem or making math notes if only you know the answer/can use the notes? By definition there can be no (outward) value in the solution you made, if others don't find value in it, which is the point of Replenish:
 
 [Always distribute your findings](red), your fruits. Let them be shown; showcase your growth. If your fruit is actually valuable, people will make use of it or at least let you know (There's a reason why significant amounts of budget cuts go to advertising). [For example, if you never undertake substantial programming projects, how can anyone truly recognize your coding abilities?](red)
 
-## [Subdue](gold)
+## Subdue
 
 [Take control of the space](red); or rather in simpler terms this is where you specialize, and become an expert in that specific field. [There is no point/use/gain in competition](red) not in the bible not in the real world; thus you want to find an area in any field (and trust me, there are many) where you can be the absolute best, or at least in the top tier or top percentage.
 
 Going back to the math example, in this case you find a problem that no one else has solved. With a little creativity and a lot of research, you (hopefully) solve that problem. This achievement not only advances the field but also often results in the highest recognition within the educational system (demonstrating expert knowledge in that specific area).
 
-## [**That's it?**](gold)
+## **That's it?**
 
 So that's it? Study hard (with focus), repeat, showcase, take control? Ye if you want to be mediocre. One crucial part people often overlook is [management (dominion)](red).
 
-## [Dominion](gold)
+## Dominion
 
 Through studying the Bible and observing successful individuals, I've come to realize that what ties everything together is their aversion to waste, or rather, their exceptional management skills. It's the ability to steward wisely what they've been given.
 

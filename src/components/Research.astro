@@ -1,0 +1,32 @@
+---
+import researchImage from "../assets/research.webp";
+import { Image } from "astro:assets";
+---
+
+<div class="flex border-2 text-white">
+  <div class="self-stretch border-r-2">
+    <Image
+      src={researchImage}
+      alt={"Image of a white haired character."}
+      class={"h-full w-auto object-cover"}
+    />
+  </div>
+  <div>
+    <div class="border-b-2 p-1">
+      <h3 class="font-bold">
+        TORPEDO: Topological ORder book Pattern Evolution Detection through Deep
+        learning Optimization
+      </h3>
+    </div>
+    <div class="p-1 flex-grow">
+      In high-frequency trading, assets are typically traded in a limit order
+      book on an electronic exchange. The limit order book contains buy and sell
+      orders at different price levels. Agents execute trades by posting buy or
+      sell limit orders at the desired price level, or by placing market orders
+      in the order book that match the limit orders already in...
+    </div>
+    <div class="border-t-2 font-bold text-center bg-[#A31547] max-h-16">
+      <a href="../../public/ResearchProposalDraft.pdf" target="_blank">READ</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+---
+import wingedPicture from "../assets/winged.webp";
+import { Image } from "astro:assets";
+---
+
+<div class="flex text-white flex-col space-y-2">
+  <h1 class="text-3xl font-bold text-center">Gudfit</h1>
+  <div>
+    <p class="border-2 p-1 max-w-max">
+      Hello! Personal blog to share notes and ideas. Currently focusing on
+      postgrad opportunities. There may be more to this description I think !
+      Interests: Christianity
+    </p>
+  </div>
+  <div>
+    <Image
+      src={wingedPicture}
+      alt={"Image of an winged being holding a sword."}
+      class={"border-2 p-1"}
+    />
+  </div>
+</div>
