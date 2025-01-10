@@ -3,12 +3,15 @@ import About from "../components/About.astro";
 import Navbar from "../components/Navbar.astro";
 import Profile from "../components/Profile.astro";
 import Research from "../components/Research.astro";
+import HeaderLayout from "../layouts/HeaderLayout.astro";
 import HomeLayout from "../layouts/HomeLayout.astro";
 ---
 
 <HomeLayout>
-  <Profile />
-  <About />
-  <Navbar />
-  <Research />
+  <HeaderLayout>
+    <Profile />
+    <About />
+    <Navbar />
+    <Research />
+  </HeaderLayout>
 </HomeLayout>
