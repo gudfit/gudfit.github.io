@@ -1,0 +1,14 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const blogs = await getCollection("blogs");
+---
+
+<div>
+  {
+    blogs.map((blog) => {
+      return <a href={"/blogs/" + blog.id}>{blog.data.title}</a>;
+    })
+  }
+</div>

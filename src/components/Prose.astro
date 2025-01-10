@@ -2,11 +2,13 @@
 
 ---
 
-<div
-  class="prose dark:prose-invert
-  prose-h1:font-bold prose-h1:text-xl
-  prose-a:text-blue-600 prose-p:text-justify prose-img:rounded-xl
-  prose-headings:underline"
->
-  <slot />
+<div class="my-6">
+  <a href="/" class="text-red-500 font-bold">Back To Home</a>
+  <article
+    class="flex-auto prose prose-lg prose-invert max-w-4xl
+  prose-h1:font-bold prose-h1:text-3xl
+prose-p:text-justify"
+  >
+    <slot />
+  </article>
 </div>
