@@ -4,31 +4,27 @@ import mascotImage from "../assets/mascot.webp";
 ---
 
 <nav>
-  <ol class="flex flex-col text-white">
+  <ol class="flex flex-col space-y-2 font-bold tracking-wider text-white">
     <li>
       <a href="/blogs">
-        <div class="flex border-2">
+        <div class="flex border-2 items-center">
           <Image
             src={mascotImage}
             alt={"Blog Sigil."}
-            width={80}
-            height={80}
-            class={"border-r-2"}
+            class={"border-r-2 w-12"}
           />
-          <h3 class="text-5xl px-2 place-self-center">BLOGS</h3>
+          <h3 class="text-4xl px-2 self-center">BLOGS</h3>
         </div>
       </a>
       <li>
         <a href="/notes">
-          <div class="flex border-x-2">
+          <div class="flex border-2">
             <Image
               src={mascotImage}
               alt={"Note Sigil."}
-              width={80}
-              height={80}
-              class={"border-r-2"}
+              class={"border-r-2 w-12"}
             />
-            <h3 class="text-5xl px-2 place-self-center">NOTES</h3>
+            <h3 class="text-4xl px-2 self-center">NOTES</h3>
           </div>
         </a>
       </li>
@@ -38,11 +34,9 @@ import mascotImage from "../assets/mascot.webp";
             <Image
               src={mascotImage}
               alt={"Project Sigil."}
-              width={80}
-              height={80}
-              class={"border-r-2"}
+              class={"border-r-2 w-12"}
             />
-            <h3 class="text-5xl px-2 place-self-center">PROJECTS</h3>
+            <h3 class="text-4xl px-2 self-center">PROJECTS</h3>
           </div>
         </a>
       </li>
