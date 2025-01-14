@@ -1,14 +1,18 @@
 ---
 import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import SectionLayout from "../../layouts/SectionLayout.astro";
+import BlogsAbout from "../../components/BlogsAbout.astro";
 
 const blogs = await getCollection("blogs");
 ---
 
-<div>
-  {
-    blogs.map((blog) => {
-      return <a href={"/blogs/" + blog.id}>{blog.data.title}</a>;
-    })
-  }
-</div>
+<SectionLayout>
+  <div>
+    <BlogsAbout />
+    {
+      blogs.map((blog) => {
+        return <a href={"/blogs/" + blog.id}>{blog.data.title}</a>;
+      })
+    }
+  </div>
+</SectionLayout>
