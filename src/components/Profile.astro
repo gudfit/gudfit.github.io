@@ -4,8 +4,8 @@ import rabbitImage from "../assets/rabbit.webp";
 import { Image } from "astro:assets";
 ---
 
-<div class="flex flex-col items-center">
-  <div class="flex justify-between items-end w-32 md:w-full">
+<div class="flex flex-col items-center lg:w-auto lg:items-start">
+  <div class="flex justify-between items-end w-36 lg:w-64">
     <h2 class="text-white text-sm">ラビット</h2>
     <Image
       src={rabbitImage}
@@ -16,6 +16,6 @@ import { Image } from "astro:assets";
   <Image
     src={mascotImage}
     alt={"Gudfit mascot."}
-    class={"border-2 object-cover w-32 md:w-64"}
+    class={"border-2 object-cover w-36 lg:w-64"}
   />
 </div>

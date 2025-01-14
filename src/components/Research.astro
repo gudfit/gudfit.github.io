@@ -3,12 +3,13 @@ import researchImage from "../assets/research.webp";
 import { Image } from "astro:assets";
 ---
 
-<div class="flex border-2 text-white max-h-48 md:w-7/12">
+<div class="flex flex-1 text-white max-h-48 lg:max-h-full lg:pt-6">
+  <div class="border-2 flex">
   <div class="flex flex-auto border-r-2">
     <Image
       src={researchImage}
       alt={"Image of a white haired character."}
-      class={"object-cover min-h-0 max-w-12 md:max-w-32"}
+      class={"object-cover min-h-0 max-w-12 lg:max-w-24"}
     />
   </div>
   <div class="flex flex-col justify-between">
@@ -34,10 +35,11 @@ import { Image } from "astro:assets";
       developing new strategies related to systematic risk detection and
       assessing the performance of automated trading systems...
     </p>
-    <div
-      class="flex justify-center items-center border-t-2 tracking-wider font-bold text-center bg-[#A31547]"
+    <button 
+      class="flex justify-center items-center border-t-2 p-2 tracking-wider font-bold text-center bg-[#A31547]"
     >
-      <a href="../../public/ResearchProposalDraft.pdf" target="_blank">READ</a>
-    </div>
+      <a class="w-full" href="../../public/ResearchProposalDraft.pdf" target="_blank">READ</a>
+    </button>
   </div>
+</div>
 </div>

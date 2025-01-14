@@ -2,16 +2,15 @@
 import { Image } from "astro:assets";
 import mascotImage from "../assets/mascot.webp";
 ---
-
-<nav>
-  <ol class="flex flex-col space-y-2 font-bold tracking-wider text-white">
-    <li>
+<nav class="flex-1 lg:basis-72 overflow-hidden lg:max-w-xs flex-shrink-0">
+  <ol class="flex flex-col space-y-2 font-bold tracking-wider text-white lg:mt-6">
+    <li class="">
       <a href="/blogs">
-        <div class="flex border-2 items-center">
+        <div class="flex border-2">
           <Image
             src={mascotImage}
             alt={"Blog Sigil."}
-            class={"border-r-2 w-12"}
+            class={"border-r-2 w-12 lg:w-[78px]"}
           />
           <h3 class="text-4xl px-2 self-center">BLOGS</h3>
         </div>
@@ -22,7 +21,7 @@ import mascotImage from "../assets/mascot.webp";
             <Image
               src={mascotImage}
               alt={"Note Sigil."}
-              class={"border-r-2 w-12"}
+              class={"border-r-2 w-12 lg:w-[78px]"}
             />
             <h3 class="text-4xl px-2 self-center">NOTES</h3>
           </div>
@@ -34,7 +33,7 @@ import mascotImage from "../assets/mascot.webp";
             <Image
               src={mascotImage}
               alt={"Project Sigil."}
-              class={"border-r-2 w-12"}
+              class={"border-r-2 w-12 lg:w-[78px]"}
             />
             <h3 class="text-4xl px-2 self-center">PROJECTS</h3>
           </div>
