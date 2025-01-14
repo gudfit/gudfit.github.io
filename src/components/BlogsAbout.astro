@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import BlogImage from "../assets/blog.webp";
+import SectionLayout from "../layouts/SectionLayout.astro";
+---
+
+<div class="flex space-x-2 w-full h-32 items-end">
+  <Image
+    src={BlogImage}
+    alt={"Blog logo."}
+    class={"w-32 h-32 border-2 p-2 bg-blogs"}
+  />
+
+  <div class="w-full">
+    <h1 class="font-black text-5xl">BLOGS</h1>
+    <p class="italic overflow-hidden text-[0.48rem]">
+      And God blessed them, and God said unto them, Be fruitful, and multiply,
+      and replenish the earth, and subdue it: and have dominion over the fish of
+      the sea, and over the fowl of the air, and over every living thing that
+      moveth upon the earth.
+    </p>
+    <p class="text-xs text-blogs">Genesis 1:28</p>
+  </div>
+</div>
+<hr class="bg-white my-5" />
