@@ -1,7 +1,8 @@
 ---
-title: How to Get Rich/Smart/Successful/"Cracked" the Christian Way
+title: "Episode 1: The Awakening (Becoming Cracked)"
 date: 2024-10-16
 description: "Episode 1: The Awakening (Becoming Cracked)"
+tags: []
 ---
 
 # How to Get Rich/Smart/Successful/"Cracked" the Christian Way
