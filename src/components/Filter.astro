@@ -8,8 +8,11 @@ interface Props {
 const { tag, type } = Astro.props;
 ---
 
-<button data-type={tag} id="Filter" name={type} class=`text-white`
-  >#{tag}</button
+<button
+  data-type={tag}
+  id="Filter"
+  name={type}
+  class="text-white border-2 text-sm p-1">#{tag}</button
 >
 
 <script>

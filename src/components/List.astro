@@ -19,6 +19,12 @@ const color =
       ? "text-notes"
       : "text-projects";
 const entries = await getCollection(type);
+const sortedEntries = entries.sort((a, b) => {
+  return a.data.date
+    .toLocaleString()
+    .localeCompare(b.data.date.toLocaleString());
+});
+const latestEntries = sortedEntries.slice(0, 5);
 ---
 
 <div class="flex-col text-white">
@@ -30,14 +36,13 @@ const entries = await getCollection(type);
   <nav>
     <ol class="max-w-full my-2 space-y-1">
       {
-        entries.map((entry) => {
+        latestEntries.map((entry) => {
           return (
-            <li class="text-md italic">
-              <a class="flex" href={`${type}/${entry.id}`}>
+            <li class="text-md ">
+              <a class="flex space-x-2" href={`${type}/${entry.id}`}>
                 <time datetime={dateFormat.format(entry.data.date)}>
                   {dateFormat.format(entry.data.date)}
                 </time>
-                <span class="mx-1">|</span>
                 <p>{entry.data.title}</p>
               </a>
             </li>

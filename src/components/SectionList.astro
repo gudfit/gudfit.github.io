@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import Entry from "./Entry.astro";
+
+type Section = "blogs" | "notes" | "projects";
+
+interface Props {
+  type: Section;
+}
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+});
+const { type } = Astro.props;
+const color =
+  type === "blogs"
+    ? "hover:text-blogs"
+    : type == "notes"
+      ? "hover:text-notes"
+      : "hover:text-projects";
+const entries = await getCollection(type);
+const sortedEntries = entries.sort((a, b) => {
+  return a.data.date
+    .toLocaleString()
+    .localeCompare(b.data.date.toLocaleString());
+});
+const latestEntries = sortedEntries.slice(0, 5);
+---
+
+<div class="flex-col text-white">
+  <nav>
+    <ol class="max-w-full my-2 space-y-1">
+      {
+        latestEntries.map((entry) => {
+          return (
+            <li class={"text-md" + " " + `${color}`}>
+              <Entry post={entry} type={type} />
+            </li>
+          );
+        })
+      }
+    </ol>
+  </nav>
+</div>

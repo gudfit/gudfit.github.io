@@ -3,15 +3,13 @@ import { getCollection, render } from "astro:content";
 import SectionLayout from "../../layouts/SectionLayout.astro";
 import BlogsAbout from "../../components/BlogsAbout.astro";
 import Tags from "../../components/Tags.astro";
-import Entry from "../../components/Entry.astro";
+import SectionList from "../../components/SectionList.astro";
 
 const blogs = await getCollection("blogs");
 ---
 
 <SectionLayout>
-  <div>
-    <BlogsAbout />
-    <Tags type="blogs" />
-    {blogs.map((blog) => <Entry post={blog} type="blogs" />)}
-  </div>
+  <BlogsAbout />
+  <Tags type="blogs" />
+  <SectionList type="blogs" />
 </SectionLayout>
