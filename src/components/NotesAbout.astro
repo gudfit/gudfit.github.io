@@ -3,6 +3,10 @@ import { Image } from "astro:assets";
 import NotesImage from "../assets/notes.webp";
 ---
 
+<div class="flex flex-row">
+  <a href={`/`} class="rotate-180 font-bold text-2xl">→ </a>
+  <a href={`/`} class="font-bold text-2xl">BACK</a>
+</div>
 <div class="flex space-x-2 w-auto h-32 md:h-72 items-end">
   <Image
     src={NotesImage}

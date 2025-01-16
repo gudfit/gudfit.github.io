@@ -16,7 +16,6 @@ export async function getStaticPaths() {
 }
 const { blog } = Astro.props;
 const { Content } = await render(blog);
-console.log(Content);
 ---
 
 <Layout title={blog.data.title}>
