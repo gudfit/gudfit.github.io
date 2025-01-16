@@ -1,19 +1,41 @@
 ---
-const { tag } = Astro.props;
+type Section = "blogs" | "notes" | "projects";
+
+interface Props {
+  tag: string;
+  type: Section;
+}
+const { tag, type } = Astro.props;
 ---
 
-<button data-type={tag} id="blogFilter" class="text-white">#{tag}</button>
+<button data-type={tag} id="Filter" name={type} class=`text-white`
+  >#{tag}</button
+>
 
 <script>
-  function hideBlogs(evt) {
+  function hideBlogs(evt: Event) {
     const target = evt.currentTarget as HTMLElement;
-
+    const type = target.getAttribute("name");
     if (target.classList.contains("tag-active")) {
       target.classList.remove("tag-active");
       target.style.color = "white";
     } else {
       target.classList.add("tag-active");
-      target.style.color = "#FF5457";
+      let color;
+      switch (type) {
+        case "blogs":
+          color = "#FF5457";
+          break;
+        case "notes":
+          color = "#7F5BF2";
+          break;
+        case "projects":
+          color = "#3CFF93";
+        default:
+          color = "white";
+          break;
+      }
+      target.style.color = color;
     }
 
     const selectedTags = document.getElementsByClassName("tag-active");
@@ -36,7 +58,7 @@ const { tag } = Astro.props;
   }
 
   // Event listener for the button click
-  const input = document.querySelectorAll("#blogFilter");
+  const input = document.querySelectorAll("#Filter");
   input.forEach((e) => {
     e.addEventListener("click", hideBlogs);
   });
