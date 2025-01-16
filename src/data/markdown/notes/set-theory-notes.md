@@ -9,11 +9,11 @@ tags: []
 
 ## Notes
 
-[Intro to Set Theory, Logic, and Proof Techniques](/public/pdfs/Set_theory_Notes.pdf)
+[Intro to Set Theory, Logic, and Proof Techniques](/pdfs/Set_theory_Notes.pdf)
 
 ## Q&A
 
-[Intro to Set Theory, Logic, and Proof Techniques Exercises](/public/pdfs/Set_theory_Notes.pdf)
+[Intro to Set Theory, Logic, and Proof Techniques Exercises](/pdfs/Set_theory_Notes.pdf)
 
 ## Recommendations
 
