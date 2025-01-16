@@ -1,0 +1,43 @@
+---
+const { tag } = Astro.props;
+---
+
+<button data-type={tag} id="blogFilter" class="text-white">#{tag}</button>
+
+<script>
+  function hideBlogs(evt) {
+    const target = evt.currentTarget as HTMLElement;
+
+    if (target.classList.contains("tag-active")) {
+      target.classList.remove("tag-active");
+      target.style.color = "white";
+    } else {
+      target.classList.add("tag-active");
+      target.style.color = "#FF5457";
+    }
+
+    const selectedTags = document.getElementsByClassName("tag-active");
+    const selectedArray = Array.prototype.slice.call(selectedTags);
+    const tags = selectedArray.map((elem) => {
+      return elem.dataset.type;
+    });
+    const elements = document.getElementsByClassName("entry");
+    const elementsArray = Array.prototype.slice.call(elements);
+
+    elementsArray.forEach((element) => {
+      const elementTags = Array.prototype.slice.call(element.classList);
+      let found = elementTags.find((e) => tags.find((t) => t == e));
+      if (!found && tags.length > 0) {
+        element.style.display = "none";
+      } else {
+        element.style.display = "block";
+      }
+    });
+  }
+
+  // Event listener for the button click
+  const input = document.querySelectorAll("#blogFilter");
+  input.forEach((e) => {
+    e.addEventListener("click", hideBlogs);
+  });
+</script>

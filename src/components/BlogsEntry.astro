@@ -1,0 +1,10 @@
+---
+const { post } = Astro.props;
+const frontMatter = post.data;
+let tags = frontMatter.tags;
+tags = tags.join(" ");
+---
+
+<div class=`${tags} entry`>
+  <a href={`blogs/${post.id}`}>{frontMatter.title}</a>
+</div>

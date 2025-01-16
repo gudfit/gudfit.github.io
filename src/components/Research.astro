@@ -5,41 +5,45 @@ import { Image } from "astro:assets";
 
 <div class="flex flex-1 text-white max-h-48 lg:max-h-full lg:pt-6">
   <div class="border-2 flex">
-  <div class="flex flex-auto border-r-2">
-    <Image
-      src={researchImage}
-      alt={"Image of a white haired character."}
-      class={"object-cover min-h-0 max-w-12 lg:max-w-24"}
-    />
-  </div>
-  <div class="flex flex-col justify-between">
-    <div class="border-b-2 p-1">
-      <h3 class="font-bold text-[0.7rem]">
-        TORPEDO: Topological ORder book Pattern Evolution Detection through Deep
-        learning Optimization
-      </h3>
+    <div class="flex flex-auto border-r-2">
+      <Image
+        src={researchImage}
+        alt={"Image of a white haired character."}
+        class={"object-cover min-h-0 max-w-12 lg:max-w-24"}
+      />
     </div>
-    <p class="flex-1 p-1 overflow-hidden text-xs">
-      In high-frequency trading, assets are typically traded in a limit order
-      book on an electronic exchange. The limit order book contains buy and sell
-      orders at different price levels. Agents execute trades by posting buy or
-      sell limit orders at the desired price level, or by placing market orders
-      in the order book that match the limit orders already in place. Agents may
-      also cancel unfulfilled orders. The limit order book's dynamic evolution
-      is complicated and non-linear due to the numerous market agents placing
-      orders, many of whom use automated trading strategies. My research
-      interest is to apply persistent homological analysis (and possibly
-      generative models) to effectively capture the key characteristics and
-      understand the complex dynamics of the limit order book. One reason I
-      desire to employ this topological approach is that it can be useful in
-      developing new strategies related to systematic risk detection and
-      assessing the performance of automated trading systems...
-    </p>
-    <button 
-      class="flex justify-center items-center border-t-2 p-2 tracking-wider font-bold text-center bg-[#A31547]"
-    >
-      <a class="w-full" href="../../public/ResearchProposalDraft.pdf" target="_blank">READ</a>
-    </button>
+    <div class="flex flex-col justify-between">
+      <div class="border-b-2 p-1">
+        <h3 class="font-bold text-[0.7rem]">
+          TORPEDO: Topological ORder book Pattern Evolution Detection through
+          Deep learning Optimization
+        </h3>
+      </div>
+      <p class="flex-1 p-1 overflow-hidden text-xs">
+        In high-frequency trading, assets are typically traded in a limit order
+        book on an electronic exchange. The limit order book contains buy and
+        sell orders at different price levels. Agents execute trades by posting
+        buy or sell limit orders at the desired price level, or by placing
+        market orders in the order book that match the limit orders already in
+        place. Agents may also cancel unfulfilled orders. The limit order book's
+        dynamic evolution is complicated and non-linear due to the numerous
+        market agents placing orders, many of whom use automated trading
+        strategies. My research interest is to apply persistent homological
+        analysis (and possibly generative models) to effectively capture the key
+        characteristics and understand the complex dynamics of the limit order
+        book. One reason I desire to employ this topological approach is that it
+        can be useful in developing new strategies related to systematic risk
+        detection and assessing the performance of automated trading systems...
+      </p>
+      <button
+        class="flex justify-center items-center border-t-2 p-2 tracking-wider font-bold text-center bg-[#A31547]"
+      >
+        <a
+          class="w-full"
+          href="../../public/ResearchProposalDraft.pdf"
+          target="_blank">READ</a
+        >
+      </button>
+    </div>
   </div>
-</div>
 </div>
