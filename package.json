@@ -9,16 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^4.1.2",
     "@astrojs/tailwind": "^5.1.4",
     "@fontsource-variable/jetbrains-mono": "^5.1.2",
     "@fontsource-variable/source-code-pro": "^5.1.1",
     "@fontsource/lekton": "^5.1.1",
-    "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2",
     "astro": "^5.1.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "sharp": "^0.33.5",
     "tailwindcss": "^3.4.17"
   },
