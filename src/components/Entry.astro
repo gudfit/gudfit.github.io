@@ -27,7 +27,7 @@ let tags = frontMatter.tags;
 let tagsArr = tags.join(" ");
 ---
 
-<div class=`${tagsArr} entry`>
+<div class=`${tagsArr} entry text-sm`>
   <a href={`${type}/${post.id}`} class=`${color}`>
     <time datetime={dateFormat.format(frontMatter.date)}>
       {dateFormat.format(frontMatter.date)}</time

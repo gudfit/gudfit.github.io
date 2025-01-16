@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import ProjectsImage from "../assets/projects.webp";
+---
+
+<div class="flex space-x-2 w-auto h-32 md:h-72 items-end">
+  <Image
+    src={ProjectsImage}
+    alt={"Projects logo."}
+    class={"w-32 h-32 border-2 md:w-72 md:h-72 bg-projects"}
+  />
+  <div class="flex flex-col h-full justify-start">
+    <h1
+      class="font-bold text-4xl leading-[0.85em] md:text-9xl md:leading-[0.76em]"
+    >
+      PROJECTS
+    </h1>
+    <div class="overflow-hidden md:m-2">
+      <p class="font-extralight tracking-tighter text-[0.50rem] md:text-lg">
+        Endeavors and edifices.
+      </p>
+    </div>
+  </div>
+</div>
+<hr class="my-2" />

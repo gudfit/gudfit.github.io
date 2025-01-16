@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Section = "blogs" | "notes" | "projects";
+
+interface Props {
+  post: CollectionEntry<Section>;
+  type: Section;
+}
+
+const { post, type } = Astro.props;
+const color =
+  type === "blogs"
+    ? "text-blogs"
+    : type == "notes"
+      ? "text-notes"
+      : "text-projects";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+});
+
+const frontMatter = post.data;
+let tags = frontMatter.tags;
+let tagsArr = tags.join(" ");
+---
+
+<div class={"flex justify-between" + " " + color}>
+  <time datetime={dateFormat.format(post.data.date)}
+    >{dateFormat.format(post.data.date)}</time
+  >
+  <div>{tags.map((tag) => <span>#{tag}</span>)}</div>
+</div>

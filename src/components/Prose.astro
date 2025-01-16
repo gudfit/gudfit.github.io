@@ -1,13 +1,25 @@
 ---
+type Section = "blogs" | "notes" | "projects";
 
+interface Props {
+  type: Section;
+}
+
+const { type } = Astro.props;
+
+const color =
+  type === "blogs"
+    ? "prose-h1:text-blogs"
+    : type == "notes"
+      ? "prose-h1:text-notes"
+      : "prose-h1:text-projects";
 ---
 
-<div class="my-6">
-  <a href="/" class="text-red-500 font-bold">Back To Home</a>
+<div class="flex justify-center w-full font-mono">
   <article
-    class="flex-auto prose prose-lg prose-invert max-w-4xl
-  prose-h1:font-bold prose-h1:text-3xl
-prose-p:text-justify"
+    class={"prose justify-center prose-lg p-4 md:p-0 prose-invert w-full prose-h1:break-words prose-h1:font-bold prose-h1:text-3xl prose-p:text-lg" +
+      " " +
+      color}
   >
     <slot />
   </article>
