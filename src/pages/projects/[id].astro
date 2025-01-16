@@ -1,21 +1,27 @@
 ---
 import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Prose from "../../components/Prose.astro";
+import ArticleHeader from "../../components/ArticleHeader.astro";
+import ArticleNavbar from "../../components/ArticleNavbar.astro";
 export async function getStaticPaths() {
-  const notes = await getCollection("projects");
+  const projects = await getCollection("projects");
 
-  return notes.map((note) => {
+  return projects.map((project) => {
     return {
-      params: { id: note.id },
-      props: { note },
+      params: { id: project.id },
+      props: { project },
     };
   });
 }
-const { note } = Astro.props;
-const { Content } = await render(note);
+const { project } = Astro.props;
+const { Content } = await render(project);
 ---
 
-<div>
-  <article>
+<Layout title={project.data.title}>
+  <ArticleNavbar type="projects" />
+  <Prose type="projects">
+    <ArticleHeader post={project} type={"projects"} />
     <Content />
-  </article>
-</div>
+  </Prose>
+</Layout>
