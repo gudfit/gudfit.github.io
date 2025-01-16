@@ -9,6 +9,12 @@ interface Props {
 }
 
 const { post, type } = Astro.props;
+const color =
+  type === "blogs"
+    ? "hover:text-blogs"
+    : type == "notes"
+      ? "hover:text-notes"
+      : "hover:text-projects";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "2-digit",
@@ -22,7 +28,7 @@ let tagsArr = tags.join(" ");
 ---
 
 <div class=`${tagsArr} entry`>
-  <a href={`${type}/${post.id}`}>
+  <a href={`${type}/${post.id}`} class=`${color}`>
     <time datetime={dateFormat.format(frontMatter.date)}>
       {dateFormat.format(frontMatter.date)}</time
     >

@@ -13,12 +13,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 const { type } = Astro.props;
-const color =
-  type === "blogs"
-    ? "hover:text-blogs"
-    : type == "notes"
-      ? "hover:text-notes"
-      : "hover:text-projects";
+
 const entries = await getCollection(type);
 const sortedEntries = entries.sort((a, b) => {
   return a.data.date
@@ -34,7 +29,7 @@ const latestEntries = sortedEntries.slice(0, 5);
       {
         latestEntries.map((entry) => {
           return (
-            <li class={"text-md" + " " + `${color}`}>
+            <li>
               <Entry post={entry} type={type} />
             </li>
           );
