@@ -39,7 +39,7 @@ const latestEntries = sortedEntries.slice(0, 5);
         latestEntries.map((entry) => {
           return (
             <li class="text-md ">
-              <a class="flex space-x-2" href={`${type}/${entry.id}`}>
+              <a class="space-x-2 flex w-fit" href={`${type}/${entry.id}`}>
                 <time datetime={dateFormat.format(entry.data.date)}>
                   {dateFormat.format(entry.data.date)}
                 </time>
