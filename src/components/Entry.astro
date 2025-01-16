@@ -9,11 +9,23 @@ interface Props {
 }
 
 const { post, type } = Astro.props;
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {
+  month: "2-digit",
+  day: "2-digit",
+  year: "numeric",
+});
+
 const frontMatter = post.data;
 let tags = frontMatter.tags;
 let tagsArr = tags.join(" ");
 ---
 
 <div class=`${tagsArr} entry`>
-  <a href={`${type}/${post.id}`}>{frontMatter.title}</a>
+  <a href={`${type}/${post.id}`}>
+    <time datetime={dateFormat.format(frontMatter.date)}>
+      {dateFormat.format(frontMatter.date)}</time
+    >
+    {frontMatter.title}</a
+  >
 </div>
