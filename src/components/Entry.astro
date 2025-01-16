@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Section = "blogs" | "notes" | "projects";
+
+interface Props {
+  post: CollectionEntry<Section>;
+  type: Section;
+}
+
+const { post, type } = Astro.props;
+const frontMatter = post.data;
+let tags = frontMatter.tags;
+let tagsArr = tags.join(" ");
+---
+
+<div class=`${tagsArr} entry`>
+  <a href={`${type}/${post.id}`}>{frontMatter.title}</a>
+</div>
