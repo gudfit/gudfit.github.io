@@ -1,8 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import List from "./List.astro";
+import magicCircle from "../assets/magic_circle.webp";
 ---
 
-<div>
+<div class="max-h-full lg:overflow-hidden">
   <div class="my-4">
     <h3 class="text-white text-sm">Latest Works</h3>
     <hr class="text-[#DB0045]" />
@@ -11,5 +13,10 @@ import List from "./List.astro";
     <List type="blogs" />
     <List type="notes" />
     <List type="projects" />
+    <Image
+      src={magicCircle}
+      alt={"Magic circle."}
+      class={"hidden lg:flex lg:justify-center lg:items-center w-full animate-spin-slow opacity-10 overflow-hidden"}
+    />
   </div>
 </div>
