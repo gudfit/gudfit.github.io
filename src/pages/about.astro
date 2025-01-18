@@ -1,0 +1,13 @@
+---
+import ProseAbout from "../components/ProseAbout.astro";
+import ArticleNavbar from "../components/ArticleNavbar.astro";
+import Layout from "../layouts/Layout.astro";
+import { Content as AboutMarkdown } from "../data/markdown/about.md";
+---
+
+<Layout title={"About"}>
+  <ArticleNavbar type="" />
+  <ProseAbout>
+    <AboutMarkdown />
+  </ProseAbout>
+</Layout>
