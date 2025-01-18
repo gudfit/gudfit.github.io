@@ -1,3 +1,5 @@
+![Komi](../../assets/komi.webp)
+
 # About Me
 
 # Hello!
