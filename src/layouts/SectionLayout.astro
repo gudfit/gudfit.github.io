@@ -1,6 +1,7 @@
 ---
 import "@fontsource/lekton";
 import "@fontsource-variable/jetbrains-mono";
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -8,12 +9,13 @@ import "@fontsource-variable/jetbrains-mono";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Gudfit's personal website" />
     <meta name="generator" content={Astro.generator} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>Gudfit</title>
+    <title>{title}</title>
   </head>
   <body>
     <div class="h-full m-8 flex flex-col font-mono text-white">
