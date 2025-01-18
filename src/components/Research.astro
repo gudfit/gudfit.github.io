@@ -5,13 +5,17 @@ import { Image } from "astro:assets";
 
 <div class="flex flex-1 text-white max-h-48 lg:max-h-full lg:pt-6">
   <div class="border-2 flex">
-    <div class="flex flex-auto border-r-2">
+    <a
+      class="flex flex-auto border-r-2"
+      href="https://github.com/gudfit"
+      target="_blank"
+    >
       <Image
         src={researchImage}
         alt={"Image of a white haired character."}
         class={"object-cover min-h-0 max-w-12 lg:max-w-24"}
       />
-    </div>
+    </a>
     <div class="flex flex-col justify-between">
       <div class="border-b-2 p-1">
         <h3 class="font-bold text-[0.7rem]">
