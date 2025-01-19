@@ -31,5 +31,5 @@ let tagsArr = tags.join(" ");
   <time datetime={dateFormat.format(post.data.date)}
     >{dateFormat.format(post.data.date)}</time
   >
-  <div>{tags.map((tag) => <span>#{tag}</span>)}</div>
+  <div class="space-x-2">{tags.map((tag) => <span>#{tag}</span>)}</div>
 </div>
