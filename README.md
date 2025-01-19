@@ -1,5 +1,7 @@
 # Gudfit Website
 
+This is a website made with [Astro](),
+
 ## Usage
 
 Markdown data for pages is stored at `./src/data/markdown`\
@@ -28,7 +30,7 @@ Tags can be left empty like so: `tags: []`\
 
 Everything under this is normal markdown.
 
-## Changing Colors
+## Changing Accent Colors
 
 To change the colors we will have to look at two places:
 
@@ -50,6 +52,10 @@ switch (type) {
     break;
 }
 ```
+
+## Changing Markdown Style and Adding CSS Rules for Markdown
+
+You can add CSS for the generated markdown content under the `<style>` tag at `./src/layouts/Layout.astro`\
 
 ## Linking to things
 

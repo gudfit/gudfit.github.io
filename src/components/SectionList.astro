@@ -15,7 +15,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 const { type } = Astro.props;
 
 const entries = await getCollection(type);
-const sortedEntries = entries.sort((a, b) => {
+const sortedEntries = entries.sort((b, a) => {
   return a.data.date
     .toLocaleString()
     .localeCompare(b.data.date.toLocaleString());
