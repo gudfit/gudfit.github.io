@@ -2,7 +2,7 @@
 
 ## Usage
 
-Markdown data for pages is stored at `./src/data/markdown`
+Markdown data for pages is stored at `./src/data/markdown`\
 
 Respectively:
 
@@ -11,7 +11,7 @@ Respectively:
 - `./src/data/markdown/projects/` for Projects
 - `./src/data/markdown/about.md` for the About Page
 
-Markdown files are divded in two sections, metadata, and content.
+Markdown files are divded in two sections, metadata, and content.\
 Metadata goes at the top of the markdown file, with an opening three dashes, the metadata, and a closing three dashes, and looks like this:
 
 ```js
@@ -23,16 +23,17 @@ tags: ["tag1", "tag2"]
 ---
 ```
 
-Those fields are **required.**
-Tags can be left empty like so: `tags: []`
+Those fields are **required.**\
+Tags can be left empty like so: `tags: []`\
 
 Everything under this is normal markdown.
 
 ## Changing Colors
 
 To change the colors we will have to look at two places:
-`./tailwind.config.mjs` where you are free to edit the hexcode of each color type (e.g 'blogs')
-`./src/components/Filter.astro` where you must also change the corresponding colors in the following switch case statement:
+
+- `./tailwind.config.mjs` where you are free to edit the hexcode of each color type (e.g 'blogs')
+- `./src/components/Filter.astro` where you must also change the corresponding colors in the following switch case statement:
 
 ```js
 switch (type) {
@@ -52,7 +53,7 @@ switch (type) {
 
 ## Linking to things
 
-PDFs are stored at `"./public/pdfs/"` since they are stored there, you must link to them directly, omitting the `./public/` part.
+PDFs are stored at `"./public/pdfs/"` since they are stored there, you must link to them directly, omitting the `./public/` part.\
 Example: `href="/pdfs/ResearchProposalDraft.pdf"`
 
 This is not true for things that are not inside of the `./public` directory, you must specify the full relative path to those.
