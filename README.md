@@ -1,6 +1,6 @@
 # Gudfit Website
 
-This is a website made with [Astro](),
+This is a website made with [Astro](https://astro.build/), CSS handled with [Tailwind](https://tailwindcss.com/)
 
 ## Usage
 
