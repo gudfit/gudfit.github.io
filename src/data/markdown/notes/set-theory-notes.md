@@ -12,11 +12,11 @@ It covers key concepts like propositional and predicate logic, proof techniques,
 
 ## Notes
 
-[Intro to Set Theory, Logic, and Proof Techniques](/pdfs/Set_theory_Notes.pdf)
+[Notes 2025](/pdfs/Set_theory_Notes.pdf)
 
 ## Q&A
 
-[Intro to Set Theory, Logic, and Proof Techniques Exercises](/pdfs/Set_Theory_1QA.pdf)
+[Exercises](/pdfs/Set_Theory1QA.pdf)
 
 ## Recommendations
 
