@@ -1,6 +1,6 @@
 ---
 title: "Episode 4: A Physicist's Trajectory (Fast Track)"
-date: 2025-11-21
+date: 2024-11-21
 description: "A structured physics curriculum using MIT OpenCourseWare for self-study."
 tags: ["roadmap", "physics", "shortcut"]
 ---
