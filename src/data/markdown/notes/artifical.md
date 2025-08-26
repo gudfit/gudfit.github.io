@@ -19,4 +19,5 @@ tags: []
 
 [Mining of Massive Datasets](http://infolab.stanford.edu/~ullman/mmds/book.pdf)
 
+OWOWO DIASKU
 [Mining of Massive Datasets](http://infolab.stanford.edu/~ullman/mmds/book.pdf)
