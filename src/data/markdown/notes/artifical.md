@@ -18,6 +18,3 @@ tags: []
 [Machine Learning](https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf)
 
 [Mining of Massive Datasets](http://infolab.stanford.edu/~ullman/mmds/book.pdf)
-
-OWOWO DIASKU
-[Mining of Massive Datasets](http://infolab.stanford.edu/~ullman/mmds/book.pdf)
