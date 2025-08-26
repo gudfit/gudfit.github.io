@@ -7,7 +7,7 @@ tags: ["AI", "ML", "BigData"]
 
 # Artificial Intelligence & Machine Learning
 
-Unofficial notes from two back-to-back courses at ` REDACTED` on Machine Learning, Big Data, and Artificial Intelligence. The content is standard; the difference is the pace and style. Each course runs in a single week (two weeks total), so things move fast.
+Unofficial notes from two back-to-back courses at **REDACTED** on Machine Learning, Big Data, and Artificial Intelligence. The content is standard; the difference is the pace and style. Each course runs in a single week (two weeks total), so things move fast.
 
 **Format & pace**
 Lectures jump around to deliver the densest parts quickly; we fill in the gaps. It is a brutal (but practical) approach. If these notes feel scattered, that is by design.
