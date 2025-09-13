@@ -13,7 +13,7 @@ This whole situation actually raises the classic question that divides theoretic
 
 Well, I pointed BICO at some GPUs kernels; and it turns out, the math works (sometimes). 
 
-_(Disclaimer: My thesis has not been marked yet. So, this post will be a mathematical exploration, not a detailed research exposition. You get the , not the full story.)_
+_(Disclaimer: My thesis has not been marked yet. So, this post will be a mathematical exploration, not a detailed research exposition. You get the idea, not the full story.)_
 
 _<small>(Maybe lol if I’m not lazy)</small>_
 
