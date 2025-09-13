@@ -1,5 +1,5 @@
 ---
-title: "From Abstract Algebra to a <INSERT BIG NUMBER HERE> GPU Speedup (Incomplete version)"
+title: "Part 1: From Abstract Algebra to a <INSERT BIG NUMBER HERE> GPU Speedup."
 date: 2025-09-12
 description: "How my Master's thesis project somehow guided a real-world CUDA optimization, yielding a ~3000x speedup on a GPU kernel."
 tags: ["bico", "cuda", "gpu", "optimisation", "hpc", "research"]
@@ -11,9 +11,7 @@ I originally cooked up this blog to introduce my MSc thesis framework, BICO, and
 
 This whole situation actually raises the classic question that divides theoretical and applied math: Can a purely abstract framework solve real-world problems?
 
-Well, I pointed BICO at some GPUs kernels. The result: a **2883x** speedup on a real CUDA kernel.
-
-Turns out, the math works (sometimes). 
+Well, I pointed BICO at some GPUs kernels; and it turns out, the math works (sometimes). 
 
 _(Disclaimer: My thesis has not been marked yet. So, this post will be a mathematical exploration, not a detailed research exposition. You get the , not the full story.)_
 
@@ -259,7 +257,7 @@ The BICO-found result of **6.21 TFLOP/s** sits comfortably and competitively wit
 
 This simplicity is the point. The BICO-guided search managed to find a verifiably competitive configuration without needing a highly optimised kernel or a sophisticated performance model. This demonstrates that the value is derived from the two-phase search methodology itself.
 
-**5.2. Where BICO Fits In (And Why It's Not Just a Worse Auto-Tuner)**
+**Where BICO Fits In (And Why It's Not Just a Worse Auto-Tuner)**
 
 The point of this isn't to build a better cuBLAS. The value of the BICO framework is distinct.
 *   **The Predictive Phase**: The defining feature demonstrated here is the predictive phase. Unlike a generic auto-tuner that starts blind, BICO provides a formal mechanism to incorporate cheap, theoretical domain knowledge *before* the expensive search begins. The experiment showed that even a naive heuristic can provide enough guidance to avoid poor local optima.
