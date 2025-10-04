@@ -15,10 +15,11 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 const { type } = Astro.props;
 
 const entries = await getCollection(type);
+// Sort by actual time value (newest first) to avoid locale/string issues
 const sortedEntries = entries.sort((b, a) => {
-  return a.data.date
-    .toLocaleString()
-    .localeCompare(b.data.date.toLocaleString());
+  const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
+  const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
+  return bt - at;
 });
 const latestEntries = sortedEntries.slice(0, 5);
 ---

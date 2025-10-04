@@ -1,6 +1,6 @@
 ---
 title: Informal Logic
-date: 2025-02-05 11:20:38
+date: 2025-05-02 11:20:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 tags: []
 ---
