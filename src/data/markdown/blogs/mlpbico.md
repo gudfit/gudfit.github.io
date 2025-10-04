@@ -31,7 +31,9 @@ BICO provides a language to talk about what one can guarantee when one spends re
 
 This family must obey a few axioms, but the most important one is **Scott-Continuity in $\lambda$ (Axiom A4)**. It formally states that for any directed set of budgets $D \subseteq \Lambda$, the guarantees you get at the limit are the union of the guarantees you got along the way.
 
-$$ K_{\sup D}(A) = \bigcup_{\lambda \in D} K_\lambda(A) $$
+$$ 
+K_{\sup D}(A) = \bigcup_{\lambda \in D} K_\lambda(A) 
+$$
 
 More budget cannot yield worse results, and improvements happen continuously. This axiom gives us a formal basis for concepts like "diminishing returns" and "plateaus". It ensures our exploration of the resource-performance space is predictable and well-behaved.
 
@@ -41,14 +43,18 @@ To apply this, we need a concrete way to build a $K_\lambda$ operator. We start 
 
 Let $\Pr(\lambda, x) \to [0, 1]$ be the probability of achieving outcome $x$ with budget $\lambda$. For a chosen reliability threshold $p \in (0,1)$ we define the **$p$-Guaranteed Region** as:
 
-$$ \mathcal{G}_{\lambda, p}^{+} \coloneqq \downarrow\{\,x \in X \mid \Pr(\lambda,x) > p\,\} $$
+$$ 
+\mathcal{G}_{\lambda, p}^{+} \coloneqq \downarrow\{\,x \in X \mid \Pr(\lambda,x) > p\,\} 
+$$
 
 *   $\{\,x \in X \mid \Pr(\lambda,x) > p\,\}$: The set of all outcomes whose success probability is strictly greater than our threshold $p$. The strict $>$ is mathematically crucial; it prevents weird edge cases at the limit and ensures the Scott-continuity axiom holds.
 *   $\downarrow$: The downward closure. This means that if we can guarantee a great outcome, we automatically guarantee all the "worst-or-equal" outcomes.
 
 From this, we define the **Canonical Operator**:
 
-$$ K_{\lambda,p}(A) \coloneqq A \cup \mathcal{G}_{\lambda, p}^{+} $$
+$$ 
+K_{\lambda,p}(A) \coloneqq A \cup \mathcal{G}_{\lambda, p}^{+} 
+$$
 
 It takes an input set $A$ and adds all the outcomes now guaranteed with budget $\lambda$ and confidence $p$. This $K$ operator bridges abstract algebra to measurable reality.
 
@@ -59,7 +65,10 @@ Let us start with a simple CPU-based matrix multiplication (GEMM) benchmark writ
 *   **Outcome Space $X$**: The set of tile configurations $(tM; tN; tK)$.
 *   **Budget Scale $\Lambda$**: The on-chip memory footprint in bytes required by a tile.
 
-$$ \lambda = 4 \times (tM \times tK + tK \times tN + tM \times tN). $$
+$$ 
+\lambda = 4 \times (tM \times tK + tK \times tN + tM \times tN). 
+$$
+
 *   **The Operator $K_\lambda$**: A process of finding all configs that fit within budget $\lambda$ and pass a performance test (e.g. latency $< T$).
 
 A typical result from my test script:
