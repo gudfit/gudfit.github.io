@@ -6,11 +6,18 @@ type Section = "blogs" | "notes" | "projects";
 interface Props {
   type: Section;
 }
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "2-digit",
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
+  month: "2-digit",
   year: "numeric",
 });
+
+function formatMachineDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 const { type } = Astro.props;
 const color =
   type === "blogs"
@@ -20,10 +27,10 @@ const color =
       : "text-projects";
 const entries = await getCollection(type);
 // Sort by actual time value (newest first) to avoid locale/string issues
-const sortedEntries = entries.sort((b, a) => {
+const sortedEntries = entries.sort((a, b) => {
   const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
   const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
-  return bt - at;
+  return bt - at; // newest first
 });
 const latestEntries = sortedEntries.slice(0, 5);
 ---
@@ -41,7 +48,7 @@ const latestEntries = sortedEntries.slice(0, 5);
           return (
             <li class="text-md ">
               <a class="space-x-2 flex w-fit" href={`${type}/${entry.id}`}>
-                <time datetime={dateFormat.format(entry.data.date)}>
+                <time datetime={formatMachineDate(entry.data.date)}>
                   {dateFormat.format(entry.data.date)}
                 </time>
                 <p>{entry.data.title}</p>

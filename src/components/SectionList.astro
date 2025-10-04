@@ -7,19 +7,19 @@ type Section = "blogs" | "notes" | "projects";
 interface Props {
   type: Section;
 }
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "2-digit",
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
+  month: "2-digit",
   year: "numeric",
 });
 const { type } = Astro.props;
 
 const entries = await getCollection(type);
 // Sort by actual time value (newest first) to avoid locale/string issues
-const sortedEntries = entries.sort((b, a) => {
+const sortedEntries = entries.sort((a, b) => {
   const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
   const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
-  return bt - at;
+  return bt - at; // newest first
 });
 const latestEntries = sortedEntries.slice(0, 5);
 ---

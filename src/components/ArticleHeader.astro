@@ -16,11 +16,18 @@ const color =
       ? "text-notes"
       : "text-projects";
 
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "2-digit",
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
+  month: "2-digit",
   year: "numeric",
 });
+
+function formatMachineDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 const frontMatter = post.data;
 let tags = frontMatter.tags;
@@ -28,7 +35,7 @@ let tagsArr = tags.join(" ");
 ---
 
 <div class={"flex justify-between" + " " + color}>
-  <time datetime={dateFormat.format(post.data.date)}
+  <time datetime={formatMachineDate(post.data.date)}
     >{dateFormat.format(post.data.date)}</time
   >
   <div class="space-x-2">{tags.map((tag) => <span>#{tag}</span>)}</div>

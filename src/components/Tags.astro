@@ -7,9 +7,9 @@ type Section = "blogs" | "notes" | "projects";
 interface Props {
   type: Section;
 }
-const dateFormat = new Intl.DateTimeFormat("en-US", {
-  month: "2-digit",
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
+  month: "2-digit",
   year: "numeric",
 });
 const { type } = Astro.props;
