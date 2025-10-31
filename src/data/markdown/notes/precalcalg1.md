@@ -9,7 +9,7 @@ tags: []
 
 ## Notes
 
-[PreCalculus Algebra](/pdfs/01PrecalcAlgebra.pdf)
+[PreCalculus Algebra](/pdfs/01Algebra.pdf)
 
 ## Recommendations
 
