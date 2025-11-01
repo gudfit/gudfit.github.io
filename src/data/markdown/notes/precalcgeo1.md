@@ -1,6 +1,6 @@
 ---
 title: PreCalculus Geometry (Incomplete)
-date: 2025-10-31 16:40:38
+date: 2025-11-1 16:40:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 tags: []
 ---
@@ -9,7 +9,7 @@ tags: []
 
 ## Notes
 
-[PreCalculus Geometry](/pdfs/01PrecalcGeometry.pdf)
+[PreCalculus Geometry](/pdfs/01Geometry.pdf)
 
 ## Recommendations
 
