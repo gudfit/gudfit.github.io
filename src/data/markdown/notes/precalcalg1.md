@@ -7,10 +7,12 @@ tags: []
 
 # PreCalculus Algebra Notes
 
+These notes cover Precalculus Algebra 1, beginning with fundamental concepts like addition, multiplication, and their properties, then advancing through polynomials, with a slight introduction to set theory, the binomial theorem, division, factoring, rational fractions, and systems of equations.
+
 ## Notes
 
-[PreCalculus Algebra](/pdfs/01Algebra.pdf)
+[PreCalculus Algebra](/pdfs/Algebra1.pdf)
 
 ## Recommendations
 
-[Basic Mathematics Serge Lang](https://www.ulm.edu.pk/departments/admin/upload/downloads/202110030921.pdf)
+[Algebra Section of Basic Mathematics by Serge Lang](https://www.ulm.edu.pk/departments/admin/upload/downloads/202110030921.pdf)
