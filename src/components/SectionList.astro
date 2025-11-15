@@ -21,14 +21,13 @@ const sortedEntries = entries.sort((a, b) => {
   const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
   return bt - at; // newest first
 });
-const latestEntries = sortedEntries.slice(0, 5);
 ---
 
 <div class="flex-col text-white">
   <nav>
     <ol class="max-w-full my-2 space-y-1">
       {
-        latestEntries.map((entry) => {
+        sortedEntries.map((entry) => {
           return (
             <li>
               <Entry post={entry} type={type} />
