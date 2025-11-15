@@ -8,6 +8,7 @@ const blogs = defineCollection({
     date: z.date(),
     description: z.string(),
     tags: z.array(z.string()).optional().default([]),
+    draft: z.boolean().optional().default(false),
   })
 });
 
@@ -18,6 +19,7 @@ const notes = defineCollection({
     date: z.date(),
     description: z.string(),
     tags: z.array(z.string()).optional().default([]),
+    draft: z.boolean().optional().default(false),
   })
 });
 
@@ -28,6 +30,7 @@ const projects = defineCollection({
     date: z.date(),
     description: z.string(),
     tags: z.array(z.string()).optional().default([]),
+    draft: z.boolean().optional().default(false),
   })
 });
 export const collections = {blogs, notes, projects}

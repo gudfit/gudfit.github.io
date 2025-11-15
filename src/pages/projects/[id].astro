@@ -5,7 +5,7 @@ import Prose from "../../components/Prose.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavbar from "../../components/ArticleNavbar.astro";
 export async function getStaticPaths() {
-  const projects = await getCollection("projects");
+  const projects = (await getCollection("projects")).filter((p) => !p.data.draft);
 
   return projects.map((project) => {
     return {

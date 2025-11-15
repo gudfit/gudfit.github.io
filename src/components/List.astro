@@ -25,7 +25,7 @@ const color =
     : type == "notes"
       ? "text-notes"
       : "text-projects";
-const entries = await getCollection(type);
+const entries = (await getCollection(type)).filter((e) => !e.data.draft);
 // Sort by actual time value (newest first) to avoid locale/string issues
 const sortedEntries = entries.sort((a, b) => {
   const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
