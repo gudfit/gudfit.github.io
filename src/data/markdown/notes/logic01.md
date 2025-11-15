@@ -2,10 +2,10 @@
 title: PreCalculus Logic 1
 date: 2025-11-14 14:40:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: []
+tags: ["Logic", "Proof", "PreCalculus", "Easy"]
 ---
 
-# PreCalculus Algebra Notes
+# PreCalculus Logic Notes
 
 These notes develop a rigorous foundation for mathematical reasoning, starting from the notion of propositions and truth values, and building up to formal systems of propositional and first-order logic. Along the way, they connect informal argument patterns to precise axioms, rules of inference, and proof techniques.
 

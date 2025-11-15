@@ -2,7 +2,7 @@
 title: PreCalculus Geometry
 date: 2025-11-1 17:03:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: []
+tags: ["Proof", "Geometry", "PreCalculus", "Easy"]
 ---
 
 # PreCalculus Geometry Notes
