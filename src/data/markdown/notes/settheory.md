@@ -1,17 +1,19 @@
 ---
-title: "PreCalculus Logic 2: Set theory (Coming Soon)"
+title: "PreCalculus Logic 2: Set theory"
 date: 2025-11-15 17:40:38
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 tags: ["Logic", "Proof", "PreCalculus", "Easy", "SetTheory"]
 ---
 
-# PreCalculus Set Theory Notes (Coming Soon)
+# PreCalculus Set Theory Notes
 
 These notes continue from the previous notes on logic and develop a rigorous foundation of sets, starting from basic properties and axioms, and building up to concepts like functions, natural numbers, cardinality, well-ordered sets, ordinal arithmetic, aleph numbers, and the axiom of choice. Along the way, they connect informal argument patterns to precise axioms, rules of inference, and proof techniques.
 
 ## Notes
 
-Coming Soon
+[Set Theory](/pdfs/Logic2S.pdf)
+
+[Set Theory Old Notes](/pdfs/Logic2SOld.pdf)
 
 ## Recommendations
 
