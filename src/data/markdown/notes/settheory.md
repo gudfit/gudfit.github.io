@@ -11,7 +11,7 @@ These notes continue from the previous notes on logic and develop a rigorous fou
 
 ## Notes
 
-[Set Theory](/pdfs/Logic2S.pdf)
+[Set Theory](/pdfs/Logic2SS.pdf)
 
 [Set Theory Old Notes](/pdfs/Logic2SOld.pdf)
 
