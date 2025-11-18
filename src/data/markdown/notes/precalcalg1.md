@@ -11,7 +11,7 @@ These notes cover Precalculus Algebra 1, beginning with fundamental concepts lik
 
 ## Notes
 
-[PreCalculus Algebra](/pdfs/Algebra1.pdf)
+[PreCalculus Algebra](/pdfs/Algebra1N.pdf)
 
 ## Recommendations
 
