@@ -1,6 +1,6 @@
 ---
 title: PreCalculus Logic 1
-date: 2025-11-14 14:40:38
+date: 2025-11-14 14:40:48
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 tags: ["Logic", "Proof", "PreCalculus", "Easy"]
 ---
@@ -11,7 +11,7 @@ These notes develop a rigorous foundation for mathematical reasoning, starting f
 
 ## Notes
 
-[Logic](/pdfs/Logic.pdf)
+[Logic](/pdfs/LogicNotes.pdf)
 
 ## Recommendations
 
