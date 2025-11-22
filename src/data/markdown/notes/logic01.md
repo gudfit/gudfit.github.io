@@ -11,7 +11,7 @@ These notes develop a rigorous foundation for mathematical reasoning, starting f
 
 ## Notes
 
-[Logic](/pdfs/LogicNotes.pdf)
+[Logic](/pdfs/Logic.pdf)
 
 ## Recommendations
 
