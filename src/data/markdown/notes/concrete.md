@@ -2,7 +2,15 @@
 title: PreCalculus Concrete Abstractions
 date: 2025-11-23 15:40:48
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: ["PreCalculus", "Proofs", "Recurrences", "Summation", "Finite Calculus", "Number Theory"]
+tags:
+  [
+    "PreCalculus",
+    "Proofs",
+    "Recurrences",
+    "Summation",
+    "Finite Calculus",
+    "Number Theory",
+  ]
 ---
 
 # PreCalculus Concrete Abstractions
@@ -11,7 +19,7 @@ Proof-based pre-calculus/discrete math notes in the style of Concrete Mathematic
 
 ## Notes
 
-[Concrete](/pdfs/ConcreteA.pdf)
+[Concrete](/pdfs/Concrete.pdf)
 
 ## Recommendations
 
