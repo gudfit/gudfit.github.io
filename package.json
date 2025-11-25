@@ -9,14 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/mdx": "^4.0.6",
     "@astrojs/tailwind": "^5.1.4",
     "@fontsource-variable/jetbrains-mono": "^5.1.2",
     "@fontsource-variable/source-code-pro": "^5.1.1",
     "@fontsource/lekton": "^5.1.1",
-    "@myriaddreamin/typst-ts-node-compiler": "0.6.1-rc3",
     "astro": "^5.1.2",
     "astro-m2dx": "^0.7.16",
-    "astro-typst": "^0.12.1",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.33.5",

@@ -23,6 +23,332 @@ const { title } = Astro.props;
   </body>
 </html>
 
+<script is:global>
+  if (!customElements.get("function-playground")) {
+    class FunctionPlayground extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" });
+        this.paramValue = this.#numberAttr("param-start", 1);
+        this.paramMin = this.#numberAttr("param-min", -5);
+        this.paramMax = this.#numberAttr("param-max", 5);
+        this.paramStep = this.#numberAttr("param-step", 0.1);
+        this.xRange = this.#rangeAttr("x-range", [-10, 10]);
+        this.samples = Math.max(32, this.#numberAttr("samples", 320));
+        this.xMarker = this.xRange[0];
+        this.paramName = this.#paramName();
+        this.accent = this.getAttribute("color") || "#7F5BF2";
+        this.handleResize = this.render.bind(this);
+      }
+
+      connectedCallback() {
+        this.render();
+        window.addEventListener("resize", this.handleResize);
+      }
+
+      disconnectedCallback() {
+        window.removeEventListener("resize", this.handleResize);
+      }
+
+      #paramName() {
+        const raw = this.getAttribute("param") || "a";
+        return /^[a-zA-Z_][\w]*$/.test(raw) ? raw : "a";
+      }
+
+      #rangeAttr(name, fallback) {
+        const raw = (this.getAttribute(name) || "").split(",").map((v) => parseFloat(v.trim()));
+        return raw.length === 2 && raw.every((n) => Number.isFinite(n)) && raw[0] !== raw[1]
+          ? [Math.min(raw[0], raw[1]), Math.max(raw[0], raw[1])]
+          : fallback;
+      }
+
+      #numberAttr(name, fallback) {
+        const raw = parseFloat(this.getAttribute(name));
+        return Number.isFinite(raw) ? raw : fallback;
+      }
+
+      #createFn() {
+        const expr = this.getAttribute("expression") || "sin(x)";
+        try {
+          return new Function(
+            "x",
+            "param",
+            `const { sin, cos, tan, asin, acos, atan, abs, exp, log, sqrt, cbrt, sign, ceil, floor, round, trunc, pow, PI, E } = Math; const ${this.paramName} = param; return ${expr};`
+          );
+        } catch (e) {
+          console.warn("Failed to compile expression", expr, e);
+          return null;
+        }
+      }
+
+      #eval(fn, x, param) {
+        try {
+          const y = fn(x, param);
+          return Number.isFinite(y) ? y : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      #template() {
+        const showParam = (this.getAttribute("param") || "a").toLowerCase() !== "none";
+        return `
+          <style>
+            :host {
+              display: block;
+              color: #e5e7eb;
+              font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            }
+            .fp-card {
+              background: #181818;
+              border: 1px solid #2a2a2a;
+              border-radius: 14px;
+              padding: 14px;
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+            .fp-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+              gap: 8px;
+              margin-bottom: 10px;
+            }
+            .fp-title {
+              font-size: 16px;
+              font-weight: 600;
+              color: ${this.accent};
+            }
+            .fp-status {
+              font-size: 12px;
+              color: #9ca3af;
+              text-align: right;
+            }
+            canvas {
+              width: 100%;
+              height: 260px;
+              background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.04), transparent 40%), #0f0f0f;
+              border-radius: 10px;
+              border: 1px solid #242424;
+              margin-bottom: 12px;
+              display: block;
+            }
+            .fp-controls {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+              gap: 10px;
+            }
+            .fp-control {
+              display: grid;
+              grid-template-columns: 1fr auto;
+              gap: 8px 12px;
+              align-items: center;
+            }
+            .fp-control label {
+              font-size: 12px;
+              color: #9ca3af;
+            }
+            .fp-control input[type="range"] {
+              grid-column: 1 / -1;
+              accent-color: ${this.accent};
+            }
+            .fp-value {
+              justify-self: end;
+              font-size: 13px;
+              color: #e5e7eb;
+            }
+            @media (max-width: 640px) {
+              canvas { height: 220px; }
+            }
+          </style>
+          <div class="fp-card">
+            <div class="fp-header">
+              <div class="fp-title">f(x) = ${this.getAttribute("expression") || "sin(x)"}</div>
+              <div class="fp-status" part="status"></div>
+            </div>
+            <canvas part="canvas"></canvas>
+            <div class="fp-controls">
+              ${
+                showParam
+                  ? `<div class="fp-control">
+                      <label>parameter (${this.paramName})</label>
+                      <span class="fp-value" data-param-value></span>
+                      <input type="range" data-param min="${this.paramMin}" max="${this.paramMax}" step="${this.paramStep}" value="${this.paramValue}" />
+                    </div>`
+                  : ""
+              }
+              <div class="fp-control">
+                <label>x marker</label>
+                <span class="fp-value" data-x-value></span>
+                <input type="range" data-x min="${this.xRange[0]}" max="${this.xRange[1]}" step="${(this.xRange[1] - this.xRange[0]) / 200}" value="${this.xMarker}" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      render() {
+        const fn = this.#createFn();
+        if (!fn) {
+          this.shadowRoot.innerHTML = `<style>:host{color:#f87171;font-family:monospace;}</style><div>Invalid expression</div>`;
+          return;
+        }
+
+        this.shadowRoot.innerHTML = this.#template();
+        this.canvas = this.shadowRoot.querySelector("canvas");
+        this.statusEl = this.shadowRoot.querySelector(".fp-status");
+        this.paramDisplay = this.shadowRoot.querySelector("[data-param-value]");
+        this.xDisplay = this.shadowRoot.querySelector("[data-x-value]");
+        this.paramInput = this.shadowRoot.querySelector("[data-param]");
+        this.xInput = this.shadowRoot.querySelector("[data-x]");
+
+        if (this.paramInput) {
+          this.paramInput.addEventListener("input", () => {
+            this.paramValue = parseFloat(this.paramInput.value);
+            this.#plot(fn);
+          });
+        }
+        if (this.xInput) {
+          this.xInput.addEventListener("input", () => {
+            this.xMarker = parseFloat(this.xInput.value);
+            this.#plot(fn);
+          });
+        }
+
+        this.#plot(fn);
+      }
+
+      #plot(fn) {
+        if (!this.canvas) return;
+        const ctx = this.canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+        const { width } = this.canvas.getBoundingClientRect();
+        const height = parseFloat(getComputedStyle(this.canvas).height);
+        this.canvas.width = width * dpr;
+        this.canvas.height = height * dpr;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const xs = [];
+        const ys = [];
+        for (let i = 0; i <= this.samples; i++) {
+          const t = i / this.samples;
+          const x = this.xRange[0] + t * (this.xRange[1] - this.xRange[0]);
+          const y = this.#eval(fn, x, this.paramValue);
+          xs.push(x);
+          ys.push(y);
+        }
+
+        const finiteYs = ys.filter((y) => Number.isFinite(y));
+        const yMin = finiteYs.length ? Math.min(...finiteYs) : -1;
+        const yMax = finiteYs.length ? Math.max(...finiteYs) : 1;
+        const yPad = (yMax - yMin || 2) * 0.12;
+        const view = {
+          xMin: this.xRange[0],
+          xMax: this.xRange[1],
+          yMin: yMin - yPad,
+          yMax: yMax + yPad,
+        };
+
+        const toCanvas = (x, y) => {
+          const px = ((x - view.xMin) / (view.xMax - view.xMin)) * width;
+          const py = height - ((y - view.yMin) / (view.yMax - view.yMin)) * height;
+          return [px, py];
+        };
+
+        // Grid + axes
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#1f1f1f";
+        const gridLines = 6;
+        for (let i = 1; i < gridLines; i++) {
+          const x = (width / gridLines) * i;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+        for (let i = 1; i < gridLines; i++) {
+          const y = (height / gridLines) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "#2f2f2f";
+        // y=0 axis
+        if (view.yMin < 0 && view.yMax > 0) {
+          const [, zeroY] = toCanvas(0, 0);
+          ctx.beginPath();
+          ctx.moveTo(0, zeroY);
+          ctx.lineTo(width, zeroY);
+          ctx.stroke();
+        }
+        // x=0 axis
+        if (view.xMin < 0 && view.xMax > 0) {
+          const [zeroX] = toCanvas(0, 0);
+          ctx.beginPath();
+          ctx.moveTo(zeroX, 0);
+          ctx.lineTo(zeroX, height);
+          ctx.stroke();
+        }
+
+        // Function path
+        ctx.strokeStyle = this.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        let penDown = false;
+        for (let i = 0; i < xs.length; i++) {
+          const y = ys[i];
+          if (y === null) {
+            penDown = false;
+            continue;
+          }
+          const [px, py] = toCanvas(xs[i], y);
+          if (!penDown) {
+            ctx.moveTo(px, py);
+            penDown = true;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+        ctx.stroke();
+
+        // Marker at x
+        const markerY = this.#eval(fn, this.xMarker, this.paramValue);
+        if (markerY !== null) {
+          const [mx, my] = toCanvas(this.xMarker, markerY);
+          ctx.fillStyle = "#fbbf24";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(mx, 0);
+          ctx.lineTo(mx, height);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(mx, my, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (this.paramDisplay) {
+          this.paramDisplay.textContent = this.paramValue.toFixed(3);
+        }
+        if (this.xDisplay) {
+          const val = markerY === null ? "—" : markerY.toFixed(3);
+          this.xDisplay.textContent = `${this.xMarker.toFixed(3)} → ${val}`;
+        }
+        if (this.statusEl) {
+          this.statusEl.textContent = `x ∈ [${view.xMin.toFixed(2)}, ${view.xMax.toFixed(2)}], y ≈ [${view.yMin.toFixed(2)}, ${view.yMax.toFixed(2)}]`;
+        }
+
+        ctx.restore();
+      }
+    }
+
+    customElements.define("function-playground", FunctionPlayground);
+  }
+</script>
+
 <style is:global>
   html,
   body {

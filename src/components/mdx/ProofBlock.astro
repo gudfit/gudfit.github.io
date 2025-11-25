@@ -1,0 +1,22 @@
+---
+interface Props {
+  title?: string;
+  label?: string;
+}
+
+const { title = "Proof", label }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+---
+
+<section
+  id={id}
+  class="not-prose rounded-2xl border border-[#2f2f2f] bg-[#101010] px-4 py-3 shadow-inner shadow-black/30"
+>
+  <div class="flex items-baseline gap-3 text-sm font-semibold tracking-tight text-gray-300">
+    <span class="uppercase">{title}</span>
+  </div>
+  <div class="prose prose-invert prose-p:my-3 prose-li:my-1 prose-strong:text-white mt-2">
+    <slot />
+    <div class="text-right text-gray-400">◻︎</div>
+  </div>
+</section>

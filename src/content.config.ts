@@ -2,7 +2,7 @@ import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
 const blogs = defineCollection({
-  loader: glob({pattern: '**/*.md', base: './src/data/markdown/blogs'}),
+  loader: glob({pattern: '**/*.{md,mdx}', base: './src/data/markdown/blogs'}),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -13,7 +13,7 @@ const blogs = defineCollection({
 });
 
 const notes = defineCollection({
-  loader: glob({pattern: "**/*.md", base: "./src/data/markdown/notes"}),
+  loader: glob({pattern: "**/*.{md,mdx}", base: "./src/data/markdown/notes"}),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -24,7 +24,7 @@ const notes = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({pattern: "**/*.md", base: "./src/data/markdown/projects"}),
+  loader: glob({pattern: "**/*.{md,mdx}", base: "./src/data/markdown/projects"}),
   schema: z.object({
     title: z.string(),
     date: z.date(),

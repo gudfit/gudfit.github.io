@@ -1,0 +1,27 @@
+---
+interface Props {
+  kind: string;
+  title?: string;
+  label?: string;
+  number?: number | string;
+  accent?: string;
+}
+
+const { kind, title, label, number, accent = "#7F5BF2" }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const heading = `${kind}${number !== undefined ? ` ${number}` : ""}${
+  title ? ` (${title})` : ""
+}`;
+---
+
+<section
+  id={id}
+  class="not-prose rounded-2xl border border-[#242424] bg-[#0f0f0f] px-4 py-3 shadow-lg shadow-black/20"
+>
+  <div class="flex items-baseline gap-3 text-sm font-semibold tracking-tight" style={`color: ${accent}`}>
+    <span class="uppercase">{heading}</span>
+  </div>
+  <div class="prose prose-invert prose-p:my-3 prose-li:my-1 prose-strong:text-white mt-2">
+    <slot />
+  </div>
+</section>
