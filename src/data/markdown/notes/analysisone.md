@@ -1,6 +1,6 @@
 ---
 title: "Calculus 1: Sequences and Convergence"
-date: 2025-12-01 10:00:00
+date: 2025-12-01 12:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
 tags: ["Analysis", "Calculus", "Proofs"]
 ---
@@ -11,7 +11,7 @@ These notes provide a rigorous reconstruction of calculus from the ground up. St
 
 ## Notes
 
-[Real Analysis I](/pdfs/Analysis1.pdf)
+[Real Analysis I](/pdfs/AnalysisOne.pdf)
 
 Note: I really recommend reading Analysis 1 by Tao along side my notes it helps to get both perspectives.
 
