@@ -15,6 +15,8 @@ These notes provide a rigorous reconstruction of calculus from the ground up. St
 
 Note: I really recommend reading Analysis 1 by Tao along side my notes it helps to get both perspectives.
 
+[Real Analysis I](/pdfs/Analysis1b.pdf) (If my notes are too dense you can use this instead.)
+
 ## Prerequisites
 
 (Recommended for induction and field axioms)
