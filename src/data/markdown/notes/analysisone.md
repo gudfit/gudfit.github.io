@@ -23,7 +23,7 @@ Note: I really recommend reading Analysis 1 by Tao along side my notes it helps 
 
 [Algebra Notes](/pdfs/Algebra.pdf)
 [Logic Notes](/pdfs/Logic.pdf)
-[Set Theory](/pdfs/Setheory.pdf)
+[Set Theory](/pdfs/Settheory.pdf)
 
 ## Recommendations
 
