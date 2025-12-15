@@ -16,4 +16,6 @@ These notes on provide an exploration of analytic geometry in three dimensions. 
 
 ## Recommendations
 
-"Analytic Geometry" by Gordon Fuller and Dalton Tarwater (Chapters 7, 8, 9, 10)
+Once you get to Chapter 6 of my notes i really recommend you read this along side:
+
+["Analytic Geometry" by Gordon Fuller and Dalton Tarwater](/pdfs/Ageo.pdf) (Chapters 8 - 11)
