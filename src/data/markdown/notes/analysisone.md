@@ -1,5 +1,5 @@
 ---
-title: "Calculus 1: Sequences and Convergence"
+title: "Analysis I: Sequences and Convergence (Calc or real analysis?)"
 date: 2025-12-01 12:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
 tags: ["Analysis", "Calculus", "Proofs"]
