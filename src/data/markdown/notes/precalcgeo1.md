@@ -1,5 +1,5 @@
 ---
-title: PreCalculus Geometry
+title: PreCalculus: Geometry
 date: 2025-11-1 21:03:39
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
 tags: ["Proof", "Geometry", "PreCalculus", "Easy"]
