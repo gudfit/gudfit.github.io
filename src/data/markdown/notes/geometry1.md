@@ -10,9 +10,13 @@ draft: false
 
 These notes on provide an exploration of analytic geometry in three dimensions. The material covers the hierarchy of quadratic equations, extending from conics in the plane to quadric surfaces in space.
 
+## Prerequisites 
+
+The final chapter has a theorem that uses a theorem from analysis 2 aside from that there is no Prerequisite for this course other than basic algebra and basic trig.
+
 ## Notes
 
-[Geometry](/pdfs/Geometry01.pdf)
+[Geometry](/pdfs/Geometry1.pdf)
 
 ## Recommendations
 
