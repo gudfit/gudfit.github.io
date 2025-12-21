@@ -11,7 +11,7 @@ These notes on Precalculus: Geometry and Functions I introduce essential geometr
 
 ## Notes
 
-[PreCalculus Geometry](/pdfs/Geometry1.pdf)
+[PreCalculus Geometry](/pdfs/precalc/PrecalculusGeometry.pdf)
 
 ## Recommendations
 
