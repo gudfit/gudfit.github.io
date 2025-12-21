@@ -16,7 +16,7 @@ The final chapter has a theorem that uses a theorem from analysis 2 aside from t
 
 ## Notes
 
-[Geometry](/pdfs/Geometry1.pdf)
+[Geometry](/pdfs/Geometry/Geometry1.pdf)
 
 ## Recommendations
 
