@@ -11,9 +11,9 @@ These notes provide a rigorous reconstruction of calculus from the ground up. St
 
 ## Notes
 
-[Real Analysis I](/pdfs/Analysis1.pdf)
+[Real Analysis I](/pdfs/Analysis/Analysis1.pdf)
 
-Note: I really recommend reading Analysis 1 by Tao along side my notes it helps to get both perspectives.
+Note: I really recommend reading Analysis 1 by Tao (chapters 3-7) along side my notes it helps to get both perspectives.
 
 [Real Analysis I](/pdfs/Analysis1b.pdf) (If my notes are too dense you can use this instead.)
 
@@ -21,11 +21,10 @@ Note: I really recommend reading Analysis 1 by Tao along side my notes it helps 
 
 (Recommended for induction and field axioms)
 
-[Algebra Notes](/pdfs/Algebra.pdf)
-[Logic Notes](/pdfs/Logic.pdf)
-[Set Theory](/pdfs/Settheory.pdf)
+- [Algebra Notes](/pdfs/Algebra.pdf)
+- [Logic Notes](/pdfs/Logic.pdf)
+- [Set Theory](/pdfs/Settheory.pdf)
 
 ## Recommendations
 
-- [Understanding Analysis - Stephen Abbott](https://agorism.dev/book/math/anal/understanding-analysis-by-stephen-abbott.pdf) (Highly recommended for intuition)
 - [Analysis I - Terence Tao](https://tiu-edu.uz/media/books/2024/05/28/1664976801.pdf) (For a constructive approach to the number system)
