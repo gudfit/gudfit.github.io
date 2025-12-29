@@ -11,8 +11,8 @@ The goal here is to build a clean bridge between the mechanics of solving equati
 
 ## Notes
 
-[Matrices](/pdfs/Matrices.pdf)
+[Matrices](/pdfs/Algebra/AlgebraIMatrices.pdf)
 
 ## Recommendations
 
-["Matrix Theory and Linear Algebra" by Peter Selinger](https://www.mathstat.dal.ca/~selinger/linear-algebra/) 
+["Matrix Theory and Linear Algebra" by Peter Selinger](https://www.mathstat.dal.ca/~selinger/linear-algebra/)
