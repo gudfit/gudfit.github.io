@@ -1,8 +1,8 @@
 ---
-title: "Algebra II: Determinants and Linear Transformation"
+title: "Y1AAL2: Determinants and Linear Transformation"
 date: 2025-12-29
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
-tags: ["Proof", "Algebra"]
+tags: ["Y1A", "Algebra"]
 ---
 
 # Algebra II Notes

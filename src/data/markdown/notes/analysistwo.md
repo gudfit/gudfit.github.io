@@ -1,8 +1,8 @@
 ---
-title: "Analysis II: Topology, Differentiation, Integration"
+title: "Y1AAN2: Topology, Differentiation, Integration"
 date: 2025-12-23 10:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
-tags: ["Analysis", "Calculus", "Proofs"]
+tags: ["Y1A", "Analysis"]
 ---
 
 # Calculus or Analysis II Notes

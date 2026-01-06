@@ -1,8 +1,8 @@
 ---
-title: "Geometry I: Vector Conics and Surfaces"
+title: "Y1AGT1: Vector Conics and Surfaces"
 date: 2025-12-15
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
-tags: ["Proof", "Geometry"]
+tags: ["Y1A", "Geometry"]
 draft: false
 ---
 

@@ -1,13 +1,8 @@
 ---
-title: "PreCalculus: The Complex Numbers"
+title: "Y1APC3: Complex Numbers"
 date: 2025-11-29 10:30:00
 description: "A rigorous yet accessible introduction to the field of Complex Numbers, bridging the gap between Algebra and Geometry. Covers field axioms, the Argand plane, polar forms, and complex exponentials."
-tags:
-  - Proof
-  - Algebra
-  - Geometry
-  - Complex Numbers
-  - Intermediate
+tags: ["Y1A", "PreCalculus"]
 ---
 
 # PreCalculus: Complex Numbers Notes

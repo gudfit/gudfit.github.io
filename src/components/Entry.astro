@@ -9,11 +9,22 @@ interface Props {
 }
 
 const { post, type } = Astro.props;
+
+// Get year-based color for notes
+function getYearColor(tags: string[]): string {
+  const yearTag = tags.find(tag => /^Y\d[AB]$/i.test(tag));
+  if (yearTag) {
+    const normalized = yearTag.toLowerCase();
+    return `hover:text-${normalized}`;
+  }
+  return "hover:text-notes";
+}
+
 const color =
   type === "blogs"
     ? "hover:text-blogs"
     : type == "notes"
-      ? "hover:text-notes"
+      ? getYearColor(post.data.tags)
       : "hover:text-projects";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {

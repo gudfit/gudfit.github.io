@@ -7,19 +7,48 @@ type Section = "blogs" | "notes" | "projects";
 interface Props {
   type: Section;
 }
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
 const { type } = Astro.props;
 const entries = await getCollection(type);
 const rawTags = entries.map((entry) => entry.data.tags).flat();
-const tags = [...new Set(rawTags)];
+const uniqueTags = [...new Set(rawTags)];
+
+// Sort tags: Year tags first (Y0A, Y0B, Y1A, Y1B, etc.), then alphabetically
+const tags = uniqueTags.sort((a, b) => {
+  const yearPattern = /^Y(\d)([AB])$/i;
+  const aMatch = a.match(yearPattern);
+  const bMatch = b.match(yearPattern);
+
+  if (aMatch && bMatch) {
+    const yearDiff = parseInt(aMatch[1]) - parseInt(bMatch[1]);
+    if (yearDiff !== 0) return yearDiff;
+    return aMatch[2].toUpperCase().localeCompare(bMatch[2].toUpperCase());
+  }
+  if (aMatch) return -1;
+  if (bMatch) return 1;
+  return a.localeCompare(b);
+});
+
+// Separate year tags from topic tags
+const yearTags = tags.filter(t => /^Y\d[AB]$/i.test(t));
+const topicTags = tags.filter(t => !/^Y\d[AB]$/i.test(t));
 ---
 
-<div>
-  <div id="tags" data-tags={tags}>
-    {tags.map((tag) => <Filter {tag} {type} />)}
-  </div>
+<div class="my-4">
+  {type === "notes" && yearTags.length > 0 && (
+    <div class="mb-3 flex items-center">
+      <span class="text-xs text-white/50 uppercase tracking-wider w-12">Year</span>
+      <div class="flex flex-wrap gap-2">
+        {yearTags.map((tag) => <Filter {tag} {type} />)}
+      </div>
+    </div>
+  )}
+  {topicTags.length > 0 && (
+    <div class="flex items-center">
+      <span class="text-xs text-white/50 uppercase tracking-wider w-12">Topic</span>
+      <div class="flex flex-wrap gap-2">
+        {topicTags.map((tag) => <Filter {tag} {type} />)}
+      </div>
+    </div>
+  )}
+  <div id="tags" data-tags={tags} class="hidden"></div>
 </div>
