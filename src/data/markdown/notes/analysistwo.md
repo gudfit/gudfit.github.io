@@ -28,4 +28,4 @@ Note: While these notes provide a self-contained path through analysis-based cal
 
 - [Understanding Analysis - Stephen Abbott](https://agorism.dev/book/math/anal/understanding-analysis-by-stephen-abbott.pdf) (Highly recommended for intuition)
 
--  [Calculus by Spivak](/pdfs/Analysis/Spivak.pdf) (Highly recommended for just the problem sets)
+- [Calculus by Spivak](/pdfs/Analysis/Spivak.pdf) (Highly recommended for just the problem sets)

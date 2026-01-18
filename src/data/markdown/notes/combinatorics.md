@@ -5,7 +5,7 @@ description: Eos eu docendi tractatos sapientem, brute option menandri in vix, q
 tags: ["Y1B", "Discrete"]
 ---
 
-# Elementary Number Theory Notes
+# Elementary Counting Notes
 
 [Combinatorics](/pdfs/Discrete/CombinatoricsI.pdf)
 
