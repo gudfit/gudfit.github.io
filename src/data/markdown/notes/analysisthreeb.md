@@ -1,6 +1,6 @@
 ---
 title: "Y1BAN4: Fourier Series"
-date: 2026-01-17 10:00:30
+date: 2026-01-23 10:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
 tags: ["Y1B", "Analysis"]
 ---
