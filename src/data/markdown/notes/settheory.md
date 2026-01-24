@@ -1,8 +1,8 @@
 ---
-title: "Y0BLG3: Set Theory"
+title: "Y0ALG3: Set Theory"
 date: 2025-11-18 20:40:31
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: ["Y0B", "Logic"]
+tags: ["Y0A", "Logic"]
 ---
 
 # PreCalculus Set Theory Notes

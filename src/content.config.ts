@@ -20,6 +20,7 @@ const notes = defineCollection({
     description: z.string(),
     tags: z.array(z.string()).optional().default([]),
     draft: z.boolean().optional().default(false),
+    released: z.array(z.string()).optional(),
   })
 });
 

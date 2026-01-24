@@ -1,8 +1,8 @@
 ---
-title: "Y1BDS3: Combinatorics (Counting)"
+title: "Y1ADS3: Combinatorics (Counting)"
 date: 2026-01-17 00:00:00
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: ["Y1B", "Discrete"]
+tags: ["Y1A", "Discrete"]
 ---
 
 # Elementary Counting Notes

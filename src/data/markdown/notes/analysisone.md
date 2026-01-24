@@ -1,8 +1,8 @@
 ---
-title: "Y1AAN1: Sequences and Convergence"
+title: "Y0BAN1: Sequences and Convergence"
 date: 2025-12-01 12:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
-tags: ["Y1A", "Analysis"]
+tags: ["Y0B", "Analysis"]
 ---
 
 # Calculus or Analysis I Notes

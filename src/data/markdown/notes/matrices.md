@@ -1,8 +1,8 @@
 ---
-title: "Y1AAL1: Matrices and Applications"
+title: "Y0BAL1: Matrices and Applications"
 date: 2025-12-17
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
-tags: ["Y1A", "Algebra"]
+tags: ["Y0B", "Algebra"]
 ---
 
 # Algebra I Notes

@@ -25,7 +25,14 @@ const color =
     : type == "notes"
       ? "text-notes"
       : "text-projects";
-const entries = (await getCollection(type)).filter((e) => !e.data.draft);
+const now = new Date();
+const entries = (await getCollection(type)).filter((e) => {
+  if (e.data.draft) return false;
+  // For notes with released: ["Y"], only show if date has passed
+  const released = (e.data as any).released;
+  if (released?.includes("Y") && e.data.date > now) return false;
+  return true;
+});
 // Sort by actual time value (newest first) to avoid locale/string issues
 const sortedEntries = entries.sort((a, b) => {
   const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
