@@ -14,9 +14,9 @@ Prefered Order
 
 [Groups](/pdfs/Algebra/AlgebraIIIGroups.pdf)
 
-[Number Theory (Structures)](/pdfs/Algebra/)
-
 [Rings](/pdfs/Algebra/)
+
+[Number Theory (Structures)](/pdfs/Algebra/AlgebraIIINumbers.pdf)
 
 ## Recommendations
 
