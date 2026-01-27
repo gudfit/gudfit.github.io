@@ -1,6 +1,6 @@
 ---
-title: "Y1BAL4: Groups, Numbers, Rings (Coming Soon)"
-date: 2026-03-02
+title: "Y1BAL4: Linear Algebra"
+date: 2026-03-30
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
 tags: ["Y1B", "Algebra"]
 released: ["Y"]
@@ -10,18 +10,10 @@ released: ["Y"]
 
 ## Notes
 
-Prefered Order
-
-[Groups](/pdfs/Algebra/AlgebraIIIGroups.pdf)
-
-[Number Theory (Structures)](/pdfs/Algebra/)
-
-[Rings](/pdfs/Algebra/)
+[Linear Algebra](/pdfs/Algebra/AlgebraIV.pdf)
 
 ## Recommendations
 
-[Algebra by Artin](https://www.cse.iitb.ac.in/~sohoni/CS782/ArtinAlgebra.pdf)
+[Linear Algebra done Right by Axler](https://linear.axler.net/LADR4e.pdf)
 
-[Advanced Modern Algebra by Joseph J. Rotman](https://www.anandinstitute.org/pdf/Advanced%20Modern%20Algebra%20-%20Joseph%20J.%20Rotman.pdf)
-
-[Lectures on Abstract Algebra by Richard Elman](https://www.math.ucla.edu/~rse/algebra_book.pdf)
+[Linear Algebra by Georgiy Shilov](https://cosmathclub.wordpress.com/wp-content/uploads/2014/10/georgi-shilov-linear-algebra4.pdf)
