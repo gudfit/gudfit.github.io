@@ -1,5 +1,5 @@
 ---
-title: "Y1BAL3: Groups, Numbers, Rings"
+title: "Y1BAL3: Groups, Numbers, Rings, Fields and Galois Theory"
 date: 2026-03-02
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
 tags: ["Y1B", "Algebra"]
@@ -10,13 +10,15 @@ released: ["Y"]
 
 ## Notes
 
-Prefered Order
+If i was you id just do all these three at the same time.
 
 [Groups](/pdfs/Algebra/AlgebraIIIGroups.pdf)
 
-[Rings](/pdfs/Algebra/)
+[Rings](/pdfs/Algebra/AlgebraIIIRings.pdf)
 
 [Number Theory (Structures)](/pdfs/Algebra/AlgebraIIINumbers.pdf)
+
+Then do this.
 
 ## Recommendations
 
