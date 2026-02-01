@@ -1,9 +1,9 @@
 ---
 title: "Y1BAL4: Linear Algebra"
-date: 2026-03-30
+date: 2026-03-10
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
 tags: ["Y1B", "Algebra"]
-released: ["Y"]
+released: ["N"]
 ---
 
 # Algebra IV Notes

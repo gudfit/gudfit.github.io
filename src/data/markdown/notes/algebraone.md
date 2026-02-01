@@ -1,9 +1,9 @@
 ---
-title: "Y1BAL3: Groups, Numbers, Rings, Fields and Galois Theory"
-date: 2026-03-02
+title: "Y1BAL3: Introduction to Abstract Algebra"
+date: 2026-02-15
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
 tags: ["Y1B", "Algebra"]
-released: ["Y"]
+released: ["N"]
 ---
 
 # Algebra III Notes
@@ -19,6 +19,8 @@ If i was you id just do all these three at the same time.
 [Number Theory (Structures)](/pdfs/Algebra/AlgebraIIINumbers.pdf)
 
 Then do this.
+
+[Fields](/pdfs/Algebra/AlgebraIIIFields.pdf)
 
 ## Recommendations
 

@@ -3,7 +3,6 @@ title: "Y1BAN5: Vector Calculus"
 date: 2026-02-02 10:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
 tags: ["Y1B", "Analysis"]
-released: ["Y"]
 ---
 
 # Calculus or Analysis IIIc Notes
