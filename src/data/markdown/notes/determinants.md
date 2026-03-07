@@ -1,6 +1,6 @@
 ---
 title: "Y1AAL2: Determinants and Linear Transformation"
-date: 2025-12-29
+date: 2026-01-01
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
 tags: ["Y1A", "Algebra"]
 ---

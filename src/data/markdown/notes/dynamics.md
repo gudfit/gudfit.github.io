@@ -1,8 +1,8 @@
 ---
-title: "Y1ADY1: Prelude to Dynamics"
-date: 2026-01-01
+title: "Y0BDY1: Prelude to Dynamics"
+date: 2025-12-29
 description: "A comprehensive guide to analytic geometry in three dimensions, covering the classification of quadric surfaces, vector conics, surfaces of revolution, and their geometric properties."
-tags: ["Y1A", "Dynamics"]
+tags: ["Y0B", "Dynamics"]
 ---
 
 # Dynamics I Notes
@@ -10,4 +10,3 @@ tags: ["Y1A", "Dynamics"]
 ## Notes
 
 [Dynamics](/pdfs/Analysis/Prediffeq.pdf)
-

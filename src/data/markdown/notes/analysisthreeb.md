@@ -1,8 +1,8 @@
 ---
-title: "Y1BAN4: Parametric Integrals and Fourier Series"
+title: "Y1AAN4: Parametric Integrals and Fourier Series"
 date: 2026-01-24 10:00:30
 description: A rigorous reconstruction of Calculus from the ground up. This course bridges the gap between computational mathematics and formal analysis, covering the axiomatic structure of the Real line, the topology of sequences, and the theory of infinite series.
-tags: ["Y1B", "Analysis"]
+tags: ["Y1A", "Analysis"]
 ---
 
 # Calculus or Analysis IIIa and IIIb Notes

@@ -1,8 +1,8 @@
 ---
-title: "Y0BDS1: Concrete Abstractions"
+title: "Y0ADS1: Concrete Abstractions"
 date: 2025-11-23 15:40:48
 description: Eos eu docendi tractatos sapientem, brute option menandri in vix, quando vivendo accommodare te ius. Nec melius fastidii constituam id, viderer theophrastus ad sit, hinc semper periculis cum id. Noluisse postulant assentior est in
-tags: ["Y0B", "Discrete"]
+tags: ["Y0A", "Discrete"]
 ---
 
 # PreCalculus Concrete Abstractions
