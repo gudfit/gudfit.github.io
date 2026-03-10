@@ -1,39 +1,27 @@
 ---
 import { getCollection } from "astro:content";
 import Entry from "./Entry.astro";
-
-type Section = "blogs" | "notes" | "projects";
+import { getSectionLabel, type Section } from "../utils/sections";
+import { isPrimarySectionEntry, isPublishedEntry, sortByNewest } from "../utils/content";
 
 interface Props {
   type: Section;
 }
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
 const { type } = Astro.props;
+const label = getSectionLabel(type);
 
 const now = new Date();
 const entries = (await getCollection(type)).filter((e) => {
-  if (e.data.draft) return false;
-  // For notes with released: ["Y"], only show if date has passed
-  const released = (e.data as any).released;
-  if (released?.includes("Y") && e.data.date > now) return false;
-  return true;
+  if (!isPublishedEntry(e, now)) return false;
+  return isPrimarySectionEntry(e, type);
 });
-// Sort by actual time value (newest first) to avoid locale/string issues
-const sortedEntries = entries.sort((a, b) => {
-  const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
-  const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
-  return bt - at; // newest first
-});
+const sortedEntries = [...entries].sort(sortByNewest);
 ---
 
 <div class="flex-col text-white">
   <nav>
     <ol class="max-w-full my-2 space-y-1">
-      {
+      {sortedEntries.length > 0 ? (
         sortedEntries.map((entry) => {
           return (
             <li>
@@ -41,7 +29,9 @@ const sortedEntries = entries.sort((a, b) => {
             </li>
           );
         })
-      }
+      ) : (
+        <li class="text-sm text-white/50">{`No ${label} published yet.`}</li>
+      )}
     </ol>
   </nav>
 </div>

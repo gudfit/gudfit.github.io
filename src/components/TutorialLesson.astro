@@ -1,0 +1,135 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  lesson: CollectionEntry<"projects">;
+  overview: CollectionEntry<"projects"> | null;
+}
+
+const { lesson, overview } = Astro.props;
+const resources = lesson.data.resources ?? [];
+const video = lesson.data.video;
+
+function getYoutubeEmbed(url?: string): string | null {
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.hostname.includes("youtu.be")) {
+      const id = parsed.pathname.replaceAll("/", "");
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+
+    if (parsed.hostname.includes("youtube.com")) {
+      const id = parsed.searchParams.get("v");
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+const videoEmbed = video?.embed || getYoutubeEmbed(video?.url);
+const linkedVideo = video?.alternateUrl
+  ? {
+      kind: "alternate video",
+      title: video.alternateTitle || "Alternate video",
+      url: video.alternateUrl,
+      description: video.alternateDescription,
+    }
+  : video?.url
+    ? {
+        kind: "video link",
+        title: video.title || "Open video",
+        url: video.url,
+        description: undefined,
+      }
+    : null;
+
+function resourceKindLabel(kind?: string): string {
+  return kind?.trim() ? kind : "resource";
+}
+---
+
+<div class="not-prose my-8 space-y-4">
+  {overview && (
+    <a
+      href={`/projects/${overview.id}`}
+      class="inline-flex items-center rounded-full border border-white/10 px-3 py-1 text-sm text-white/70 no-underline transition hover:border-projects hover:text-projects"
+    >
+      ← Back to {overview.data.title}
+    </a>
+  )}
+
+  <section class="grid items-start gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
+    {videoEmbed && (
+      <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
+        <div class="border-b border-white/10 px-4 py-3">
+          <h2 class="m-0 text-lg font-bold text-projects">Video</h2>
+          {video?.description && <p class="m-0 mt-1 text-sm text-white/55">{video.description}</p>}
+        </div>
+        <div class="flex flex-1 items-center px-0 py-0">
+          <div class="aspect-video w-full">
+            <iframe
+              class="h-full w-full"
+              src={videoEmbed}
+              title={video?.title || lesson.data.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            />
+          </div>
+        </div>
+      </div>
+    )}
+
+    <div class:list={[
+      "rounded-2xl border border-white/10 bg-[#171717] p-4",
+      !videoEmbed && "xl:col-span-full",
+    ]}>
+      <h2 class="m-0 text-lg font-bold text-projects">Lesson assets</h2>
+      <p class="m-0 mt-1 text-sm text-white/55">
+        Keep the notes in-page. Use this column for your own PDFs first: recitations, labs, homework, or an optional downloadable handout.
+      </p>
+
+      <div class="mt-4 space-y-2.5">
+        {linkedVideo && (
+          <a
+            href={linkedVideo.url}
+            class="block rounded-xl border border-white/10 bg-white/[0.03] p-4 no-underline transition hover:border-projects hover:bg-white/[0.05]"
+          >
+            <p class="m-0 text-xs uppercase tracking-[0.25em] text-projects/80">{linkedVideo.kind}</p>
+            <p class="m-0 mt-2 text-base font-semibold text-white">{linkedVideo.title}</p>
+            {linkedVideo.description && (
+              <p class="m-0 mt-2 text-sm text-white/60">{linkedVideo.description}</p>
+            )}
+          </a>
+        )}
+
+        {resources.length > 0 ? (
+          resources.map((resource) => (
+            <a
+              href={resource.url}
+              class="block rounded-xl border border-white/10 bg-white/[0.03] p-4 no-underline transition hover:border-projects hover:bg-white/[0.05]"
+            >
+              <p class="m-0 text-xs uppercase tracking-[0.25em] text-projects/80">
+                {resourceKindLabel(resource.kind)}
+              </p>
+              <p class="m-0 mt-2 text-base font-semibold text-white">{resource.label}</p>
+              {resource.description && (
+                <p class="m-0 mt-2 text-sm text-white/60">{resource.description}</p>
+              )}
+            </a>
+          ))
+        ) : (
+          <p class="rounded-xl border border-dashed border-white/10 p-4 text-sm text-white/45">
+            No linked assets yet. Add `resources` in the lesson frontmatter when you want PDFs,
+            recitations, labs, or homework to appear here.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+</div>

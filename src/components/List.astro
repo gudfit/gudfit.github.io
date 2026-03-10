@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-
-type Section = "blogs" | "notes" | "projects";
+import { getSectionLabel, type Section } from "../utils/sections";
+import { isPrimarySectionEntry, isPublishedEntry, sortByNewest } from "../utils/content";
 
 interface Props {
   type: Section;
@@ -19,6 +19,7 @@ function formatMachineDate(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 const { type } = Astro.props;
+const label = getSectionLabel(type);
 const color =
   type === "blogs"
     ? "text-blogs"
@@ -27,30 +28,22 @@ const color =
       : "text-projects";
 const now = new Date();
 const entries = (await getCollection(type)).filter((e) => {
-  if (e.data.draft) return false;
-  // For notes with released: ["Y"], only show if date has passed
-  const released = (e.data as any).released;
-  if (released?.includes("Y") && e.data.date > now) return false;
-  return true;
+  if (!isPublishedEntry(e, now)) return false;
+  return isPrimarySectionEntry(e, type);
 });
-// Sort by actual time value (newest first) to avoid locale/string issues
-const sortedEntries = entries.sort((a, b) => {
-  const at = a.data.date instanceof Date ? a.data.date.getTime() : new Date(a.data.date as any).getTime();
-  const bt = b.data.date instanceof Date ? b.data.date.getTime() : new Date(b.data.date as any).getTime();
-  return bt - at; // newest first
-});
+const sortedEntries = [...entries].sort(sortByNewest);
 const latestEntries = sortedEntries.slice(0, 5);
 ---
 
 <div class="flex-col text-white">
   <div class={"flex justify-between text-sm" + " " + color}>
-    <h4>{`// ${type}`}</h4>
+    <h4>{`// ${label}`}</h4>
     <a href={type}>view all</a>
   </div>
   <hr class={color} />
   <nav>
     <ol class="max-w-full my-2 space-y-1">
-      {
+      {latestEntries.length > 0 ? (
         latestEntries.map((entry) => {
           return (
             <li class="text-md ">
@@ -63,7 +56,9 @@ const latestEntries = sortedEntries.slice(0, 5);
             </li>
           );
         })
-      }
+      ) : (
+        <li class="text-sm text-white/50">Nothing published yet.</li>
+      )}
     </ol>
   </nav>
 </div>

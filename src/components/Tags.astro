@@ -1,14 +1,17 @@
 ---
 import { getCollection } from "astro:content";
 import Filter from "./Filter.astro";
-
-type Section = "blogs" | "notes" | "projects";
+import { getSectionLabel, type Section } from "../utils/sections";
+import { isPrimarySectionEntry, isPublishedEntry } from "../utils/content";
 
 interface Props {
   type: Section;
 }
 const { type } = Astro.props;
-const entries = await getCollection(type);
+const entries = (await getCollection(type)).filter((entry) => {
+  if (!isPublishedEntry(entry)) return false;
+  return isPrimarySectionEntry(entry, type);
+});
 const rawTags = entries.map((entry) => entry.data.tags).flat();
 const uniqueTags = [...new Set(rawTags)];
 
@@ -33,7 +36,7 @@ const yearTags = tags.filter(t => /^Y\d[AB]$/i.test(t));
 const topicTags = tags.filter(t => !/^Y\d[AB]$/i.test(t));
 ---
 
-<div class="my-4">
+<div class:list={["my-4", tags.length === 0 && "hidden"]}>
   {type === "notes" && yearTags.length > 0 && (
     <div class="mb-3 flex items-center">
       <span class="text-xs text-white/50 uppercase tracking-wider w-12">Year</span>

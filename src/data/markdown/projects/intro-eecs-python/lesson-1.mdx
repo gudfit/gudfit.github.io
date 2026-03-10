@@ -1,0 +1,148 @@
+---
+title: "Lesson 1: Computation, Variables, and Tiny Programs"
+date: 2026-03-03
+description: "Start with the meaning of computation, then move into variables, expressions, input, output, and the shape of a simple Python program."
+tags: ["EECS", "Python", "Intro"]
+kind: "lesson"
+tutorial: "intro-eecs-python"
+lesson: 1
+video:
+  title: "CS50P Lecture 0: Functions, Variables"
+  url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
+  embed: "https://www.youtube.com/embed/JP7ITIXGpHk"
+  description: "A strong first programming lecture if you want an external walk-through alongside the notes."
+  alternateTitle: "Alternate video: freeCodeCamp Python basics"
+  alternateUrl: "https://www.youtube.com/watch?v=rfscVS0vtbw"
+  alternateDescription: "A longer outside walkthrough if you want the same foundations taught with a different pacing and style."
+resources:
+  - kind: "recitation"
+    label: "Recitation 1 PDF"
+    url: "/pdfs/Informal_Logic_Notes.pdf"
+    description: "Example of how your own recitation sheet or guided walkthrough can hang directly off the lesson."
+  - kind: "lab"
+    label: "Lab 1 PDF"
+    url: "/pdfs/AINotes.pdf"
+    description: "Swap this for your own coding lab sheet, notebook export, or starter exercises."
+  - kind: "hw"
+    label: "Homework 1 PDF"
+    url: "/pdfs/Analysis1b.pdf"
+    description: "Sample local PDF slot for the first homework set."
+---
+
+# What are we actually doing when we program?
+
+A program is just a precise list of instructions that transforms input into output.
+
+That sounds small, but it already contains most of the course:
+
+- we need *data*,
+- we need *rules* for transforming that data,
+- and we need a way to *reason* about whether the rules do what we claim.
+
+In Python, the smallest examples already show the whole picture.
+
+```python
+name = input("Name: ")
+print(f"hello, {name}")
+```
+
+This has an input channel, a stored variable, and an output rule. Nothing magical happened. The machine just followed instructions exactly.
+
+## Variables and expressions
+
+Think of a variable as a name bound to a value.
+
+```python
+x = 7
+y = 2 * x + 5
+```
+
+Now `x` stores `7`, and `y` stores `19`.
+
+Mathematically, this is close to substitution, but not identical. In algebra, `x = 7` describes equality. In Python, `x = 7` is assignment: take the object `7` and bind the name `x` to it.
+
+That distinction matters.
+
+```python
+x = 7
+x = x + 1
+```
+
+This is nonsense as an equation in pure math, but perfectly valid as a program. The second line means: read the old value of `x`, add `1`, then store the new result back into `x`.
+
+## First mental model
+
+The machine is brutally literal.
+
+If you want a good programming habit early, read each line and ask:
+
+1. What values exist right now?
+2. What operation is this line performing?
+3. What new state exists after this line executes?
+
+That habit prevents a lot of fake understanding.
+
+## A first function
+
+Functions let us package repeated logic into a reusable rule.
+
+```python
+def square(n: float) -> float:
+    return n * n
+```
+
+Mathematically, this is the rule
+
+$$
+f(n) = n^2.
+$$
+
+In code, the same idea becomes a named block that can be executed on demand.
+
+```python
+print(square(3))
+print(square(1.5))
+```
+
+The point is not just convenience. A function forces us to isolate the input, isolate the output, and separate the rule from the rest of the program.
+
+## Worked example: Celsius to Fahrenheit
+
+The conversion formula is
+
+$$
+F = \frac{9}{5}C + 32.
+$$
+
+That becomes:
+
+```python
+def c_to_f(celsius: float) -> float:
+    return (9 / 5) * celsius + 32
+```
+
+This is the kind of bridge I want this course to keep making:
+
+- mathematics gives the structure,
+- code makes the structure executable.
+
+## Recitation-style checks
+
+Try these before looking anywhere else:
+
+1. Write a function `cube(n)` that returns $n^3$.
+2. Ask the user for two numbers and print their average.
+3. Explain, in words, why `x = x + 1` is legal in Python but not a true algebraic identity.
+
+## A small debugging note
+
+Most beginner bugs are not deep.
+
+They usually come from one of four things:
+
+- wrong indentation,
+- misspelled names,
+- mixing strings and numbers,
+- misunderstanding the order in which lines execute.
+
+That is good news. It means debugging is often just careful reading.

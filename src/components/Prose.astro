@@ -13,11 +13,23 @@ const color =
     : type == "notes"
       ? "prose-h1:text-notes"
       : "prose-h1:text-projects";
+
+const wrapper =
+  type === "projects"
+    ? "mx-auto w-full max-w-[92rem] px-4 md:px-6 lg:px-10 xl:px-12"
+    : "mx-auto w-full max-w-[70ch] px-4 md:px-0";
+
+const typography =
+  type === "projects"
+    ? "prose-base md:prose-lg prose-p:my-2 prose-p:leading-[1.48] prose-li:my-0 prose-li:leading-[1.42] prose-ul:my-2 prose-ol:my-2 prose-pre:my-2.5 prose-h1:mb-4 prose-h1:leading-tight prose-h2:mt-6 prose-h2:mb-2 prose-h2:leading-tight prose-h3:mt-4 prose-h3:mb-1.5 prose-h3:leading-tight"
+    : "prose-lg";
 ---
 
-<div class="flex justify-center h-full mt-28 md:mt-0 w-full font-mono">
+<div class:list={["flex justify-center h-full mt-28 md:mt-0 w-full font-mono", wrapper]}>
   <article
-    class={"prose justify-center prose-lg p-4 md:p-0 prose-invert w-full prose-h1:break-words prose-h1:font-bold prose-h1:text-3xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-base prose-p:text-base prose-li:text-base" +
+    class={"prose justify-center max-w-none prose-invert w-full prose-h1:break-words prose-h1:font-bold prose-h1:text-3xl prose-h2:text-xl prose-h3:text-lg prose-h4:text-base prose-p:text-base prose-li:text-base" +
+      " " +
+      typography +
       " " +
       color}
   >

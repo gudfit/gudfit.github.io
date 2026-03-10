@@ -27,7 +27,7 @@ _(Essential Prerequisite)_
 
 The study of change, covering limits, derivatives, and integrals. The cornerstone of classical mechanics.
 
-<a href="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/" style="color: gold;">View Course</a>
+<a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/" style="color: gold;">View Course</a>
 
 </div>
 </details>
@@ -73,7 +73,7 @@ _(Essential Prerequisite)_
 
 The study of equations involving functions and their derivatives. Used to model almost every physical system.
 
-<a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/" style="color: gold;">View Course</a>
+<a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" style="color: gold;">View Course</a>
 
 </div>
 </details>
@@ -221,7 +221,8 @@ Builds on the foundations of QP I, delving into the formal structure of quantum 
 _(Essential Course)_
 
 Connects the microscopic behavior of atoms to the macroscopic laws of thermodynamics.
-<a href="https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/pages/readings-notes-slides/" style="color: gold;">View Course</a>
+<a href="https://theoreticalminimum.com/courses/statistical-mechanics/2013/spring" style="color: gold;">View Course</a>,
+<a href="https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/pages/readings-notes-slides/" style="color: gold;">For Exercises and Recitations</a>
 
 **Book Recommendation:** _Thermal Physics_ by Kittel and Kroemer.
 

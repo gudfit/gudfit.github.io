@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import blogsImage from "../assets/blogs.webp";
 import notesImage from "../assets/notes.webp";
 import projectsImage from "../assets/projects.webp";
+import { getSectionTitle } from "../utils/sections";
 ---
 
 <nav class="flex-1 lg:basis-72 overflow-hidden lg:max-w-xs flex-shrink-0">
@@ -36,11 +37,11 @@ import projectsImage from "../assets/projects.webp";
         <a href="/projects">
           <div class="flex border-2">
             <Image
-              src={projectsImage}
-              alt={"Project Sigil."}
-              class={"border-r-2 w-12 lg:w-[78px] bg-projects"}
-            />
-            <h3 class="text-4xl px-2 self-center">PROJECTS</h3>
+            src={projectsImage}
+            alt={"Tutorial Sigil."}
+            class={"border-r-2 w-12 lg:w-[78px] bg-projects"}
+          />
+            <h3 class="text-4xl px-2 self-center">{getSectionTitle("projects").toUpperCase()}</h3>
           </div>
         </a>
       </li>
