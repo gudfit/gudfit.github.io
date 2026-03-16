@@ -387,9 +387,97 @@ const { title } = Astro.props;
     text-decoration: none;
   }
 
+  .prose :where(pre):not(:where([class~="not-prose"] *)) {
+    background: #0c0c0c !important;
+    border: none;
+    border-left: 2px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.125rem;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.84rem !important;
+    line-height: 1.65;
+  }
+
+  .prose :where(pre code):not(:where([class~="not-prose"] *)) {
+    font-size: inherit !important;
+  }
+
   .katex-display {
-    display: block;
+    display: block !important;
     margin: 1em 0;
-    text-align: center;
+    text-align: center !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .proof-body::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .mdx-block-body > p {
+    margin: 0.4rem 0;
+  }
+
+  .mdx-block-body > p:first-child {
+    margin-top: 0;
+  }
+
+  .mdx-block-body ol,
+  .mdx-block-body ul {
+    margin: 0.35rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .mdx-block-body ol {
+    list-style: decimal;
+  }
+
+  .mdx-block-body ul {
+    list-style: disc;
+  }
+
+  .mdx-block-body li {
+    margin: 0.15rem 0;
+  }
+
+  .mdx-block-body li::marker {
+    color: rgba(229, 229, 229, 0.4);
+  }
+
+  .mdx-block-body strong {
+    color: #fff;
+  }
+
+  .prose :where(:not(pre) > code):not(:where([class~="not-prose"] *)) {
+    border-radius: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    color: #c9d1d9;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.9em;
+    font-weight: 400;
+  }
+
+  .mdx-block-body :not(pre) > code {
+    border-radius: 0.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.05);
+    color: #c9d1d9;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+
+  .prose :where(code):not(:where([class~="not-prose"] *))::before,
+  .prose :where(code):not(:where([class~="not-prose"] *))::after {
+    content: "";
+  }
+
+  .mdx-block-body code::before,
+  .mdx-block-body code::after {
+    content: "";
   }
 </style>

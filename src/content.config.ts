@@ -58,7 +58,7 @@ const projects = defineCollection({
     released: z.array(z.string()).optional(),
     kind: z.enum(["overview", "lesson"]).optional().default("overview"),
     tutorial: z.string().optional(),
-    lesson: z.number().int().positive().optional(),
+    lesson: z.union([z.number(), z.string()]).optional(),
     courseCode: z.string().optional(),
     term: z.string().optional(),
     meetingPattern: z.string().optional(),

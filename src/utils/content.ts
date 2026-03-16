@@ -31,8 +31,18 @@ export function sortByNewest<T extends { data: { date: Date } }>(a: T, b: T): nu
   return b.data.date.getTime() - a.data.date.getTime();
 }
 
+function parseLessonKey(v: number | string | undefined): [number, string] {
+  if (v == null) return [Number.MAX_SAFE_INTEGER, ""];
+  const s = String(v);
+  const m = s.match(/^(\d+)(.*)$/);
+  if (!m) return [Number.MAX_SAFE_INTEGER, s];
+  return [parseInt(m[1], 10), m[2]];
+}
+
 export function sortTutorialLessons(a: ProjectEntry, b: ProjectEntry): number {
-  const lessonDiff = (a.data.lesson ?? Number.MAX_SAFE_INTEGER) - (b.data.lesson ?? Number.MAX_SAFE_INTEGER);
-  if (lessonDiff !== 0) return lessonDiff;
+  const [aNum, aSuf] = parseLessonKey(a.data.lesson);
+  const [bNum, bSuf] = parseLessonKey(b.data.lesson);
+  if (aNum !== bNum) return aNum - bNum;
+  if (aSuf !== bSuf) return aSuf.localeCompare(bSuf);
   return a.data.date.getTime() - b.data.date.getTime();
 }

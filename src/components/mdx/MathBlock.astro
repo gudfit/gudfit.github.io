@@ -16,12 +16,13 @@ const heading = `${kind}${number !== undefined ? ` ${number}` : ""}${
 
 <section
   id={id}
-  class="not-prose rounded-2xl border border-[#242424] bg-[#0f0f0f] px-4 py-3 shadow-lg shadow-black/20"
+  class="not-prose my-5 rounded-sm border-l-2 bg-white/[0.02] py-2.5 pl-4 pr-3"
+  style={`border-color: ${accent}`}
 >
-  <div class="flex items-baseline gap-3 text-sm font-semibold tracking-tight" style={`color: ${accent}`}>
-    <span class="uppercase">{heading}</span>
+  <div class="text-xs font-semibold uppercase tracking-[0.18em]" style={`color: ${accent}`}>
+    {heading}
   </div>
-  <div class="prose prose-invert prose-p:my-3 prose-li:my-1 prose-strong:text-white mt-2">
+  <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
     <slot />
   </div>
 </section>

@@ -1,0 +1,21 @@
+---
+import MathBlock from "./MathBlock.astro";
+
+interface Props {
+  title?: string;
+  label?: string;
+  number?: number | string;
+}
+
+const { title, label, number }: Props = Astro.props;
+---
+
+<MathBlock
+  kind="Problem"
+  title={title}
+  label={label}
+  number={number}
+  accent="#2ACC75"
+>
+  <slot />
+</MathBlock>
