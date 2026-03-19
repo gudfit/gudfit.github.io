@@ -31,6 +31,7 @@ import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
 import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
 import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
 import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
 # Imperative Knowledge and Computation
 
@@ -446,7 +447,9 @@ For any propositions $p, q, r, s$ such that $p \equiv q$ and $r \equiv s$:
 4. $p \leftrightarrow r \equiv q \leftrightarrow s$
 </CorollaryBlock>
 
-**Remark.** The proofs are straightforward applications of substitution and are omitted.
+<RemarkBlock>
+The proofs are straightforward applications of substitution and are omitted.
+</RemarkBlock>
 
 With Theorem 1 and its corollaries established, we can now derive the classical theorems of propositional logic.
 
@@ -606,15 +609,15 @@ By Theorem 1, $\neg(p \land q) \equiv \neg p \lor \neg q$. The proof of $\neg(p 
 ```python
 # De Morgan's Laws: computational verification
 p, q = True, False
-not (p and q) == (not p or not q)
-# Evaluates to: True
+not (p and q) == (not p or not q) # Evaluates to: True
 
 p, q = False, True
-not (p or q) == (not p and not q)
-# Evaluates to: True
+not (p or q) == (not p and not q) # Evaluates to: True
 ```
 
-**Remark.** The symbol $\blacksquare$ at the end of a proof is a modern substitute for the traditional Q.E.D., an initialism for the Latin phrase *quod erat demonstrandum*, meaning "what was to be shown."
+<RemarkBlock>
+The symbol $\blacksquare$ at the end of a proof is a modern substitute for the traditional Q.E.D., an initialism for the Latin phrase *quod erat demonstrandum*, meaning "what was to be shown."
+</RemarkBlock>
 
 <ProblemBlock number="9">
 Prove by equivalence proof that $\neg(p \lor q) \equiv \neg p \land \neg q$ (the second De Morgan's Law). **Hint.** Apply Theorem 1 as in the proof of Theorem 6.
@@ -733,7 +736,9 @@ $$
 by the Conditional axiom and De Morgan (Theorem 6). So the negation is "I think and I am not." Negating an implication does not produce another implication; it produces a conjunction where the premise holds and the conclusion fails. 
 </ExampleBlock>
 
-**Remark.** This is the *only* scenario under which an implication is false, consistent with the truth table established earlier.
+<RemarkBlock>
+This is the *only* scenario under which an implication is false, consistent with the truth table established earlier.
+</RemarkBlock>
 
 ```python
 # The only way an implication fails
@@ -998,7 +1003,9 @@ $$
 by De Morgan (Theorem 6) and Double Negation (Theorem 2). This is already in CNF.
 </ExampleBlock>
 
-**Remark.** Method 2 produced $(p \lor \neg r)$, while Method 1 produced $(p \lor \neg r) \land (p \lor \neg q \lor \neg r)$. These are equivalent: the second clause in Method 1's result is absorbed by the first via Absorption (Theorem 5), since any assignment satisfying $(p \lor \neg r)$ automatically satisfies $(p \lor \neg q \lor \neg r)$.
+<RemarkBlock>
+Method 2 produced $(p \lor \neg r)$, while Method 1 produced $(p \lor \neg r) \land (p \lor \neg q \lor \neg r)$. These are equivalent: the second clause in Method 1's result is absorbed by the first via Absorption (Theorem 5), since any assignment satisfying $(p \lor \neg r)$ automatically satisfies $(p \lor \neg q \lor \neg r)$.
+</RemarkBlock>
 
 ```python
 # Verify both CNF forms match the original

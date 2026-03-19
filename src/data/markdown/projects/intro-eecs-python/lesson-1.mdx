@@ -21,6 +21,7 @@ resources:
 import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
 import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
 import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
 # Symbols, Logic and Language
 
@@ -40,10 +41,12 @@ $$
 $$ 
 The objects and variables within an expression are its terms. For instance, $5$, $x + 2$, and $\sqrt{b^2 - 4ac}$ are all distinct terms.
 
-**Remark.** On notation. Variables are typically denoted using single Latin or Greek letters. Common choices include:
+<RemarkBlock title="On Notation">
+Variables are typically denoted using single Latin or Greek letters. Common choices include:
 * Lowercase: $a, b, c, i, j, k, m, n, p, q, x, y, z$
 * Uppercase: $A, B, C, D, M, N, P, Q, R, X, Y, Z$
 * Greek: $\alpha, \beta, \gamma, \delta, \epsilon, \theta, \lambda, \mu, \pi, \sigma, \tau, \phi, \omega$
+</RemarkBlock>
 
 ## Propositions and Truth Values
 
@@ -135,11 +138,15 @@ Each connective represents a precise mathematical rule that determines the truth
 
 **Conjunction ($\land$).** Two propositions $p$ and $q$ may be combined to form the conjunction $p \land q$ (read "$p$ and $q$"). This compound statement is $\top$ if and only if both $p$ and $q$ are $\top$. 
 
-*Remark.* In English, conjunctions are frequently expressed using words such as "but", "yet", "while", or "moreover". The statement "A square has four sides, but a triangle has three vertices" serves the exact same logical function as a formal "and" statement.
+<RemarkBlock>
+In English, conjunctions are frequently expressed using words such as "but", "yet", "while", or "moreover". The statement "A square has four sides, but a triangle has three vertices" serves the exact same logical function as a formal "and" statement.
+</RemarkBlock>
 
 **Disjunction ($\lor$) and Exclusive Or ($\oplus$).** The disjunction $p \lor q$ (read "$p$ or $q$") evaluates to $\top$ if at least one of the component propositions is $\top$, and evaluates to $\bot$ only when both $p$ and $q$ are $\bot$. Conversely, the exclusive or, denoted $p \oplus q$, evaluates to $\top$ if *exactly one* of $p$ or $q$ is $\top$.
 
-*Remark on ambiguity.* In everyday English, "or" is heavily context-dependent. The statement "Candidates must have a degree in mathematics or computer science" implies an inclusive or ($\lor$), as possessing both degrees is entirely acceptable. However, being offered "soup or a salad" with a meal implies an exclusive or ($\oplus$), where choosing both is not an option. In mathematics, "or" strictly denotes the inclusive disjunction $\lor$ unless specified otherwise.
+<RemarkBlock title="On Ambiguity">
+In everyday English, "or" is heavily context-dependent. The statement "Candidates must have a degree in mathematics or computer science" implies an inclusive or ($\lor$), as possessing both degrees is entirely acceptable. However, being offered "soup or a salad" with a meal implies an exclusive or ($\oplus$), where choosing both is not an option. In mathematics, "or" strictly denotes the inclusive disjunction $\lor$ unless specified otherwise.
+</RemarkBlock>
 
 $$
 \begin{array}{cc|cccc}

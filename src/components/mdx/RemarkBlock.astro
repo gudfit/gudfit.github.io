@@ -1,6 +1,4 @@
 ---
-import MathBlock from "./MathBlock.astro";
-
 interface Props {
   title?: string;
   label?: string;
@@ -8,14 +6,20 @@ interface Props {
 }
 
 const { title, label, number }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const heading = `Remark${number !== undefined ? ` ${number}` : ""}${
+  title ? ` (${title})` : ""
+}`;
 ---
 
-<MathBlock
-  kind="Remark"
-  title={title}
-  label={label}
-  number={number}
-  accent="#9ca3af"
+<section
+  id={id}
+  class="not-prose my-5 rounded-sm border-l-2 border-dashed border-zinc-600 bg-white/[0.015] py-2.5 pl-4 pr-3"
 >
-  <slot />
-</MathBlock>
+  <div class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+    {heading}
+  </div>
+  <div class="mdx-block-body mt-1.5 text-[0.94rem] italic leading-[1.6] text-zinc-400">
+    <slot />
+  </div>
+</section>

@@ -1,6 +1,4 @@
 ---
-import MathBlock from "./MathBlock.astro";
-
 interface Props {
   title?: string;
   label?: string;
@@ -8,14 +6,43 @@ interface Props {
 }
 
 const { title, label, number }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const heading = `Problem${number !== undefined ? ` ${number}` : ""}${
+  title ? ` (${title})` : ""
+}`;
 ---
 
-<MathBlock
-  kind="Problem"
-  title={title}
-  label={label}
-  number={number}
-  accent="#2ACC75"
->
-  <slot />
-</MathBlock>
+<details id={id} class="problem-block not-prose my-5 rounded-sm border-l-2 bg-white/[0.02] py-2.5 pl-4 pr-3" style="border-color: #2ACC75;">
+  <summary class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer select-none" style="color: #2ACC75;">
+    <span>{heading}</span>
+  </summary>
+  <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .problem-block summary {
+    list-style: none;
+  }
+  .problem-block summary::-webkit-details-marker {
+    display: none;
+  }
+  .problem-block summary::marker {
+    content: none;
+  }
+  .problem-block summary::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid #2ACC75;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .problem-block[open] > summary::after {
+    transform: rotate(90deg);
+  }
+</style>
