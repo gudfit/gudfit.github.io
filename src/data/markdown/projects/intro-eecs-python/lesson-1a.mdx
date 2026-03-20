@@ -25,6 +25,7 @@ resources:
     description: ""
 ---
 
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
 import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
 import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
@@ -33,13 +34,15 @@ import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
 import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
 import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
+<CounterInit definition={6} example={2} problem={2} />
+
 # Imperative Knowledge and Computation
 
 The framework of propositional logic restricts our focus to declarative knowledge: statements of fact that strictly evaluate to $\top$ or $\bot$. However, mathematical problem-solving and modern programming require imperative knowledge, which consists of definitive sequences of instructions for deducing new information. 
 
 At its fundamental level, a computer performs exactly two operations: it executes calculations, and it stores the results of those calculations. Computational thinking leverages the immense speed and memory of modern machines to execute imperative knowledge autonomously.
 
-<DefinitionBlock number="7" title="Algorithm">
+<DefinitionBlock title="Algorithm">
 An algorithm is a finite sequence of "rigorously" defined instructions that, given an initial state and a set of inputs, proceeds through well-defined successive states to eventually produce an output and terminate.
 </DefinitionBlock>
 
@@ -56,7 +59,7 @@ This procedure illustrates the core architecture of computation: a sequence of o
 
 <img src="/pdfs/MCE0/Imgs/img1-1.png" alt="Flowchart for the square root algorithm" style="display: block; margin: 2rem auto; max-width: 700px; width: 100%;" />
 
-<ProblemBlock number="3">
+<ProblemBlock>
 Let $x = 25$ and initial guess $g = 1$. Using Heron's method, compute the first three iterations of $g$. Define "sufficiently close" as $|g^2 - x| < 0.01$. Does the algorithm terminate within these three iterations?
 </ProblemBlock>
 ### Computability and Turing Completeness
@@ -83,7 +86,7 @@ If a program is syntactically correct and free of static semantic errors, it pos
 
 If an algorithm behaves unexpectedly, it is not a failure of the language's semantics, but a failure of the programmer's logic. Such logical errors manifest in three ways: the program may crash during execution, it may enter an infinite loop, or (most dangerously) it may run to completion and produce an incorrect output. Consequently, rigorous mathematical verification of algorithms is required to ensure that logical deviations are self-evident.
 
-<ProblemBlock number="4">
+<ProblemBlock>
 For each of the following, state whether it results in a syntax error, a static semantic error, or produces unintended behavior (a logical error). Briefly justify.
 
 1. `x := 5 + * 3`
@@ -143,7 +146,7 @@ The evaluation of a relational operator always yields a `bool`. Thus, an express
 3 != 2 # Evaluates to the bool: True
 ```
 
-<ProblemBlock number="5">
+<ProblemBlock>
 Consider the Python expressions `type(4 == 4)` and `type(4.0)`. Determine the output of both. Explain how the distinction between `=` and `==` prevents static semantic errors when constructing the logical tests required for the control flow of algorithms, such as step 2 of Heron's method.
 </ProblemBlock>
 
@@ -158,7 +161,7 @@ A fundamental structural divergence from pure mathematics arises with division. 
 2. **Floor Division (`//`):** Performs integer division, discarding the fractional remainder to return the largest integer less than or equal to the quotient. Thus, `5 // 3` evaluates to `1`, and `-4 // 3` evaluates to `-2`.
 3. **Modulo (`%`):** Evaluates to the remainder of the integer division. For example, `5 % 3` evaluates to `2`. The modulo operator is foundational to discrete mathematics and will form the computational basis for our later exploration of modular arithmetic and Number Theory.
 
-<ProblemBlock number="6">
+<ProblemBlock>
 Verify that (a%b) is equivalent to (a - (a//b)*b).
 </ProblemBlock>
 
@@ -258,7 +261,7 @@ print("x is", x) # Outputs: x is 3
 print("y is", y) # Outputs: y is 2
 ```
 
-<ProblemBlock number="7">
+<ProblemBlock>
 Consider the multiple assignment `a, b = 1, 1` followed by the iterative step `a, b = b, a + b`. If this step is executed three times in succession, what are the final bound values of `a` and `b`? Relate this sequence to a well-known mathematical sequence.
 </ProblemBlock>
 
@@ -277,7 +280,7 @@ A **proof system** provides exactly this structure. It consists of two classes o
 
 These two functions give rise to two critical properties. A proof system is **sound** if no false statement possesses a valid proof: the verification procedure never accepts a justification for an untruth. A proof system is **complete** if every true statement possesses a valid proof: nothing true escapes the reach of the system.
 
-<ExampleBlock number="3" title="Primality">
+<ExampleBlock title="Primality">
 Consider statements of the form "The integer $n$ is composite."
 
 - **Semantics:** The statement is true if $n$ has a divisor $d$ such that $1 < d < n$.
@@ -301,21 +304,21 @@ We now build a proof system for propositional logic itself.
 
 Before constructing proofs, we must classify propositions by the range of truth values they can assume. Not all compound propositions behave alike: some are always true, some are always false, and some depend on the assignment.
 
-<DefinitionBlock number="8" title="Tautology">
+<DefinitionBlock title="Tautology">
 A compound proposition is a **tautology** if it evaluates to $\top$ under every possible assignment of truth values to its atomic variables.
 </DefinitionBlock>
 
-<DefinitionBlock number="9" title="Contradiction">
+<DefinitionBlock title="Contradiction">
 A compound proposition is a **contradiction** if it evaluates to $\bot$ under every possible assignment of truth values to its atomic variables.
 </DefinitionBlock>
 
-<DefinitionBlock number="10" title="Contingency">
+<DefinitionBlock title="Contingency">
 A compound proposition is a **contingency** if it is neither a tautology nor a contradiction; its truth value depends on the specific assignment.
 </DefinitionBlock>
 
 A proposition is **satisfiable** if there exists at least one assignment under which it evaluates to $\top$. Every tautology and every contingency is satisfiable. A contradiction is **unsatisfiable**.
 
-<ExampleBlock number="4">
+<ExampleBlock>
 The proposition $p \lor \neg p$ is a tautology (by the Principle of Bivalence, one of $p$ or $\neg p$ must hold). The proposition $p \land \neg p$ is a contradiction. The bare variable $p$ is a contingency.
 </ExampleBlock>
 
@@ -328,7 +331,7 @@ p, q, r = True, True, True
 (p or not q) and (q or not r) and (r or not p) # Evaluates to: True — one witness is enough
 ```
 
-<ProblemBlock number="8">
+<ProblemBlock>
 Determine the satisfiability of $(p \lor q \lor r) \land (\neg p \lor \neg q \lor \neg r)$. If satisfiable, provide a witness assignment. If unsatisfiable, justify your answer.
 </ProblemBlock>
 
@@ -369,7 +372,7 @@ This method is vastly more efficient than truth tables for complex formulas, tho
 
 ### Fundamental Theorems
 
-<TheoremBlock number="1" title="Uniqueness of Complements">
+<TheoremBlock title="Uniqueness of Complements">
 For any propositions $p$ and $q$, if $p \land q \equiv \bot$ and $p \lor q \equiv \top$, then $\neg p \equiv q$.
 </TheoremBlock>
 
@@ -408,7 +411,7 @@ Both $\neg p$ and $q$ equal $\neg p \land q$, hence $\neg p \equiv q$.
 
 This theorem is the engine behind nearly every derivation that follows. It tells us that if something behaves like a complement (annihilates under $\land$, completes under $\lor$), then it *is* the complement. We now put it to work.
 
-<CorollaryBlock number="1">
+<CorollaryBlock>
 $\top \equiv \neg \bot$ and $\bot \equiv \neg \top$.
 </CorollaryBlock>
 
@@ -418,7 +421,7 @@ By Identity, $\bot \land \top \equiv \bot$. By Commutativity and Identity, $\bot
 
 </ProofBlock>
 
-<CorollaryBlock number="2" title="Negative Equivalence">
+<CorollaryBlock title="Negative Equivalence">
 For any propositions $p$ and $q$, if $p \equiv q$, then $\neg p \equiv \neg q$.
 </CorollaryBlock>
 
@@ -438,7 +441,7 @@ By Theorem 1 (with $q$ playing the role of $p$ and $\neg p$ playing the role of 
 
 </ProofBlock>
 
-<CorollaryBlock number="3">
+<CorollaryBlock>
 For any propositions $p, q, r, s$ such that $p \equiv q$ and $r \equiv s$:
 
 1. $p \land r \equiv q \land s$
@@ -453,7 +456,7 @@ The proofs are straightforward applications of substitution and are omitted.
 
 With Theorem 1 and its corollaries established, we can now derive the classical theorems of propositional logic.
 
-<TheoremBlock number="2" title="Double Negation">
+<TheoremBlock title="Double Negation">
 For any proposition $p$, $p \equiv \neg \neg p$.
 </TheoremBlock>
 
@@ -472,7 +475,7 @@ p = False
 p == (not (not p)) # Evaluates to: True
 ```
 
-<TheoremBlock number="3" title="Idempotence">
+<TheoremBlock title="Idempotence">
 For any proposition $p$, $p \land p \equiv p$ and $p \lor p \equiv p$.
 </TheoremBlock>
 
@@ -504,7 +507,7 @@ $$
 
 </ProofBlock>
 
-<TheoremBlock number="4" title="Domination">
+<TheoremBlock title="Domination">
 For any proposition $p$, $\top \lor p \equiv \top$ and $\bot \land p \equiv \bot$.
 </TheoremBlock>
 
@@ -534,7 +537,7 @@ $$
 
 </ProofBlock>
 
-<TheoremBlock number="5" title="Absorption">
+<TheoremBlock title="Absorption">
 For any propositions $p$ and $q$, $p \lor (p \land q) \equiv p$ and $p \land (p \lor q) \equiv p$.
 </TheoremBlock>
 
@@ -564,7 +567,7 @@ $$
 
 </ProofBlock>
 
-<TheoremBlock number="6" title="De Morgan's Laws">
+<TheoremBlock title="De Morgan's Laws">
 For any propositions $p$ and $q$, $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
 </TheoremBlock>
 
@@ -619,7 +622,7 @@ not (p or q) == (not p and not q) # Evaluates to: True
 The symbol $\blacksquare$ at the end of a proof is a modern substitute for the traditional Q.E.D., an initialism for the Latin phrase *quod erat demonstrandum*, meaning "what was to be shown."
 </RemarkBlock>
 
-<ProblemBlock number="9">
+<ProblemBlock>
 Prove by equivalence proof that $\neg(p \lor q) \equiv \neg p \land \neg q$ (the second De Morgan's Law). **Hint.** Apply Theorem 1 as in the proof of Theorem 6.
 </ProblemBlock>
 
@@ -671,7 +674,7 @@ The converse and inverse are equivalent to each other. Confusing an implication 
 
 We now work through several examples that demonstrate the method and, simultaneously, show how Python can serve as a rapid sanity check.
 
-<ExampleBlock number="5">
+<ExampleBlock>
 Show that $\neg(p \lor (\neg p \land q)) \equiv \neg p \land \neg q$.
 
 $$
@@ -694,7 +697,7 @@ p, q = False, True
 not (p or (not p and q)) == (not p and not q) # Evaluates to: True
 ```
 
-<ExampleBlock number="6">
+<ExampleBlock>
 Show that $(p \land q) \to (p \lor q)$ is a tautology.
 
 $$
@@ -711,7 +714,7 @@ $$
 The formula reduces to $\top$ with no surviving variables, confirming it is a tautology regardless of assignment.
 
 
-<ExampleBlock number="7">
+<ExampleBlock>
 Show that $(p \to r) \land (q \to r) \equiv (p \lor q) \to r$.
 
 $$
@@ -726,7 +729,7 @@ $$
 
 This result captures a natural proof strategy: to show that a disjunction implies something, it suffices to show that each disjunct separately implies it.
 
-<ExampleBlock number="8" title="Negation of an Implication">
+<ExampleBlock title="Negation of an Implication">
 The negation of "If I think, then I am" ($p \to q$) is:
 
 $$
@@ -746,7 +749,7 @@ p, q = True, False
 (p and not q) == (not (not p or q)) # Evaluates to: True
 ```
 
-<ExampleBlock number="9" title="XOR Distributivity">
+<ExampleBlock title="XOR Distributivity">
 Is $\oplus$ distributive over $\land$ and $\lor$?
 
 The claim $p \land (q \oplus r) \equiv (p \land q) \oplus (p \land r)$ holds. Expanding both sides via the definition $a \oplus b \equiv (a \land \neg b) \lor (\neg a \land b)$:
@@ -791,15 +794,15 @@ rhs = (p or q) != (p or r)
 lhs == rhs # Evaluates to: False — the equivalence fails
 ```
 
-<ProblemBlock number="10">
+<ProblemBlock>
 Using equivalence proofs (not truth tables), show that $p \to q \equiv \neg q \to \neg p$. This establishes the contrapositive equivalence from first principles.
 </ProblemBlock>
 
-<ProblemBlock number="11">
+<ProblemBlock>
 Show, using an equivalence proof, that $(p \to q) \lor (p \to r) \equiv p \to (q \lor r)$. Identify precisely where the "flip" from $\lor$ to the structure of the result occurs, and which axiom is responsible.
 </ProblemBlock>
 
-<ProblemBlock number="12">
+<ProblemBlock>
 The negation of "Candidates must have a degree in mathematics or computer science" is *not* "Candidates must have a degree in mathematics and computer science." Using the propositions $p$ = "The candidate has a degree in mathematics" and $q$ = "The candidate has a degree in computer science", express the original statement formally as an implication and compute its negation. Identify the De Morgan's Law involved.
 </ProblemBlock>
 
@@ -813,17 +816,17 @@ A **normal form** solves this by being a fixed structural template for propositi
 
 Before defining the two principal normal forms, we need precise terminology for their building blocks.
 
-<DefinitionBlock number="11" title="Literal">
+<DefinitionBlock title="Literal">
 A **literal** is a propositional variable or its negation. If $p$ is a propositional variable, then both $p$ and $\neg p$ are literals.
 </DefinitionBlock>
 
-<DefinitionBlock number="12" title="Clause">
+<DefinitionBlock title="Clause">
 A **clause** is a disjunction or conjunction of literals. A **disjunctive clause** (or simply a **clause** in the context of CNF) is a disjunction of literals. A **conjunctive clause** (or **term**) is a conjunction of literals.
 </DefinitionBlock>
 
 ### Disjunctive Normal Form
 
-<DefinitionBlock number="13" title="Disjunctive Normal Form">
+<DefinitionBlock title="Disjunctive Normal Form">
 A propositional formula is in **Disjunctive Normal Form (DNF)** if it consists of a disjunction of one or more terms, where each term is a conjunction of literals. That is, DNF has the shape:
 $$
 (l_{1,1} \land l_{1,2} \land \cdots) \lor (l_{2,1} \land l_{2,2} \land \cdots) \lor \cdots
@@ -833,7 +836,7 @@ where each $l_{i,j}$ is a literal.
 
 The structure is: **OR of ANDs**. Each conjunctive term describes one specific scenario under which the formula holds; the overall disjunction asserts that at least one of these scenarios is realised.
 
-<ExampleBlock number="10">
+<ExampleBlock>
 The following formulas are in DNF:
 
 1. $(p \land \neg q) \lor (\neg p \land q)$. Two terms, each a conjunction of two literals.
@@ -858,7 +861,7 @@ Every compound proposition can be mechanically converted to DNF via its truth ta
 
 The resulting formula is in DNF by construction. Each term encodes exactly one satisfying assignment, and the disjunction collects them all.
 
-<ExampleBlock number="11">
+<ExampleBlock>
 Find the DNF of $(p \lor q) \to \neg r$.
 
 We construct the truth table:
@@ -927,7 +930,7 @@ print(original == dnf == simplified) # True
 
 ### Conjunctive Normal Form
 
-<DefinitionBlock number="14" title="Conjunctive Normal Form">
+<DefinitionBlock title="Conjunctive Normal Form">
 A propositional formula is in **Conjunctive Normal Form (CNF)** if it consists of a conjunction of one or more clauses, where each clause is a disjunction of literals. That is, CNF has the shape:
 $$
 (l_{1,1} \lor l_{1,2} \lor \cdots) \land (l_{2,1} \lor l_{2,2} \lor \cdots) \land \cdots
@@ -937,7 +940,7 @@ where each $l_{i,j}$ is a literal.
 
 The structure is: **AND of ORs**, the dual of DNF. Each disjunctive clause represents a constraint that must be satisfied; the conjunction demands that *every* constraint holds simultaneously.
 
-<ExampleBlock number="12">
+<ExampleBlock>
 The following formulas are in CNF:
 
 1. $(p \lor q) \land (\neg p \lor q)$.
@@ -957,7 +960,7 @@ There are two systematic methods for obtaining CNF.
 
 **Method 2: Truth table (via negation of DNF).** Observe that by Double Negation (Theorem 2), any proposition $\phi$ satisfies $\phi \equiv \neg(\neg \phi)$. Construct the DNF of $\neg \phi$ by reading off the rows where $\phi$ evaluates to $\bot$ (equivalently, where $\neg \phi$ evaluates to $\top$). Then negate the resulting DNF. By De Morgan's Laws (Theorem 6), negating a disjunction of conjunctions produces a conjunction of disjunctions: precisely CNF.
 
-<ExampleBlock number="13">
+<ExampleBlock>
 Find the CNF of $\neg(p \to q) \lor (r \to p)$.
 
 **Method 1 (Algebraic):**
@@ -1042,15 +1045,15 @@ Two terms in DNF produce four clauses in CNF. Adjoining a third term $(p_3 \land
 
 This exponential blowup is an intrinsic property of the normal forms themselves. It is also the reason why the satisfiability of CNF formulas (the SAT problem) occupies a central position in complexity theory: determining whether a CNF formula has a satisfying assignment is the canonical NP-complete problem, meaning that no known algorithm solves it efficiently in all cases.
 
-<ProblemBlock number="13">
+<ProblemBlock>
 Find the DNF of $p \to (q \land r)$ using the truth table method. Simplify the result.
 </ProblemBlock>
 
-<ProblemBlock number="14">
+<ProblemBlock>
 Convert $(p \lor q) \land (\neg p \lor r)$ into DNF using algebraic manipulation (Distributivity, not truth tables). Verify your result computationally.
 </ProblemBlock>
 
-<ProblemBlock number="15">
+<ProblemBlock>
 Find the CNF of $(p \land q) \lor (\neg p \land r)$ using both methods (algebraic and truth table). Confirm that both methods yield equivalent results.
 </ProblemBlock>
 
@@ -1098,6 +1101,6 @@ p, q = False, False
 print((p == q) and (q == (p != q))) # True — both knaves
 ```
 
-<ProblemBlock number="16">
+<ProblemBlock>
 On the same island, you meet three inhabitants $A$, $B$, and $C$. $A$ says: "All of us are knaves." $B$ says: "Exactly one of us is a knight." Using propositional variables $p$, $q$, $r$ for $A$, $B$, $C$ respectively, determine the types of all three inhabitants. Verify your solution computationally.
 </ProblemBlock>

@@ -1,4 +1,6 @@
 ---
+import { increment } from "../../utils/counterStore";
+
 interface Props {
   kind: string;
   title?: string;
@@ -9,9 +11,8 @@ interface Props {
 
 const { kind, title, label, number, accent = "#7F5BF2" }: Props = Astro.props;
 const id = label ? String(label) : undefined;
-const heading = `${kind}${number !== undefined ? ` ${number}` : ""}${
-  title ? ` (${title})` : ""
-}`;
+const displayNumber = number ?? increment(Astro.url.pathname, kind);
+const heading = `${kind} ${displayNumber}${title ? ` (${title})` : ""}`;
 ---
 
 <section

@@ -18,10 +18,13 @@ resources:
     description: ""
 ---
 
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
 import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
 import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
 import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
 import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+
+<CounterInit />
 
 # Symbols, Logic and Language
 
@@ -52,11 +55,11 @@ Variables are typically denoted using single Latin or Greek letters. Common choi
 
 Mathematical reasoning is concerned exclusively with declarative sentences that express a complete thought and can be definitively judged as true or false.
 
-<DefinitionBlock number="1" title="Proposition">
+<DefinitionBlock title="Proposition">
 A proposition is a declarative sentence that is unambiguously either true or false.
 </DefinitionBlock>
 
-<DefinitionBlock number="2" title="Truth Value">
+<DefinitionBlock title="Truth Value">
 The truth value of a proposition is its attribute of being true or false. We abstract away the specific content of a statement to focus solely on its logical status, denoting 'true' with the symbol $\top$ (read "top") and 'false' with the symbol $\bot$ (read "bot").
 </DefinitionBlock>
 
@@ -64,7 +67,7 @@ The foundation of classical logic rests on a critical assumption regarding the n
 
 **The Principle of Bivalence.** A proposition is either true or false, but not both. Every proposition must be assigned exactly one of the truth values $\top$ or $\bot$.
 
-<ExampleBlock number="1">
+<ExampleBlock>
 The following declarative sentences are propositions:
 </ExampleBlock>
 1. $2 + 3 = 5$. (Truth value: $\top$)
@@ -77,7 +80,7 @@ Note that all that matters is that it makes logical sense to assign a truth valu
 
 In contrast, many mathematical expressions and sentences are not propositions because they lack a definable truth value. Imperative sentences (commands) and interrogative sentences (questions) are naturally excluded. 
 
-<ExampleBlock number="2">
+<ExampleBlock>
 The following are not propositions:
 </ExampleBlock>
 1. $x^2 - 9$. (This is a term. Its value depends on $x$, but it is not a complete sentence capable of carrying a truth value.)
@@ -100,7 +103,7 @@ Attempting to assign a truth value to this sentence (let us call it $P$) yields 
 
 Because the sentence cannot be assigned $\top$ or $\bot$ without violating the Principle of Bivalence, it is not a proposition. By narrowing our scope strictly to propositions, we guarantee that our logical framework remains consistent. This strict decidability is exactly what makes propositional logic suitable for automated reasoning and algorithmic verification.
 
-<ProblemBlock number="1">
+<ProblemBlock>
 Construct an example of a true proposition, a false proposition, a proposition whose truth value you do not currently know, and a mathematical statement that is not a proposition.
 </ProblemBlock>
 
@@ -108,7 +111,7 @@ Construct an example of a true proposition, a false proposition, a proposition w
 
 To systematically analyse sentences and extract their logical essence, we must decompose them into their foundational components.
 
-<DefinitionBlock number="3" title="Atomic Statement">
+<DefinitionBlock title="Atomic Statement">
 A statement is called atomic (or an atomic proposition) if it cannot be broken down into simpler constituent statements that still obey the syntax of the language.
 </DefinitionBlock>
 
@@ -116,7 +119,7 @@ For example, "5 is a prime number" is an atomic statement. Conversely, "5 is a p
 
 Constructing rigorous arguments from these atomic statements leads us to the core mechanism of mathematics: the proof. 
 
-<DefinitionBlock number="4" title="Proof">
+<DefinitionBlock title="Proof">
 A proof of a true proposition is a verified logical argument demonstrating its truth. It must begin from known or assumed truths, proceed via agreed-upon valid logical steps, and be entirely verifiable by a knowledgeable reader.
 </DefinitionBlock>
 
@@ -159,7 +162,7 @@ p & q & \neg p & p \land q & p \lor q & p \oplus q \\
 \end{array}
 $$
 
-<DefinitionBlock number="5" title="Logical Duality">
+<DefinitionBlock title="Logical Duality">
 Two binary logical connectives $f$ and $g$ are logically dual if the negation of the output of one yields the same truth value as applying the other to the negated inputs. Formally, $f$ and $g$ are duals if $\neg f(p, q)$ always shares the exact truth value of $g(\neg p, \neg q)$.
 </DefinitionBlock>
 
@@ -207,7 +210,7 @@ When dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is 
 
 To establish that two compound propositions are logically equivalent (denoted $\equiv$), one must demonstrate that they yield identical truth values under every possible assignment of their constituent variables. Conversely, proving nonequivalence is a much simpler task.
 
-<DefinitionBlock number="6" title="Logical Nonequivalence">
+<DefinitionBlock title="Logical Nonequivalence">
 Two propositional formulas $\phi$ and $\psi$ are not logically equivalent, denoted $\phi \not\equiv \psi$, if there exists at least one assignment of truth values to their variables for which their resulting truth values differ. This singular assignment is termed a counterexample.
 </DefinitionBlock>
 
@@ -246,6 +249,6 @@ $$
 
 The exclusive or ($\oplus$) lacks a universally standardised precedence level within this hierarchy; consequently, parentheses must always be explicitly written when incorporating it into compound statements.
 
-<ProblemBlock number="2">
+<ProblemBlock>
 Consider the unparenthesised propositional formula $\neg p \lor q \to r \land p$. First, rewrite this formula with all implicit parentheses explicitly shown, adhering strictly to the operator precedence hierarchy. Second, determine the final truth value of the formula given the assignment where $p$ is $\top$, $q$ is $\bot$, and $r$ is $\bot$.
 </ProblemBlock>

@@ -1,0 +1,27 @@
+---
+import { resetCounters } from "../../utils/counterStore";
+
+interface Props {
+  definition?: number;
+  example?: number;
+  problem?: number;
+  theorem?: number;
+  corollary?: number;
+}
+
+const {
+  definition = 0,
+  example = 0,
+  problem = 0,
+  theorem = 0,
+  corollary = 0,
+} = Astro.props;
+
+resetCounters(Astro.url.pathname, {
+  definition,
+  example,
+  problem,
+  theorem,
+  corollary,
+});
+---

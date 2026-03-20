@@ -21,6 +21,7 @@ resources:
     description: ""
 ---
 
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
 import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
 import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
@@ -29,27 +30,45 @@ import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
 import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
 import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
+<CounterInit definition={14} example={13} problem={16} theorem={6} corollary={3} />
+
 # Predicates, Numbers, and Sets
 
 ## Predicate Logic
 
 We realise that propositional logic is not enough. If we know that "all men are mortal" and "Socrates is a man", it ought to follow that "Socrates is mortal." But propositional logic cannot reach this conclusion: it treats each sentence as an indivisible whole and cannot look inside to see the relationship between the object (Socrates), the property (being a man), and the consequence (being mortal).
 
-To overcome this, we introduce **predicate logic**, which allows us to reason about objects and their properties.
+To see the problem more concretely, consider the following mathematical argument:
+
+> Every prime number greater than $2$ is odd. The number $7$ is a prime number greater than $2$. Therefore, $7$ is odd.
+
+This looks like a straightforward application of modus ponens (Lesson 1). Yet propositional logic cannot carry it out: there is no way to symbolise "Every prime number greater than $2$ is odd" as a conditional $p \to q$ whose premise $p$ is "The number $7$ is a prime number greater than $2$." The first sentence speaks about *all* primes; the second speaks about a *specific* number. Propositional logic has no mechanism to connect the two.
+
+What is missing is the ability to distinguish the *object* of our speech from the *description* we make about it. To overcome this, we introduce **predicate logic**, which allows us to reason about objects and their properties.
 
 ### Variables and Predicates
 
-We want to characterise an object by its properties. Let us call that object $x$; this is a **variable**, a symbol standing in for an object that has not yet been specified (as introduced in Lesson 1). We could then write $\text{man}(x)$ to say "$x$ is a man", or $x > 3$ to say "$x$ is a number larger than 3."
+Recall that a **variable** is a symbol standing in for an object that has not yet been specified, and a **term** is a symbol denoting an object (Lesson 1). Specific terms such as the natural number $5$ or the constant $\pi$ are called **constants**; variables are terms whose value has not been determined. A term on its own does not form a complete sentence and has no truth value.
 
-These expressions are not propositions (Definition 1), because their truth value depends on what $x$ actually is. They are **predicates**: statements about a variable that become propositions once the variable is replaced by a specific object.
+We can attach a description to a variable: write $\text{man}(x)$ to say "$x$ is a man", or $x > 3$ to say "$x$ is a number larger than $3$." These expressions are not propositions (Definition 1), because their truth value depends on what $x$ actually is.
 
-<ExampleBlock number="14">
+<DefinitionBlock title="Predicate">
+Let $x_1, \ldots, x_n$ be variable symbols. We say $\varphi(x_1, \ldots, x_n)$ is an **$n$-ary predicate** if replacing each variable $x_i$ with a term $t_i$ results in a proposition $\varphi(t_1, \ldots, t_n)$ that has a truth value.
+
+- A $1$-ary (monadic) predicate describes a property, e.g., $\text{IsPrime}(x)$.
+- A $2$-ary (dyadic) predicate describes a relation between two terms, e.g., $\text{IsGreaterThan}(x, y)$.
+- An $n$-ary predicate describes a relation among $n$ terms.
+</DefinitionBlock>
+
+If $P$ is the monadic predicate for being prime and $7$ is a term, then $P(7)$ is the proposition "$7$ is prime." If $G$ is the dyadic predicate for "is greater than", then $G(\pi, 3)$ is the proposition "$\pi$ is greater than $3$." These are the atomic propositions of first-order logic. We can combine them using the logical connectives from Lesson 1.
+
+<ExampleBlock>
 Let $R(x, y, z)$ denote $x + y = z$, where the variables range over the whole numbers. Then $R(2, -1, 5)$ is $\bot$ since $2 + (-1) \neq 5$; $R(3, 4, 7)$ is $\top$ since $3 + 4 = 7$; and $R(x, 3, z)$ is still a predicate, since $x + 3 = z$ can be $\top$ or $\bot$ depending on the values of $x$ and $z$.
 </ExampleBlock>
 
 Because predicates become propositions upon substitution, we can combine them with the logical connectives from Lesson 1 and the results are still propositions.
 
-<ExampleBlock number="15">
+<ExampleBlock>
 Let $P(x)$ denote $x > 0$. Then the following are $\top$:
 $$
 P(3) \lor P(-1), \qquad P(3) \to \neg P(-1)
@@ -62,7 +81,7 @@ $$
 
 More generally, we can build new predicates out of old ones using connectives. Expressions constructed from predicates and logical connectives that still contain free variables are called **propositional functions**.
 
-<ExampleBlock number="16">
+<ExampleBlock>
 Using $P(x)$ as above, the following are propositional functions:
 $$
 R(x, y) := P(x) \to P(y), \qquad S(y) := P(3) \land P(y)
@@ -70,7 +89,7 @@ $$
 $R(x, y)$ is a predicate in two variables; $S(y)$ is a predicate in one variable (since $P(3)$ is already a proposition).
 </ExampleBlock>
 
-<ProblemBlock number="17">
+<ProblemBlock>
 Consider the expressions $\text{man}(x)$, $x > 3$, and $2 + 3 = 5$. Which of these are propositions (Definition 1) and which are predicates? For each predicate, give one substitution that makes it $\top$ and one that makes it $\bot$.
 </ProblemBlock>
 
@@ -84,7 +103,7 @@ We have been throwing around numbers and their collections somewhat loosely. In 
 
 Fundamental to mathematics is the notion of a **set**. We will study sets in great detail in later lessons, but from this point onwards you will find them in every chapter of this textbook, so we take some time to think about them now. We will not treat sets formally at this stage; for now, the following definition will suffice.
 
-<DefinitionBlock number="15" title="Set (to be revised)">
+<DefinitionBlock title="Set (to be revised)">
 A set is a collection of objects. The objects in the set are called elements of the set. If $X$ is a set and $x$ is an object, then we write $x \in X$ to denote the assertion that $x$ is an element of $X$.
 </DefinitionBlock>
 
@@ -98,7 +117,7 @@ The study of mathematics is built upon the study of increasing and decreasing qu
 
 From the fruit that a person purchases at a store, to the measurement of vast interstellar distances, the concept of quantity is ubiquitous. However, we cannot quantify or determine a specific amount except by comparing it to a similar magnitude of the same kind. For instance, when enumerating fruit, we might regard the collection as a single total or distinguish them by category (apples, pears, bananas). To formalise this comparison, we require a standard.
 
-<DefinitionBlock number="16" title="Unit">
+<DefinitionBlock title="Unit">
 A unit is a magnitude of a particular species, arbitrarily chosen and adopted as a fixed standard, to which all other magnitudes of that same species are referred for comparison.
 </DefinitionBlock>
 
@@ -106,15 +125,15 @@ A unit is a magnitude of a particular species, arbitrarily chosen and adopted as
 A unit is the basic "one" for a kind of quantity. It is the smallest step we count by. If you change the unit, the number changes, but the quantity being measured remains the same.
 </RemarkBlock>
 
-<DefinitionBlock number="17" title="Measure">
+<DefinitionBlock title="Measure">
 A measure is a standard, agreed-upon amount for a given quantity, adopted as a unit, to which other magnitudes of that species are compared. The number attached to a magnitude tells how many units of that species it contains.
 </DefinitionBlock>
 
-<DefinitionBlock number="18" title="Number">
+<DefinitionBlock title="Number">
 A number, then, is nothing more than the proportion of one magnitude to another.
 </DefinitionBlock>
 
-<ExampleBlock number="17" title="Sand on a Beach">
+<ExampleBlock title="Sand on a Beach">
 Stand at the edge of a beach and draw a small square in the sand. Everything inside that square is our amount of sand. Before we start, we choose a unit: one handful. Now scoop the sand out, one handful at a time, saying the numbers out loud as you go. The last number you say is the measure of that sand in handfuls.
 
 If you switch to a bigger scoop and repeat, you will finish sooner and stop at a smaller number. If you switch to a tiny spoon, you will take longer and stop at a bigger number. The sand did not change. Only the unit changed, so the number you report changed with it.
@@ -142,7 +161,7 @@ Finally, let us fix a unit of length:
 
 This unit of length will be used, amongst other things, to compare the extent to which the other numbers differ from zero.
 
-<DefinitionBlock number="19" title="The Number Line">
+<DefinitionBlock title="The Number Line">
 The above infinite line, together with its fixed zero point and fixed unit length, constitute the (real) number line.
 </DefinitionBlock>
 
@@ -152,7 +171,7 @@ We will use the number line to construct the principal number sets of interest t
 
 The natural numbers are the numbers used for counting. They are the answers to questions of the form "how many": I have three uncles, three guinea pigs, and zero cats.
 
-<DefinitionBlock number="20" title="The Natural Numbers">
+<DefinitionBlock title="The Natural Numbers">
 The numbers we use for counting objects, such as $0, 1, 2, 3, 4$, and so on, are called the natural numbers. This family of numbers is generated by starting at $0$ and successively adding one unit. We use the symbol $\mathbb{N}$ as a shorthand to refer to all natural numbers.
 </DefinitionBlock>
 
@@ -179,14 +198,14 @@ The symbols $+$ and $-$ act as signs that instruct how a quantity is to be treat
 
 We can also view subtraction as finding a "missing addend."
 
-<DefinitionBlock number="21" title="Subtraction as a Missing Addend">
+<DefinitionBlock title="Subtraction as a Missing Addend">
 For numbers $a$ and $b$, the difference $a - b$ is the unique number $c$ that one must add to $b$ to obtain $a$:
 $$
 c + b = a \quad \implies \quad c = a - b
 $$
 </DefinitionBlock>
 
-Our definition of subtraction has so far assumed that $a$ is larger than $b$. What about $3 - 5$? Using Definition 21, we seek a number $c$ such that $c + 5 = 3$. No such number exists among the natural numbers.
+Our definition of subtraction has so far assumed that $a$ is larger than $b$. What about $3 - 5$? Using Definition 22, we seek a number $c$ such that $c + 5 = 3$. No such number exists among the natural numbers.
 
 Algebra is the general theory of these operations; we establish laws and follow them. When results like $3 - 5$ cannot be interpreted with our current numbers, they force us to invent new concepts that are consistent with our laws.
 
@@ -197,7 +216,7 @@ $$
 
 A step to the left from $0$ takes us off the natural number line. To resolve this, we must extend our system. A step of $-1$ from $0$ lands on a point we call negative one, or $-1$. A further step lands on $-2$.
 
-<DefinitionBlock number="22" title="Negative Number">
+<DefinitionBlock title="Negative Number">
 A negative number, denoted $-a$, is the number that results from subtracting a positive number $a$ from zero:
 $$
 -a := 0 - a
@@ -208,7 +227,7 @@ With this, we can complete our calculation: $3 - 5 = (3 - 3) - 2 = 0 - 2 = -2$.
 
 By extending our number line to include these new negative numbers, along with zero and the natural numbers, we form a more complete system.
 
-<DefinitionBlock number="23" title="The Integers">
+<DefinitionBlock title="The Integers">
 The system of numbers formed by combining the natural numbers ($\mathbb{N}$), their negative counterparts, and zero is called the integers. This collection of whole numbers, stretching infinitely in both positive and negative directions, is denoted by the symbol $\mathbb{Z}$:
 $$
 \ldots, -3, -2, -1, 0, 1, 2, 3, \ldots
@@ -227,14 +246,14 @@ The notation $n \in \mathbb{Z}$ means that $n$ is an integer.
 
 Just as subtraction forced us beyond the natural numbers, division now forces us beyond the integers. But before we can discuss division, we need its prerequisite.
 
-<DefinitionBlock number="24" title="Multiplication">
+<DefinitionBlock title="Multiplication">
 Multiplication of a number $a$ by a natural number $n$ is the repeated addition of $a$ exactly $n$ times:
 $$
 a \times n = \underbrace{a + a + \cdots + a}_{n \text{ times}}
 $$
 </DefinitionBlock>
 
-<DefinitionBlock number="25" title="Division as a Missing Factor">
+<DefinitionBlock title="Division as a Missing Factor">
 For numbers $a$ and $b$ (where $b$ is not zero), the quotient $a \div b$ is the unique number $c$ that one must multiply by $b$ to obtain $a$:
 $$
 c \times b = a \quad \implies \quad c = a \div b
@@ -242,7 +261,7 @@ $$
 In the expression $a \div b$, $a$ is the **dividend** and $b$ is the **divisor**.
 </DefinitionBlock>
 
-Another standard notation for division is the fraction bar, where $a \div b$ is written as $\frac{a}{b}$. This notation is familiar from arithmetic, where $\frac{a}{b}$ represents $a$ of the $b$-th parts of a unit. We can see that these two ideas are the same: if we take $b$ copies of the quantity $\frac{a}{b}$, we have $b \times \frac{a}{b}$, which by the arithmetical definition is $a$. Since this matches our algebraic definition (Definition 25), the notations are equivalent and can be used interchangeably.
+Another standard notation for division is the fraction bar, where $a \div b$ is written as $\frac{a}{b}$. This notation is familiar from arithmetic, where $\frac{a}{b}$ represents $a$ of the $b$-th parts of a unit. We can see that these two ideas are the same: if we take $b$ copies of the quantity $\frac{a}{b}$, we have $b \times \frac{a}{b}$, which by the arithmetical definition is $a$. Since this matches our algebraic definition (Definition 26), the notations are equivalent and can be used interchangeably.
 
 The motivation for the next number system is that the result of dividing one integer by another is not necessarily another integer. However, the result is *sometimes* an integer; for example, six apples can be divided between three people, and each person receives an integral number of apples.
 
@@ -250,7 +269,7 @@ This makes division interesting: how can we measure the failure of one integer's
 
 But for now, we simply need a system of numbers that can express the result of any division (except by zero). Bored of eating apples and bananas, suppose you buy a pizza which is divided into eight slices. A friend and you decide to share it. You eat three slices and your friend eats five. Unfortunately, we cannot represent the proportion of the pizza each of you has eaten using natural numbers or integers. However, we are not far off: we can count the number of equal parts the pizza was split into, and of those parts, we can count how many we had. On the number line, this is represented by splitting the unit line segment from $0$ to $1$ into eight equal pieces, and proceeding from there. This kind of procedure gives rise to the rational numbers.
 
-<DefinitionBlock number="26" title="The Rational Numbers">
+<DefinitionBlock title="The Rational Numbers">
 The rational numbers are represented by the points on the number line which can be obtained by dividing any of the unit line segments between integers into an equal number of parts. The rational numbers are those of the form $\frac{a}{b}$, where $a$ and $b$ are integers and $b \neq 0$. We denote this collection by $\mathbb{Q}$.
 </DefinitionBlock>
 
@@ -258,8 +277,8 @@ The rational numbers are represented by the points on the number line which can 
 
 The notation $q \in \mathbb{Q}$ means that $q$ is a rational number.
 
-<ProblemBlock number="18">
-Why must $b \neq 0$ in Definition 26? Using Definitions 24 and 25, suppose $b = 0$ and $a \neq 0$. 
+<ProblemBlock>
+Why must $b \neq 0$ in Definition 27? Using Definitions 25 and 26, suppose $b = 0$ and $a \neq 0$. 
 </ProblemBlock>
 
 <RemarkBlock>
@@ -270,7 +289,7 @@ The rational numbers are a very important example of a type of algebraic structu
 
 Quantity and change can be measured in the abstract using real numbers.
 
-<DefinitionBlock number="27" title="The Real Numbers">
+<DefinitionBlock title="The Real Numbers">
 The real numbers are the points on the number line. We write $\mathbb{R}$ for the collection of all real numbers; thus, the notation $a \in \mathbb{R}$ means that $a$ is a real number.
 </DefinitionBlock>
 
@@ -319,7 +338,7 @@ The real numbers satisfy a collection of axioms that characterise them completel
 An axiom is a basic belief which cannot be further reduced in the conversation at hand. The axioms (A1)–(A9) make $\mathbb{R}$ a field, just as $\mathbb{Q}$ is. Axiom (A10) gives it an ordering. Axiom (A11) is what separates $\mathbb{R}$ from $\mathbb{Q}$: the rationals satisfy (A1)–(A10) but *not* (A11).
 </RemarkBlock>
 
-<ProblemBlock number="19">
+<ProblemBlock>
 What is wrong with the following "proof"? Let $x = y$. Then
 $$
 \begin{aligned}
@@ -333,7 +352,7 @@ x + y &= y \\
 $$
 </ProblemBlock>
 
-<ProblemBlock number="20">
+<ProblemBlock>
 Prove the following, using only the axioms (A1)–(A9). Write $a^{-1}$ for $\frac{1}{a}$ (axiom A8).
 
 **(i)** $\frac{a}{b} = \frac{ac}{bc}$, if $b, c \neq 0$.
@@ -357,7 +376,7 @@ When we ask you to "prove" something in the exercises above, we mean: use the al
 
 Before we can talk about irrational numbers, we should say what they are.
 
-<DefinitionBlock number="28" title="Irrational Number">
+<DefinitionBlock title="Irrational Number">
 An irrational number is a real number that is not rational.
 </DefinitionBlock>
 
@@ -379,11 +398,11 @@ Other important irrational numbers arise throughout mathematics: $\pi$ (the rati
 
 We can use the irrationality of $\sqrt{2}$ to observe something about how rational and irrational numbers interact under multiplication.
 
-<ExampleBlock number="18">
-Let $a = b = \sqrt{2}$. Then $a$ and $b$ are both irrational, yet $ab = 2 = \frac{2}{1}$, which is rational (Definition 26). The fraction arithmetic established in Problem 20 applies to this number. So the product of two irrational numbers can be rational.
+<ExampleBlock>
+Let $a = b = \sqrt{2}$. Then $a$ and $b$ are both irrational, yet $ab = 2 = \frac{2}{1}$, which is rational (Definition 27). The fraction arithmetic established in Problem 20 applies to this number. So the product of two irrational numbers can be rational.
 </ExampleBlock>
 
-<ProblemBlock number="21">
+<ProblemBlock>
 Let $r$ be a rational number and let $a$ be an irrational number. Prove that it is possible that $ra$ be rational, and it is possible that $ra$ be irrational.
 </ProblemBlock>
 
@@ -393,7 +412,7 @@ We have seen that multiplication by real numbers corresponds with scaling and re
 
 You might then wonder what happens if we rotate by arbitrary angles, rather than only half turns. What we end up with is a **plane** of numbers, not merely a line. Moreover, the rules that we expect arithmetic operations to satisfy still hold: addition corresponds with translation, and multiplication corresponds with scaling and rotation. This resulting number system is that of the complex numbers.
 
-<DefinitionBlock number="29" title="The Complex Numbers">
+<DefinitionBlock title="The Complex Numbers">
 The complex numbers are those obtained from the non-negative real numbers upon rotation by any angle about the point $0$. We write $\mathbb{C}$ for the collection of all complex numbers; thus, the notation $z \in \mathbb{C}$ means that $z$ is a complex number.
 </DefinitionBlock>
 
@@ -422,7 +441,7 @@ We will discuss complex numbers further in the portion of this course on polynom
 
 Each of the number sets introduced above comes equipped with nicely behaving notions of addition and multiplication. Polynomials are built from these two operations.
 
-<DefinitionBlock number="30" title="Polynomial">
+<DefinitionBlock title="Polynomial">
 Let $S = \mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ or $\mathbb{C}$. A (univariate) polynomial over $S$ in the indeterminate $x$ is an expression of the form
 $$
 a_0 + a_1 x + \cdots + a_n x^n
@@ -432,7 +451,7 @@ where $n \in \mathbb{N}$ and each $a_k \in S$. The numbers $a_k$ are called the 
 Polynomials of degree $1, 2, 3, 4$ and $5$ are respectively called linear, quadratic, cubic, quartic and quintic polynomials.
 </DefinitionBlock>
 
-<ExampleBlock number="19">
+<ExampleBlock>
 The following expressions are all polynomials:
 $$
 3 \qquad 2x - 1 \qquad (3 + i)x^2 - x
@@ -440,7 +459,7 @@ $$
 Their degrees are $0$, $1$ and $2$, respectively. The first two are polynomials over $\mathbb{Z}$, and the third is a polynomial over $\mathbb{C}$.
 </ExampleBlock>
 
-<ProblemBlock number="22">
+<ProblemBlock>
 Write down a polynomial of degree $4$ over $\mathbb{R}$ which is not a polynomial over $\mathbb{Q}$.
 </ProblemBlock>
 
@@ -448,14 +467,14 @@ Instead of writing out the coefficients of a polynomial each time, we may write 
 
 Note that, if $S$ is any of the sets $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ or $\mathbb{C}$, and $p(x)$ is a polynomial over $S$, then $p(\alpha) \in S$ for all $\alpha \in S$.
 
-<ExampleBlock number="20">
+<ExampleBlock>
 Let $p(x) = x^3 - 3x^2 + 3x - 1$. Then $p(x)$ is a polynomial over $\mathbb{Z}$ with indeterminate $x$. For any integer $\alpha$, the value $p(\alpha)$ will also be an integer. For example:
 $$
 p(0) = 0^3 - 3 \cdot 0^2 + 3 \cdot 0 - 1 = -1 \qquad \text{and} \qquad p(3) = 3^3 - 3 \cdot 3^2 + 3 \cdot 3 - 1 = 8
 $$
 </ExampleBlock>
 
-<DefinitionBlock number="31" title="Root of a Polynomial">
+<DefinitionBlock title="Root of a Polynomial">
 Let $p(x)$ be a polynomial. A root of $p(x)$ is a complex number $\alpha$ such that $p(\alpha) = 0$.
 </DefinitionBlock>
 
@@ -466,7 +485,7 @@ $$
 
 Note our avoidance of the symbol "$\pm$", which is commonly found in discussions of quadratic polynomials. The symbol "$\pm$" is dangerous because it may suppress the word "and" or the word "or", depending on context. This kind of ambiguity is not something we will want to deal with when discussing the logical structure of a proposition (Lesson 1).
 
-<ExampleBlock number="21">
+<ExampleBlock>
 Let $p(x) = x^2 - 2x + 5$. The quadratic formula tells us that the roots of $p$ are:
 $$
 \frac{2 + \sqrt{4 - 4 \cdot 5}}{2} = 1 + \sqrt{-4} = 1 + 2i \qquad \text{and} \qquad \frac{2 - \sqrt{4 - 4 \cdot 5}}{2} = 1 - \sqrt{-4} = 1 - 2i
@@ -480,7 +499,7 @@ x^2 + ax + b = \left(x + \frac{a}{2}\right)^2 + b - \frac{a^2}{4}
 $$
 which one can verify by expanding the right-hand side. This is useful because the squared term $(x + a/2)^2$ is always non-negative, while the remaining constant $b - a^2/4$ does not depend on $x$.
 
-<ProblemBlock number="23">
+<ProblemBlock>
 **(a)** Find the smallest possible value of $2x^2 - 3x + 4$. *Hint: write $2x^2 - 3x + 4 = 2(x - 3/4)^2 + \;?$*
 
 **(b)** Find the smallest possible value of $x^2 - 3x + 2y^2 + 4y + 2$.
@@ -490,7 +509,7 @@ which one can verify by expanding the right-hand side. This is useful because th
 
 The following exercise uses completing the square to classify the real roots of a quadratic polynomial entirely in terms of its coefficients.
 
-<ProblemBlock number="24">
+<ProblemBlock>
 Let $a, b \in \mathbb{R}$ and let $p(x) = x^2 + ax + b$. The value $\Delta = a^2 - 4b$ is called the **discriminant** of $p$.
 
 **(a)** Suppose $\Delta \geq 0$. Show that the numbers $\frac{-a + \sqrt{\Delta}}{2}$ and $\frac{-a - \sqrt{\Delta}}{2}$ both satisfy $p(x) = 0$.
@@ -504,7 +523,7 @@ Let $a, b \in \mathbb{R}$ and let $p(x) = x^2 + ax + b$. The value $\Delta = a^2
 **(e)** Find the smallest possible value of $x^2 + ax + b$. More generally, for $c > 0$, find the smallest possible value of $cx^2 + ax + b$.
 </ProblemBlock>
 
-<ExampleBlock number="22">
+<ExampleBlock>
 Consider the polynomial $x^2 - 2x + 5$. Its discriminant is $(-2)^2 - 4 \cdot 5 = -16$, which is negative. By Problem 24(b), $x^2 - 2x + 5 > 0$ for all real $x$, so this polynomial has no real roots. Its complex roots, $1 + 2i$ and $1 - 2i$, were found in Example 21 via the quadratic formula.
 
 Now consider the polynomial $x^2 - 2x - 3$. Its discriminant is $(-2)^2 - 4 \cdot (-3) = 16$, which is non-negative. By Problem 24(a), its roots are $\frac{2 + \sqrt{16}}{2} = 3$ and $\frac{2 - \sqrt{16}}{2} = -1$; and indeed
@@ -513,15 +532,15 @@ x^2 - 2x - 3 = (x + 1)(x - 3)
 $$
 </ExampleBlock>
 
-<ProblemBlock number="25">
+<ProblemBlock>
 Let $P(x)$ denote "$x^2 < x$." Determine whether $P(x)$ is $\top$ or $\bot$ for each of the following: $x = \frac{1}{2}$, $x = 1$, $x = -3$, $x = 0$.
 </ProblemBlock>
 
-<ProblemBlock number="26">
+<ProblemBlock>
 For each of the following numbers, list all of the sets $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$ to which it belongs: $-7$, $\;\frac{3}{4}$, $\;\sqrt{2}$, $\;0$, $\;2 + 3i$, $\;\pi$.
 </ProblemBlock>
 
-<ProblemBlock number="27">
+<ProblemBlock>
 Let $p(x) = x^2 + 1$. Show that $p$ has no real roots. Then find both roots of $p$ in $\mathbb{C}$.
 </ProblemBlock>
 
