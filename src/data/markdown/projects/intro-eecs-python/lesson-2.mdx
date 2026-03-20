@@ -63,7 +63,7 @@ Let $x_1, \ldots, x_n$ be variable symbols. We say $\varphi(x_1, \ldots, x_n)$ i
 If $P$ is the monadic predicate for being prime and $7$ is a term, then $P(7)$ is the proposition "$7$ is prime." If $G$ is the dyadic predicate for "is greater than", then $G(\pi, 3)$ is the proposition "$\pi$ is greater than $3$." These are the atomic propositions of first-order logic. 
 
 <ExampleBlock>
-Let $R(x, y, z)$ denote $x + y = z$, where the variables range over the whole numbers. Then $R(2, -1, 5)$ is $\bot$ since $2 + (-1) \neq 5$; $R(3, 4, 7)$ is $\top$ since $3 + 4 = 7$; and $R(x, 3, z)$ is still a predicate, since $x + 3 = z$ can be $\top$ or $\bot$ depending on the values of $x$ and $z$.
+Let $R(x, y, z)$ denote $x + y = z$, where the variables range over the integers. Then $R(2, -1, 5)$ is $\bot$ since $2 + (-1) \neq 5$; $R(3, 4, 7)$ is $\top$ since $3 + 4 = 7$; and $R(x, 3, z)$ is still a predicate, since $x + 3 = z$ can be $\top$ or $\bot$ depending on the values of $x$ and $z$.
 </ExampleBlock>
 
 Because predicates become propositions upon substitution, we can combine them with the logical connectives from Lesson 1 and the results are still propositions.
@@ -118,19 +118,19 @@ The study of mathematics is built upon the study of increasing and decreasing qu
 From the fruit that a person purchases at a store, to the measurement of vast interstellar distances, the concept of quantity is ubiquitous. However, we cannot quantify or determine a specific amount except by comparing it to a similar magnitude of the same kind. For instance, when enumerating fruit, we might regard the collection as a single total or distinguish them by category (apples, pears, bananas). To formalise this comparison, we require a standard.
 
 <DefinitionBlock title="Unit">
-A unit is a magnitude of a particular species, arbitrarily chosen and adopted as a fixed standard, to which all other magnitudes of that same species are referred for comparison.
+A unit is a chosen reference magnitude of a particular species, fixed as the standard for comparison within that species.
 </DefinitionBlock>
 
 <RemarkBlock>
-A unit is the basic "one" for a kind of quantity. It is the smallest step we count by. If you change the unit, the number changes, but the quantity being measured remains the same.
+A unit is the basic reference "one" for a kind of quantity. For continuous quantities it is not a smallest possible part, because we may subdivide further. If you change the unit, the numerical measure changes, but the quantity being measured remains the same.
 </RemarkBlock>
 
 <DefinitionBlock title="Measure">
-A measure is a standard, agreed-upon amount for a given quantity, adopted as a unit, to which other magnitudes of that species are compared. The number attached to a magnitude tells how many units of that species it contains.
+A measure is the number assigned to a magnitude relative to a chosen unit of the same species. If $M$ is a magnitude and $u$ is the chosen unit, its measure is the number $n$ such that $M = n u$.
 </DefinitionBlock>
 
 <DefinitionBlock title="Number">
-A number, then, is nothing more than the proportion of one magnitude to another.
+In this measurement frame (used for $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$), a number records the signed comparison of a magnitude with a chosen unit of the same species. The complex numbers will later extend this arithmetic framework geometrically.
 </DefinitionBlock>
 
 <ExampleBlock title="Sand on a Beach">
@@ -138,6 +138,16 @@ Stand at the edge of a beach and draw a small square in the sand. Everything ins
 
 If you switch to a bigger scoop and repeat, you will finish sooner and stop at a smaller number. If you switch to a tiny spoon, you will take longer and stop at a bigger number. The sand did not change. Only the unit changed, so the number you report changed with it.
 </ExampleBlock>
+
+Write the chosen unit as $u$ and the magnitude as $M$. The measured number is $n$ with $M = n u$. This is exactly the model we use on the number line: once $0$ and the unit length are fixed, each point gets the signed measure of its displacement from $0$ in that unit.
+
+<ProblemBlock number="17A" title="Unit and Measure Check">
+Suppose a rope has measure $12$ when the unit is $1$ metre.
+
+1. What is its measure if the unit is changed to $0.25$ metre?
+2. What is its measure if the unit is changed to $2$ metres?
+3. Explain, in one sentence, why these two answers do not describe two different ropes.
+</ProblemBlock>
 
 ### The Number Line
 
@@ -159,7 +169,7 @@ Finally, let us fix a unit of length:
 
 <img src="/pdfs/MCE0/Imgs/img2-3.png" alt="The line with zero and a unit of length" style="display: block; margin: 2rem auto; max-width: 700px; width: 100%;" />
 
-This unit of length will be used, amongst other things, to compare the extent to which the other numbers differ from zero.
+This unit of length turns position into measure: each point is assigned a signed number telling how many unit lengths it lies from $0$.
 
 <DefinitionBlock title="The Number Line">
 The above infinite line, together with its fixed zero point and fixed unit length, constitute the (real) number line.
@@ -249,19 +259,23 @@ Just as subtraction forced us beyond the natural numbers, division now forces us
 <DefinitionBlock title="Multiplication">
 Multiplication of a number $a$ by a natural number $n$ is the repeated addition of $a$ exactly $n$ times:
 $$
-a \times n = \underbrace{a + a + \cdots + a}_{n \text{ times}}
+a \cdot n = \underbrace{a + a + \cdots + a}_{n \text{ times}}
 $$
 </DefinitionBlock>
 
 <DefinitionBlock title="Division as a Missing Factor">
 For numbers $a$ and $b$ (where $b$ is not zero), the quotient $a \div b$ is the unique number $c$ that one must multiply by $b$ to obtain $a$:
 $$
-c \times b = a \quad \implies \quad c = a \div b
+c \cdot b = a \quad \implies \quad c = a \div b
 $$
 In the expression $a \div b$, $a$ is the **dividend** and $b$ is the **divisor**.
 </DefinitionBlock>
 
-Another standard notation for division is the fraction bar, where $a \div b$ is written as $\frac{a}{b}$. This notation is familiar from arithmetic, where $\frac{a}{b}$ represents $a$ of the $b$-th parts of a unit. We can see that these two ideas are the same: if we take $b$ copies of the quantity $\frac{a}{b}$, we have $b \times \frac{a}{b}$, which by the arithmetical definition is $a$. Since this matches our algebraic definition (Definition 26), the notations are equivalent and can be used interchangeably.
+Another standard notation for division is the fraction bar, where $a \div b$ is written as $\frac{a}{b}$. This notation is familiar from arithmetic, where $\frac{a}{b}$ represents $a$ of the $b$-th parts of a unit. We can see that these two ideas are the same: if we take $b$ copies of the quantity $\frac{a}{b}$, we have $b \cdot \frac{a}{b}$, which by the arithmetical definition is $a$. Since this matches our algebraic definition (Definition 26), the notations are equivalent and can be used interchangeably.
+
+<RemarkBlock title="Multiplication Notation">
+In this chapter, $ab$, $a \cdot b$, and $a \times b$ all denote multiplication. We use $\times$ only when repeated addition or counting factors is being emphasised.
+</RemarkBlock>
 
 The motivation for the next number system is that the result of dividing one integer by another is not necessarily another integer. However, the result is *sometimes* an integer; for example, six apples can be divided between three people, and each person receives an integral number of apples.
 
@@ -282,7 +296,7 @@ Why must $b \neq 0$ in Definition 27? Using Definitions 25 and 26, suppose $b = 
 </ProblemBlock>
 
 <RemarkBlock>
-The rational numbers are a very important example of a type of algebraic structure known as a **field**. They are particularly central to algebraic number theory and algebraic geometry, subjects we will encounter later.
+The rational numbers are a very important example of a type of algebraic structure known as a **field**. We will define this term precisely later. They are particularly central to algebraic number theory and algebraic geometry, subjects we will encounter later.
 </RemarkBlock>
 
 ### Real Numbers ($\mathbb{R}$)
@@ -293,7 +307,7 @@ Quantity and change can be measured in the abstract using real numbers.
 The real numbers are the points on the number line. We write $\mathbb{R}$ for the collection of all real numbers; thus, the notation $a \in \mathbb{R}$ means that $a$ is a real number.
 </DefinitionBlock>
 
-The real numbers are central to real analysis, a branch of mathematics introduced later in this course. They turn the rationals into a continuum by "filling in the gaps": they have the property of **completeness**, meaning that if a quantity can be approximated with arbitrary precision by real numbers, then that quantity is itself a real number.
+The real numbers are central to real analysis, a branch of mathematics introduced later in this course. They turn the rationals into a continuum by "filling in the gaps": they have the property of **completeness**, meaning that if a quantity can be approximated with arbitrary precision by real numbers, then that quantity is itself a real number. We will state a fully formal definition later.
 
 We can define the basic arithmetic operations (addition, subtraction, multiplication and division) on the real numbers, and a notion of ordering, in terms of the infinite number line.
 
@@ -308,6 +322,8 @@ Real numbers can be constructed rigorously from set theory and about a semester 
 </RemarkBlock>
 
 The real numbers satisfy a collection of axioms that characterise them completely. We state these now for reference; their consequences will be explored throughout the course.
+
+Terms such as "field", "totally ordered field", "least upper bound", and "complete" are signposts for structure that we will define rigorously later. In this chapter, treat (A1)-(A11) as the operational rules for calculation and proof.
 
 **(A1)** Addition commutes: $a + b = b + a$ for all $a, b \in \mathbb{R}$.
 
@@ -380,7 +396,7 @@ Before we can talk about irrational numbers, we should say what they are.
 An irrational number is a real number that is not rational.
 </DefinitionBlock>
 
-Unlike $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, and $\mathbb{R}$, there is no standard single letter denoting the irrational numbers. However, once we develop the language of sets more fully, we will be able to write the collection of irrational numbers as $\mathbb{R} \setminus \mathbb{Q}$.
+Unlike $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, and $\mathbb{R}$, there is no standard single letter denoting the irrational numbers. However, once we develop the language of sets more fully, we will be able to write the collection of irrational numbers as $\mathbb{R} \setminus \mathbb{Q}$ (read: "the reals set minus the rationals").
 
 That such numbers exist at all is not obvious. Consider an isosceles right-angled triangle with both shorter sides of length $1$:
 
@@ -446,7 +462,7 @@ Let $S = \mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ or $\mathbb{C}$. A (uni
 $$
 a_0 + a_1 x + \cdots + a_n x^n
 $$
-where $n \in \mathbb{N}$ and each $a_k \in S$. The numbers $a_k$ are called the **coefficients** of the polynomial. If not all coefficients are zero, the largest value of $k$ for which $a_k \neq 0$ is called the **degree** of the polynomial. By convention, the degree of the polynomial $0$ is $-\infty$.
+where $n \in \mathbb{N}$ and each $a_k \in S$. The numbers $a_k$ are called the **coefficients** of the polynomial. If not all coefficients are zero, the largest value of $k$ for which $a_k \neq 0$ is called the **degree** of the polynomial. By convention, the degree of the polynomial $0$ is $-\infty$, indicating that $0$ has no highest nonzero power term.
 
 Polynomials of degree $1, 2, 3, 4$ and $5$ are respectively called linear, quadratic, cubic, quartic and quintic polynomials.
 </DefinitionBlock>
@@ -509,7 +525,7 @@ which one can verify by expanding the right-hand side. This is useful because th
 
 The following exercise uses completing the square to classify the real roots of a quadratic polynomial entirely in terms of its coefficients.
 
-<ProblemBlock>
+<ProblemBlock title="Challenge">
 Let $a, b \in \mathbb{R}$ and let $p(x) = x^2 + ax + b$. The value $\Delta = a^2 - 4b$ is called the **discriminant** of $p$.
 
 **(a)** Suppose $\Delta \geq 0$. Show that the numbers $\frac{-a + \sqrt{\Delta}}{2}$ and $\frac{-a - \sqrt{\Delta}}{2}$ both satisfy $p(x) = 0$.
@@ -543,4 +559,3 @@ For each of the following numbers, list all of the sets $\mathbb{N}, \mathbb{Z},
 <ProblemBlock>
 Let $p(x) = x^2 + 1$. Show that $p$ has no real roots. Then find both roots of $p$ in $\mathbb{C}$.
 </ProblemBlock>
-
