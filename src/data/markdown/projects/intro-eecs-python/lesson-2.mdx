@@ -33,31 +33,13 @@ import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
 ## Predicate Logic
 
-We realise that propositional logic is not enough.
+We realise that propositional logic is not enough. If we know that "all men are mortal" and "Socrates is a man", it ought to follow that "Socrates is mortal." But propositional logic cannot reach this conclusion: it treats each sentence as an indivisible whole and cannot look inside to see the relationship between the object (Socrates), the property (being a man), and the consequence (being mortal).
 
-If we know that "all men are mortal" and "Socrates is a man":
-
-> Does it follow that "Socrates is mortal"?
-
-We cannot conclude this using propositional logic. We would have to look inside the propositions to see the relationship between the object (Socrates), the property (being a man), and the consequence (being mortal). But propositional logic does not permit this: sentences are either always true or always false as indivisible wholes.
-
-We will need to go further than propositional logic, with **predicate logic**. This kind of logic introduces a concept of quantifiers, and they allow us to overcome the limitations of Aristotelian logic.
-
-### A Brief History
-
-Aristotle developed a limited form of predicate logic through his theory of syllogisms. It was then independently developed by Frege and Peirce between the 19th and the 20th century. Thus, it took roughly 2000 years to develop, mirroring the timeline of propositional logic itself (Lesson 1).
-
-### Impact in Mathematics
-
-Predicate logic (also called first-order logic) is the standard language to represent mathematical statements. Some mathematicians, notably Hilbert, hoped that this would be a complete system of logic to describe mathematics. However, in the twentieth century, Gödel proved that it is not possible to prove everything using predicate logic: this is Gödel's incompleteness theorem. The consequence is striking: it is impossible to automatically prove all true mathematical statements from any fixed set of axioms.
-
-### Impact in Computer Science
-
-Predicate logic is deeply embedded in computer science. We find it when formulating general search queries in databases, in logic programming (such as Prolog), automated theorem proving, software verification, reasoning about algorithms, solving constraint problems, and symbolic AI systems.
+To overcome this, we introduce **predicate logic**, which allows us to reason about objects and their properties.
 
 ### Variables and Predicates
 
-As explained above, we want to characterise an object by its properties. Let us call that object $x$; this is a **variable**, a symbol standing in for an object that has not yet been specified (as introduced in Lesson 1). We could then write $\text{man}(x)$ to say "$x$ is a man", or $x > 3$ to say "$x$ is a number larger than 3."
+We want to characterise an object by its properties. Let us call that object $x$; this is a **variable**, a symbol standing in for an object that has not yet been specified (as introduced in Lesson 1). We could then write $\text{man}(x)$ to say "$x$ is a man", or $x > 3$ to say "$x$ is a number larger than 3."
 
 These expressions are not propositions (Definition 1), because their truth value depends on what $x$ actually is. They are **predicates**: statements about a variable that become propositions once the variable is replaced by a specific object.
 
@@ -91,6 +73,10 @@ $R(x, y)$ is a predicate in two variables; $S(y)$ is a predicate in one variable
 <ProblemBlock number="17">
 Consider the expressions $\text{man}(x)$, $x > 3$, and $2 + 3 = 5$. Which of these are propositions (Definition 1) and which are predicates? For each predicate, give one substitution that makes it $\top$ and one that makes it $\bot$.
 </ProblemBlock>
+
+<RemarkBlock title="History and Significance of Predicate Logic">
+Aristotle developed a limited form of predicate logic through his theory of syllogisms. The modern version was independently developed by Frege and Peirce between the 19th and 20th centuries, roughly 2000 years later, mirroring the timeline of propositional logic itself (Lesson 1). Predicate logic (also called first-order logic) is now the standard language for mathematical statements and is equally fundamental in computer science, appearing in database queries, logic programming (Prolog), automated theorem proving, software verification, and symbolic AI. Some mathematicians, notably Hilbert, hoped it would be a complete system for all of mathematics, but Gödel's incompleteness theorem showed otherwise: no fixed set of axioms can prove all true mathematical statements.
+</RemarkBlock>
 
 ## Sets and Numbers
 
