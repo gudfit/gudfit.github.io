@@ -12,8 +12,8 @@ const heading = `Problem${number !== undefined ? ` ${number}` : ""}${
 }`;
 ---
 
-<details id={id} class="problem-block not-prose my-5 rounded-sm border-l-2 bg-white/[0.02] py-2.5 pl-4 pr-3" style="border-color: #2ACC75;">
-  <summary class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer select-none" style="color: #2ACC75;">
+<details id={id} class="problem-block not-prose my-5 rounded-sm border-l-2 border-dashed bg-white/[0.035] py-2.5 pl-4 pr-3">
+  <summary class="flex items-center justify-between text-xs font-semibold italic uppercase tracking-[0.18em] cursor-pointer select-none">
     <span>{heading}</span>
   </summary>
   <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
@@ -22,8 +22,20 @@ const heading = `Problem${number !== undefined ? ` ${number}` : ""}${
 </details>
 
 <style>
+  .problem-block {
+    border-color: rgb(161 161 170);
+    transition: border-color 0.2s ease;
+  }
+  .problem-block[open] {
+    border-color: #2ACC75;
+  }
   .problem-block summary {
     list-style: none;
+    color: rgb(161 161 170);
+    transition: color 0.2s ease;
+  }
+  .problem-block[open] > summary {
+    color: #2ACC75;
   }
   .problem-block summary::-webkit-details-marker {
     display: none;
@@ -36,13 +48,14 @@ const heading = `Problem${number !== undefined ? ` ${number}` : ""}${
     display: block;
     width: 0;
     height: 0;
-    border-left: 4px solid #2ACC75;
+    border-left: 4px solid rgb(161 161 170);
     border-top: 3px solid transparent;
     border-bottom: 3px solid transparent;
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, border-left-color 0.2s ease;
     flex-shrink: 0;
   }
   .problem-block[open] > summary::after {
     transform: rotate(90deg);
+    border-left-color: #2ACC75;
   }
 </style>
