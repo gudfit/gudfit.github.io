@@ -1,0 +1,10 @@
+
+export default new Map([
+["src/data/markdown/projects/intro-eecs-python.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Fintro-eecs-python.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/tutorial-template.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Ftutorial-template.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/intro-eecs-python/lesson-1.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Fintro-eecs-python%2Flesson-1.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/intro-eecs-python/lesson-1a.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Fintro-eecs-python%2Flesson-1a.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/intro-eecs-python/lesson-2.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Fintro-eecs-python%2Flesson-2.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/intro-eecs-python/lesson-2a.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Fintro-eecs-python%2Flesson-2a.mdx&astroContentModuleFlag=true")],
+["src/data/markdown/projects/tutorial-template/lesson-1.mdx", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fdata%2Fmarkdown%2Fprojects%2Ftutorial-template%2Flesson-1.mdx&astroContentModuleFlag=true")]]);
+		

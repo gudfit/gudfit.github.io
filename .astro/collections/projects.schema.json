@@ -1,0 +1,169 @@
+{
+  "$ref": "#/definitions/projects",
+  "definitions": {
+    "projects": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "integer",
+              "format": "unix-time"
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "draft": {
+          "type": "boolean",
+          "default": false
+        },
+        "released": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "overview",
+            "lesson"
+          ],
+          "default": "overview"
+        },
+        "tutorial": {
+          "type": "string"
+        },
+        "lesson": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "courseCode": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "meetingPattern": {
+          "type": "string"
+        },
+        "overview": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false
+        },
+        "rhythm": {
+          "$ref": "#/definitions/projects/properties/overview"
+        },
+        "themes": {
+          "$ref": "#/definitions/projects/properties/overview"
+        },
+        "prerequisites": {
+          "$ref": "#/definitions/projects/properties/overview"
+        },
+        "notes": {
+          "$ref": "#/definitions/projects/properties/overview"
+        },
+        "video": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "embed": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "alternateTitle": {
+              "type": "string"
+            },
+            "alternateUrl": {
+              "type": "string"
+            },
+            "alternateDescription": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "date",
+        "description"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
