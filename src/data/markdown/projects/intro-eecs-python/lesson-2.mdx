@@ -354,6 +354,59 @@ Terms such as "field", "totally ordered field", "least upper bound", and "comple
 An axiom is a basic belief which cannot be further reduced in the conversation at hand. The axioms (A1)–(A9) make $\mathbb{R}$ a field, just as $\mathbb{Q}$ is. Axiom (A10) gives it an ordering. Axiom (A11) is what separates $\mathbb{R}$ from $\mathbb{Q}$: the rationals satisfy (A1)–(A10) but *not* (A11).
 </RemarkBlock>
 
+Apparent obvious facts about numbers require the axioms stated above, and the proofs are worth seeing once: they practise reasoning from first principles and build a toolkit for the chapters ahead.
+
+**Uniqueness of zero.** Axiom (A3) says that $0$ is an additive identity. The following argument shows it is the *only* one. Suppose $a + x = a$ for some number $a$. Then
+
+$$
+\begin{aligned}
+(-a) + (a + x) &= (-a) + a = 0 && \text{(A4)} \\
+((-a) + a) + x &= 0 && \text{(A2)} \\
+0 + x &= 0 && \text{(A4)} \\
+x &= 0 && \text{(A3)}
+\end{aligned}
+$$
+
+All four properties (A1)–(A4) were needed to justify what amounts to "subtracting $a$ from both sides." A similar argument shows that additive inverses are unique: if $a + x = 0$ then $x = -a$.
+
+**Multiplication by zero.** Why is $a \cdot 0 = 0$? The number $0$ appears only in (A3) and (A4), which concern addition. Without (A9), the axioms say nothing about multiplying by $0$. Since $0 + 0 = 0$ by (A3), distributivity gives
+
+$$
+a \cdot 0 = a \cdot (0 + 0) = a \cdot 0 + a \cdot 0
+$$
+
+Adding $-(a \cdot 0)$ to both sides yields $a \cdot 0 = 0$.
+
+**The sign rules.** Why is the product of two negative numbers positive? This is not a convention; (A1)–(A9) force it. First, $(-a) \cdot b = -(a \cdot b)$:
+
+$$
+(-a) \cdot b + a \cdot b = [(-a) + a] \cdot b = 0 \cdot b = 0
+$$
+
+so $(-a) \cdot b$ is the additive inverse of $a \cdot b$. With this in hand:
+
+$$
+(-a)(-b) + [-(ab)] = (-a)(-b) + (-a) \cdot b = (-a)[(-b) + b] = (-a) \cdot 0 = 0
+$$
+
+Adding $ab$ to both sides: $(-a)(-b) = ab$. The product of two negative numbers is positive not because we decided it should be, but because (A1)–(A9) leave no alternative.
+
+**The zero-product property.** If $ab = 0$ and $a \neq 0$, then $b = 0$:
+
+$$
+a^{-1}(ab) = a^{-1} \cdot 0 = 0, \quad (a^{-1} a)\, b = 0, \quad 1 \cdot b = 0, \quad b = 0
+$$
+
+by (A6), (A8), and (A7) in turn. Equivalently: if $ab = 0$ then $a = 0$ or $b = 0$. This is the workhorse behind solving polynomial equations by factoring. If $(x - 1)(x - 2) = 0$, then $x - 1 = 0$ or $x - 2 = 0$, so $x = 1$ or $x = 2$. The factorisation $x^2 - 3x + 2 = (x - 1)(x - 2)$ is itself a triple application of (A9):
+
+$$
+(x - 1)(x - 2) = x(x - 2) + (-1)(x - 2) = x^2 - 2x - x + 2 = x^2 - 3x + 2
+$$
+
+**Ordering and squares.** The phrase "totally ordered field" in (A10) bundles in two requirements linking the ordering to arithmetic: if $a \leqslant b$ then $a + c \leqslant b + c$ for all $c$; and if $a, b \geqslant 0$ then $ab \geqslant 0$. Together with the sign rules these yield: if $a < 0$ and $b < 0$ then $ab > 0$, since $(-a)(-b) = ab$ and $-a, -b > 0$.
+
+In particular, $a^2 > 0$ whenever $a \neq 0$, whether $a$ is positive or negative. Since $1 = 1^2$ and $1 \neq 0$ (if $1 = 0$ then $a = a \cdot 1 = a \cdot 0 = 0$ for every $a$, collapsing the number system to a single element), we obtain $1 > 0$.
+
 <ProblemBlock>
 What is wrong with the following "proof"? Let $x = y$. Then
 $$
