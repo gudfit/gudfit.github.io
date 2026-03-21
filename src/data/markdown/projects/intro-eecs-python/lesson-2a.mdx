@@ -718,7 +718,7 @@ False or (1 / 0)    # ZeroDivisionError (right operand evaluated)
 
 In each case, the left operand is evaluated first. If its value already determines the result, Python returns it immediately without touching the right operand. If not, the right operand is evaluated and its value determines the result.
 
-This is not merely an optimisation; it is a guarantee that programmers routinely rely upon. Consider testing whether an integer `n` divides another integer `m` (Definition 37), but only when `n` is nonzero:
+Consider testing whether an integer `n` divides another integer `m` (Definition 37), but only when `n` is nonzero:
 
 ```python
 n = 0
