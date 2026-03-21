@@ -730,7 +730,7 @@ m % n == 0 and n != 0   # ZeroDivisionError (order matters!)
 
 The first expression is safe: `n != 0` evaluates to `False`, so the `and` short-circuits and the dangerous `m % n` is never reached. The second expression crashes because `m % n` is evaluated first. The logical content of the two expressions is identical: both ask whether `n` is nonzero and divides `m`, but the order of the operands determines whether the programme runs or crashes.
 
-Short-circuit evaluation transforms logical operators into compact conditional control flow. The expression `A and B` behaves identically to `B if A else A`, and `A or B` behaves identically to `A if A else B`. Recognising this equivalence is essential for writing concise, safe guard conditions.
+Short-circuit evaluation transforms logical operators into compact conditional control flow. The expression `A and B` behaves identically to `B if A else A`, and `A or B` behaves identically to `A if A else B`. 
 
 <ProblemBlock>
 Without running the code, determine what each of the following expressions evaluates to, or whether it produces an error. Then verify your answers in Python.
