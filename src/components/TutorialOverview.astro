@@ -250,7 +250,7 @@ function hasSectionContent(section?: { text?: string; items?: string[] }): boole
         </div>
       </div>
 
-      <div class="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+      <div class="mt-3 grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));">
         {
           resources.map((resource) => (
             <a

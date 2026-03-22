@@ -1,0 +1,35 @@
+---
+interface Props {
+  title?: string;
+  label?: string;
+}
+
+const { title, label }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const heading = `Note${title ? ` (${title})` : ""}`;
+---
+
+<section
+  id={id}
+  class="not-prose my-5 rounded-sm border-l-2 border-dashed bg-white/[0.02] py-2.5 pl-4 pr-3"
+  style="border-color: #E8787B"
+>
+  <div class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #E8787B">
+    {heading}
+  </div>
+  <div class="note-body mdx-block-body mt-1.5 text-[0.94rem] italic leading-[1.6] text-zinc-300">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .note-body :global(a) {
+    color: #E8787B;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color 0.15s ease;
+  }
+  .note-body :global(a:hover) {
+    color: #50c878;
+  }
+</style>
