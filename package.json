@@ -16,6 +16,7 @@
     "@fontsource/lekton": "^5.1.1",
     "astro": "^5.1.2",
     "astro-m2dx": "^0.7.16",
+    "katex": "^0.16.40",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "sharp": "^0.33.5",

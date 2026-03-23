@@ -1,5 +1,7 @@
 ---
 import { increment } from "../../utils/counterStore";
+import katex from "katex";
+import { katexMacros } from "../../config/katex-macros";
 
 interface Props {
   kind: string;
@@ -12,7 +14,15 @@ interface Props {
 const { kind, title, label, number, accent = "#7F5BF2" }: Props = Astro.props;
 const id = label ? String(label) : undefined;
 const displayNumber = number ?? increment(Astro.url.pathname, kind);
-const heading = `${kind} ${displayNumber}${title ? ` (${title})` : ""}`;
+
+function renderLatex(text: string): string {
+  return text.replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex.renderToString(tex, { throwOnError: false, macros: katexMacros })
+  );
+}
+
+const prefix = `${kind} ${displayNumber}`;
+const heading = title ? `${prefix} (${renderLatex(title)})` : prefix;
 ---
 
 <section
@@ -21,7 +31,7 @@ const heading = `${kind} ${displayNumber}${title ? ` (${title})` : ""}`;
   style={`border-color: ${accent}`}
 >
   <div class="text-xs font-semibold uppercase tracking-[0.18em]" style={`color: ${accent}`}>
-    {heading}
+    <Fragment set:html={heading} />
   </div>
   <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
     <slot />
