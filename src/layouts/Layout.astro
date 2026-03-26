@@ -387,7 +387,8 @@ const { title } = Astro.props;
     text-decoration: none;
   }
 
-  .prose :where(pre):not(:where([class~="not-prose"] *)) {
+  .prose :where(pre):not(:where([class~="not-prose"] *)),
+  .mdx-block-body pre {
     position: relative;
     background: #0c0c0c !important;
     border: none;
@@ -401,7 +402,8 @@ const { title } = Astro.props;
     counter-reset: line;
   }
 
-  .prose :where(pre):not(:where([class~="not-prose"] *)) .line::before {
+  .prose :where(pre):not(:where([class~="not-prose"] *)) .line::before,
+  .mdx-block-body pre .line::before {
     counter-increment: line;
     content: counter(line);
     display: inline-block;
@@ -434,7 +436,8 @@ const { title } = Astro.props;
     color: rgba(255, 255, 255, 0.7);
   }
 
-  .prose :where(pre):hover .copy-code-btn {
+  .prose :where(pre):hover .copy-code-btn,
+  .mdx-block-body pre:hover .copy-code-btn {
     opacity: 1;
   }
 
@@ -449,7 +452,8 @@ const { title } = Astro.props;
     user-select: none;
   }
 
-  .prose :where(pre code):not(:where([class~="not-prose"] *)) {
+  .prose :where(pre code):not(:where([class~="not-prose"] *)),
+  .mdx-block-body pre code {
     font-size: inherit !important;
   }
 
@@ -536,7 +540,7 @@ const { title } = Astro.props;
   const ICON_COPY = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
   const ICON_CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
-  document.querySelectorAll('.prose pre').forEach((pre) => {
+  document.querySelectorAll('.prose pre, .mdx-block-body pre').forEach((pre) => {
     const lineCount = pre.querySelectorAll('.line').length;
     if (lineCount > 0) {
       const digits = String(lineCount).length;

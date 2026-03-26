@@ -1,0 +1,72 @@
+---
+import { increment } from "../../utils/counterStore";
+import katex from "katex";
+import { katexMacros } from "../../config/katex-macros";
+
+interface Props {
+  title?: string;
+  label?: string;
+  number?: number | string;
+}
+
+const { title, label, number }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const displayNumber = number ?? increment(Astro.url.pathname, "Exercise");
+
+function renderLatex(text: string): string {
+  return text.replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex.renderToString(tex, { throwOnError: false, macros: katexMacros })
+  );
+}
+
+const prefix = `Exercise ${displayNumber}`;
+const heading = title ? `${prefix} (${renderLatex(title)})` : prefix;
+---
+
+<details id={id} class="exercise-block not-prose my-5 rounded-sm border-l-2 bg-white/[0.02] py-2.5 pl-4 pr-3">
+  <summary class="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer select-none">
+    <span set:html={heading} />
+  </summary>
+  <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .exercise-block {
+    border-color: #E0565A80;
+    transition: border-color 0.2s ease;
+  }
+  .exercise-block[open] {
+    border-color: #E0565A;
+  }
+  .exercise-block summary {
+    list-style: none;
+    color: #E0565A80;
+    transition: color 0.2s ease;
+  }
+  .exercise-block[open] > summary {
+    color: #E0565A;
+  }
+  .exercise-block summary::-webkit-details-marker {
+    display: none;
+  }
+  .exercise-block summary::marker {
+    content: none;
+  }
+  .exercise-block summary::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid #E0565A80;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    transition: transform 0.15s ease, border-left-color 0.2s ease;
+    flex-shrink: 0;
+  }
+  .exercise-block[open] > summary::after {
+    transform: rotate(90deg);
+    border-left-color: #E0565A;
+  }
+</style>

@@ -47,7 +47,8 @@
           "type": "string",
           "enum": [
             "overview",
-            "lesson"
+            "lesson",
+            "supplement"
           ],
           "default": "overview"
         },

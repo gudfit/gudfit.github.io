@@ -7,6 +7,7 @@ interface Props {
   problem?: number;
   theorem?: number;
   corollary?: number;
+  exercise?: number;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   problem = 0,
   theorem = 0,
   corollary = 0,
+  exercise = 0,
 } = Astro.props;
 
 resetCounters(Astro.url.pathname, {
@@ -23,5 +25,6 @@ resetCounters(Astro.url.pathname, {
   problem,
   theorem,
   corollary,
+  exercise,
 });
 ---

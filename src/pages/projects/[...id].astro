@@ -22,7 +22,7 @@ const { project } = Astro.props;
 const allProjects = (await getCollection("projects")).filter((entry) => isPublishedEntry(entry));
 const tutorialSlug = getTutorialSlug(project);
 const overview =
-  allProjects.find((entry) => getTutorialSlug(entry) === tutorialSlug && entry.data.kind !== "lesson") ?? null;
+  allProjects.find((entry) => getTutorialSlug(entry) === tutorialSlug && entry.data.kind === "overview") ?? null;
 const lessons = allProjects
   .filter((entry) => getTutorialSlug(entry) === tutorialSlug && entry.data.kind === "lesson")
   .sort(sortTutorialLessons);
@@ -35,8 +35,9 @@ const nextLesson =
     ? lessons[currentLessonIndex + 1]
     : null;
 const { Content } = await render(project);
+const isLessonLike = project.data.kind === "lesson" || project.data.kind === "supplement";
 const pageTitle =
-  project.data.kind === "lesson" && overview
+  isLessonLike && overview
     ? `${project.data.title} | ${overview.data.title}`
     : project.data.title;
 ---
@@ -45,14 +46,14 @@ const pageTitle =
   <ArticleNavbar type="projects" />
   <Prose type="projects">
     <ArticleHeader post={project} type={"projects"} />
-    {project.data.kind === "lesson" ? (
+    {isLessonLike ? (
       <TutorialLesson lesson={project} overview={overview} />
     ) : (
       <TutorialOverview tutorial={project} lessons={lessons}>
         <Content />
       </TutorialOverview>
     )}
-    {project.data.kind === "lesson" && <Content />}
+    {isLessonLike && <Content />}
     {project.data.kind === "lesson" && (
       <TutorialPager previousLesson={previousLesson} nextLesson={nextLesson} />
     )}

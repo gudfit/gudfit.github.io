@@ -19,12 +19,15 @@ export function isPrimarySectionEntry(entry: SiteEntry, type: Section): boolean 
   // Tutorial hubs live at the top level. Nested entries are lesson pages.
   if (entry.id.includes("/")) return false;
 
-  return (entry.data as { kind?: string }).kind !== "lesson";
+  const kind = (entry.data as { kind?: string }).kind;
+  return kind !== "lesson" && kind !== "supplement";
 }
 
 export function getTutorialSlug(entry: ProjectEntry): string {
   const [root] = entry.id.split("/");
-  return entry.data.kind === "lesson" ? entry.data.tutorial ?? root : root;
+  return entry.data.kind === "lesson" || entry.data.kind === "supplement"
+    ? entry.data.tutorial ?? root
+    : root;
 }
 
 export function sortByNewest<T extends { data: { date: Date } }>(a: T, b: T): number {
