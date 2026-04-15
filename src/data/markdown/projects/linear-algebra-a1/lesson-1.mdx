@@ -44,11 +44,15 @@ The component $a_1$ is called the **first component** and $a_2$ the **second com
 </DefinitionBlock>
 
 <RemarkBlock>
-In handwritten work, where bold typeface is impractical, it is customary to indicate a vector by placing an arrow over the letter ($\vec{a}$) or a bar beneath it ($\underline{a}$).
+In handwritten work, where bold typeface is impractical, it is customary to indicate a vector by placing an arrow over the letter ($\vec{a}$) or a bar beneath it ($\underline{a}$). Furthermore, the convention of writing vectors vertically from top to bottom, rather than horizontally, is standard practice to prepare for matrix algebra.
 </RemarkBlock>
 
 <NoteBlock>
 The symbol $\mathbb{R}$ denotes the real numbers: the entire number line, including integers, fractions, and irrationals such as $\sqrt{2}$ and $\pi$. The notation $a \in \mathbb{R}$ reads "$a$ belongs to $\mathbb{R}$" and simply means that $a$ is a real number. This notation and its formal foundations will be introduced properly in the EECS lectures (see <a href="/projects/intro-eecs-python/lesson-2">Lesson 2, MCE A</a>); for now, treat $\mathbb{R}$ as a shorthand for "the real numbers".
+</NoteBlock>
+
+<NoteBlock title="Scalar">
+An ordinary real number is called a scalar. We use this word only to keep real numbers distinct from vectors: $3$, $-1/2$, and $\pi$ are scalars, whereas $\begin{bmatrix} 3 \\ -1/2 \end{bmatrix}$ is a vector.
 </NoteBlock>
 
 The word "ordered" is doing essential work here. The vectors $\begin{bmatrix} 3 \\ 5 \end{bmatrix}$ and $\begin{bmatrix} 5 \\ 3 \end{bmatrix}$ contain the same two real numbers, but they are different because the order of the components matters. This raises an immediate question: when are two vectors the same?
@@ -101,16 +105,16 @@ A particle starts at the origin and undergoes two successive displacements: firs
 Given a vector $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}$, the directed segment from the origin $O$ to the point $A = (a_1, a_2)$ has a length determined by Pythagoras' theorem. We define this length as the magnitude of the vector.
 
 <DefinitionBlock title="Magnitude">
-The magnitude (or norm) of a vector $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}$, denoted $|\mathbf{a}|$, is the non-negative real number given by:
+The magnitude (or norm) of a vector $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}$, denoted $\|\mathbf{a}\|$, is the non-negative real number given by:
 $$
-|\mathbf{a}| = \sqrt{a_1^2 + a_2^2}
+\|\mathbf{a}\| = \sqrt{a_1^2 + a_2^2}
 $$
 </DefinitionBlock>
 
 <ExampleBlock>
 For the vectors from the figure above, we compute:
 $$
-|\mathbf{b}| = \sqrt{1^2 + 3^2} = \sqrt{10}, \qquad |\mathbf{c}| = \sqrt{(-2)^2 + 4^2} = \sqrt{20}, \qquad |\mathbf{d}| = \sqrt{4^2 + 2^2} = \sqrt{20}.
+\|\mathbf{b}\| = \sqrt{1^2 + 3^2} = \sqrt{10}, \qquad \|\mathbf{c}\| = \sqrt{(-2)^2 + 4^2} = \sqrt{20}, \qquad \|\mathbf{d}\| = \sqrt{4^2 + 2^2} = \sqrt{20}.
 $$
 Observe that $\mathbf{c}$ and $\mathbf{d}$ have different components but equal magnitude. Magnitude alone does not determine a vector.
 </ExampleBlock>
@@ -118,7 +122,7 @@ Observe that $\mathbf{c}$ and $\mathbf{d}$ have different components but equal m
 Vectors with magnitude $1$ are of particular importance.
 
 <DefinitionBlock title="Unit Vector">
-A vector $\mathbf{u}$ is called a **unit vector** if $|\mathbf{u}| = 1$.
+A vector $\mathbf{u}$ is called a **unit vector** if $\|\mathbf{u}\| = 1$.
 </DefinitionBlock>
 
 Examples include $\begin{bmatrix} 1/\sqrt{2} \\ -1/\sqrt{2} \end{bmatrix}$ and, more generally, $\begin{bmatrix} \cos\theta \\ \sin\theta \end{bmatrix}$ for any angle $\theta$. The standard unit coordinate vectors are denoted
@@ -129,7 +133,7 @@ $$
 Every vector in the plane decomposes uniquely in terms of these two: if $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}$, then $\mathbf{a} = a_1\mathbf{e}_1 + a_2\mathbf{e}_2$, as one verifies directly from the definitions. The components of $\mathbf{a}$ are therefore precisely the coefficients of $\mathbf{e}_1$ and $\mathbf{e}_2$ in this decomposition.
 
 <TheoremBlock title="Zero Vector Magnitude">
-Let $\mathbf{a}$ be a vector. Then $|\mathbf{a}| = 0$ if and only if $\mathbf{a} = \mathbf{0}$.
+Let $\mathbf{a}$ be a vector. Then $\|\mathbf{a}\| = 0$ if and only if $\mathbf{a} = \mathbf{0}$.
 </TheoremBlock>
 
 <ProofBlock>
@@ -177,6 +181,27 @@ $$
 $$
 </ExampleBlock>
 
+<ProblemBlock>
+Let
+$$
+\mathbf{a} = \begin{bmatrix} 2 \\ 1 \end{bmatrix},
+\qquad
+\mathbf{b} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}.
+$$
+
+1. Compute the vectors $-\mathbf{a}$, $2\mathbf{a}$, $\tfrac{1}{2}\mathbf{a}$, $\mathbf{a} + \mathbf{b}$, $\mathbf{a} - \mathbf{b}$, and $\mathbf{a} + 2\mathbf{b}$.
+2. Sketch these vectors on squared paper and identify which of them are parallel.
+3. Find scalars $r$ and $s$ such that
+$$
+r\begin{bmatrix} 1 \\ 2 \end{bmatrix} + s\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 4 \end{bmatrix}.
+$$
+4. More generally, find scalars $r$ and $s$ in terms of $x$ and $y$ such that
+$$
+r\begin{bmatrix} 1 \\ 2 \end{bmatrix} + s\begin{bmatrix} 2 \\ 1 \end{bmatrix} = \begin{bmatrix} x \\ y \end{bmatrix}.
+$$
+Check that your general formula recovers the specific answer from part 3.
+</ProblemBlock>
+
 ### Geometric Interpretation
 
 Vector addition adheres to the Parallelogram Law. If vectors $\mathbf{a}$ and $\mathbf{b}$ are represented by directed segments $\overrightarrow{OA}$ and $\overrightarrow{OB}$, their sum $\mathbf{c} = \mathbf{a} + \mathbf{b}$ corresponds to $\overrightarrow{OC}$, where $OACB$ forms a parallelogram.
@@ -196,6 +221,18 @@ The collection of all vectors in the plane, together with the operations of vect
 <RemarkBlock>
 These definitions extend naturally to any number of components. A vector in $\mathbb{R}^3$ has three components $\begin{bmatrix} a_1 \\ a_2 \\ a_3 \end{bmatrix}$, and addition and scalar multiplication proceed component-wise as before. More generally, a vector in $\mathbb{R}^n$ is an ordered $n$-tuple of real numbers, and the same axioms continue to hold. When writing vectors with many components inline, we sometimes use the row shorthand $\mathbf{v} = (v_1, v_2, v_3)$; this is still understood as a column vector temporarily lying on its side to save space, not as a row vector.
 </RemarkBlock>
+
+<NoteBlock title="When Vector Operations Are Defined">
+The component-wise formulas extend to $\mathbb{R}^n$ exactly as stated, but addition and subtraction make sense only when the vectors involved have the same number of components. Thus
+$$
+\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + \begin{bmatrix} 4 \\ -5 \\ 6 \end{bmatrix} = \begin{bmatrix} 5 \\ -3 \\ 9 \end{bmatrix},
+$$
+whereas
+$$
+\begin{bmatrix} 2 \\ 4 \\ 6 \end{bmatrix} + \begin{bmatrix} 3 \\ 1 \end{bmatrix}
+$$
+is not defined at all. One may likewise form a scalar multiple of a vector, but one does not add a scalar to a vector. At this stage there is also no ordinary product or quotient of vectors: expressions such as $\mathbf{a}\mathbf{b}$ and $\mathbf{a}/\mathbf{b}$ are simply not part of the present theory.
+</NoteBlock>
 
 The algebraic structure of $\mathbb{R}^2$ is governed by the following fundamental properties.
 

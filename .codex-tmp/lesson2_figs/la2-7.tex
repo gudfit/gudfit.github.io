@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\colorlet{figfg}{white}
+\colorlet{figgray}{white!55}
+\colorlet{figfill}{cyan!30}
+\begin{tikzpicture}[x={(-0.55cm,-0.35cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}, scale=1.15]
+    \coordinate (O) at (0,0,0);
+    \coordinate (U) at (3,1,2);
+    \coordinate (V) at (1,3,3);
+    \coordinate (W) at (4,4,5);
+
+    \fill[figfill, opacity=0.18] (O) -- (U) -- (W) -- (V) -- cycle;
+
+    \draw[-latex, thick, blue] (O) -- (U) node[midway, below left] {$\mathbf{u}$};
+    \draw[-latex, thick, red] (O) -- (V) node[midway, left] {$\mathbf{v}$};
+    \draw[-latex, thick, cyan] (O) -- (W) node[midway, right] {$\mathbf{u}+\mathbf{v}$};
+
+    \draw[dashed, figgray] (U) -- (W);
+    \draw[dashed, figgray] (V) -- (W);
+
+    \fill[figfg] (O) circle (1.4pt) node[below] {$O$};
+    \fill[figfg] (U) circle (1.2pt);
+    \fill[figfg] (V) circle (1.2pt);
+    \fill[figfg] (W) circle (1.2pt);
+\end{tikzpicture}
+\end{document}

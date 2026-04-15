@@ -137,7 +137,7 @@ For any propositions $p$ and $q$, $(p \to q) \vdash (p \vdash q)$.
 Assume $p \to q$. We must show $p \vdash q$. Assume $p$. From $p \to q$ and $p$, Modus Ponens yields $q$. Thus $p \vdash q$.
 </ProofBlock>
 
-This is the converse of the Deduction Rule (used in Direct Proof below): the Deduction Rule converts a derivation $p \vdash q$ into a conditional $p \to q$, while Implication Elimination converts a conditional back into a derivation. Together, they establish that the turnstile and the conditional are interchangeable: $p \vdash q$ if and only if $\vdash p \to q$.
+This gives one direction of the link between a conditional and a derivation: if $p \to q$ is known, then from the assumption $p$ one may derive $q$. The reverse direction will appear later in Direct Proof, where we show that if assuming $p$ leads to $q$, then the conditional $p \to q$ is established. Together, the two directions show how the turnstile and the conditional correspond: $p \vdash q$ if and only if $\vdash p \to q$.
 
 ### Further Propositional Inference Rules
 
@@ -352,11 +352,11 @@ $$
 \begin{array}{lll}
 \textbf{Strategy} & \textbf{Approach} & \textbf{Justification} \\
 \hline
-\text{Trivial proof} & \text{Show } q \text{ is true} & q \text{ true} \Rightarrow p \to q \text{ true} \\
-\text{Vacuous proof} & \text{Show } p \text{ is false} & p \text{ false} \Rightarrow p \to q \text{ true} \\
-\text{Direct proof} & \text{Assume } p,\text{ derive } q & p \vdash q \;\Rightarrow\; \vdash p \to q \\
+\text{Trivial proof} & \text{Show } q \text{ is true} & q \text{ true} \implies p \to q \text{ true} \\
+\text{Vacuous proof} & \text{Show } p \text{ is false} & p \text{ false} \implies p \to q \text{ true} \\
+\text{Direct proof} & \text{Assume } p,\text{ derive } q & p \vdash q \;\implies\; \vdash p \to q \\
 \text{Contrapositive} & \text{Assume } \neg q,\text{ derive } \neg p & p \to q \equiv \neg q \to \neg p \\
-\text{Contradiction} & \text{Assume } p \land \neg q,\text{ derive } r \land \neg r & (p \land \neg q) \to \bot \;\Rightarrow\; p \to q
+\text{Contradiction} & \text{Assume } p \land \neg q,\text{ derive } r \land \neg r & (p \land \neg q) \to \bot \;\implies\; p \to q
 \end{array}
 $$
 
@@ -528,16 +528,16 @@ Prove by contradiction that there is no integer $n$ such that $n^2 + n$ is odd.
 
 ### Biconditional Proofs
 
-A biconditional $p \leftrightarrow q$ is, by definition (Lesson 1), the conjunction $(p \to q) \land (q \to p)$. To prove it, one must establish both directions: the forward implication and its converse. In practice, the two parts are labelled ($\Rightarrow$) and ($\Leftarrow$).
+A biconditional $p \leftrightarrow q$ is, by definition (Lesson 1), the conjunction $(p \to q) \land (q \to p)$. To prove it, one must establish both directions: the forward implication and its converse. In practice, the two parts are labelled ($\implies$) and ($\impliedby$).
 
 <ExampleBlock title="Characterisation of Odd Integers">
 An integer $a$ is odd if and only if $a = 2b + 1$ for some integer $b$.
 </ExampleBlock>
 
 <ProofBlock>
-($\Rightarrow$) Suppose $a$ is odd. By Definition 38 (Lesson 2), $a$ is not even, so $2 \nmid a$. The Division Theorem (Theorem 9) gives unique integers $b$ and $r$ with $0 \leqslant r < 2$ and $a = 2b + r$. Since $r \in \{0, 1\}$ and $r = 0$ would give $2 \mid a$, contradicting our assumption, we have $r = 1$. Hence $a = 2b + 1$.
+($\implies$) Suppose $a$ is odd. By Definition 38 (Lesson 2), $a$ is not even, so $2 \nmid a$. The Division Theorem (Theorem 9) gives unique integers $b$ and $r$ with $0 \leqslant r < 2$ and $a = 2b + r$. Since $r \in \{0, 1\}$ and $r = 0$ would give $2 \mid a$, contradicting our assumption, we have $r = 1$. Hence $a = 2b + 1$.
 
-($\Leftarrow$) Suppose $a = 2b + 1$ for some integer $b$. Then $a$ has remainder $1$ when divided by $2$. By the Division Theorem, the remainder is unique, so $a \neq 2k$ for any integer $k$. Hence $2 \nmid a$, and by Definition 38, $a$ is odd.
+($\impliedby$) Suppose $a = 2b + 1$ for some integer $b$. Then $a$ has remainder $1$ when divided by $2$. By the Division Theorem, the remainder is unique, so $a \neq 2k$ for any integer $k$. Hence $2 \nmid a$, and by Definition 38, $a$ is odd.
 </ProofBlock>
 
 <RemarkBlock title="Always Check the Converse">
@@ -557,7 +557,7 @@ This was stated without proof in Lesson 2. We now prove it as a biconditional.
 </ExampleBlock>
 
 <ProofBlock>
-($\Rightarrow$) Suppose $\alpha^2 + a\alpha + b = 0$. By the completing the square identity (Lesson 2),
+($\implies$) Suppose $\alpha^2 + a\alpha + b = 0$. By the completing the square identity (Lesson 2),
 $$
 \left(\alpha + \frac{a}{2}\right)^2 = \frac{a^2 - 4b}{4}
 $$
@@ -567,7 +567,7 @@ $$
 $$
 Subtracting $\frac{a}{2}$ gives the two stated values.
 
-($\Leftarrow$) Direct substitution of either value into $\alpha^2 + a\alpha + b$ and expanding yields $0$.
+($\impliedby$) Direct substitution of either value into $\alpha^2 + a\alpha + b$ and expanding yields $0$.
 </ProofBlock>
 
 <ExampleBlock title="Divisibility by 8 via Digits">
@@ -581,9 +581,9 @@ n'' = d_r \cdot 10^r + \cdots + d_3 \cdot 10^3 = 1000(d_r \cdot 10^{r-3} + \cdot
 $$
 Since $1000 = 8 \times 125$, we have $8 \mid n''$.
 
-($\Rightarrow$) Suppose $8 \mid n$. Then $n' = n - n''$ is the difference of two multiples of $8$, so $8 \mid n'$.
+($\implies$) Suppose $8 \mid n$. Then $n' = n - n''$ is the difference of two multiples of $8$, so $8 \mid n'$.
 
-($\Leftarrow$) Suppose $8 \mid n'$. Then $n = n' + n''$ is the sum of two multiples of $8$, so $8 \mid n$.
+($\impliedby$) Suppose $8 \mid n'$. Then $n = n' + n''$ is the sum of two multiples of $8$, so $8 \mid n$.
 </ProofBlock>
 
 <ProblemBlock>
@@ -785,7 +785,13 @@ Prove that there is a unique natural number with exactly one positive divisor.
 <RemarkBlock title="Mistakes in Proofs">
 A chain of equalities is only as strong as its weakest step. Consider the "proof" that $-1 = 1$:
 $$
--1 = (-1)^1 = (-1)^{2/2} = ((-1)^2)^{1/2} = 1^{1/2} = 1
+\begin{aligned}
+-1 &= (-1)^1 \\
+   &= (-1)^{2/2} \\
+   &= \bigl((-1)^2\bigr)^{1/2} \\
+   &= 1^{1/2} \\
+   &= 1
+\end{aligned}
 $$
 The error is in the third step: the law $(x^a)^b = x^{ab}$ requires $x \geqslant 0$. Similarly, squaring both sides of an equation can introduce extraneous solutions (as noted in the biconditional remark above). Each step in a proof must be a valid inference, not merely a plausible manipulation.
 

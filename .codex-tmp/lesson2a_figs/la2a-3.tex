@@ -1,0 +1,26 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{tkz-euclide}
+\usetikzlibrary{calc}
+
+\begin{document}
+\begin{tikzpicture}[scale=1.5]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (4,1);
+    \coordinate (B) at (2,3);
+    \coordinate (P) at ({44/17},{11/17});
+
+    \path[use as bounding box] (-0.5,-0.5) rectangle (4.5,3.4);
+
+    \draw[-latex, thick, white] (O) -- (A) node[below right, text=white] {\(\mathbf{a}\)};
+    \draw[-latex, thick, blue] (O) -- (B) node[above left, text=blue] {\(\mathbf{b}\)};
+    \draw[-latex, thick, red] (O) -- (P) node[below right, text=red] {\(\mathrm{proj}_{\mathbf{a}}\mathbf{b}\)};
+    \draw[dashed, thick, red] (P) -- (B) node[midway, right, text=red] {\(\mathbf{c}\)};
+
+    \tkzMarkRightAngle[size=0.18,color=red](B,P,O);
+
+    \fill[white] (O) circle (1.3pt);
+    \node[below left, text=white] at (O) {\(O\)};
+\end{tikzpicture}
+\end{document}

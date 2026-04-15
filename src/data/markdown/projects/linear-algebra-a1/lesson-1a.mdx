@@ -32,7 +32,7 @@ import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
 
-<CounterInit definition={9} example={6} problem={5} theorem={8} />
+<CounterInit definition={9} example={6} problem={6} theorem={8} />
 
 # Vectors and Plane Geometry
 
@@ -62,7 +62,7 @@ This definition is consistent with the triangle rule for vector addition. The ch
 
 With position and displacement vectors in hand, fundamental geometric properties translate directly into vector notation.
 
-- **Distance:** The length of the segment $AB$ is the magnitude of the displacement vector: $d(A,B) = |\mathbf{b} - \mathbf{a}|$.
+- **Distance:** The length of the segment $AB$ is the magnitude of the displacement vector: $d(A,B) = \|\mathbf{b} - \mathbf{a}\|$.
 - **Collinearity:** Three distinct points $A, B, C$ are collinear if and only if the displacement vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are linearly dependent (Definition 9). That is, $\mathbf{b}-\mathbf{a} = k(\mathbf{c}-\mathbf{a})$ for some scalar $k$.
 - **Parallelograms:** A quadrilateral $ABCD$ is a parallelogram if and only if $\overrightarrow{AB} = \overrightarrow{DC}$, which in terms of position vectors reads $\mathbf{b} - \mathbf{a} = \mathbf{c} - \mathbf{d}$.
 
@@ -71,7 +71,7 @@ Let $A = (1, 3)$, $B = (4, 1)$, and $C = (7, -1)$. The displacement vectors are:
 $$
 \overrightarrow{AB} = \begin{bmatrix} 3 \\ -2 \end{bmatrix}, \qquad \overrightarrow{AC} = \begin{bmatrix} 6 \\ -4 \end{bmatrix} = 2\begin{bmatrix} 3 \\ -2 \end{bmatrix} = 2\,\overrightarrow{AB}.
 $$
-Since $\overrightarrow{AC}$ is a scalar multiple of $\overrightarrow{AB}$, the three points are collinear. The distance from $A$ to $B$ is $|\overrightarrow{AB}| = \sqrt{9 + 4} = \sqrt{13}$.
+Since $\overrightarrow{AC}$ is a scalar multiple of $\overrightarrow{AB}$, the three points are collinear. The distance from $A$ to $B$ is $\|\overrightarrow{AB}\| = \sqrt{9 + 4} = \sqrt{13}$.
 </ExampleBlock>
 
 <ExampleBlock>
@@ -177,6 +177,18 @@ $$
 $$
 </RemarkBlock>
 
+<NoteBlock title="Convex Combination">
+For two vectors $\mathbf{a}$ and $\mathbf{b}$, a convex combination means an expression of the form
+$$
+(1-t)\mathbf{a} + t\mathbf{b}
+$$
+with $0 \leq t \leq 1$. More generally, a convex combination of vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ is an expression
+$$
+t_1\mathbf{v}_1 + \dots + t_k\mathbf{v}_k
+$$
+in which every coefficient satisfies $t_j \geq 0$ and the coefficients sum to $1$. In the two-vector case, the restriction $0 \leq t \leq 1$ is exactly what keeps the point on the segment joining $\mathbf{a}$ and $\mathbf{b}$ rather than on the whole line through them.
+</NoteBlock>
+
 <ExampleBlock>
 Let $A = (1, 2)$ and $B = (4, 5)$. The point on $L_{AB}$ with parameter $t = 2/3$ is
 $$
@@ -186,7 +198,23 @@ Since $0 < 2/3 < 1$, this point lies on the segment $\overline{AB}$, two-thirds 
 </ExampleBlock>
 
 <ProblemBlock>
-Let $A = (2, -1)$ and $B = (6, 7)$. Find the parameter $t$ such that the point $X$ on $L_{AB}$ has coordinates $(5, 5)$. Verify that this value of $t$ lies in the interval $(0, 1)$, confirming that $X$ is between $A$ and $B$.
+Let $A = (2, -1)$ and $B = (6, 7)$.
+
+1. Find the parameter $t$ such that the point $X$ on $L_{AB}$ has coordinates $(5, 5)$.
+2. Write the position vector of $X$ explicitly as a convex combination of the position vectors of $A$ and $B$.
+3. Explain why every point of the form
+$$
+(1-s)\mathbf{a} + s\mathbf{b}
+$$
+with $0 \leq s \leq 1$ lies on the segment $\overline{AB}$ rather than merely somewhere on the full line through $A$ and $B$.
+</ProblemBlock>
+
+<ProblemBlock>
+Suppose three assessments in a course carry weights $20\%$, $30\%$, and $50\%$. Let $\mathbf{u}$, $\mathbf{v}$, and $\mathbf{w}$ be the grade vectors recording the marks of the whole class on these three assessments, listed in the same order of students each time.
+
+1. Write a single vector whose entries are the weighted overall marks of the class.
+2. Explain why this vector is a convex combination of $\mathbf{u}$, $\mathbf{v}$, and $\mathbf{w}$.
+3. State what changes in the formula if the assessment weights are replaced by arbitrary non-negative weights that still sum to $1$.
 </ProblemBlock>
 
 ## Concurrency and the Centroid
@@ -210,6 +238,7 @@ Choosing $t = 2/3$ gives
 $$
 \mathbf{g} = \frac{1}{3}\mathbf{a} + \frac{1}{3}\mathbf{b} + \frac{1}{3}\mathbf{c} = \frac{1}{3}(\mathbf{a}+\mathbf{b}+\mathbf{c}).
 $$
+This is the equal-weight convex combination of the three vertex position vectors.
 The expression $\frac{1}{3}(\mathbf{a}+\mathbf{b}+\mathbf{c})$ is completely symmetric in $\mathbf{a}$, $\mathbf{b}$, $\mathbf{c}$. Repeating the calculation on the median from $B$ to $E$ with parameter $t = 2/3$ from $B$:
 $$
 (1-\tfrac{2}{3})\,\mathbf{b} + \tfrac{2}{3}\,\mathbf{e} = \frac{1}{3}\mathbf{b} + \frac{1}{3}(\mathbf{c}+\mathbf{a}) = \frac{1}{3}(\mathbf{a}+\mathbf{b}+\mathbf{c}) = \mathbf{g}.
@@ -351,12 +380,12 @@ $$
 
 It is crucial to observe that while the operation takes two vectors as input, the output is a scalar. By examining the definition alongside our earlier definition of magnitude (Definition 3), we immediately observe a fundamental link between the dot product and the magnitude of a vector:
 $$
-\mathbf{a} \cdot \mathbf{a} = a_1^2 + a_2^2 = |\mathbf{a}|^2.
+\mathbf{a} \cdot \mathbf{a} = a_1^2 + a_2^2 = \|\mathbf{a}\|^2.
 $$
-Thus, the magnitude of a vector is the square root of the dot product of the vector with itself: $|\mathbf{a}| = \sqrt{\mathbf{a} \cdot \mathbf{a}}$.
+Thus, the magnitude of a vector is the square root of the dot product of the vector with itself: $\|\mathbf{a}\| = \sqrt{\mathbf{a} \cdot \mathbf{a}}$.
 
 <ExampleBlock>
-Let $\mathbf{a} = \begin{bmatrix} 3 \\ -1 \end{bmatrix}$ and $\mathbf{b} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$. Then $\mathbf{a} \cdot \mathbf{b} = (3)(2) + (-1)(4) = 2$. Also, $\mathbf{a} \cdot \mathbf{a} = 9 + 1 = 10 = |\mathbf{a}|^2$, consistent with $|\mathbf{a}| = \sqrt{10}$ from Definition 3.
+Let $\mathbf{a} = \begin{bmatrix} 3 \\ -1 \end{bmatrix}$ and $\mathbf{b} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$. Then $\mathbf{a} \cdot \mathbf{b} = (3)(2) + (-1)(4) = 2$. Also, $\mathbf{a} \cdot \mathbf{a} = 9 + 1 = 10 = \|\mathbf{a}\|^2$, consistent with $\|\mathbf{a}\| = \sqrt{10}$ from Definition 3.
 </ExampleBlock>
 
 The dot product satisfies several fundamental algebraic laws which justify its manipulation in equations.
@@ -386,42 +415,42 @@ The interaction between the dot product and the magnitude leads to several power
 <TheoremBlock title="Fundamental Metric Identities">
 Let $\mathbf{a}$ and $\mathbf{b}$ be vectors in $\mathbb{R}^2$.
 
-1. **Homogeneity:** $|r\mathbf{a}| = |r|\,|\mathbf{a}|$.
-2. **Parallelogram Law:** $|\mathbf{a} + \mathbf{b}|^2 + |\mathbf{a} - \mathbf{b}|^2 = 2(|\mathbf{a}|^2 + |\mathbf{b}|^2)$.
-3. **Cauchy-Schwarz Inequality:** $|\mathbf{a} \cdot \mathbf{b}| \le |\mathbf{a}|\,|\mathbf{b}|$.
-4. **Triangle Inequality:** $|\mathbf{a} + \mathbf{b}| \le |\mathbf{a}| + |\mathbf{b}|$.
-5. **Law of Cosines:** $|\mathbf{a} - \mathbf{b}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 - 2(\mathbf{a} \cdot \mathbf{b})$.
+1. **Homogeneity:** $\|r\mathbf{a}\| = |r|\,\|\mathbf{a}\|$.
+2. **Parallelogram Law:** $\|\mathbf{a} + \mathbf{b}\|^2 + \|\mathbf{a} - \mathbf{b}\|^2 = 2(\|\mathbf{a}\|^2 + \|\mathbf{b}\|^2)$.
+3. **Cauchy-Schwarz Inequality:** $|\mathbf{a} \cdot \mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|$.
+4. **Triangle Inequality:** $\|\mathbf{a} + \mathbf{b}\| \le \|\mathbf{a}\| + \|\mathbf{b}\|$.
+5. **Law of Cosines:** $\|\mathbf{a} - \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2(\mathbf{a} \cdot \mathbf{b})$.
 </TheoremBlock>
 
 <ProofBlock>
-**(i)** We have $|r\mathbf{a}|^2 = (r\mathbf{a}) \cdot (r\mathbf{a}) = r^2(\mathbf{a} \cdot \mathbf{a}) = r^2 |\mathbf{a}|^2$. Taking square roots gives $|r\mathbf{a}| = |r|\,|\mathbf{a}|$.
+**(i)** We have $\|r\mathbf{a}\|^2 = (r\mathbf{a}) \cdot (r\mathbf{a}) = r^2(\mathbf{a} \cdot \mathbf{a}) = r^2 \|\mathbf{a}\|^2$. Taking square roots gives $\|r\mathbf{a}\| = |r|\,\|\mathbf{a}\|$.
 
 **(ii)** We expand the norms using the dot product properties:
 $$
-|\mathbf{a} + \mathbf{b}|^2 = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) = |\mathbf{a}|^2 + 2(\mathbf{a} \cdot \mathbf{b}) + |\mathbf{b}|^2
+\|\mathbf{a} + \mathbf{b}\|^2 = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) = \|\mathbf{a}\|^2 + 2(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2
 $$
 $$
-|\mathbf{a} - \mathbf{b}|^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = |\mathbf{a}|^2 - 2(\mathbf{a} \cdot \mathbf{b}) + |\mathbf{b}|^2
+\|\mathbf{a} - \mathbf{b}\|^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \|\mathbf{a}\|^2 - 2(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2
 $$
 Adding these two equations yields the result. Geometrically, this states that the sum of the squares of the diagonals of a parallelogram equals the sum of the squares of its sides.
 
-**(iii)** If $\mathbf{a} = \mathbf{0}$, the inequality holds trivially. Assume $\mathbf{a} \neq \mathbf{0}$. Consider the vector $\mathbf{v}(x) = x\mathbf{a} + \mathbf{b}$ for any scalar $x$. By positive definiteness, $|\mathbf{v}(x)|^2 \ge 0$. Expanding:
+**(iii)** If $\mathbf{a} = \mathbf{0}$, the inequality holds trivially. Assume $\mathbf{a} \neq \mathbf{0}$. Consider the vector $\mathbf{v}(x) = x\mathbf{a} + \mathbf{b}$ for any scalar $x$. By positive definiteness, $\|\mathbf{v}(x)\|^2 \ge 0$. Expanding:
 $$
-|x\mathbf{a} + \mathbf{b}|^2 = x^2|\mathbf{a}|^2 + 2x(\mathbf{a} \cdot \mathbf{b}) + |\mathbf{b}|^2 \ge 0.
+\|x\mathbf{a} + \mathbf{b}\|^2 = x^2\|\mathbf{a}\|^2 + 2x(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2 \ge 0.
 $$
 This is a quadratic polynomial in $x$. Since it is non-negative for all real $x$, its discriminant must be non-positive:
 $$
-\Delta = 4(\mathbf{a} \cdot \mathbf{b})^2 - 4|\mathbf{a}|^2 |\mathbf{b}|^2 \le 0 \implies (\mathbf{a} \cdot \mathbf{b})^2 \le |\mathbf{a}|^2 |\mathbf{b}|^2.
+\Delta = 4(\mathbf{a} \cdot \mathbf{b})^2 - 4\|\mathbf{a}\|^2 \|\mathbf{b}\|^2 \le 0 \implies (\mathbf{a} \cdot \mathbf{b})^2 \le \|\mathbf{a}\|^2 \|\mathbf{b}\|^2.
 $$
-Taking the square root yields $|\mathbf{a} \cdot \mathbf{b}| \le |\mathbf{a}|\,|\mathbf{b}|$.
+Taking the square root yields $|\mathbf{a} \cdot \mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|$.
 
 **(iv)** Using the expansion from part (ii) and the Cauchy-Schwarz inequality:
 $$
-|\mathbf{a} + \mathbf{b}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 + 2(\mathbf{a} \cdot \mathbf{b}) \le |\mathbf{a}|^2 + |\mathbf{b}|^2 + 2|\mathbf{a}|\,|\mathbf{b}| = (|\mathbf{a}| + |\mathbf{b}|)^2.
+\|\mathbf{a} + \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 + 2(\mathbf{a} \cdot \mathbf{b}) \le \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 + 2\|\mathbf{a}\|\,\|\mathbf{b}\| = (\|\mathbf{a}\| + \|\mathbf{b}\|)^2.
 $$
-Taking square roots gives $|\mathbf{a} + \mathbf{b}| \le |\mathbf{a}| + |\mathbf{b}|$.
+Taking square roots gives $\|\mathbf{a} + \mathbf{b}\| \le \|\mathbf{a}\| + \|\mathbf{b}\|$.
 
-**(v)** This is simply the expansion $|\mathbf{a} - \mathbf{b}|^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = |\mathbf{a}|^2 - 2(\mathbf{a} \cdot \mathbf{b}) + |\mathbf{b}|^2$.
+**(v)** This is simply the expansion $\|\mathbf{a} - \mathbf{b}\|^2 = (\mathbf{a} - \mathbf{b}) \cdot (\mathbf{a} - \mathbf{b}) = \|\mathbf{a}\|^2 - 2(\mathbf{a} \cdot \mathbf{b}) + \|\mathbf{b}\|^2$.
 </ProofBlock>
 
 <img src="/pdfs/Algebra/Imgs/la1a-6.png" alt="The Parallelogram Law involves the diagonals a+b and a-b" style="display: block; margin: 2rem auto; max-width: 550px; width: 100%;" />
@@ -432,31 +461,31 @@ To appreciate why identity (v) in Theorem 16 is commonly referred to as the Cosi
 $$
 AB^2 = OA^2 + OB^2 - 2(OA)(OB)\cos\theta.
 $$
-Setting $\mathbf{a} = \overrightarrow{OA}$ and $\mathbf{b} = \overrightarrow{OB}$, we have $AB = |\mathbf{a} - \mathbf{b}|$. Substituting:
+Setting $\mathbf{a} = \overrightarrow{OA}$ and $\mathbf{b} = \overrightarrow{OB}$, we have $AB = \|\mathbf{a} - \mathbf{b}\|$. Substituting:
 $$
-|\mathbf{a} - \mathbf{b}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 - 2|\mathbf{a}|\,|\mathbf{b}|\cos\theta.
+\|\mathbf{a} - \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2\|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta.
 $$
-Comparing this with identity (v), which gives $|\mathbf{a} - \mathbf{b}|^2 = |\mathbf{a}|^2 + |\mathbf{b}|^2 - 2(\mathbf{a} \cdot \mathbf{b})$, we equate the angle-dependent terms:
+Comparing this with identity (v), which gives $\|\mathbf{a} - \mathbf{b}\|^2 = \|\mathbf{a}\|^2 + \|\mathbf{b}\|^2 - 2(\mathbf{a} \cdot \mathbf{b})$, we equate the angle-dependent terms:
 $$
-\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}|\,|\mathbf{b}|\cos\theta \quad \text{or equivalently} \quad \cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|\,|\mathbf{b}|}.
+\mathbf{a} \cdot \mathbf{b} = \|\mathbf{a}\|\,\|\mathbf{b}\|\cos\theta \quad \text{or equivalently} \quad \cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}.
 $$
 This allows us to define the angle between two vectors rigorously. For the definition to be valid, the ratio on the right must lie in $[-1, 1]$. The Cauchy-Schwarz inequality (identity (iii)) guarantees exactly this:
 $$
--1 \le \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|\,|\mathbf{b}|} \le 1.
+-1 \le \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|} \le 1.
 $$
 Thus the value is always valid for the arccosine function.
 
 <DefinitionBlock title="Angle Between Vectors">
 Let $\mathbf{a}$ and $\mathbf{b}$ be non-zero vectors. The **angle** $\theta$ between them is the unique number in the interval $[0, \pi]$ such that
 $$
-\cos \theta = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|\,|\mathbf{b}|}.
+\cos \theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|\,\|\mathbf{b}\|}.
 $$
 </DefinitionBlock>
 
 <img src="/pdfs/Algebra/Imgs/la1a-7.png" alt="The angle theta between vectors a and b is defined by their dot product" style="display: block; margin: 2rem auto; max-width: 350px; width: 100%;" />
 
 <ExampleBlock title="Calculating Angles">
-Let $\mathbf{a} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, $\mathbf{b} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$, and $\mathbf{c} = \begin{bmatrix} 5 \\ -5\sqrt{3} \end{bmatrix}$. First, we compute the magnitudes: $|\mathbf{a}| = 1$, $|\mathbf{b}| = \sqrt{2}$, $|\mathbf{c}| = \sqrt{25 + 75} = 10$.
+Let $\mathbf{a} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, $\mathbf{b} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$, and $\mathbf{c} = \begin{bmatrix} 5 \\ -5\sqrt{3} \end{bmatrix}$. First, we compute the magnitudes: $\|\mathbf{a}\| = 1$, $\|\mathbf{b}\| = \sqrt{2}$, $\|\mathbf{c}\| = \sqrt{25 + 75} = 10$.
 
 **(i) Angle between $\mathbf{a}$ and $\mathbf{b}$:** $\mathbf{a} \cdot \mathbf{b} = -1$, so $\cos\theta = -1/\sqrt{2}$, giving $\theta = 3\pi/4$.
 
@@ -495,7 +524,7 @@ Multiplying the first equation by $a_1$ and the second by $a_2$, then adding, el
 $$
 (a_1^2 + a_2^2)\,t = a_1 x_1 + a_2 x_2.
 $$
-Recognising the terms as dot products and magnitudes, we obtain $t\,|\mathbf{a}|^2 = \mathbf{x} \cdot \mathbf{a}$, giving $t = (\mathbf{x} \cdot \mathbf{a})/|\mathbf{a}|^2$. This algebraic result motivates the following vector-based formulation.
+Recognising the terms as dot products and magnitudes, we obtain $t\,\|\mathbf{a}\|^2 = \mathbf{x} \cdot \mathbf{a}$, giving $t = (\mathbf{x} \cdot \mathbf{a})/\|\mathbf{a}\|^2$. This algebraic result motivates the following vector-based formulation.
 
 <TheoremBlock title="Orthogonal Decomposition">
 Let $\mathbf{a} \in \mathbb{R}^2$ be a non-zero vector. For any vector $\mathbf{x} \in \mathbb{R}^2$, there exists a unique scalar $t$ and a unique vector $\mathbf{b}$ such that
@@ -512,11 +541,11 @@ $$
 $$
 Since $\mathbf{a} \neq \mathbf{0}$, we have $\mathbf{a} \cdot \mathbf{a} \neq 0$, yielding the unique solution:
 $$
-t = \frac{\mathbf{x} \cdot \mathbf{a}}{\mathbf{a} \cdot \mathbf{a}} = \frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2}.
+t = \frac{\mathbf{x} \cdot \mathbf{a}}{\mathbf{a} \cdot \mathbf{a}} = \frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2}.
 $$
 The projection vector is therefore:
 $$
-\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2}\right)\mathbf{a}.
+\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2}\right)\mathbf{a}.
 $$
 </ProofBlock>
 
@@ -530,16 +559,16 @@ Graphically, the term $\mathbf{b} = \mathbf{x} - \mathrm{proj}_{\mathbf{a}}\math
 </CorollaryBlock>
 
 <ProofBlock>
-Recall from Theorem 17 that $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2}\right)\mathbf{a}$ and $\mathbf{b} = \mathbf{x} - \mathrm{proj}_{\mathbf{a}}\mathbf{x}$.
+Recall from Theorem 17 that $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2}\right)\mathbf{a}$ and $\mathbf{b} = \mathbf{x} - \mathrm{proj}_{\mathbf{a}}\mathbf{x}$.
 
-**(i)** If $\mathbf{x}$ and $\mathbf{a}$ are linearly dependent, then $\mathbf{x} = k\mathbf{a}$ for some scalar $k$. Then $\mathbf{x} \cdot \mathbf{a} = k|\mathbf{a}|^2$, so $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = k\mathbf{a} = \mathbf{x}$, giving $\mathbf{b} = \mathbf{0}$. Conversely, if $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{x}$, then $\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2}\right)\mathbf{a}$, which expresses $\mathbf{x}$ as a scalar multiple of $\mathbf{a}$.
+**(i)** If $\mathbf{x}$ and $\mathbf{a}$ are linearly dependent, then $\mathbf{x} = k\mathbf{a}$ for some scalar $k$. Then $\mathbf{x} \cdot \mathbf{a} = k\|\mathbf{a}\|^2$, so $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = k\mathbf{a} = \mathbf{x}$, giving $\mathbf{b} = \mathbf{0}$. Conversely, if $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{x}$, then $\mathbf{x} = \left(\frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2}\right)\mathbf{a}$, which expresses $\mathbf{x}$ as a scalar multiple of $\mathbf{a}$.
 
-**(ii)** If $\mathbf{x} \perp \mathbf{a}$, then $\mathbf{x} \cdot \mathbf{a} = 0$, so $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{0}$. Conversely, if $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{0}$, then $\frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2} = 0$, which implies $\mathbf{x} \cdot \mathbf{a} = 0$, so $\mathbf{x} \perp \mathbf{a}$.
+**(ii)** If $\mathbf{x} \perp \mathbf{a}$, then $\mathbf{x} \cdot \mathbf{a} = 0$, so $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{0}$. Conversely, if $\mathrm{proj}_{\mathbf{a}}\mathbf{x} = \mathbf{0}$, then $\frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2} = 0$, which implies $\mathbf{x} \cdot \mathbf{a} = 0$, so $\mathbf{x} \perp \mathbf{a}$.
 </ProofBlock>
 
 The length of the projection vector is given by:
 $$
-|\mathrm{proj}_{\mathbf{a}}\mathbf{x}| = \left|\frac{\mathbf{x} \cdot \mathbf{a}}{|\mathbf{a}|^2}\right| |\mathbf{a}| = \frac{|\mathbf{x} \cdot \mathbf{a}|}{|\mathbf{a}|}.
+\|\mathrm{proj}_{\mathbf{a}}\mathbf{x}\| = \left|\frac{\mathbf{x} \cdot \mathbf{a}}{\|\mathbf{a}\|^2}\right| \|\mathbf{a}\| = \frac{|\mathbf{x} \cdot \mathbf{a}|}{\|\mathbf{a}\|}.
 $$
 This formula is particularly useful for finding the distance between points projected onto a line.
 
@@ -548,7 +577,7 @@ Let $X = (-1, 3)$, $Y = (3, 0)$, $A = (2, 4)$, and $B = (1, -2)$. We wish to fin
 
 The displacement vectors are $\mathbf{z} = \overrightarrow{XY} = \begin{bmatrix} 4 \\ -3 \end{bmatrix}$ and $\mathbf{c} = \overrightarrow{AB} = \begin{bmatrix} -1 \\ -6 \end{bmatrix}$. The length of the projection of segment $XY$ onto line $AB$ is:
 $$
-\frac{|\mathbf{z} \cdot \mathbf{c}|}{|\mathbf{c}|} = \frac{|(4)(-1) + (-3)(-6)|}{\sqrt{1 + 36}} = \frac{14}{\sqrt{37}}.
+\frac{|\mathbf{z} \cdot \mathbf{c}|}{\|\mathbf{c}\|} = \frac{|(4)(-1) + (-3)(-6)|}{\sqrt{1 + 36}} = \frac{14}{\sqrt{37}}.
 $$
 </ExampleBlock>
 
@@ -624,7 +653,7 @@ The vector approach provides an elegant derivation for the distance from a point
 <TheoremBlock title="Distance to a Line">
 Let $L$ be the line defined by $\mathbf{n} \cdot \mathbf{x} + c = 0$. The perpendicular distance from an arbitrary point $X_0$ (with position vector $\mathbf{x}_0$) to $L$ is given by
 $$
-d(X_0, L) = \frac{|\mathbf{n} \cdot \mathbf{x}_0 + c|}{|\mathbf{n}|}.
+d(X_0, L) = \frac{|\mathbf{n} \cdot \mathbf{x}_0 + c|}{\|\mathbf{n}\|}.
 $$
 </TheoremBlock>
 
@@ -633,32 +662,32 @@ Let $P$ be any point on the line $L$. Then $\mathbf{n} \cdot \mathbf{p} + c = 0$
 
 Using the projection formula from Theorem 17:
 $$
-d = |\mathrm{proj}_{\mathbf{n}}(\mathbf{x}_0 - \mathbf{p})| = \left|\left(\frac{(\mathbf{x}_0 - \mathbf{p}) \cdot \mathbf{n}}{|\mathbf{n}|^2}\right)\mathbf{n}\right| = \frac{|(\mathbf{x}_0 - \mathbf{p}) \cdot \mathbf{n}|}{|\mathbf{n}|}.
+d = \|\mathrm{proj}_{\mathbf{n}}(\mathbf{x}_0 - \mathbf{p})\| = \left\|\left(\frac{(\mathbf{x}_0 - \mathbf{p}) \cdot \mathbf{n}}{\|\mathbf{n}\|^2}\right)\mathbf{n}\right\| = \frac{|(\mathbf{x}_0 - \mathbf{p}) \cdot \mathbf{n}|}{\|\mathbf{n}\|}.
 $$
 
 Expanding the dot product in the numerator:
 $$
-d = \frac{|\mathbf{n} \cdot \mathbf{x}_0 - \mathbf{n} \cdot \mathbf{p}|}{|\mathbf{n}|}.
+d = \frac{|\mathbf{n} \cdot \mathbf{x}_0 - \mathbf{n} \cdot \mathbf{p}|}{\|\mathbf{n}\|}.
 $$
 
 Substituting $-\mathbf{n} \cdot \mathbf{p} = c$, we obtain
 $$
-d = \frac{|\mathbf{n} \cdot \mathbf{x}_0 + c|}{|\mathbf{n}|}.
+d = \frac{|\mathbf{n} \cdot \mathbf{x}_0 + c|}{\|\mathbf{n}\|}.
 $$
 </ProofBlock>
 
 <img src="/pdfs/Algebra/Imgs/la1a-10.png" alt="The distance d is the magnitude of the projection of the displacement onto the normal n" style="display: block; margin: 2rem auto; max-width: 600px; width: 100%;" />
 
-This theorem suggests a canonical way to represent straight lines. If we divide the equation $\mathbf{n} \cdot \mathbf{x} + c = 0$ by the magnitude $|\mathbf{n}|$, we obtain the **Hessian normal form**:
+This theorem suggests a canonical way to represent straight lines. If we divide the equation $\mathbf{n} \cdot \mathbf{x} + c = 0$ by the magnitude $\|\mathbf{n}\|$, we obtain the **Hessian normal form**:
 $$
-\frac{\mathbf{n}}{|\mathbf{n}|} \cdot \mathbf{x} + \frac{c}{|\mathbf{n}|} = 0.
+\frac{\mathbf{n}}{\|\mathbf{n}\|} \cdot \mathbf{x} + \frac{c}{\|\mathbf{n}\|} = 0.
 $$
-Defining the unit normal $\hat{\mathbf{n}} = \mathbf{n}/|\mathbf{n}|$ and $p = c/|\mathbf{n}|$, the function $f(\mathbf{x}) = \hat{\mathbf{n}} \cdot \mathbf{x} + p$ has the property that $|f(\mathbf{x}_0)|$ gives the exact distance from $X_0$ to the line.
+Defining the unit normal $\hat{\mathbf{n}} = \mathbf{n}/\|\mathbf{n}\|$ and $p = c/\|\mathbf{n}\|$, the function $f(\mathbf{x}) = \hat{\mathbf{n}} \cdot \mathbf{x} + p$ has the property that $|f(\mathbf{x}_0)|$ gives the exact distance from $X_0$ to the line.
 
 <ExampleBlock title="Distance Calculation">
 Find the distance from $X_0(2, -1)$ to the line $3x + 4y - 12 = 0$.
 
-Here $\mathbf{n} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$, so $|\mathbf{n}| = \sqrt{3^2 + 4^2} = 5$.
+Here $\mathbf{n} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$, so $\|\mathbf{n}\| = \sqrt{3^2 + 4^2} = 5$.
 $$
 d = \frac{|3(2) + 4(-1) - 12|}{5} = \frac{|6 - 4 - 12|}{5} = \frac{|-10|}{5} = 2.
 $$
@@ -671,11 +700,11 @@ The angle between two straight lines is defined as the angle between their respe
 <TheoremBlock title="Angle Between Lines">
 Let $L_1$ and $L_2$ be lines with normal vectors $\mathbf{n}_1$ and $\mathbf{n}_2$ respectively. The angle $\theta \in [0, \pi]$ between the lines is given by
 $$
-\cos\theta = \frac{\mathbf{n}_1 \cdot \mathbf{n}_2}{|\mathbf{n}_1|\,|\mathbf{n}_2|}.
+\cos\theta = \frac{\mathbf{n}_1 \cdot \mathbf{n}_2}{\|\mathbf{n}_1\|\,\|\mathbf{n}_2\|}.
 $$
 </TheoremBlock>
 
-If we are interested in the acute angle $\phi$ between the lines, we take the absolute value of the right-hand side: $\cos\phi = \frac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1|\,|\mathbf{n}_2|}$.
+If we are interested in the acute angle $\phi$ between the lines, we take the absolute value of the right-hand side: $\cos\phi = \frac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{\|\mathbf{n}_1\|\,\|\mathbf{n}_2\|}$.
 
 <ExampleBlock title="Angle Between Two Lines">
 Find the angle between the lines $x - 2y + 3 = 0$ and $3x + y - 5 = 0$.
@@ -685,7 +714,7 @@ $$
 \mathbf{n}_1 \cdot \mathbf{n}_2 = (1)(3) + (-2)(1) = 1.
 $$
 $$
-|\mathbf{n}_1| = \sqrt{5}, \quad |\mathbf{n}_2| = \sqrt{10}.
+\|\mathbf{n}_1\| = \sqrt{5}, \quad \|\mathbf{n}_2\| = \sqrt{10}.
 $$
 $$
 \cos\theta = \frac{1}{\sqrt{5}\,\sqrt{10}} = \frac{1}{\sqrt{50}} = \frac{1}{5\sqrt{2}}.

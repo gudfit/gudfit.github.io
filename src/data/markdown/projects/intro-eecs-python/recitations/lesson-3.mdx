@@ -24,7 +24,7 @@ import ExerciseBlock from "../../../../../components/mdx/ExerciseBlock.astro";
 
 In the AM session, we introduced iteration and used it to verify quantified statements by exhaustive checks over a domain. The primality test asked: does there exist a divisor of $n$ in $\{2, \ldots, n-1\}$? The universal check asked: does every element of a domain satisfy some predicate? In each case, the loop served as a computational implementation of a quantifier, scanning the domain one element at a time.
 
-In this recitation, we push the idea further. Instead of merely *checking* whether a value with a given property exists, we use loops to *find* it. The shift from verification to search is where iteration becomes genuinely powerful, and it brings with it new questions: how do we guarantee that a search terminates? How quickly does it converge? And what happens when the arithmetic itself introduces errors?
+In this recitation, we push the idea further. Instead of merely *checking* whether a value with a given property exists, we use loops to *find* it. The shift from verification to search is where iteration becomes powerful, and it brings with it new questions: how do we guarantee that a search terminates? How quickly does it converge? And what happens when the arithmetic itself introduces errors?
 
 ## Exhaustive Enumeration
 
@@ -113,7 +113,7 @@ Exhaustive enumeration is correct and simple, but it can be slow. The cube-root 
 
 ## Approximate Solutions
 
-The cube-root search works only for perfect cubes: it demands an exact integer answer. But many numerical problems have no exact answer in the integers, or even in the rationals. The square root of $2$ is irrational (a fact provable by contradiction using the techniques from the PM session). If we insist on exactness, no finite programme can return $\sqrt{2}$. The remedy is to relax the requirement: instead of the exact root, we seek a value *close enough*.
+The cube-root search works only for perfect cubes: it demands an exact integer answer. But many numerical problems have no exact answer in the integers, or even in the rationals. The square root of $2$ is irrational, If we insist on exactness, no finite programme can return $\sqrt{2}$. The remedy is to relax the requirement: instead of the exact root, we seek a value *close enough*.
 
 <DefinitionBlock title="Epsilon-Approximation">
 Let $f$ be a function and $y$ a target value. An **$\varepsilon$-approximation** to a solution of $f(x) = y$ is a value $\hat{x}$ such that $|f(\hat{x}) - y| < \varepsilon$, where $\varepsilon > 0$ is a prescribed tolerance.
@@ -355,7 +355,7 @@ This loop never terminates naturally. After $10$ additions of $0.1$, `x` is $0.9
 </ExampleBlock>
 
 <RemarkBlock title="Never Compare Floats with ==">
-The lesson is categorical: never test floating-point numbers for exact equality. The expression `x == 0.3` is almost certainly wrong, even if `x` was computed by a formula that is mathematically equal to $3/10$. Instead, test whether the difference is small:
+Never test floating-point numbers for exact equality. The expression `x == 0.3` is almost certainly wrong, even if `x` was computed by a formula that is mathematically equal to $3/10$. Instead, test whether the difference is small:
 
 ```python
 x = 0.1 + 0.1 + 0.1
