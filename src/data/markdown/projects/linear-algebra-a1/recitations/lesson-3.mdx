@@ -1,0 +1,432 @@
+---
+title: "Lesson 3: Recitation"
+date: 2026-03-23
+description: "Recitation session for Lesson 3."
+tags: ["Math", "Vectors", "Geometry"]
+kind: "supplement"
+tutorial: "linear-algebra-a1"
+resources: []
+---
+
+import CounterInit from "../../../../../components/mdx/CounterInit.astro";
+import ProofBlock from "../../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../../components/mdx/TheoremBlock.astro";
+import DefinitionBlock from "../../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../../components/mdx/NoteBlock.astro";
+import ExerciseBlock from "../../../../../components/mdx/ExerciseBlock.astro";
+
+<CounterInit definition={0} example={0} problem={0} theorem={0} exercise={0} />
+
+
+# More on Matrices
+
+Every theorem in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a) treated a matrix as a single rectangle of entries. That is often what we want, but it throws away a second piece of information that is usually just as useful: a matrix arising from a problem often already carries internal structure, a corner to quarantine, a column that deserves to be singled out, a diagonal strip worth handling on its own. Drawing a few lines across the rectangle lets us name those pieces, reason about them one at a time, and recombine them through the addition and multiplication rules already in place.
+
+## Submatrices and Block Partitions
+
+<DefinitionBlock title="Submatrix">
+Let $A \in \mathbb{F}^{m \times n}$. If some (possibly empty) collection of complete rows and some (possibly empty) collection of complete columns of $A$ are deleted, the rectangle that remains is called a **submatrix** of $A$. Equivalently, a submatrix is determined by an ordered index set $I \subseteq \{1, 2, \ldots, m\}$ of rows to keep and $J \subseteq \{1, 2, \ldots, n\}$ of columns to keep.
+</DefinitionBlock>
+
+<ExampleBlock title="Submatrices of a Small Rectangle">
+Take
+$$
+M = \begin{bmatrix} 1 & -2 & 3 & 0 \\ 4 & 1 & -1 & 2 \\ 0 & 3 & 2 & -5 \end{bmatrix} \in \mathbb{R}^{3 \times 4}.
+$$
+Keeping rows $\{1, 2\}$ with columns $\{1, 2\}$ returns the $2 \times 2$ submatrix $\begin{bmatrix} 1 & -2 \\ 4 & 1 \end{bmatrix}$. Keeping only row $2$ and column $3$ returns the $1 \times 1$ submatrix $[-1]$. Keeping row $1$ with every column returns the row matrix $[1 \; -2 \; 3 \; 0]$. Keeping rows $\{1, 3\}$ with columns $\{1, 4\}$ returns $\begin{bmatrix} 1 & 0 \\ 0 & -5 \end{bmatrix}$. Each is a submatrix of $M$ obtained from a different choice of surviving rows and columns.
+</ExampleBlock>
+
+A submatrix on its own is only a selection. The construction below is what makes the idea productive in computation: rather than singling out one piece, cut the whole rectangle along several row and column boundaries and keep *all* of the resulting tiles.
+
+<DefinitionBlock title="Partition and Block-Matrix">
+A **partition** of $A \in \mathbb{F}^{m \times n}$ is the choice of dividing lines between specified rows and between specified columns, each running the full width or height of the array. The partition splits $A$ into an ordered rectangular array of submatrices called **blocks**, and $A$ written in terms of these blocks is called a **block-matrix**. We record a partition as
+$$
+A = [A_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s},
+$$
+where $A_{\alpha\beta}$ is the block at block-position $(\alpha, \beta)$. Any block may itself be as small as a $1 \times 1$ scalar.
+</DefinitionBlock>
+
+<ExampleBlock title="Two Partitions of the Same Matrix">
+The matrix $M$ of Example 1 admits many partitions. One natural cut places a horizontal line between rows $2$ and $3$ and a vertical line between columns $2$ and $3$:
+$$
+M = \left[ \begin{array}{cc|cc} 1 & -2 & 3 & 0 \\ 4 & 1 & -1 & 2 \\ \hline 0 & 3 & 2 & -5 \end{array} \right] = \begin{bmatrix} M_{11} & M_{12} \\ M_{21} & M_{22} \end{bmatrix},
+$$
+with
+$$
+M_{11} = \begin{bmatrix} 1 & -2 \\ 4 & 1 \end{bmatrix}, \quad M_{12} = \begin{bmatrix} 3 & 0 \\ -1 & 2 \end{bmatrix}, \quad M_{21} = [0 \; 3], \quad M_{22} = [2 \; -5].
+$$
+
+A different cut isolates the first column, groups columns $2$ and $3$, and isolates the last column, while splitting rows only between rows $1$ and $2$:
+$$
+M = \left[ \begin{array}{c|cc|c} 1 & -2 & 3 & 0 \\ \hline 4 & 1 & -1 & 2 \\ 0 & 3 & 2 & -5 \end{array} \right] = \begin{bmatrix} M_{11} & M_{12} & M_{13} \\ M_{21} & M_{22} & M_{23} \end{bmatrix},
+$$
+with
+$$
+M_{11} = [1], \quad M_{12} = [-2 \; 3], \quad M_{13} = [0], \qquad M_{21} = \begin{bmatrix} 4 \\ 0 \end{bmatrix}, \quad M_{22} = \begin{bmatrix} 1 & -1 \\ 3 & 2 \end{bmatrix}, \quad M_{23} = \begin{bmatrix} 2 \\ -5 \end{bmatrix}.
+$$
+
+Neither layout is canonical; each simply exposes a different internal geometry of the same rectangle.
+</ExampleBlock>
+
+Every shape name from the opening classification of matrix types in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a) transfers to the block-structured picture without alteration. A square block-matrix has equal numbers of row-blocks and column-blocks; a diagonal block-matrix has zero blocks off the main block-diagonal; an upper-triangular block-matrix has zero blocks below it, and so on. The blocks themselves are submatrices rather than scalars, but the label means what it did before.
+
+<ExampleBlock title="Triangular and Diagonal Block-Matrices">
+The partitioned matrices
+$$
+\begin{bmatrix} A_{11} & A_{12} \\ 0 & A_{22} \end{bmatrix}, \qquad \begin{bmatrix} B_{11} & 0 \\ 0 & B_{22} \end{bmatrix}
+$$
+are an upper-triangular and a diagonal block-matrix respectively, exactly as in the opening classification of matrix types in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a), except that the scalar zeros of that section are now zero blocks of the sizes forced by the partition.
+</ExampleBlock>
+
+A square matrix admits a finer distinction. When the dividing lines are placed so that every diagonal block ends up square, the partition is well-suited to iteration, since the diagonal blocks can then be treated as square matrices in their own right.
+
+<DefinitionBlock title="Symmetric Partition">
+A partition of a square matrix $A \in \mathbb{F}^{n \times n}$ is **symmetric** when every diagonal block $A_{\alpha\alpha}$ is itself square. Equivalently, the sequence of row-cut sizes matches the sequence of column-cut sizes.
+</DefinitionBlock>
+
+<ExampleBlock title="A Symmetric Partition of a $3 \times 3$ Matrix">
+Cutting both the rows and the columns at the boundary between index $2$ and index $3$ partitions
+$$
+N = \left[ \begin{array}{cc|c} 3 & 2 & -1 \\ 0 & 4 & 1 \\ \hline 0 & 0 & 2 \end{array} \right]
+$$
+symmetrically: the top-left block is the $2 \times 2$ matrix $\begin{bmatrix} 3 & 2 \\ 0 & 4 \end{bmatrix}$, the bottom-right block is the $1 \times 1$ scalar $[2]$, and both diagonal blocks are square as the preceding definition requires.
+</ExampleBlock>
+
+<ProblemBlock>
+Exhibit three different submatrices of
+$$
+A = \begin{bmatrix} 1 & 0 & 4 & -2 & 5 \\ 3 & -1 & 0 & 1 & 0 \\ 2 & 2 & -1 & 0 & 3 \\ 0 & 1 & 2 & 1 & -1 \end{bmatrix}
+$$
+of sizes $2 \times 3$, $3 \times 2$, and $1 \times 4$, each obtained from a different choice of surviving rows and columns.
+</ProblemBlock>
+
+<ProblemBlock>
+Give two different symmetric partitions of
+$$
+A = \begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & 2 & 4 & 0 \\ 0 & 4 & 2 & 0 \\ 1 & 0 & 0 & 3 \end{bmatrix}
+$$
+and, for each partition, identify the diagonal blocks. For which of your partitions does the block-matrix become block-diagonal?
+</ProblemBlock>
+
+## Addition and Multiplication in Block Form
+
+The partition has so far only been a way to *see* a matrix. The pay-off is that addition and multiplication of matrices, once the block sizes line up, can be carried out block by block using the same formulas as at the scalar level. The entrywise addition and row-into-column multiplication introduced in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a) are upgraded without any new idea.
+
+<TheoremBlock title="Block Addition">
+Let $A, B \in \mathbb{F}^{m \times n}$ be partitioned into the same block pattern,
+$$
+A = [A_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s}, \qquad B = [B_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s},
+$$
+with corresponding blocks $A_{\alpha\beta}$ and $B_{\alpha\beta}$ of the same size for every $(\alpha, \beta)$. Then
+$$
+A + B = [A_{\alpha\beta} + B_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s}, \qquad A - B = [A_{\alpha\beta} - B_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s}.
+$$
+</TheoremBlock>
+
+<ProofBlock>
+Matrix addition in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a) is entrywise, and the two partitions share a single grid of dividing lines, so the partition of $A + B$ at block position $(\alpha, \beta)$ is the set of entries $(a_{ij} + b_{ij})$ with $(i, j)$ ranging over that block. Reading those entries off as a submatrix gives $(A + B)_{\alpha\beta} = A_{\alpha\beta} + B_{\alpha\beta}$. The subtraction statement is identical with $+$ replaced by $-$.
+
+The hypothesis that the two partitions match is load-bearing: if $B$ were cut differently, corresponding blocks would not even have the same size, and the block formula would no longer make sense, even though the underlying entrywise sum still does.
+</ProofBlock>
+
+<ExampleBlock title="Adding Two Matrices Block by Block">
+Let
+$$
+A = \left[ \begin{array}{cc|c} 1 & 2 & -1 \\ 0 & 3 & 4 \\ \hline 2 & -2 & 0 \end{array} \right], \qquad B = \left[ \begin{array}{cc|c} 0 & 1 & 2 \\ -1 & 1 & 0 \\ \hline 3 & 1 & -4 \end{array} \right],
+$$
+both in $\mathbb{R}^{3 \times 3}$ and partitioned identically. Block by block,
+$$
+A_{11} + B_{11} = \begin{bmatrix} 1 & 3 \\ -1 & 4 \end{bmatrix}, \quad A_{12} + B_{12} = \begin{bmatrix} 1 \\ 4 \end{bmatrix}, \quad A_{21} + B_{21} = [5 \; -1], \quad A_{22} + B_{22} = [-4],
+$$
+and assembling returns
+$$
+A + B = \left[ \begin{array}{cc|c} 1 & 3 & 1 \\ -1 & 4 & 4 \\ \hline 5 & -1 & -4 \end{array} \right].
+$$
+An entrywise sum produces the same result, confirming the block-addition theorem on this instance.
+</ExampleBlock>
+
+Block multiplication is slightly more delicate, because multiplication of ordinary matrices already required a conformability check. For block-matrices there are two such checks, one on the block grid itself and one inside the blocks.
+
+<TheoremBlock title="Block Multiplication">
+Let $A \in \mathbb{F}^{m \times l}$ be partitioned into blocks $A_{\alpha k}$ of size $m_\alpha \times l_k$ with $1 \le \alpha \le r$ and $1 \le k \le t$, and let $B \in \mathbb{F}^{l \times n}$ be partitioned into blocks $B_{k\beta}$ of size $l_k \times n_\beta$ with $1 \le k \le t$ and $1 \le \beta \le s$. Thus the column-cut of $A$ matches the row-cut of $B$. Then
+$$
+AB = \left[ \sum_{k = 1}^{t} A_{\alpha k} B_{k\beta} \right]_{\alpha,\, \beta = 1}^{r,\, s}.
+$$
+</TheoremBlock>
+
+<ProofBlock>
+Fix a block position $(\alpha, \beta)$ and a scalar position $(i, j)$ inside that block. The value of $(AB)_{ij}$ is the row-into-column product from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a),
+$$
+(AB)_{ij} = \sum_{h = 1}^{l} a_{ih} b_{hj}.
+$$
+Break the summation index $h$ at the boundaries of the column-cut of $A$: letting $L_k$ be the set of scalar indices lying in the $k$th column-block of $A$,
+$$
+(AB)_{ij} = \sum_{k = 1}^{t} \sum_{h \in L_k} a_{ih} b_{hj}.
+$$
+Within the $k$th inner sum, $a_{ih}$ runs over row $i$ of the block $A_{\alpha k}$ and $b_{hj}$ runs over column $j$ of the block $B_{k\beta}$, because the column-cut of $A$ at $L_k$ was chosen to match the row-cut of $B$. That inner sum is therefore $(A_{\alpha k} B_{k\beta})_{ij}$, and reading off every $(i, j)$ in the block returns $(AB)_{\alpha\beta} = \sum_k A_{\alpha k} B_{k\beta}$.
+
+Two conformability conditions are in play. The number of column-blocks of $A$ must equal the number of row-blocks of $B$, so the index $k$ ranges over the same set on both sides. Additionally, each paired product $A_{\alpha k} B_{k\beta}$ must itself be defined, meaning the column-count of $A_{\alpha k}$ equals the row-count of $B_{k\beta}$. If either condition fails the block formula cannot be written, although the underlying product $AB$ may still exist and can be computed entrywise in the ordinary way.
+</ProofBlock>
+
+<ExampleBlock title="Computing a Product by Blocks">
+Partition
+$$
+A = \left[ \begin{array}{c|cc} 1 & 2 & 0 \\ 3 & 0 & -1 \end{array} \right] = [A_{11} \; A_{12}], \qquad B = \left[ \begin{array}{cc} 2 & 1 \\ \hline 1 & -1 \\ 0 & 2 \end{array} \right] = \begin{bmatrix} B_{11} \\ B_{21} \end{bmatrix},
+$$
+with $A_{11} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}$, $A_{12} = \begin{bmatrix} 2 & 0 \\ 0 & -1 \end{bmatrix}$, $B_{11} = [2 \; 1]$, $B_{21} = \begin{bmatrix} 1 & -1 \\ 0 & 2 \end{bmatrix}$. The column-cut of $A$ sits at position $1$ and the row-cut of $B$ sits at position $1$, so the two partitions are compatible. The block-multiplication theorem gives
+$$
+AB = A_{11} B_{11} + A_{12} B_{21} = \begin{bmatrix} 2 & 1 \\ 6 & 3 \end{bmatrix} + \begin{bmatrix} 2 & -2 \\ 0 & -2 \end{bmatrix} = \begin{bmatrix} 4 & -1 \\ 6 & 1 \end{bmatrix}.
+$$
+A direct row-into-column computation of $AB$ returns the same $2 \times 2$ matrix.
+</ExampleBlock>
+
+A partition that cuts $A$ into its individual columns and $B$ into its individual rows sets $t = l$, and the block formula collapses to
+$$
+AB = \sum_{k = 1}^{l} \mathbf{a}_k \mathbf{r}_k,
+$$
+exactly the column-row decomposition proved earlier in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a). That is the extreme case of the block-multiplication theorem above; the general statement lets us pick any cut that is convenient for the problem, not only the finest one.
+
+<ProblemBlock>
+Let
+$$
+A = \left[ \begin{array}{cc|cc} 1 & 0 & 2 & 1 \\ 0 & 1 & 1 & -1 \\ \hline 2 & -1 & 0 & 0 \end{array} \right], \qquad B = \left[ \begin{array}{cc|cc} 3 & 1 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ \hline 0 & 0 & -1 & 2 \\ 0 & 0 & 2 & 1 \end{array} \right].
+$$
+Write out the blocks of $A$ and $B$ implied by these partitions, and decide whether they are compatible for block multiplication in the sense of the block-multiplication theorem above. If they are, compute $AB$ by the block formula. If not, say which conformability condition fails and compute $AB$ directly.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $A \in \mathbb{F}^{n \times n}$ be partitioned as the block-diagonal matrix
+$$
+A = \begin{bmatrix} A_{11} & 0 \\ 0 & A_{22} \end{bmatrix}
+$$
+with each $A_{ii}$ square. Using the block-multiplication theorem above, show that $A$ is idempotent (respectively nilpotent, respectively involutory) in the sense of [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a) if and only if each diagonal block $A_{ii}$ is. Give a small example of two $2 \times 2$ diagonal blocks whose block assembly is a nilpotent $4 \times 4$ matrix of index $2$.
+</ProblemBlock>
+
+## Polynomials in a Matrix
+
+Building on the sections on matrix addition and multiplication in [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a), the next natural step is to combine integer powers of a fixed square matrix into a scalar-weighted sum, mirroring ordinary polynomial evaluation at a number.
+
+<DefinitionBlock title="Polynomial in a Matrix">
+Let $A \in \mathbb{F}^{n \times n}$ and let
+$$
+p(\lambda) = a_0 + a_1 \lambda + a_2 \lambda^2 + \cdots + a_l \lambda^l, \qquad a_l \ne 0,
+$$
+be a scalar polynomial of degree $l$ over $\mathbb{F}$. The **polynomial in $A$** associated to $p$ is
+$$
+p(A) = a_0 I_n + a_1 A + a_2 A^2 + \cdots + a_l A^l \in \mathbb{F}^{n \times n},
+$$
+with powers interpreted as in the definition of matrix powers from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a). The degree zero term $a_0$ is promoted to $a_0 I_n$ so that every summand is an $n \times n$ matrix.
+</DefinitionBlock>
+
+<ExampleBlock title="Evaluating a Quadratic at a Matrix">
+Take $p(\lambda) = 2 - \lambda + \lambda^2$ and
+$$
+A = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix} \in \mathbb{R}^{3 \times 3}.
+$$
+The required powers are
+$$
+A^2 = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 1 & 0 \\ 1 & 1 & 1 \end{bmatrix}, \quad -A = \begin{bmatrix} 0 & -1 & 0 \\ 0 & -1 & 0 \\ -1 & 0 & -1 \end{bmatrix}, \quad 2 I_3 = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix},
+$$
+and entrywise addition gives
+$$
+p(A) = 2 I_3 - A + A^2 = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 2 \end{bmatrix}.
+$$
+</ExampleBlock>
+
+Every power of $A$ commutes with every other power of $A$ by the commuting-powers theorem from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a), so the polynomials $p(A)$, with $p$ ranging over scalar polynomials over $\mathbb{F}$ and $A$ fixed, all commute with one another. That one observation is what lets the scalar identities of polynomial arithmetic transfer to the matrix side without adjustment.
+
+<TheoremBlock title="Polynomial Evaluation Respects Sum, Product, and Division">
+Let $A \in \mathbb{F}^{n \times n}$ and let $p, q, d$ be scalar polynomials over $\mathbb{F}$.
+
+1. If $p(\lambda) + q(\lambda) = h(\lambda)$, then $p(A) + q(A) = h(A)$.
+2. If $p(\lambda) q(\lambda) = t(\lambda)$, then $p(A) q(A) = t(A)$.
+3. If $p(\lambda) = q(\lambda) d(\lambda) + r(\lambda)$ with $r$ either zero or of degree strictly less than the degree of $d$, then $p(A) = q(A) d(A) + r(A)$.
+</TheoremBlock>
+
+<ProofBlock>
+For (1), addition of scalar polynomials collects coefficients of each power of $\lambda$, and the same collection performed on the matrix powers $A^k$ returns $h(A)$, using the algebraic laws of matrix addition from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a).
+
+For (2), expand using bilinearity of matrix multiplication from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a):
+$$
+p(A) q(A) = \left(\sum_{i = 0}^{l} a_i A^i\right) \left(\sum_{j = 0}^{m} b_j A^j\right) = \sum_{i, j} a_i b_j A^i A^j = \sum_{i, j} a_i b_j A^{i + j},
+$$
+where the final equality uses the exponent law for matrix powers from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a). The coefficient of $A^k$ on the right is $\sum_{i + j = k} a_i b_j$, which is exactly the coefficient of $\lambda^k$ in $p(\lambda) q(\lambda) = t(\lambda)$. Hence $p(A) q(A) = t(A)$.
+
+For (3), evaluate both sides of $p = qd + r$ at $A$, applying (1) to the outer sum and (2) to the product $qd$.
+</ProofBlock>
+
+If $d(\lambda)$ divides $p(\lambda)$ at the scalar level, then $r = 0$ and (3) collapses to $p(A) = q(A) d(A)$, so $d(A)$ divides $p(A)$ by the matrix factor $q(A)$. Because $p(A)$ and $q(A)$ commute, left and right division give the same answer, and scalar-style factorisation arguments push through unchanged.
+
+What does *not* carry over from scalar polynomials is the count of zeros. A scalar polynomial of degree $l$ has at most $l$ zeros in $\mathbb{F}$, but the matrix equation $p(A) = 0$ can be satisfied by whole parametrised families of matrices. The reason is structural: matrix multiplication permits a product of two non-zero factors to vanish, a phenomenon already recorded in the matrix-multiplication section of [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a).
+
+<ExampleBlock title="A Quadratic with Infinitely Many Matrix Zeros">
+Let $p(\lambda) = (\lambda - 1)(\lambda + 2) = \lambda^2 + \lambda - 2$. By the polynomial-evaluation theorem above,
+$$
+p(A) = A^2 + A - 2 I = (A - I)(A + 2 I)
+$$
+for every $A \in \mathbb{F}^{2 \times 2}$. The scalar equation $p(\lambda) = 0$ has exactly the two roots $1$ and $-2$, so the two scalar matrices $A = I$ and $A = -2 I$ are obvious zeros of $p$. They are not the only ones. For every $b \in \mathbb{F}$ take
+$$
+A_b = \begin{bmatrix} 1 & b \\ 0 & -2 \end{bmatrix}.
+$$
+Then
+$$
+A_b - I = \begin{bmatrix} 0 & b \\ 0 & -3 \end{bmatrix}, \qquad A_b + 2 I = \begin{bmatrix} 3 & b \\ 0 & 0 \end{bmatrix},
+$$
+and a row-into-column computation gives $(A_b - I)(A_b + 2 I) = 0$. The whole one-parameter family $\{A_b : b \in \mathbb{F}\}$ therefore consists of zeros of the degree-two polynomial $p$. Among them, only $A_0 = \operatorname{diag}(1, -2)$ has $I$ or $-2I$ as a scalar counterpart, confirming that the scalar count of roots is genuinely lost once $A$ is allowed to be a matrix.
+</ExampleBlock>
+
+<ProblemBlock>
+Let $p(\lambda) = \lambda^2 - 3\lambda + 2$, let $q(\lambda) = \lambda + 1$, and take
+$$
+A = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}.
+$$
+Compute $p(A)$, $q(A)$, the sum $p(A) + q(A)$, and the product $p(A) q(A)$. Compute $(p + q)(\lambda)$ and $(pq)(\lambda)$ at the scalar level, evaluate the resulting polynomials at $A$, and verify directly that
+$$
+p(A) + q(A) = (p + q)(A), \qquad p(A) q(A) = (p q)(A),
+$$
+in accordance with the polynomial-evaluation theorem above.
+</ProblemBlock>
+
+<ProblemBlock>
+Exhibit a one-parameter family of $2 \times 2$ real matrices $A$ with $A^2 = I_2$ that contains neither $I_2$ nor $-I_2$. Using the polynomial-evaluation theorem above applied to $p(\lambda) = \lambda^2 - 1$, explain why each matrix in your family is a zero of $p$, and connect the result to the involutory class from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a).
+</ProblemBlock>
+
+<ProblemBlock>
+Let $A \in \mathbb{F}^{n \times n}$ be idempotent, so $A^2 = A$. Prove by induction on $k$ that $A^k = A$ for every $k \ge 1$, and deduce that for every scalar polynomial $p(\lambda) = a_0 + a_1 \lambda + \cdots + a_l \lambda^l$,
+$$
+p(A) = p(0) \, I_n + \bigl(p(1) - p(0)\bigr) A.
+$$
+Hence every polynomial in an idempotent matrix is of the form
+$$
+\alpha I_n + \beta A
+$$
+for suitable scalars $\alpha, \beta \in \mathbb{F}$.
+</ProblemBlock>
+
+## Exercises
+
+<ExerciseBlock title="A Plane of Equidistant Points">
+Let $P$ and $Q$ be different points in $\mathbb{R}^3$ with position vectors $\mathbf{p}$ and $\mathbf{q}$, and let $E$ be the collection of all vectors $\mathbf{v}$ satisfying
+$$
+\|\mathbf{p}-\mathbf{v}\|=\|\mathbf{q}-\mathbf{v}\|.
+$$
+1. Show, by squaring both sides and using $\|\mathbf{w}\|^2=\mathbf{w}\cdot\mathbf{w}$, that $E$ consists exactly of those $\mathbf{v}$ satisfying
+$$
+\mathbf{v}\cdot(\mathbf{p}-\mathbf{q})=\tfrac12\bigl(\|\mathbf{p}\|^2-\|\mathbf{q}\|^2\bigr).
+$$
+2. For
+$$
+\mathbf{p}=\begin{bmatrix}3\\4\\3\end{bmatrix},
+\qquad
+\mathbf{q}=\begin{bmatrix}-1\\5\\-2\end{bmatrix},
+$$
+give an explicit equation for the plane $E$.
+</ExerciseBlock>
+
+<ExerciseBlock title="Verifying Block Multiplication by Hand">
+Let
+$$
+A = \left[ \begin{array}{c|cc} 1 & 2 & -1 \\ 3 & 0 & 4 \end{array} \right] = [A_{11} \; A_{12}], \qquad B = \left[ \begin{array}{cc} 2 & -1 \\ \hline 1 & 3 \\ -1 & 2 \end{array} \right] = \begin{bmatrix} B_{11} \\ B_{21} \end{bmatrix}.
+$$
+Identify the size of each block, confirm that the conformability conditions of the block-multiplication theorem above are satisfied, and verify by direct computation that
+$$
+AB = A_{11} B_{11} + A_{12} B_{21}.
+$$
+</ExerciseBlock>
+
+<ExerciseBlock title="Block Addition in General">
+Let $A, B \in \mathbb{F}^{m \times n}$ be partitioned into the same block pattern, with corresponding blocks $A_{\alpha\beta}$ and $B_{\alpha\beta}$ of matching size for every $(\alpha, \beta)$. Prove that
+$$
+A + B = [A_{\alpha\beta} + B_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s}, \qquad A - B = [A_{\alpha\beta} - B_{\alpha\beta}]_{\alpha,\, \beta = 1}^{r,\, s}.
+$$
+</ExerciseBlock>
+
+<ExerciseBlock title="Four Coplanar Points">
+Consider the four points
+$$
+P=(0,0,0), \qquad Q=(0,1,2), \qquad R=(1,-2,3), \qquad S=(1,0,7).
+$$
+1. Using difference vectors, show that no three of these points are collinear.
+
+2. Show that the four points all lie in the same plane in $\mathbb{R}^3$ by finding an equation for such a plane.
+</ExerciseBlock>
+
+<ExerciseBlock title="Block Multiplication in General">
+Let $A \in \mathbb{F}^{m \times l}$ carry blocks $A_{\alpha k}$ of size $m_\alpha \times l_k$ for $1 \le \alpha \le r$ and $1 \le k \le t$, and let $B \in \mathbb{F}^{l \times n}$ carry blocks $B_{k\beta}$ of size $l_k \times n_\beta$ for $1 \le k \le t$ and $1 \le \beta \le s$, so that the column-cut of $A$ matches the row-cut of $B$. Prove that
+$$
+AB = \left[ \sum_{k = 1}^{t} A_{\alpha k} B_{k\beta} \right]_{\alpha,\, \beta = 1}^{r,\, s}.
+$$
+</ExerciseBlock>
+
+<ExerciseBlock title="Polynomials in an Involutory Matrix">
+Let $A \in \mathbb{F}^{n \times n}$ be involutory in the sense of [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a), so that $A^2 = I_n$, and assume $\tfrac{1}{2} \in \mathbb{F}$. Using the even and odd power formulas for an involutory matrix from [Lesson 3PM](/projects/linear-algebra-a1/lesson-3a), prove that for every scalar polynomial
+$$
+p(\lambda) = a_0 + a_1 \lambda + a_2 \lambda^2 + \cdots + a_l \lambda^l,
+$$
+the matrix polynomial collapses to
+$$
+p(A) = \tfrac{1}{2}\bigl(p(1) + p(-1)\bigr) I_n + \tfrac{1}{2}\bigl(p(1) - p(-1)\bigr) A.
+$$
+Compare the closed form with the earlier idempotent problem above, and describe explicitly the family of matrices of the form
+$$
+\alpha I_n + \beta A
+$$
+in which $p(A)$ lies.
+</ExerciseBlock>
+
+<ExerciseBlock title="Angles Between Planes">
+Let $P$ be the plane
+$$
+2x-2y-z=3,
+$$
+and let $Q$ be the plane containing the three non-collinear points
+$$
+(1,0,2), \qquad (3,0,-1), \qquad (3,1,2).
+$$
+1. Find the cosine of the angle between the $xy$-plane and the plane $P$.
+
+2. Find the cosine of the angle between the $xy$-plane and the plane $Q$.
+
+3. Explain in terms of normal vectors why $P$ and $Q$ are not parallel, and find a parametric form for their line of intersection.
+</ExerciseBlock>
+
+<ExerciseBlock title="A Polynomial on a Block-Diagonal Matrix with Bidiagonal Blocks">
+Let
+$$
+p(\lambda) = \lambda^3 + \lambda^2 + 2\lambda + 2
+$$
+and suppose
+$$
+A \in \mathbb{C}^{6 \times 6}
+$$
+has the block-diagonal form
+$$
+A = \begin{bmatrix} \lambda_0 & 0 & 0 & 0 & 0 & 0 \\ 0 & \mu & 1 & 0 & 0 & 0 \\ 0 & 0 & \mu & 0 & 0 & 0 \\ 0 & 0 & 0 & \nu & 1 & 0 \\ 0 & 0 & 0 & 0 & \nu & 1 \\ 0 & 0 & 0 & 0 & 0 & \nu \end{bmatrix},
+$$
+with one $1 \times 1$ block, one $2 \times 2$ upper-bidiagonal block at $\mu$, and one $3 \times 3$ upper-bidiagonal block at $\nu$. Compute the relevant powers of each block directly, and using block addition from the theorem above prove that
+$$
+p(A) = \begin{bmatrix} p(\lambda_0) & 0 & 0 & 0 & 0 & 0 \\ 0 & p(\mu) & p'(\mu) & 0 & 0 & 0 \\ 0 & 0 & p(\mu) & 0 & 0 & 0 \\ 0 & 0 & 0 & p(\nu) & p'(\nu) & \tfrac{1}{2} p''(\nu) \\ 0 & 0 & 0 & 0 & p(\nu) & p'(\nu) \\ 0 & 0 & 0 & 0 & 0 & p(\nu) \end{bmatrix}.
+$$
+Here
+$$
+p'(\lambda) = 3\lambda^2 + 2\lambda + 2,
+\qquad
+p''(\lambda) = 6\lambda + 2,
+$$
+the first and second ordinary derivatives of the scalar polynomial $p$. If you are taking [MA1B](/projects/calculus-1) alongside this course, these formulas should already look familiar; if not, you may simply use them here as given.
+</ExerciseBlock>
+
+<ExerciseBlock title="Powers of a Block-Triangular Matrix">
+Let
+$$
+A = \begin{bmatrix} A_{11} & A_{12} \\ 0 & I \end{bmatrix}
+$$
+be symmetrically partitioned, with $A_{11}$ square and $I$ the identity block of matching order. Using the block-multiplication theorem above together with induction on $n$, prove that for every positive integer $n$,
+$$
+A^n = \begin{bmatrix} A_{11}^n & p_n(A_{11}) A_{12} \\ 0 & I \end{bmatrix},
+$$
+where $p_n(\lambda) = \dfrac{\lambda^n - 1}{\lambda - 1} = 1 + \lambda + \lambda^2 + \cdots + \lambda^{n - 1}$ is the polynomial coming from the geometric-series identity, evaluated at $A_{11}$ in the sense of the definition of a polynomial in a matrix above.
+</ExerciseBlock>
