@@ -1,0 +1,852 @@
+---
+title: "Lesson 3AM: Applications of Differentiation: Curve Sketching"
+date: 2026-02-23
+description: ""
+tags: ["Math", "Differentiation"]
+kind: "lesson"
+tutorial: "ma0-differentiation"
+lesson: 3a
+video:
+  title: "CS50P Lecture 0: Functions, Variables"
+  url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
+  embed: "https://www.youtube.com/embed/JP7ITIXGpHk"
+  description: ""
+resources:
+  - kind: "exercise"
+    label: "Exercise 3 PDF"
+    url: "/pdfs/MA0A/EX3.pdf"
+    description: ""
+---
+
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+
+<CounterInit definition={27} example={76} problem={48} theorem={8} />
+
+# Applications of Differentiation: Curve Sketching
+
+Calculus techniques can be applied to a wide variety of problems in real life. We consider many examples in this chapter. In each case, we construct a function as a mathematical model of some problem and then analyse the function and its derivatives to gain information about the original problem. Our principal method for analysing a function will be to sketch its graph. For this reason, we devote the first part of the chapter to curve sketching.
+
+## Describing Graphs of Functions
+
+Let’s examine the graph of a typical function, such as the one shown in the figure below, and introduce some terminology to describe its behaviour. First, observe that the graph is either rising or falling, depending on whether we look at it from left to right or from right to left. To avoid confusion, we shall always follow the accepted practice of reading a graph from left to right.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-1.png" alt="A typical function showing an increasing section followed by a decreasing section" style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+Let’s now examine the behaviour of a function $f(x)$ in an interval throughout which it is defined.
+
+<DefinitionBlock title="Increasing and Decreasing Functions">
+We say that a function $f(x)$ is **increasing** in an interval if the graph continuously rises as $x$ goes from left to right through the interval. That is, whenever $x_1$ and $x_2$ are in the interval with $x_1 < x_2$, we have $f(x_1) < f(x_2)$. We say that $f(x)$ is increasing at $x = c$ provided that $f(x)$ is increasing in some open interval on the $x$-axis that contains the point $c$.
+
+We say that a function $f(x)$ is **decreasing** in an interval provided that the graph continuously falls as $x$ goes from left to right through the interval. That is, whenever $x_1$ and $x_2$ are in the interval with $x_1 < x_2$, we have $f(x_1) > f(x_2)$. We say that $f(x)$ is decreasing at $x = c$ provided that $f(x)$ is decreasing in some open interval that contains the point $c$.
+</DefinitionBlock>
+
+The figure below shows graphs that are increasing and decreasing at $x = c$. Observe in panel (d) that when $f(c)$ is negative and $f(x)$ is decreasing, the values of $f(x)$ become more negative. When $f(c)$ is negative and $f(x)$ is increasing, as in panel (e), the values of $f(x)$ become less negative.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-2.png" alt="Five graphs showing a function increasing at c, decreasing at c, neither at c, becoming more negative, and becoming less negative" style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+<RemarkBlock>
+The visual reading of increasing and decreasing aligns with the slope of the tangent line from Lesson 2PM. Where the graph is increasing, the tangent line slopes upward, so the derivative is positive. Where the graph is decreasing, the tangent line slopes downward, so the derivative is negative.
+</RemarkBlock>
+
+<ProblemBlock>
+Suppose a function is increasing on $(-4,1)$ and decreasing on $(1,5)$. Describe what happens to the graph as $x$ moves from left to right through these two intervals. What sign would you expect the tangent slopes to have on each interval?
+</ProblemBlock>
+
+<ProblemBlock>
+A graph passes through the points $(-2, 5)$, $(0, 1)$, $(3, -1)$, and $(6, 4)$ in that order, with the curve falling from $x=-2$ to $x=3$ and rising from $x=3$ to $x=6$. On which interval is the function decreasing? On which interval is it increasing? What happens at $x=3$?
+</ProblemBlock>
+
+## Extreme Points
+
+A relative extreme point or an extremum of a function is a point at which its graph changes from increasing to decreasing, or vice versa. We distinguish the two possibilities in an obvious way.
+
+<DefinitionBlock title="Relative Maximum and Minimum">
+A **relative maximum point** is a point at which the graph changes from increasing to decreasing; a **relative minimum point** is a point at which the graph changes from decreasing to increasing. 
+</DefinitionBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-3.png" alt="Left: y increasing then decreasing, giving a relative max at a. Right: y decreasing then increasing, giving a relative min at a." style="display: block; margin: 2rem auto; max-width: 640px; width: 100%;" />
+
+The adjective *relative* in these definitions indicates that a point is maximal or minimal relative only to nearby points on the graph. The adjective *local* is also used in place of relative.
+
+<DefinitionBlock title="Absolute Maximum and Minimum">
+The **maximum value** (or **absolute maximum value**) of a function is the largest value that the function assumes on its domain. The **minimum value** (or **absolute minimum value**) of a function is the smallest value that the function assumes on its domain.
+</DefinitionBlock>
+
+Functions may or may not have maximum or minimum values. However, a continuous function whose domain is a closed interval of the form $a \leq x \leq b$ always has both a maximum and a minimum value.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-4.png" alt="Panel a shows a graph with max value 5 and min value 1. Panel b shows a graph with min value 2 but no max value." style="display: block; margin: 2rem auto; max-width: 640px; width: 100%;" />
+
+Maximum values and minimum values of functions usually occur at relative maximum points and relative minimum points, as seen in panel (a) above. However, they can occur at endpoints of the domain. If so, we say that the function has an **endpoint extreme value** (or endpoint extremum).
+
+Relative maximum points and endpoint maximum points are higher than any nearby points. The maximum value of a function is the $y$-coordinate of the highest point on its graph. The highest point is called the absolute maximum point. Similar considerations apply to minima.
+
+<ProblemBlock>
+A graph has a high point at $x=-1$, a low point at $x=2$, and another high point at $x=6$. The highest of all values shown occurs at $x=6$, while the lowest of all values shown occurs at the left endpoint of the graph. Identify the $x$-coordinates of the relative maximum points, the relative minimum point, the absolute maximum point, and the absolute minimum point.
+</ProblemBlock>
+
+<ProblemBlock>
+On the closed interval $0 \leq x \leq 6$, a continuous function has values $f(0)=4$, $f(2)=7$, $f(5)=1$, and $f(6)=3$, and no other higher or lower points occur. Give the maximum value, the minimum value, the absolute maximum point, and the absolute minimum point.
+</ProblemBlock>
+
+## Real-World Applications of Extrema
+
+The mathematical definitions of increasing, decreasing, and extrema directly model behaviour in applied contexts. Finding these points allows us to determine the optimal conditions of a physical, biological, or economic system.
+
+<ExampleBlock title="Concentration of a Drug in the Bloodstream">
+When a drug is injected intramuscularly (into a muscle), the concentration of the drug in the veins has the time-concentration curve shown below. We can describe this graph using the terms introduced previously.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-5.png" alt="A drug time-concentration curve, showing concentration rising to a peak at t=2 and then decaying towards zero." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+Initially (when $t = 0$), there is no drug in the veins. When the drug is injected into the muscle, it begins to diffuse into the bloodstream. The drug concentration in the veins **increases** until it reaches its **absolute maximum value** at $t = 2$ hours. 
+
+After this time, the concentration begins to **decrease** as the body’s metabolic processes remove the drug from the blood. Eventually, the drug concentration decreases to a level so small that, for all practical purposes, it is zero. The peak at $t=2$ represents the relative and absolute maximum of this model.
+</ExampleBlock>
+
+<ProblemBlock>
+Consider the drug concentration model from the previous example. During which interval of time is the concentration of the drug strictly increasing? During which interval is it strictly decreasing?
+</ProblemBlock>
+
+<ExampleBlock title="Maximising Profit in Production">
+A British manufacturer models the profit $P(x)$ from producing and selling $x$ thousand electric kettles. The profit function, shown below, accounts for both the revenue generated from sales and the costs associated with production.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-6.png" alt="A downward opening parabola modelling profit. The profit increases up to production level x = 4, reaches a maximum, and then decreases due to escalating costs." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+At low production levels, the profit is negative (a loss) because the initial fixed overhead costs outweigh the revenue. As production increases, $P(x)$ **increases**, eventually turning positive and crossing the break-even point. 
+
+The profit continues to rise until production reaches $x = 4$ thousand units. At this point, the profit achieves an **absolute maximum**. If production is pushed beyond this level, inefficiencies and escalating marginal costs cause the profit to **decrease**. The relative maximum at $x=4$ represents the best production target for the manufacturer.
+</ExampleBlock>
+
+<ProblemBlock>
+In the profit model above, what does it mean, in business language, for $P(x)$ to be increasing before $x=4$? What does it mean for $P(x)$ to be decreasing after $x=4$? Why is $x=4$ the production level the manufacturer would prefer if the model is trusted?
+</ProblemBlock>
+
+<ProblemBlock>
+A ball is thrown vertically upward from the ground. Its height $h(t)$ in metres after $t$ seconds is modelled by a curve that opens downward. 
+1. Describe the physical meaning of the function increasing. 
+2. What physical event corresponds to the relative maximum of $h(t)$?
+3. Describe the physical meaning of the function decreasing.
+</ProblemBlock>
+
+## Changing Slope
+
+An important but subtle feature of a graph is the way the graph's slope changes (as we look from left to right). The two graphs shown below are both increasing, but there is a fundamental difference in the way they are increasing. 
+
+Graph I, which could describe a quantity like compound interest or population growth, is steeper on the right than on the left. That is, the slope of graph I **increases** as we move from left to right. A newspaper description of graph I might read, "The quantity rose at an increasing rate."
+
+In contrast, the slope of graph II **decreases** as we move from left to right. Although the quantity is rising, the rate of increase declines throughout. That is, the slope becomes less positive. The media might say, "The quantity rose at a decreasing rate."
+
+<img src="/pdfs/MA0/Imgs/ma0-3-7.png" alt="Two graphs side by side: Graph I curves upwards with an increasing slope; Graph II curves outwards with a decreasing slope." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+<ProblemBlock>
+A railcard app's subscribers increase from $1000$ to $1800$ in the first month, from $1800$ to $3000$ in the second month, and from $3000$ to $4600$ in the third month. Is the subscriber count increasing? Is it increasing at an increasing rate or at a decreasing rate over these months?
+</ProblemBlock>
+
+<ProblemBlock>
+A tank is being filled. During three equal time intervals, the amount of water increases by $12$ litres, then $9$ litres, then $5$ litres. Is the amount of water increasing or decreasing? Is the slope increasing or decreasing?
+</ProblemBlock>
+
+<ExampleBlock title="Daylight Hours in London">
+The daily number of hours of daylight in London increases from about $7.8$ hours on 21 December to about $12.2$ hours on 21 March, and then to about $16.6$ hours on 21 June. From 21 December to 21 March, the daily increase is greater than the previous daily increase, and from 21 March to 21 June, the daily increase is less than the previous daily increase. 
+
+If we draw a possible graph of the number of hours of daylight as a function of time, the first part of the graph is increasing at an increasing rate. The second part of the graph is increasing at a decreasing rate.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-8.png" alt="Graph of hours of daylight vs time showing an S-shape curve, steepest in the middle." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+</ExampleBlock>
+
+<ProblemBlock>
+In the daylight example, the function is increasing throughout the whole interval from 21 December to 21 June. Why does that not mean the slope is increasing throughout the whole interval?
+</ProblemBlock>
+
+<RemarkBlock>
+Recall that when a negative quantity decreases, it becomes *more negative*. (Think about the temperature outside when it is below zero and the temperature is falling.) So if the slope of a graph is negative and the slope is decreasing, the slope is becoming more negative, as seen below. This technical use of the term decreasing runs counter to our intuition, because in popular discourse, "decrease" often means to become smaller in magnitude.
+</RemarkBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-9.png" alt="A graph with a negative slope that is getting steeper downwards. The slope is decreasing." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
+
+<RemarkBlock>
+Similarly, the curve below is becoming "less steep" in a nontechnical sense (since steepness refers to the magnitude of the slope). However, the slope of the curve is **increasing** because it is becoming *less negative*. The popular press would probably describe the curve as decreasing at a decreasing rate, because the rate of fall tends to taper off. Since this terminology is potentially confusing mathematically, we prefer simply saying the slope is increasing.
+</RemarkBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-10.png" alt="A graph with a negative slope that is flattening out. The slope is increasing." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
+
+<ProblemBlock>
+Compare two falling graphs. In the first, tangent slopes at equally spaced points are approximately $-1$, $-3$, and $-6$. In the second, the slopes are approximately $-6$, $-3$, and $-1$. For each graph, decide whether the slope is increasing or decreasing.
+</ProblemBlock>
+
+<ProblemBlock>
+Does the slope of the curve shown below increase or decrease as $x$ increases?
+
+<img src="/pdfs/MA0/Imgs/ma0-3-18.png" alt="A decreasing curve that flattens as x increases, shown on coordinate axes." style="display: block; margin: 1.5rem auto; max-width: 480px; width: 100%;" />
+</ProblemBlock>
+
+## Concavity
+
+The "increasing at an increasing rate" and "increasing at a decreasing rate" ideas may also be described in geometric terms using tangent lines. 
+
+<img src="/pdfs/MA0/Imgs/ma0-3-11.png" alt="Relationship between concavity and tangent lines. Left graph lies above its tangent line. Right graph lies below its tangent line." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+<DefinitionBlock title="Concavity">
+We say that a function $f(x)$ is **concave up** at $x = a$ if there is an open interval on the $x$-axis containing $a$ throughout which the graph of $f(x)$ lies above its tangent line. Equivalently, $f(x)$ is concave up at $x = a$ if the slope of the graph increases as we move from left to right through $(a, f(a))$.
+
+We say that a function $f(x)$ is **concave down** at $x = a$ if there is an open interval on the $x$-axis containing $a$ throughout which the graph of $f(x)$ lies below its tangent line. Equivalently, $f(x)$ is concave down at $x = a$ if the slope of the graph decreases as we move from left to right through $(a, f(a))$. 
+</DefinitionBlock>
+
+<ProblemBlock>
+Suppose the tangent slopes stay positive and increase as $x$ moves left to right through an interval. Is the graph increasing or decreasing there? Is it concave up or concave down?
+</ProblemBlock>
+
+<ProblemBlock>
+Suppose the tangent slopes decrease as $x$ moves left to right through an interval, passing from positive values to negative values. Is the slope increasing or decreasing? Is the graph concave up or concave down?
+</ProblemBlock>
+
+## Inflection Points
+
+<DefinitionBlock title="Inflection Point">
+An **inflection point** is a point on the graph of a function at which the function is continuous and at which the graph changes from concave up to concave down or vice versa.
+</DefinitionBlock>
+
+In the smooth examples considered here, the graph crosses its tangent line at an inflection point. The continuity condition means that the graph cannot break there.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-12.png" alt="A graph changing concavity, showing an inflection point where it crosses its tangent line." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+A continuous graph is concave down for $x<1$ and concave up for $x>1$. What kind of point occurs at $x=1$? What additional information would you need in order to name the point itself as an ordered pair?
+</ProblemBlock>
+
+<ExampleBlock title="Describing a Graph">
+Use the terms defined earlier to describe the graph shown below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-13.png" alt="A cubic function with a relative maximum at x=3, inflection point at x=4, and relative minimum at x=5." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+**(a)** For $x < 3$, $f(x)$ is increasing and concave down.
+**(b)** Relative maximum point at $x = 3$.
+**(c)** For $3 < x < 4$, $f(x)$ is decreasing and concave down.
+**(d)** Inflection point at $x = 4$.
+**(e)** For $4 < x < 5$, $f(x)$ is decreasing and concave up.
+**(f)** Relative minimum point at $x = 5$.
+**(g)** For $x > 5$, $f(x)$ is increasing and concave up.
+</ExampleBlock>
+
+<ProblemBlock>
+For a graph with the same shape as the example above, explain why $x=4$ is not a relative maximum or relative minimum even though it is an important point of the graph.
+</ProblemBlock>
+
+<ProblemBlock>
+Suppose a graph is decreasing and concave down on $(-2,0)$, then decreasing and concave up on $(0,3)$. What happens at $x=0$? Does the graph have to stop decreasing there?
+</ProblemBlock>
+
+## The First- and Second-Derivative Rules
+
+The preceding sections built a vocabulary for graphs: increasing, decreasing, concave up, concave down, relative extrema, inflection points. Since Lesson 2PM identified $f'(x)$ as the tangent slope, the sign of $f'$ lets us locate increasing and decreasing intervals without constructing the graph first.
+
+<TheoremBlock title="First-Derivative Rule">
+If $f'(x) > 0$ throughout an interval, then $f$ is increasing on that interval.
+
+If $f'(x) < 0$ throughout an interval, then $f$ is decreasing on that interval.
+</TheoremBlock>
+
+When $f'(a) = 0$, neither interval rule applies at that input alone: the tangent is horizontal, and the function might have a relative maximum, a relative minimum, or neither at $a$. The zero marks a candidate worth examining in context.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-20.png" alt="A smooth arch curve with three marked points. At point a the tangent slopes upward, labelled f prime of a greater than zero. At the peak c the tangent is horizontal, labelled f prime of c equals zero. At point b the tangent slopes downward, labelled f prime of b less than zero." style="display: block; margin: 2rem auto; max-width: 560px; width: 100%;" />
+
+<ExampleBlock title="Sketching from Derivative Sign Conditions">
+Sketch the graph of a function $f(x)$ satisfying all of the following:
+
+**(a)** $f(3) = 4$
+
+**(b)** $f'(x) > 0$ for $x < 3$, $\quad f'(3) = 0$, $\quad f'(x) < 0$ for $x > 3$
+
+We begin with the single concrete point $(3, 4)$ and draw a horizontal tangent there since $f'(3) = 0$. By the First-Derivative Rule, $f$ is increasing for every $x < 3$ and decreasing for every $x > 3$. The graph rises to $(3, 4)$ and falls away from it on both sides, making $(3, 4)$ a relative maximum.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-21.png" alt="A smooth arch-shaped curve peaking at (3, 4) with a horizontal tangent line there. The curve rises before x equals 3, labelled increasing, and falls after x equals 3, labelled decreasing. Dotted reference lines run from the peak to both axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+A function $g(x)$ satisfies $g(-1) = 0$, $g'(x) < 0$ for $x < -1$, $g'(-1) = 0$, and $g'(x) > 0$ for $x > -1$. Use the First-Derivative Rule to determine whether $(-1, 0)$ is a relative maximum, a relative minimum, or neither, and sketch a rough graph consistent with these conditions.
+</ProblemBlock>
+
+<ProblemBlock>
+A function satisfies $f'(x) > 0$ on $(-\infty, 2)$, $f'(2) = 0$, $f'(x) > 0$ on $(2, 5)$, $f'(5) = 0$, and $f'(x) < 0$ on $(5, \infty)$. Identify all $x$-coordinates at which relative extrema occur and all intervals on which $f$ is increasing or decreasing. Does the zero of $f'$ at $x = 2$ produce an extremum?
+</ProblemBlock>
+
+The second derivative measures how the tangent slope changes. Thus the sign of $f''$ gives the concavity.
+
+<TheoremBlock title="Second-Derivative Rule">
+If $f''(x) > 0$ throughout an interval, then $f$ is concave up on that interval.
+
+If $f''(x) < 0$ throughout an interval, then $f$ is concave down on that interval.
+</TheoremBlock>
+
+When $f''(a) = 0$, the rule gives no information; the function may be concave up, concave down, or have an inflection point there.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-22.png" alt="Two panels. Left: a concave-up curve with three tangent lines whose slopes visibly increase from left to right, labelled f double-prime of a greater than zero, concave up slopes increasing. Right: a concave-down curve with three tangent lines whose slopes visibly decrease from left to right, labelled f double-prime of a less than zero, concave down slopes decreasing." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+When the signs of $f'$ and $f''$ hold throughout an interval, they pin down both the monotonicity and the concavity there. The four combinations cover all qualitatively distinct behaviours.
+
+<div style="display: flex; justify-content: center; margin: 1.5rem 0;">
+  <table style="border-collapse: collapse; min-width: min(100%, 560px); text-align: left;">
+    <thead>
+      <tr>
+        <th style="padding: 0.45rem 1.2rem; border-bottom: 1px solid currentColor;">$f'$ on the interval</th>
+        <th style="padding: 0.45rem 1.2rem; border-bottom: 1px solid currentColor;">$f''$ on the interval</th>
+        <th style="padding: 0.45rem 1.2rem; border-bottom: 1px solid currentColor;">behaviour of $f$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">positive</td>
+        <td style="padding: 0.35rem 1.2rem;">positive</td>
+        <td style="padding: 0.35rem 1.2rem;">increasing, concave up</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">positive</td>
+        <td style="padding: 0.35rem 1.2rem;">negative</td>
+        <td style="padding: 0.35rem 1.2rem;">increasing, concave down</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">negative</td>
+        <td style="padding: 0.35rem 1.2rem;">positive</td>
+        <td style="padding: 0.35rem 1.2rem;">decreasing, concave up</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">negative</td>
+        <td style="padding: 0.35rem 1.2rem;">negative</td>
+        <td style="padding: 0.35rem 1.2rem;">decreasing, concave down</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ExampleBlock title="Sketching with Both Derivative Rules">
+Sketch the graph of a function $f$ with the following properties:
+
+**(a)** The points $(2, 3)$, $(4, 5)$, and $(6, 7)$ lie on the graph.
+
+**(b)** $f'(2) = 0$ and $f'(6) = 0$.
+
+**(c)** $f''(x) > 0$ for $x < 4$, $\quad f''(4) = 0$, $\quad f''(x) < 0$ for $x > 4$.
+
+The Second-Derivative Rule, combined with the zero-derivative conditions, determines the character of each key point. At $(2, 3)$: $f'(2) = 0$ and $f''(2) > 0$ (since $2 < 4$), so a horizontal tangent on a concave-up curve — this is a relative minimum. At $(6, 7)$: $f'(6) = 0$ and $f''(6) < 0$ (since $6 > 4$), so a horizontal tangent on a concave-down curve — a relative maximum. At $x = 4$: concavity changes from up to down, so $(4, 5)$ is an inflection point.
+
+Between the two extrema the function increases through a concave-up bowl (for $x < 4$) into a concave-down arch (for $x > 4$), crossing through the inflection point at $(4, 5)$ where the transition occurs.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-23.png" alt="A smooth S-shaped curve with a relative minimum at (2, 3), a horizontal tangent there, then rising through an inflection point at (4, 5) with a positive-slope tangent, to a relative maximum at (6, 7) with a horizontal tangent." style="display: block; margin: 2rem auto; max-width: 560px; width: 100%;" />
+
+<ProblemBlock>
+Use the First- and Second-Derivative Rules to analyse $Q(t) = -t^3 + 6t^2 + 1$ on $[0, 5]$.
+
+1. Compute $Q'(t)$ and $Q''(t)$.
+2. Find the intervals on which $Q$ is increasing and decreasing.
+3. Find the intervals on which $Q$ is concave up and concave down, and locate the inflection point.
+4. What does the inflection point say about how the rate of change of $Q$ is itself changing?
+</ProblemBlock>
+
+<ProblemBlock>
+A manufacturer's profit is modelled by $P(x) = -\tfrac{1}{2}x^2 + 4x$, where $x$ is thousands of units produced.
+
+1. Use the First-Derivative Rule to find the intervals on which $P$ is increasing and decreasing.
+2. Identify the production level that gives the relative maximum profit.
+3. Compute $P''(x)$ and use the Second-Derivative Rule to confirm the point is a maximum rather than a minimum.
+</ProblemBlock>
+
+<RemarkBlock>
+The applied examples in the Real-World Applications section raised a question without the tools to answer it: how do we know where the drug concentration peaks or where profit is maximised? For differentiable interior extrema, the First-Derivative Rule provides the mechanism: a transition from increasing to decreasing or from decreasing to increasing is detected by the sign of $f'$ around a critical input. When $f'(a)=0$ and $f''(a)<0$, concavity then confirms a local maximum; when $f''(a)>0$, it confirms a local minimum. This turns the descriptive vocabulary above into computations, setting up the systematic optimisation treated in subsequent lessons.
+</RemarkBlock>
+
+## Connections between the Graphs of $f$ and $f'$
+
+Think of $f'(x)$ as the slope function for $f(x)$: the $y$-coordinate on the graph of $y = f'(x)$ at any input $x$ is the slope of $f$ at that input. Every qualitative feature of $f$'s shape — whether it is rising or falling, whether that rise accelerates or slows — leaves a direct trace on the graph of $f'$.
+
+<ExampleBlock title="Revenue and Marginal Revenue">
+The function $f(x) = 8x - x^2$ is graphed below together with the slope at several points.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-24.png" alt="The parabola f of x equals 8x minus x squared drawn from x equals 0 to x equals 8, with tangent lines at x equals 1, x equals 4, and x equals 7. The tangent at x equals 1 slopes steeply upward, the tangent at x equals 4 is horizontal, and the tangent at x equals 7 slopes steeply downward, illustrating that the slope decreases from left to right." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+The slopes are **decreasing** as we move from left to right: steeply positive at $x = 1$, zero at $x = 4$, and steeply negative at $x = 7$. So $f'(x)$ is a decreasing function. Computing $f'(x) = 8 - 2x$, whose graph is shown below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-25.png" alt="Graph of the derivative f prime of x equals 8 minus 2x, a straight line with negative slope. The line crosses the x-axis at x equals 4, confirming the derivative is positive to the left of 4 and negative to the right." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+The $y$-values of $f'$ match the slopes on the parabola exactly: positive for $x < 4$, zero at $x = 4$, negative for $x > 4$. The parabola is the shape of a typical revenue curve; the graph of $f'$ is the corresponding **marginal revenue curve**, whose zero at $x = 4$ identifies the revenue-maximising output.
+</ExampleBlock>
+
+<RemarkBlock>
+Marginal cost was introduced in Lesson 2AM as the slope of a linear cost function — a fixed constant for every unit. Here $f'(x)$ plays the same role for a nonlinear revenue model, but now varying continuously with $x$. Setting the marginal revenue to zero and solving recovers the output that maximises revenue, a calculation pattern that recurs throughout the optimisation lessons ahead.
+</RemarkBlock>
+
+<ProblemBlock>
+For $f(x) = 8x - x^2$, compute $f'(1)$, $f'(4)$, and $f'(7)$ algebraically. Confirm that each value matches the sign and direction of the corresponding tangent line in the figure. At which inputs is $f$ increasing? At which is it decreasing? What determines the production level a revenue-maximising firm would choose?
+</ProblemBlock>
+
+<ExampleBlock title="Inflection Points and the Marginal Cost Curve">
+The function $f(x) = \tfrac{1}{3}x^3 - 4x^2 + 18x + 10$ models a total cost curve whose slope — the marginal cost — first decreases and then increases. Several slopes are marked on the graph of $f$ below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-26.png" alt="Graph of f of x equals x cubed over 3 minus 4x squared plus 18x plus 10, with tangent lines at x equals 1, x equals 4, and x equals 7. The tangent at x equals 4 is the least steep, showing the slope reaches a minimum at x equals 4. A dotted vertical line marks the inflection point there." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+The derivative is $f'(x) = x^2 - 8x + 18$, an upward-opening parabola graphed below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-27.png" alt="Graph of f prime of x equals x squared minus 8x plus 18, an upward-opening parabola with minimum at the point (4, 2). Dotted reference lines confirm the minimum slope value is 2, reached at x equals 4." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+The $y$-values on the graph of $f'$ decrease and then increase, reaching their minimum at $x = 4$. Since $(f')'(x) = f''(x) = 2x - 8$, we have $f''(4) = 0$, and $f''$ changes sign there from negative to positive. By the Second-Derivative Rule, $x = 4$ is the inflection point of $f$ — where the cost curve transitions from concave down to concave up. The inflection point of the cost curve coincides exactly with the input at which the marginal cost curve is minimised.
+</ExampleBlock>
+
+<ProblemBlock>
+For $f(x) = \tfrac{1}{3}x^3 - 4x^2 + 18x + 10$:
+1. Compute $f'(x)$ and $f''(x)$.
+2. Find the input at which $f'$ is minimised by solving $f''(x) = 0$.
+3. Confirm that this input is the inflection point of $f$ by checking the sign of $f''$ on either side.
+4. What is the minimum value of the marginal cost? Is it zero? What would it mean economically if it were zero?
+</ProblemBlock>
+
+<ExampleBlock title="Properties of $f$ Read from the Graph of $f'$">
+The graph of $y = f'(x)$ is shown below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-28.png" alt="Graph of y equals f prime of x, a downward-opening parabola with vertex at (1, 2). The curve is positive between x equals negative 1 and x equals 3, reaches its peak of 2 at x equals 1, and crosses zero at x equals negative 1 and x equals 3. Points at x equals 1, 2, and 3 are marked." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+**(a)** *What is the slope of $f$ at $x = 1$?*
+
+Since $f'(1) = 2$, the graph of $f$ has slope $2$ at $x = 1$.
+
+**(b)** *Describe how $f'(x)$ changes on $1 \leq x \leq 2$.*
+
+The values of $f'(x)$ are positive and decreasing as $x$ increases from $1$ to $2$.
+
+**(c)** *Describe the shape of $f$ on $1 \leq x \leq 2$.*
+
+Since $f'(x) > 0$ throughout this interval, $f$ is increasing there. Since $f'$ is decreasing on this interval, the slope of $f$ is decreasing, which by the Concavity definition means $f$ is concave down on $1 \leq x \leq 2$.
+
+**(d)** *For what values of $x$ does $f$ have a horizontal tangent?*
+
+Horizontal tangents occur where $f'(x) = 0$. From the graph, these are $x=-1$ and $x=3$.
+
+**(e)** *Explain why $f$ has a relative maximum at $x = 3$.*
+
+Just to the left of $x = 3$, $f'(x) > 0$, so $f$ is increasing; just to the right, $f'(x) < 0$, so $f$ is decreasing. By the Relative Maximum definition, $f$ transitions from increasing to decreasing at $x = 3$ and therefore has a relative maximum there.
+
+A graph of $f$ consistent with these conditions is shown below.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-29.png" alt="Graph of a function f that decreases to a relative minimum at x equals negative 1, increases to a relative maximum at x equals 3, and decreases thereafter. A tangent line at x equals 1 has slope 2. The curve is concave down between x equals 1 and x equals 3. Both extrema are marked and labelled." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+</ExampleBlock>
+
+<ProblemBlock>
+Referring to the graph of $f'$ in the example above:
+1. On which interval is $f$ increasing? On which is it decreasing?
+2. Use the sign of $f'$ on each side of $x=-1$ to decide whether $f$ has a relative maximum or a relative minimum there.
+3. On which interval is $f$ concave up? On which is it concave down? Identify the inflection point.
+</ProblemBlock>
+
+<ProblemBlock>
+A function $g$ satisfies $g'(x) > 0$ on $(-\infty, 5)$, $g'(5) = 0$, $g'(x) < 0$ on $(5, \infty)$, and $g''(x) < 0$ for all $x$. Without computing $g$ explicitly, describe its shape completely: identify its monotonicity, concavity, and all $x$-coordinates at which extrema occur.
+</ProblemBlock>
+
+## The First-Derivative Test
+
+Knowing that $f'(a) = 0$ pins down a candidate for an extremum, but not every such candidate is one. The sign of $f'$ on either side of $a$ decides the issue: if $f'$ is positive to the left and negative to the right, the graph arches over $a$ — local maximum; if the signs reverse, the graph dips through $a$ — local minimum; if $f'$ keeps the same sign on both sides, the function doesn't reverse direction and there is no extremum at $a$. The input $a$ in each case is a **critical number**.
+
+<DefinitionBlock title="Critical Number and Critical Point">
+A number $a$ in the domain of $f$ is a **critical number** of $f$ if $f'(a) = 0$ or if $f'(a)$ does not exist. The point $(a, f(a))$ on the graph is called a **critical point**.
+
+The First-Derivative Rule ensures that every local extreme point occurs at a critical number. The converse fails: a critical number is a candidate, and whether it is an extremum depends on the sign change of $f'$ there.
+</DefinitionBlock>
+
+The four panels below display each possibility when $f'(a) = 0$.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-30.png" alt="Four panels showing the cases of the First-Derivative Test. Panel (a): arch curve with f prime positive left of a and negative right, giving a local maximum. Panel (b): bowl curve with f prime negative left and positive right, giving a local minimum. Panel (c): S-shaped curve increasing through a, f prime positive on both sides, no extremum. Panel (d): S-shaped curve decreasing through a, f prime negative on both sides, no extremum." style="display: block; margin: 2rem auto; max-width: 880px; width: 100%;" />
+
+<TheoremBlock title="First-Derivative Test">
+Suppose $a$ is a critical number of $f$ with $f'(a) = 0$.
+
+**(a)** If $f'$ changes from positive to negative at $a$, then $f$ has a **local maximum** at $a$.
+
+**(b)** If $f'$ changes from negative to positive at $a$, then $f$ has a **local minimum** at $a$.
+
+**(c)** If $f'$ does not change sign at $a$, then $f$ has **no local extremum** at $a$.
+</TheoremBlock>
+
+To implement the test, we solve $f'(x) = 0$ to locate the critical numbers, which divide the real line into open intervals. On each interval the sign of $f'$ is constant. A **sign chart** records these signs by factoring $f'(x)$ and checking the sign of each factor at a sample from each interval; the sign of the product gives the sign of $f'$ and hence the direction of $f$ on that interval.
+
+<ExampleBlock title="Locating and Classifying Extrema">
+Find the local maximum and minimum points of $f(x) = \tfrac{1}{3}x^3 - 2x^2 + 3x + 1$.
+
+**Step 1: find critical numbers.** Differentiating,
+$$
+f'(x) = x^2 - 4x + 3 = (x - 1)(x - 3).
+$$
+Setting $f'(x) = 0$ gives $x = 1$ and $x = 3$.
+
+**Step 2: evaluate $f$ at the critical numbers.**
+$$
+f(1) = \tfrac{1}{3} - 2 + 3 + 1 = \tfrac{7}{3}, \qquad f(3) = 9 - 18 + 9 + 1 = 1.
+$$
+The critical points are $\bigl(1, \tfrac{7}{3}\bigr)$ and $(3, 1)$.
+
+**Step 3: sign chart.** The critical numbers divide the real line into three intervals. Sampling each factor at a representative input from each interval:
+
+<div style="display: flex; justify-content: center; margin: 1.5rem 0; overflow-x: auto;">
+  <table style="border-collapse: collapse; font-family: serif; text-align: center;">
+    <thead>
+      <tr>
+        <th style="padding: 0.45rem 1.1rem; border-bottom: 1px solid currentColor; text-align: left;">interval</th>
+        <th style="padding: 0.45rem 1.1rem; border-bottom: 1px solid currentColor;">$x - 1$</th>
+        <th style="padding: 0.45rem 1.1rem; border-bottom: 1px solid currentColor;">$x - 3$</th>
+        <th style="padding: 0.45rem 1.1rem; border-bottom: 1px solid currentColor;">$f'(x)$</th>
+        <th style="padding: 0.45rem 1.1rem; border-bottom: 1px solid currentColor; text-align: left;">$f$</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 0.35rem 1.1rem; text-align: left;">$x < 1$</td>
+        <td>$-$</td>
+        <td>$-$</td>
+        <td>$+$</td>
+        <td style="text-align: left;">increasing</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.1rem; text-align: left;">$x = 1$</td>
+        <td>$0$</td>
+        <td>$-$</td>
+        <td>$0$</td>
+        <td style="text-align: left;">local max $\bigl(1,\tfrac{7}{3}\bigr)$</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.1rem; text-align: left;">$1 < x < 3$</td>
+        <td>$+$</td>
+        <td>$-$</td>
+        <td>$-$</td>
+        <td style="text-align: left;">decreasing</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.1rem; text-align: left;">$x = 3$</td>
+        <td>$+$</td>
+        <td>$0$</td>
+        <td>$0$</td>
+        <td style="text-align: left;">local min $(3,1)$</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.1rem; text-align: left;">$x > 3$</td>
+        <td>$+$</td>
+        <td>$+$</td>
+        <td>$+$</td>
+        <td style="text-align: left;">increasing</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+The sign of $f'$ changes from $+$ to $-$ at $x = 1$ (local maximum) and from $-$ to $+$ at $x = 3$ (local minimum).
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-31.png" alt="Graph of f of x equals x cubed over 3 minus 2x squared plus 3x plus 1. A local maximum is marked at (1, 7/3) and a local minimum at (3, 1), with dotted reference lines to both axes at each critical point." style="display: block; margin: 2rem auto; max-width: 560px; width: 100%;" />
+
+<ProblemBlock>
+Find the local maximum and minimum points of each function, showing a sign chart.
+
+1. $f(x) = x^3 - 3x^2 - 9x + 2$.
+2. $g(x) = 2x^3 - 9x^2 + 12x - 4$.
+</ProblemBlock>
+
+<ExampleBlock title="A Critical Point That Is Not an Extremum">
+Find the local maximum and minimum points of $f(x) = (3x - 1)^3$.
+
+Differentiating by the General Power Rule from Recitation 2,
+$$
+f'(x) = 3(3x - 1)^2 \cdot 3 = 9(3x - 1)^2.
+$$
+Setting $f'(x) = 0$ gives $3x - 1 = 0$, so the only critical number is $x = \tfrac{1}{3}$, with $f\bigl(\tfrac{1}{3}\bigr) = 0$.
+
+Since $(3x - 1)^2$ is a perfect square, it is non-negative for all $x$ and equals zero only at $x = \tfrac{1}{3}$. So $f'(x) > 0$ on both sides of $x = \tfrac{1}{3}$: the sign does not change. By case (c) of the First-Derivative Test, there is no local extremum at $\bigl(\tfrac{1}{3}, 0\bigr)$. The function is increasing on its entire domain; the slope only pauses at zero before continuing upward.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-32.png" alt="Graph of f of x equals (3x minus 1) cubed. The curve rises through the origin, with a dashed horizontal tangent line drawn at the critical point (1/3, 0). A dotted vertical line marks x equals 1/3. The curve has no extremum there." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
+
+<ProblemBlock>
+For each function, find all critical numbers, construct a sign chart, and classify each critical point.
+
+1. $h(x) = x^4 - 4x^3$.
+2. $k(x) = (2x + 1)^4$.
+</ProblemBlock>
+
+<ExampleBlock title="Peak Drug Concentration">
+After a patient takes a dose, the amount of drug in the bloodstream (in mg) is modelled for the first six hours by
+$$
+A(t) = -2t^3 + 12t^2, \qquad 0 \leq t \leq 6.
+$$
+The Real-World Applications section described the shape of this type of curve — rising to a peak, then falling as the body clears the drug. The First-Derivative Test now locates that peak exactly.
+
+Differentiating,
+$$
+A'(t) = -6t^2 + 24t = -6t(t - 4).
+$$
+Setting $A'(t) = 0$ gives critical numbers $t = 0$ and $t = 4$. The factor $-6t$ is negative for $t > 0$; the factor $(t - 4)$ is negative for $t < 4$ and positive for $t > 4$. On the interval $(0, 4)$ the product is $(-)(-)= +$, so $A$ is increasing. On $(4, 6)$ the product is $(-)(+) = -$, so $A$ is decreasing. The sign changes from positive to negative at $t = 4$: a **local maximum**.
+
+The peak concentration is
+$$
+A(4) = -2(64) + 12(16) = -128 + 192 = 64 \text{ mg.}
+$$
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-33.png" alt="Graph of A of t equals negative 2t cubed plus 12t squared on the interval from 0 to 6. The curve starts at the origin, rises to a peak at (4, 64), then falls back to zero at t equals 6. Dotted reference lines run from the peak to both axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+A market stall owner sets the price of a bowl of soup at £$p$. At this price, $80 - 4p$ bowls are sold per day. Write the daily revenue $R(p)$ as a function of $p$, locate the critical number, apply the First-Derivative Test, and determine the price that maximises revenue. What is that maximum revenue?
+</ProblemBlock>
+
+<ProblemBlock>
+For the drug model $A(t) = -2t^3 + 12t^2$ above:
+
+1. Compute $A''(t)$ and evaluate it at $t = 4$.
+2. Use the Second-Derivative Rule to determine whether $A$ is concave up or concave down at $t = 4$.
+3. Explain why the sign of $A''(4)$ confirms that $t = 4$ gives a local maximum rather than a local minimum.
+</ProblemBlock>
+
+## The Second-Derivative Test
+
+The First-Derivative Test locates extrema by watching the sign of $f'$ flip across a critical number — a reliable sign chart, but one that requires testing $f'$ on both sides. When $f''$ is straightforward to compute, a single evaluation at the critical number is enough.
+
+Return to the drug model $A(t) = -2t^3 + 12t^2$ from the Peak Drug Concentration example. The sign chart confirmed a local maximum at $t = 4$. We also know $A''(t) = -12t + 24$, so
+$$
+A''(4) = -48 + 24 = -24 < 0.
+$$
+Since $A'(4) = 0$ and $A''(4) < 0$, the graph is concave down at $t = 4$ — a horizontal tangent sitting atop a downward arch. A local maximum is the only possibility. The sign chart is unnecessary.
+
+<TheoremBlock title="Second-Derivative Test">
+Let $a$ be a critical number of $f$ with $f'(a) = 0$.
+
+**(a)** If $f''(a) < 0$, then $f$ has a **local maximum** at $a$.
+
+**(b)** If $f''(a) > 0$, then $f$ has a **local minimum** at $a$.
+
+**(c)** If $f''(a) = 0$, the test is **inconclusive**: $f$ may have a local maximum, a local minimum, or no extremum at $a$.
+</TheoremBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-34.png" alt="Two panels illustrating the Second-Derivative Test. Panel (a): a concave-down arch with a horizontal dashed tangent at the peak, labelled f-prime of a equals zero and f-double-prime of a less than zero, giving a local maximum. Panel (b): a concave-up bowl with a horizontal dashed tangent at the bottom, labelled f-prime of a equals zero and f-double-prime of a greater than zero, giving a local minimum." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+<ExampleBlock title="Applying the Second-Derivative Test">
+Locate the extreme point of $f(x) = \tfrac{1}{4}x^2 - x + 2$.
+
+$$
+f'(x) = \tfrac{1}{2}x - 1, \qquad f''(x) = \tfrac{1}{2}.
+$$
+
+Setting $f'(x) = 0$ gives $x = 2$, the only critical number, with $f(2) = 1 - 2 + 2 = 1$. Since $f''(x) = \tfrac{1}{2} > 0$ everywhere, the Second-Derivative Test gives a **local minimum** at $(2, 1)$.
+
+Because $f''$ is positive everywhere, the graph is concave up throughout; no other critical numbers exist, so this is also the absolute minimum.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-35.png" alt="The parabola f of x equals one-quarter x squared minus x plus two, opening upward, with a local minimum marked at (2, 1). Dotted reference lines run from the minimum to both axes and a short horizontal dashed tangent sits at the minimum." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ExampleBlock title="A Cubic with Two Critical Points">
+Locate all extreme points of $f(x) = x^3 - 3x^2 + 5$.
+
+$$
+f'(x) = 3x^2 - 6x = 3x(x - 2), \qquad f''(x) = 6x - 6.
+$$
+
+The critical numbers are $x = 0$ and $x = 2$. Evaluating:
+$$
+f(0) = 5, \qquad f(2) = 8 - 12 + 5 = 1.
+$$
+
+Applying the Second-Derivative Test:
+$$
+f''(0) = -6 < 0 \quad\Rightarrow\quad \text{local maximum at } (0,\, 5),
+$$
+$$
+f''(2) = 6 > 0 \quad\Rightarrow\quad \text{local minimum at } (2,\, 1).
+$$
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-36.png" alt="Graph of f of x equals x cubed minus 3x squared plus 5 showing a local maximum at (0, 5) and a local minimum at (2, 1), each with a horizontal dashed tangent segment and dotted reference lines to the axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+Apply the Second-Derivative Test to find and classify all extreme points.
+
+1. $f(x) = 2x^3 + 3x^2 - 12x + 1$.
+2. $g(x) = x^4 - 8x^2 + 3$.
+</ProblemBlock>
+
+<ProblemBlock>
+In the profit model $P(x) = -\tfrac{1}{2}x^2 + 4x$ from the First- and Second-Derivative Rules problem, you located a critical number using the First-Derivative Rule. Apply the Second-Derivative Test to classify it and confirm the same answer.
+</ProblemBlock>
+
+## Locating Inflection Points
+
+The Second-Derivative Test classifies the critical points but leaves the shape of the graph between them unresolved. The inflection points from the Inflection Points section fill that gap.
+
+For the cost curve $f(x) = \tfrac{1}{3}x^3 - 4x^2 + 18x + 10$ in the Connections section, the inflection at $x = 4$ emerged from setting $f''(x) = 0$. More generally, candidates for inflection points occur where $f''(x)=0$ or where $f''(x)$ is undefined, provided the original function is continuous there. A concavity check on each side confirms which candidates are genuine inflection points.
+
+<ExampleBlock title="Inflection Point of the Cubic">
+Find the inflection point of $f(x) = x^3 - 3x^2 + 5$, and explain why the graph between the two extreme points has exactly one shape transition.
+
+From the previous example, $f''(x) = 6x - 6 = 6(x - 1)$. Setting $f''(x) = 0$ gives $x = 1$, with $f(1) = 1 - 3 + 5 = 3$.
+
+- For $x < 1$: $f''(x) < 0$, so $f$ is concave down.
+- For $x > 1$: $f''(x) > 0$, so $f$ is concave up.
+
+The concavity reverses at $x = 1$, confirming an inflection point at $(1, 3)$.
+
+The Second-Derivative Test found a local maximum at $(0, 5)$ (concave down) and a local minimum at $(2, 1)$ (concave up). Since $f''$ changes sign exactly once — at $x = 1$ between these two points — the concavity transitions through $(1, 3)$ and nowhere else. This rules out the "wiggly" alternative sketch that would require additional concavity changes.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-37.png" alt="Full graph of f of x equals x cubed minus 3x squared plus 5. Three points are labelled: local maximum at (0, 5) with a horizontal tangent, inflection at (1, 3) with a sloping tangent, and local minimum at (2, 1) with a horizontal tangent. Dotted reference lines run from each point to the axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+Find all inflection points, confirming each is genuine by checking the sign of $f''$ on both sides.
+
+1. $h(x) = x^3 + 3x^2 - 9x + 5$.
+2. $k(x) = x^4 - 6x^2 + 1$.
+</ProblemBlock>
+
+<ProblemBlock>
+For the drug model $A(t) = -2t^3 + 12t^2$:
+
+1. Set $A''(t) = 0$ and find the inflection point of the concentration curve.
+2. What does this inflection point say, in practical terms, about how the rate of drug absorption is changing before and after that moment?
+</ProblemBlock>
+
+## A Complete Sketch
+
+With critical points classified and inflection points located, a full sketch follows a three-step sequence.
+
+**Step 1.** Find the critical numbers: inputs in the domain where $f'(x)=0$ or where $f'(x)$ does not exist. Plot the critical points and classify each using the Second-Derivative Test when it applies, or the First-Derivative Test otherwise.
+
+**Step 2.** Find candidates for inflection points: inputs where $f''(x)=0$ or where $f''(x)$ does not exist. Verify a concavity change at each candidate.
+
+**Step 3.** Connect the plotted points using the sign of $f'$ on each interval, and add intercepts and asymptotes from the Summary.
+
+<ExampleBlock title="Three-Step Sketch">
+A pop-up market stall runs over six operating days. As the number of promotional hours $x$ invested each day grows, the daily revenue (in hundreds of pounds) follows the model
+$$
+f(x) = -\tfrac{1}{3}x^3 + 3x^2 - 5x.
+$$
+The initial dip reflects setup costs absorbed in early promotion. The three-step procedure locates the turnaround and the peak.
+
+**Step 1: Critical points.**
+$$
+f'(x) = -x^2 + 6x - 5 = -(x - 1)(x - 5).
+$$
+Critical numbers: $x = 1$ and $x = 5$. Values:
+$$
+f(1) = -\tfrac{1}{3} + 3 - 5 = -\tfrac{7}{3}, \qquad f(5) = -\tfrac{125}{3} + 75 - 25 = \tfrac{25}{3}.
+$$
+
+**Step 2: Classify.**
+
+$f''(x) = -2x + 6$.
+$$
+f''(1) = 4 > 0 \quad\Rightarrow\quad \text{local minimum at } \bigl(1,\, -\tfrac{7}{3}\bigr).
+$$
+$$
+f''(5) = -4 < 0 \quad\Rightarrow\quad \text{local maximum at } \bigl(5,\, \tfrac{25}{3}\bigr).
+$$
+
+The stall operates at a loss at $x = 1$ (revenue is negative), crosses break-even as promotional effort grows, and peaks at $x = 5$.
+
+**Step 3: Inflection.**
+
+Setting $f''(x) = 0$ gives $x = 3$. Since $f''(2) = 2 > 0$ and $f''(4) = -2 < 0$, the concavity reverses at $x = 3$. The inflection point is $\bigl(3,\, 3\bigr)$.
+
+At $x = 3$, the rate of revenue growth transitions from accelerating to decelerating — the stall is still gaining but the gains are shrinking. The full sketch connects all three plotted features.
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-3-38.png" alt="Graph of f of x equals negative one-third x cubed plus 3x squared minus 5x. A local minimum is marked at (1, negative seven thirds), an inflection point at (3, 3) with a sloping tangent line, and a local maximum at (5, twenty-five thirds). Dotted reference lines connect each point to the axes." style="display: block; margin: 2rem auto; max-width: 560px; width: 100%;" />
+
+<ProblemBlock>
+Apply the three-step procedure to sketch $f(x) = x^3 - 6x^2 + 9x + 1$. Identify the local maximum, local minimum, and inflection point. On which interval is the function simultaneously increasing and concave down?
+</ProblemBlock>
+
+<ProblemBlock>
+The weekly output of a factory over the first five weeks of a production run is modelled by
+$$
+Q(t) = -t^3 + 6t^2 + 1, \qquad 0 \leq t \leq 5.
+$$
+From the First- and Second-Derivative Rules problem earlier in this lesson, you have $Q'(t)$ and $Q''(t)$. Use the Second-Derivative Test to classify the interior critical point, state what happens at the endpoint $t=0$, locate the inflection point, and explain in words what the inflection point means for the rate of output growth.
+</ProblemBlock>
+
+## When the Second-Derivative Test Fails
+
+When $f''(a) = 0$, the Second-Derivative Test is inconclusive. The functions $f(x) = x^3$ and $f(x) = x^4$ both satisfy $f'(0) = 0$ and $f''(0) = 0$, yet they behave oppositely at $x = 0$.
+
+For $f(x) = x^3$: the derivative $f'(x) = 3x^2$ is non-negative everywhere and equals zero only at $x = 0$. The sign of $f'$ does not change at $x = 0$, so by case (c) of the First-Derivative Test, **there is no local extremum**. The function is increasing throughout and $x = 0$ is an inflection point.
+
+For $f(x) = x^4$: the derivative $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$. The sign changes from negative to positive at $x = 0$, so by case (b) of the First-Derivative Test, **$x = 0$ is a local minimum**.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-39.png" alt="Graph of f of x equals x to the fourth power, a flat-bottomed upward curve. The minimum point at (0, 0) is marked and labelled relative minimum. The Second-Derivative Test is inconclusive here since f-double-prime of zero equals zero." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
+
+Both functions defeat the Second-Derivative Test at $x = 0$; the First-Derivative Test resolves the ambiguity in each case.
+
+<RemarkBlock>
+When $f''$ is easy to compute, try the Second-Derivative Test first — a single evaluation is faster than a sign chart. Revert to the First-Derivative Test when $f''(a) = 0$ or when computing $f''$ is harder than checking the sign of $f'$ directly. The two tests agree on every conclusion whenever both are decisive.
+</RemarkBlock>
+
+<ProblemBlock>
+For each function, attempt the Second-Derivative Test. If it fails, use the First-Derivative Test to classify the critical point.
+
+1. $p(x) = x^5 - 5x^4$. (Find all critical numbers, not just $x = 0$.)
+2. $q(x) = (x - 2)^4$.
+</ProblemBlock>
+
+## Intercepts, Undefined Points, and Asymptotes
+
+The last pieces of a curve sketch come from earlier lessons. [Lesson 1AM](/projects/ma0-differentiation/lesson-1) introduced natural domains and the vertical line test; [Lesson 1PM](/projects/ma0-differentiation/lesson-1a) introduced $x$- and $y$-intercepts; [Lesson 2PM](/projects/ma0-differentiation/lesson-2a) introduced limits at infinity and their connection with horizontal asymptotes. Here we use those ideas as reminders in the final sketching checklist.
+
+For intercepts, remember that a $y$-intercept occurs at $x=0$, while an $x$-intercept occurs where $f(x)=0$. A function can have at most one $y$-intercept, but it may have several $x$-intercepts or none at all.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-14.png" alt="A downward opening parabola intersecting the y-axis once and the x-axis twice." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+For the displayed parabola $f(x)=-x^2+2x+3$, find the intercepts and then add one curve-sketching observation from this lesson: does the graph have a relative maximum or a relative minimum?
+</ProblemBlock>
+
+Natural-domain restrictions should be carried into the sketch before any other feature is drawn. For instance, a graph of $1/x$ must leave out $x=0$, while a graph of $\sqrt{x}$ must leave out $x<0$. These restrictions were computed in Lesson 1AM; here the point is that a proper sketch must display them.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-15.png" alt="Left panel shows y=1/x undefined at x=0. Right panel shows y=sqrt(x) undefined for negative x." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+<ProblemBlock>
+The natural domain of $f(x)=\dfrac{\sqrt{x}}{x-3}$ excludes negative inputs and also excludes $x=3$. When sketching, what two visible features should remind the reader of these restrictions?
+</ProblemBlock>
+
+Asymptotes record long-run or near-excluded-input behaviour. A horizontal asymptote is read from a limit as $x \to \infty$ or $x \to -\infty$, while a vertical asymptote often appears at an excluded input where function values grow without bound.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-16.png" alt="Two panels showing graphs approaching a horizontal asymptote as x becomes very large or very small." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+
+As in Lesson 2PM, if either of the limits
+$$
+\lim_{x \to \infty} f(x) \quad \text{and} \quad \lim_{x \to -\infty} f(x)
+$$
+exists, the value of the limit determines a horizontal asymptote.
+
+<ProblemBlock>
+If $\lim_{x \to \infty} f(x)=3$, what horizontal asymptote does the graph have to the right? If $\lim_{x \to -\infty} f(x)=-1$, what horizontal asymptote does the graph have to the left?
+</ProblemBlock>
+
+Vertical asymptotes should not be confused with ordinary undefined points. A removable hole leaves out a point; a vertical asymptote describes values that grow without bound as the input approaches the excluded value.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-17.png" alt="A vertical asymptote where the graph diverges towards infinity." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
+
+<ProblemBlock>
+For $f(x)=\dfrac{2}{x-3}$, where would you expect a vertical asymptote? What horizontal asymptote would you expect as $x$ becomes very large in either direction?
+</ProblemBlock>
+
+### Summary of Curve Sketching Properties
+
+We now have six categories for describing the graph of a function:
+1. Intervals in which the function is increasing (or decreasing), relative maximum points, relative minimum points.
+2. Maximum value, minimum value.
+3. Intervals in which the function is concave up (or concave down), inflection points.
+4. $x$-intercepts, $y$-intercept.
+5. Undefined points.
+6. Asymptotes.
+
+For our study of optimisation and derivatives, the first three categories will be the most important. However, the last three categories should never be forgotten when constructing a full, accurate graph.
+
+<ProblemBlock>
+Describe the graph below. Your description should include each of the six categories listed above, using qualitative language for features whose exact coordinates are not marked.
+
+<img src="/pdfs/MA0/Imgs/ma0-3-19.png" alt="A smooth curve with a relative minimum near the y-axis, a relative maximum to the right, and an x-intercept further right." style="display: block; margin: 1.5rem auto; max-width: 500px; width: 100%;" />
+</ProblemBlock>

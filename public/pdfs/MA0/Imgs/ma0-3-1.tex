@@ -1,0 +1,22 @@
+\documentclass[tikz, border=2pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+    \begin{axis}[
+        axis lines=center,
+        xlabel=$x$, ylabel=$y$,
+        xmin=-1, xmax=6,
+        ymin=-2, ymax=4,
+        xtick=\empty, ytick=\empty,
+        every axis x label/.style={at={(ticklabel* cs:1.05)}, anchor=west},
+        every axis y label/.style={at={(ticklabel* cs:1.05)}, anchor=south},
+        domain=-0.5:5.5, samples=100, smooth, thick,
+        width=8cm, height=5cm
+    ]
+        \addplot[blue] {sin(deg(x - 1)) + 1.5 - (x-3)^2/5};
+        \node[above] at (axis cs: 2.5, 2.6) {increasing};
+        \node[above] at (axis cs: 4.5, 1.4) {decreasing};
+    \end{axis}
+\end{tikzpicture}
+\end{document}
