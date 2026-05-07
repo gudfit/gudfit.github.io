@@ -1,0 +1,342 @@
+---
+title: "Lesson 5R: Exponential Functions"
+date: 2026-03-23
+description: "Recitation session introducing the exponential function family ahead of Lesson 5."
+tags: ["Math", "Differentiation"]
+kind: "supplement"
+tutorial: "ma0-differentiation"
+resources: []
+---
+
+import CounterInit from "../../../../../components/mdx/CounterInit.astro";
+import DefinitionBlock from "../../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../../components/mdx/RemarkBlock.astro";
+import TheoremBlock from "../../../../../components/mdx/TheoremBlock.astro";
+import ProofBlock from "../../../../../components/mdx/ProofBlock.astro";
+import NoteBlock from "../../../../../components/mdx/NoteBlock.astro";
+import ExerciseBlock from "../../../../../components/mdx/ExerciseBlock.astro";
+
+<CounterInit definition={0} example={0} problem={0} theorem={0} exercise={0} />
+
+# Exponential Functions
+
+The toolkit table at the close of Lesson 4AM listed every differentiation rule we have: power, sum, constant multiple, product, quotient, chain, and the general power rule that sits at their intersection. Together they handle every expression assembled from finitely many algebraic operations on differentiable elementary pieces — polynomials, rational functions, roots, and arbitrary compositions among them. The applied work of Lesson 4PM put that toolkit against geometric and economic curves and against rates that change in time.
+
+Three running examples now sit outside the toolkit's reach.
+
+When an investment grows steadily at $15\%$ per year, the rate of growth at any moment is proportional to the value of the investment at that moment — *the larger the balance, the faster it grows*. When a bacteria culture grows in a nutrient-rich Petri dish, the rate of growth at any moment is proportional to the number of bacteria currently present. A pile of radioactive uranium $^{235}\mathrm{U}$ decays at a rate that, at every moment, is proportional to the amount of $^{235}\mathrm{U}$ still present. The first two are instances of **exponential growth**; the third, of **exponential decay**.
+
+What ties them together is a structural condition the toolkit rules cannot meet. A function $f(t)$ whose rate of change satisfies $f'(t) = k \, f(t)$ with $k$ constant cannot be a polynomial — every polynomial's derivative is one degree lower than itself, so $f'$ is not a constant multiple of $f$ for any polynomial of degree $\geq 1$. Nor can it be a rational function, since the same degree argument repeats. A new family of functions is required.
+
+<img src="/pdfs/MA0/Imgs/ma0-5-1.png" alt="Three small panels side by side. Left: a 15% per year investment, with the balance rising along a curve whose slope grows with the balance. Center: a bacteria population doubling at a steady rate, plotted on a vertical axis. Right: a pile of radioactive uranium-235 decaying, with the mass falling along a curve whose magnitude of slope shrinks as the mass shrinks. All three panels share the same time axis." style="display: block; margin: 2rem auto; max-width: 720px; width: 100%;" />
+
+The three panels share a single shape: a curve whose vertical rate at every point is proportional to its current height, rising in the first two cases and falling in the third. The function family that produces this shape is the family of *exponential functions*.
+
+## Definition
+
+Throughout this recitation, $b$ denotes a positive number with $b \neq 1$.
+
+<DefinitionBlock title="Exponential Function">
+The **exponential function with base $b$** is
+$$
+f(x) = b^{x},
+$$
+defined for every real number $x$. The number $b > 0$, $b \neq 1$ is the **base**.
+</DefinitionBlock>
+
+The variable sits in the exponent — that placement is what distinguishes exponential functions from the powers $x^{r}$ studied in Lesson 2PM, where the variable was the *base* and the exponent was a fixed constant. Swapping the two roles changes nearly everything: the toolkit rule for $x^{r}$ does not apply to $b^{x}$, the shape of the graph is qualitatively different, and the rate of change is governed by the proportionality $f' \propto f$ that opened the section.
+
+For exponents that are integers or rational numbers, $b^{x}$ was defined in Recitation 1: $b^{0} = 1$, $b^{n} = b \cdot b \cdots b$ ($n$ factors) for positive integer $n$, $b^{-n} = 1 / b^{n}$, $b^{1/n} = \sqrt[n]{b}$, and $b^{p/q} = (\sqrt[q]{b})^{p}$. For irrational exponents such as $x = \sqrt{3}$ or $x = \pi$, one defines $b^{x}$ by approximating $x$ with rational numbers and taking a limit; the details are omitted here, and we assume that $b^{x}$ is defined for every real $x$ in such a way that the laws of exponents below hold without exception.
+
+## Laws of Exponents
+
+The six laws of exponents transfer unchanged from rational exponents to real exponents.
+
+<TheoremBlock title="Laws of Exponents">
+For positive numbers $a, b$ and real numbers $x, y$:
+
+**(i)** $b^{x} \cdot b^{y} = b^{x + y}$
+
+**(ii)** $b^{-x} = \dfrac{1}{b^{x}}$
+
+**(iii)** $\dfrac{b^{x}}{b^{y}} = b^{x - y}$
+
+**(iv)** $(b^{y})^{x} = b^{xy}$
+
+**(v)** $a^{x} \cdot b^{x} = (ab)^{x}$
+
+**(vi)** $\dfrac{a^{x}}{b^{x}} = \!\left(\dfrac{a}{b}\right)^{\!x}$
+</TheoremBlock>
+
+Three of these laws — (i), (ii), and (iv) — collapse the others. Law (iii) is law (i) combined with law (ii); laws (v) and (vi) follow from law (iv) by writing $ab = a \cdot b$ inside a common power. Memorizing the six is faster than re-deriving each, but understanding which three are the structural primitives makes them harder to forget.
+
+Property (iv) is the one that earns its keep most often: it converts powers of one base into powers of another, provided the bases share a common smaller base. For example,
+$$
+8^{x} = (2^{3})^{x} = 2^{3x}, \qquad \!\left(\tfrac{1}{9}\right)^{\!x} = (3^{-2})^{x} = 3^{-2x}, \qquad 27^{x/3} = (3^{3})^{x/3} = 3^{x}.
+$$
+This is the conversion that makes a comparison of two seemingly different exponentials possible at all.
+
+<ExampleBlock title="Rewriting in a common base">
+Use the laws of exponents to write each expression in the form $2^{kx}$ for a suitable constant $k$.
+
+**(a)** $4^{5x/2}$
+
+**(b)** $\bigl(2^{4x} \cdot 2^{-x}\bigr)^{1/2}$
+
+**(c)** $8^{x/3} \cdot 16^{3x/4}$
+
+**(d)** $\dfrac{10^{x}}{5^{x}}$
+
+**Solution.** Each part picks out one or two of the six laws.
+
+**(a)** Replace the base $4 = 2^{2}$ and apply law (iv):
+$$
+4^{5x/2} = (2^{2})^{5x/2} = 2^{2 \cdot (5x/2)} = 2^{5x}.
+$$
+
+**(b)** Combine the two factors inside the parentheses using law (i), then law (iv):
+$$
+(2^{4x} \cdot 2^{-x})^{1/2} = (2^{4x - x})^{1/2} = (2^{3x})^{1/2} = 2^{(3/2) x}.
+$$
+
+**(c)** Replace $8 = 2^{3}$ and $16 = 2^{4}$, apply law (iv) to each factor, and finish with law (i):
+$$
+8^{x/3} \cdot 16^{3x/4} = (2^{3})^{x/3} \cdot (2^{4})^{3x/4} = 2^{x} \cdot 2^{3x} = 2^{4x}.
+$$
+
+**(d)** Two routes. First, apply law (v) to $10^{x} = (2 \cdot 5)^{x} = 2^{x} \cdot 5^{x}$, then cancel:
+$$
+\frac{10^{x}}{5^{x}} = \frac{2^{x} \cdot 5^{x}}{5^{x}} = 2^{x}.
+$$
+Alternatively, apply law (vi) directly:
+$$
+\frac{10^{x}}{5^{x}} = \!\left(\frac{10}{5}\right)^{\!x} = 2^{x}.
+$$
+
+Both routes land on $2^{x} = 2^{1 \cdot x}$, so $k = 1$. The two-route check is structural rather than numerical: if the two laws (v) and (vi) ever produced different answers, one of them would be wrong.
+</ExampleBlock>
+
+<ProblemBlock>
+Write each expression in the form $3^{kx}$ for a suitable constant $k$.
+
+1. $9^{x + 1}$.
+2. $\!\left(\tfrac{1}{27}\right)^{\!2x}$.
+3. $\dfrac{81^{x/2}}{3^{x}}$.
+4. $\!\left(9^{x} \cdot 27^{x/3}\right)^{2}$.
+</ProblemBlock>
+
+<ProblemBlock>
+Rewrite each expression as a single exponential $b^{x}$ for the smallest possible integer base $b > 1$.
+
+1. $4^{x} \cdot 8^{x}$.
+2. $\dfrac{6^{x}}{3^{x}}$.
+3. $\dfrac{2^{2x} \cdot 9^{x}}{6^{x}}$.
+</ProblemBlock>
+
+<ExampleBlock title="A compound interest balance">
+A British investor places £$1000$ into an account paying $15\%$ annual interest, compounded once per year. After $t$ years, the balance is
+$$
+B(t) = 1000 \cdot (1{.}15)^{t}.
+$$
+
+Without the laws of exponents, the question "what is the balance after $20$ years?" is answered only by computing $1000 \cdot (1{.}15)^{20}$ directly. With them, one can also write the same balance using a different base. Using law (iv) with $1{.}15 = (1{.}15^{1/4})^{4}$, the balance can be rewritten in *quarterly* steps:
+$$
+B(t) = 1000 \cdot \bigl((1{.}15)^{1/4}\bigr)^{4t} \approx 1000 \cdot (1{.}03556)^{4t}.
+$$
+The constant $1{.}03556$ is the *equivalent quarterly growth factor*: an account paying $3{.}556\%$ each quarter compounds to the same yearly $15\%$. The two formulas describe the same balance at every $t$, but expose different operational pieces — yearly versus quarterly — by a single application of law (iv). The opening proportionality — *the rate of growth is $15\%$ of the current balance, every year* — is the same regardless of which base is used to express it.
+</ExampleBlock>
+
+<ProblemBlock>
+A radioactive sample's mass after $t$ years is modeled by
+$$
+M(t) = M_{0} \cdot (0{.}5)^{t / T},
+$$
+where $T > 0$ is the **half-life** in years and $M_{0}$ is the initial mass. Verify two structural properties from the laws of exponents alone, without doing any numerical calculation:
+
+1. $M(0) = M_{0}$ and $M(T) = M_{0}/2$.
+2. The mass at time $t + T$ is exactly half the mass at time $t$, for *every* $t$.
+
+State, in plain English, what property (2) says about the model.
+</ProblemBlock>
+
+## Graphs
+
+The qualitative shape of $y = b^{x}$ is fixed by the value of $b$ relative to $1$.
+
+The case $b = 2$ tabulates cleanly. Sample values:
+$$
+2^{-3} = \tfrac{1}{8}, \qquad 2^{-2} = \tfrac{1}{4}, \qquad 2^{-1} = \tfrac{1}{2}, \qquad 2^{0} = 1, \qquad 2^{1} = 2, \qquad 2^{2} = 4, \qquad 2^{3} = 8.
+$$
+Plotting the seven points and joining them by a smooth curve produces the now-standard exponential shape: increasing, passing through $(0, 1)$, approaching the $x$-axis on the left as $x \to -\infty$, and growing without bound on the right as $x \to \infty$.
+
+<img src="/pdfs/MA0/Imgs/ma0-5-2.png" alt="Graph of y equals 2 to the x. Seven sample points are marked at x equals minus three through positive three with their y-values. The curve passes smoothly through them, crossing the y-axis at one, approaching the x-axis as a horizontal asymptote on the left, and rising steeply on the right." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
+
+Two features of the graph carry over to every base $b > 1$.
+
+- The graph passes through $(0, 1)$, since $b^{0} = 1$ for every positive $b$.
+- The graph never touches the $x$-axis: $b^{x} > 0$ for every real $x$, so the line $y = 0$ is a horizontal asymptote on the left (in the sense of Lesson 3AM's *Intercepts, Undefined Points, and Asymptotes* discussion) but is never reached.
+
+The third feature — the graph is everywhere increasing — also carries over for $b > 1$, but the *speed* of the increase is base-dependent.
+
+<img src="/pdfs/MA0/Imgs/ma0-5-3.png" alt="Five exponential curves drawn on the same axes for x between minus two and two. From steepest at x equals zero to flattest: y equals 5 to the x, y equals 3 to the x, y equals 2 to the x, y equals 1.1 to the x, and y equals 0.5 to the x. The first four are increasing; the last is decreasing. All five pass through the point (0, 1)." style="display: block; margin: 2rem auto; max-width: 600px; width: 100%;" />
+
+The figure compares five curves at once. Reading from steepest to flattest at $x = 0$:
+$$
+y = 5^{x}, \qquad y = 3^{x}, \qquad y = 2^{x}, \qquad y = (1{.}1)^{x}, \qquad y = (0{.}5)^{x}.
+$$
+The first four are increasing (their bases satisfy $b > 1$). The last is decreasing (its base satisfies $0 < b < 1$). Among the increasing curves, the steepness at $x = 0$ grows with the base: a small change in $x$ near zero produces a much larger change in $5^{x}$ than in $(1{.}1)^{x}$, because larger bases multiply by more for each unit gained.
+
+The case $0 < b < 1$ produces decreasing curves rather than increasing ones, but is structurally not new: by law (ii),
+$$
+\!\left(\tfrac{1}{b}\right)^{\!x} = b^{-x},
+$$
+so the graph of $y = (0{.}5)^{x}$ is the reflection of $y = 2^{x}$ across the $y$-axis. Studying $b > 1$ alone covers $0 < b < 1$ by reflection.
+
+## The Injectivity Property
+
+Every exponential graph in the previous figure has the same structural feature: it is *strictly monotonic*. For $b > 1$ it is strictly increasing; for $0 < b < 1$ it is strictly decreasing; in either case, no horizontal line crosses the graph twice. By the vertical-line test of Lesson 1AM and its horizontal counterpart, an exponential function is **one-to-one**: distinct inputs produce distinct outputs.
+
+<TheoremBlock title="Injectivity of $b^{x}$">
+For any positive number $b$ with $b \neq 1$, the equation
+$$
+b^{r} = b^{s}
+$$
+implies $r = s$.
+</TheoremBlock>
+
+The result is the algebraic shadow of the geometric monotonicity. If $b > 1$ and $r < s$, then $b^{s} = b^{r} \cdot b^{s-r}$ with $b^{s-r} > 1$ (since the exponent $s - r$ is positive), so $b^{s} > b^{r}$ and the two values cannot coincide. The case $0 < b < 1$ runs the same argument with the inequality flipped. The base $b = 1$ is excluded precisely because $1^{r} = 1^{s} = 1$ for every $r$ and $s$ — the only base that fails injectivity is the one we ruled out from the start.
+
+<ExampleBlock title="Solving an exponential equation">
+Find every $x$ for which $3^{5x} = 27$.
+
+The right-hand side is a power of the same base: $27 = 3^{3}$. The equation becomes
+$$
+3^{5x} = 3^{3}.
+$$
+By injectivity, the exponents must be equal:
+$$
+5x = 3 \quad\Longrightarrow\quad x = \tfrac{3}{5}.
+$$
+The single root is forced. No quadratic formula, no numerical search — the structure of exponential functions reduces an equation in the exponent to a linear equation in $x$, solvable in one step.
+</ExampleBlock>
+
+<ExampleBlock title="When the bases differ on first inspection">
+Find every $x$ for which $4^{x + 1} = \!\left(\tfrac{1}{8}\right)^{\!x - 2}$.
+
+Neither side is in a common base immediately, but both $4$ and $\tfrac{1}{8}$ are powers of $2$:
+$$
+4 = 2^{2}, \qquad \tfrac{1}{8} = 2^{-3}.
+$$
+Apply law (iv) to each side:
+$$
+(2^{2})^{x + 1} = (2^{-3})^{x - 2} \quad\Longrightarrow\quad 2^{2(x+1)} = 2^{-3(x-2)}.
+$$
+By injectivity,
+$$
+2(x + 1) = -3(x - 2),
+$$
+$$
+2x + 2 = -3x + 6,
+$$
+$$
+5x = 4 \quad\Longrightarrow\quad x = \tfrac{4}{5}.
+$$
+The conversion to a common base via law (iv) is the only non-trivial content; injectivity then collapses the rest to linear algebra.
+</ExampleBlock>
+
+<ExampleBlock title="A quadratic equation in disguise">
+Find every $x$ for which $9^{x} - 4 \cdot 3^{x} + 3 = 0$.
+
+The expression is a polynomial in $3^{x}$, not in $x$ itself: by law (iv), $9^{x} = (3^{2})^{x} = (3^{x})^{2}$. Set $u = 3^{x}$. The equation becomes
+$$
+u^{2} - 4 u + 3 = 0.
+$$
+Factor: $(u - 1)(u - 3) = 0$, so $u = 1$ or $u = 3$. Translate each back through $u = 3^{x}$:
+- $3^{x} = 1 = 3^{0}$, so $x = 0$ by injectivity.
+- $3^{x} = 3 = 3^{1}$, so $x = 1$ by injectivity.
+
+Both roots check in the original equation: $9^{0} - 4 \cdot 3^{0} + 3 = 1 - 4 + 3 = 0$, and $9^{1} - 4 \cdot 3^{1} + 3 = 9 - 12 + 3 = 0$.
+
+The substitution $u = 3^{x}$ is the structural move. Whenever an equation contains $9^{x}$, $3^{x}$, and constants, one substitution turns it into a polynomial equation in $u$ — and any root of that polynomial that lies in $u > 0$ corresponds, by injectivity, to a single $x$.
+</ExampleBlock>
+
+<RemarkBlock>
+The substitution $u = 3^{x}$ in the example above is admissible only because $3^{x} > 0$ for every real $x$. Roots of the polynomial in $u$ that fall in $u \leq 0$ correspond to *no* real $x$. If the polynomial above had been $u^{2} + 4u + 3 = (u + 1)(u + 3)$, both roots $u = -1$ and $u = -3$ would have been spurious, and the original exponential equation would have no real solution. Always check the sign of every polynomial root before translating back.
+</RemarkBlock>
+
+<ProblemBlock>
+Solve each equation for $x$, using the injectivity property and the laws of exponents as needed.
+
+1. $5^{x + 2} = 125$.
+2. $2^{3x - 1} = 16^{x}$.
+3. $9^{x} = 27^{x - 2}$.
+4. $\!\left(\tfrac{1}{4}\right)^{\!x} = 8^{x + 5}$.
+</ProblemBlock>
+
+<ProblemBlock>
+Solve each quadratic-in-disguise equation by an appropriate substitution. Discard any root of the substituted equation that does not correspond to a real $x$.
+
+1. $4^{x} - 5 \cdot 2^{x} + 4 = 0$.
+2. $25^{x} - 6 \cdot 5^{x} + 5 = 0$.
+3. $9^{x} + 3^{x + 1} = 4$. (Hint: the term $3^{x + 1} = 3 \cdot 3^{x}$.)
+</ProblemBlock>
+
+<ProblemBlock>
+A British investor's account balance is $B(t) = 1000 \cdot (1{.}15)^{t}$ pounds after $t$ years. After how many years does the balance reach exactly $1000 \cdot (1{.}15)^{10} \cdot (1{.}03556)^{8}$ pounds, given that $1{.}03556 \approx (1{.}15)^{1/4}$? Use the laws of exponents to convert the right-hand side into the form $1000 \cdot (1{.}15)^{T}$ and solve for $T$ by injectivity.
+</ProblemBlock>
+
+## Reading the Slope
+
+A single qualitative observation about the graphs of $b^{x}$ ties the algebra above back to the proportionality $f' = k\,f$ that opened the recitation.
+
+For every $b > 1$, the graph of $y = b^{x}$ is concave up everywhere. Reading from left to right, the slope is small and positive on the far left (close to the asymptote), becomes moderate near $x = 0$, and grows without bound on the far right. The behavior on either side of $x = 0$ is symmetric in a precise sense: the slope at $x = -1$ is exactly $1/b$ times the slope at $x = 0$, the slope at $x = 1$ is $b$ times the slope at $x = 0$, and so on. *The slope at every $x$ is a constant multiple of the slope at $0$, with the constant equal to $b^{x}$ itself.*
+
+The opening proportionality $f' = k \, f$ is exactly this observation. The constant $k$ is whatever the slope of $b^{x}$ happens to be at $x = 0$, and Lesson 5 takes that observation and turns it into a derivative formula.
+
+<img src="/pdfs/MA0/Imgs/ma0-5-4.png" alt="Three tangent lines drawn on the graph of y equals 2 to the x at x equals minus one, x equals zero, and x equals one. The slope at x equals zero is a moderate positive value m. The slope at x equals one is exactly 2 m, and the slope at x equals minus one is exactly m over 2. Each tangent line is annotated with its slope value." style="display: block; margin: 2rem auto; max-width: 580px; width: 100%;" />
+
+Three tangent lines, drawn at $x = -1$, $x = 0$, and $x = 1$ on the graph of $y = 2^{x}$, have slopes
+$$
+\frac{m}{2}, \qquad m, \qquad 2 m,
+$$
+where $m$ is the slope at $x = 0$. The middle slope is the lone unknown — once it is named, every other slope is read off as $m \cdot 2^{x}$.
+
+## Exercises
+
+<ExerciseBlock>
+Write each expression as a single exponential of the form $2^{kx + c}$ or $3^{kx + c}$ for suitable constants $k$ and $c$.
+
+1. $4^{x + 1} \cdot 8^{x - 2}$.
+2. $\dfrac{27^{x}}{9^{x - 1}}$.
+3. $\!\left(2^{x} \cdot 4^{x + 1}\right)^{1/2}$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Solve each exponential equation for $x$. State whether each step uses a law of exponents (and which one) or the injectivity property.
+
+1. $2^{x^{2}} = 16^{x}$.
+2. $3^{x + 1} + 3^{x} = 36$.
+3. $5^{2x} - 26 \cdot 5^{x} + 25 = 0$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A pile of $^{14}\mathrm{C}$ has half-life $T = 5730$ years. The mass remaining after $t$ years is $M(t) = M_{0} \cdot (0{.}5)^{t / T}$.
+
+1. Use the laws of exponents to show that $M(t + T) = \tfrac{1}{2} M(t)$ for every $t$.
+2. Express $M(t)$ in the form $M_{0} \cdot 2^{-t/T}$ using law (ii).
+3. Find the value of $t$ at which exactly $\tfrac{1}{8}$ of the original mass remains, by setting up an equation in the form $2^{-t/T} = 2^{-k}$ and applying injectivity.
+</ExerciseBlock>
+
+<ExerciseBlock>
+The graph of $y = b^{x}$ passes through $(0, 1)$ for every admissible $b$. Determine the unique base $b > 0$ for which the graph also passes through $(2, 9)$. Then use that $b$ to compute the value of the function at $x = 1/2$ and at $x = -3$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Show, using the laws of exponents alone, that for every positive $b$ with $b \neq 1$ and every real $x$,
+$$
+b^{x} \cdot b^{-x} = 1.
+$$
+Conclude that $b^{x}$ and $b^{-x}$ are reciprocals. Use this to prove that the graph of $y = b^{x}$ never crosses the $x$-axis — without appealing to the definition of $b^{x}$ for irrational $x$.
+</ExerciseBlock>
