@@ -446,7 +446,7 @@ A function $g$ satisfies $g'(x) > 0$ on $(-\infty, 5)$, $g'(5) = 0$, $g'(x) < 0$
 
 ## The First-Derivative Test
 
-Knowing that $f'(a) = 0$ pins down a candidate for an extremum, but not every such candidate is one. The sign of $f'$ on either side of $a$ decides the issue: if $f'$ is positive to the left and negative to the right, the graph arches over $a$ — local maximum; if the signs reverse, the graph dips through $a$ — local minimum; if $f'$ keeps the same sign on both sides, the function doesn't reverse direction and there is no extremum at $a$. The input $a$ in each case is a **critical number**.
+Knowing that $f'(a) = 0$ pins down a candidate for an extremum, but not every such candidate is one. The sign of $f'$ on either side of $a$ decides the issue: if $f'$ is positive to the left and negative to the right, the graph arches over $a$, giving a local maximum; if the signs reverse, the graph dips through $a$, giving a local minimum; if $f'$ keeps the same sign on both sides, the function does not reverse direction and there is no extremum at $a$. The input $a$ in each case is a **critical number**.
 
 <DefinitionBlock title="Critical Number and Critical Point">
 A number $a$ in the domain of $f$ is a **critical number** of $f$ if $f'(a) = 0$ or if $f'(a)$ does not exist. The point $(a, f(a))$ on the graph is called a **critical point**.
@@ -454,12 +454,12 @@ A number $a$ in the domain of $f$ is a **critical number** of $f$ if $f'(a) = 0$
 The First-Derivative Rule ensures that every local extreme point occurs at a critical number. The converse fails: a critical number is a candidate, and whether it is an extremum depends on the sign change of $f'$ there.
 </DefinitionBlock>
 
-The four panels below display each possibility when $f'(a) = 0$.
+The four panels below display each possibility in the common case $f'(a) = 0$.
 
 <img src="/pdfs/MA0/Imgs/ma0-3-30.png" alt="Four panels showing the cases of the First-Derivative Test. Panel (a): arch curve with f prime positive left of a and negative right, giving a local maximum. Panel (b): bowl curve with f prime negative left and positive right, giving a local minimum. Panel (c): S-shaped curve increasing through a, f prime positive on both sides, no extremum. Panel (d): S-shaped curve decreasing through a, f prime negative on both sides, no extremum." style="display: block; margin: 2rem auto; max-width: 880px; width: 100%;" />
 
 <TheoremBlock title="First-Derivative Test">
-Suppose $a$ is a critical number of $f$ with $f'(a) = 0$.
+Suppose $a$ is a critical number of $f$, and suppose $f'$ has a definite sign on each side of $a$ near $a$.
 
 **(a)** If $f'$ changes from positive to negative at $a$, then $f$ has a **local maximum** at $a$.
 
@@ -468,7 +468,13 @@ Suppose $a$ is a critical number of $f$ with $f'(a) = 0$.
 **(c)** If $f'$ does not change sign at $a$, then $f$ has **no local extremum** at $a$.
 </TheoremBlock>
 
-To implement the test, we solve $f'(x) = 0$ to locate the critical numbers, which divide the real line into open intervals. On each interval the sign of $f'$ is constant. A **sign chart** records these signs by factoring $f'(x)$ and checking the sign of each factor at a sample from each interval; the sign of the product gives the sign of $f'$ and hence the direction of $f$ on that interval.
+To implement the test, first locate the critical numbers: solve $f'(x) = 0$, and also record any inputs where $f'(x)$ does not exist while $f(x)$ itself is defined. These critical numbers divide the real line into open intervals. On each interval the sign of $f'$ is constant for the examples in this lesson. A **sign chart** records these signs by factoring $f'(x)$ and checking the sign of each factor at a sample from each interval; the sign of the product gives the sign of $f'$ and hence the direction of $f$ on that interval.
+
+<ExampleBlock title="A Critical Number Where the Derivative Does Not Exist">
+For $f(x) = |x|$, the derivative is $f'(x) = -1$ for $x < 0$ and $f'(x) = 1$ for $x > 0$, but $f'(0)$ does not exist because the left and right slopes disagree. The input $0$ is still a critical number because $f(0)$ is defined.
+
+The sign of $f'$ changes from negative on the left of $0$ to positive on the right of $0$, so the First-Derivative Test gives a local minimum at $(0,0)$. This is why the definition of critical number includes both $f'(a)=0$ and the case where $f'(a)$ does not exist.
+</ExampleBlock>
 
 <ExampleBlock title="Locating and Classifying Extrema">
 Find the local maximum and minimum points of $f(x) = \tfrac{1}{3}x^3 - 2x^2 + 3x + 1$.
@@ -593,7 +599,7 @@ $$
 <img src="/pdfs/MA0/Imgs/ma0-3-33.png" alt="Graph of A of t equals negative 2t cubed plus 12t squared on the interval from 0 to 6. The curve starts at the origin, rises to a peak at (4, 64), then falls back to zero at t equals 6. Dotted reference lines run from the peak to both axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
 <ProblemBlock>
-A market stall owner sets the price of a bowl of soup at £$p$. At this price, $80 - 4p$ bowls are sold per day. Write the daily revenue $R(p)$ as a function of $p$, locate the critical number, apply the First-Derivative Test, and determine the price that maximises revenue. What is that maximum revenue?
+A market stall owner sets the price of a bowl of soup at $p$ pounds. At this price, $80 - 4p$ bowls are sold per day. Write the daily revenue $R(p)$ as a function of $p$, locate the critical number, apply the First-Derivative Test, and determine the price that maximises revenue. What is that maximum revenue?
 </ProblemBlock>
 
 <ProblemBlock>
@@ -654,10 +660,10 @@ $$
 
 Applying the Second-Derivative Test:
 $$
-f''(0) = -6 < 0 \quad\Rightarrow\quad \text{local maximum at } (0,\, 5),
+f''(0) = -6 < 0, \quad \text{so there is a local maximum at } (0,\, 5),
 $$
 $$
-f''(2) = 6 > 0 \quad\Rightarrow\quad \text{local minimum at } (2,\, 1).
+f''(2) = 6 > 0, \quad \text{so there is a local minimum at } (2,\, 1).
 $$
 </ExampleBlock>
 
@@ -739,10 +745,10 @@ $$
 
 $f''(x) = -2x + 6$.
 $$
-f''(1) = 4 > 0 \quad\Rightarrow\quad \text{local minimum at } \bigl(1,\, -\tfrac{7}{3}\bigr).
+f''(1) = 4 > 0, \quad \text{so there is a local minimum at } \bigl(1,\, -\tfrac{7}{3}\bigr).
 $$
 $$
-f''(5) = -4 < 0 \quad\Rightarrow\quad \text{local maximum at } \bigl(5,\, \tfrac{25}{3}\bigr).
+f''(5) = -4 < 0, \quad \text{so there is a local maximum at } \bigl(5,\, \tfrac{25}{3}\bigr).
 $$
 
 The stall operates at a loss at $x = 1$ (revenue is negative), crosses break-even as promotional effort grows, and peaks at $x = 5$.

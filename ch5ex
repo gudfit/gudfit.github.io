@@ -1,0 +1,50 @@
+**3.** (a) \( \frac{d}{dx}(2^x) \Big|_{x=1} \)
+(b) \( \frac{d}{dx}(2^x) \Big|_{x=-2} \)
+
+**9.** \( \left(\frac{1}{e^3}\right)^{2x}, e^{1-x^2}, e^{3x-1} \)
+
+**20.** Find the point on the graph of \( f(x) = e^x \), where the tangent line is parallel to \( y = x \).
+
+
+**7.** \(y = (e^{2x} + e^{-2x})^3\)
+
+**15.** \(y = \frac{x + e^{2x}}{e^x}\)
+
+**29.** \(f(x) = \frac{3 - 4x}{e^{2x}}\)
+
+add some ucb style problems here (example from previous hw Problem 4. Suppose that x and y are variables related by the equation x
+2 + y
+2 = 1. Find
+dy
+dx at the point x = y =
+√
+2
+2
+.
+The above problem is directed towards Objectives 6 and 7 (rules of differentiation and combining rules of differentiation).
+Challenge problem (2 points). Let f, g, and h be differentiable functions. Using the
+chain rule, find a formula for
+d
+dxf(g(h(x)).
+Challenge problem (3 points). Suppose f(x) and g(x) are differentiable functions such
+that f(g(x)) = 1
+x
+, g(1) = 0, and f
+′
+(0) = 1. Find g
+′
+(1).
+)
+
+
+**15.** \( e^{x^2-2x} = e^8 \)
+
+
+
+**35. Velocity** The velocity of a parachutist during free fall is
+\(f(t) = 60(1 - e^{-.17t})\)
+meters per second. Answer the following questions by reading the graph in Fig. 3. (Recall that acceleration is the derivative of velocity.)
+(a) What is the velocity when \(t = 8\) seconds?
+(b) What is the acceleration when \(t = 0\)?
+(c) When is the parachutist's velocity 30 m/sec?
+(d) When is the acceleration 5 m/sec²?

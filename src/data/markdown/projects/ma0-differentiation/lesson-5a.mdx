@@ -1,0 +1,737 @@
+---
+title: "Lesson 5PM: The Natural Logarithm"
+date: 2026-03-11
+description: ""
+tags: ["Math", "Differentiation"]
+kind: "lesson"
+tutorial: "ma0-differentiation"
+lesson: 5b
+video:
+  title: "CS50P Lecture 0: Functions, Variables"
+  url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
+  embed: "https://www.youtube.com/embed/JP7ITIXGpHk"
+  description: ""
+resources:
+  - kind: "recitation"
+    label: "Recitation"
+    url: "/projects/ma0-differentiation/recitations/lesson-5"
+    description: ""
+  - kind: "hw"
+    label: "Homework 5 PDF"
+    url: "/pdfs/MA0A/HW5.pdf"
+    description: ""
+---
+
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+
+<CounterInit definition={37} example={140} problem={155} theorem={21} />
+
+# The Natural Logarithm
+
+Lesson 5AM closed with the *Reduction of $b^{x}$ to $e^{k x}$* theorem: every base $b > 0$ admits a unique constant $k$ with $b^{x} = e^{k x}$, and that constant is the unique solution of $e^{k} = b$. The numerical experiments at the start of that lesson, $m_{2} \approx 0.693$, $m_{3} \approx 1.099$, $m_{5} \approx 1.609$, were exactly these values of $k$ for $b = 2, 3, 5$. Knowing $k$ exists is enough to differentiate $b^{x}$, but the constant is still nameless: a tabulation, not a formula. Investing £1000 at $15\%$ per year writes $B(t) = 1000 \, e^{k t}$ with $e^{k} = 1.15$, and reading $k$ off requires a procedure for inverting $e$.
+
+That inverse is the **natural logarithm**. It names the constants from Lesson 5AM, gives the derivative of $\ln x$, simplifies product differentiation, and extends the power rule from rational exponents to *all* real exponents.
+
+## The Natural Logarithm Function
+
+Recitation 4 established that for every $b > 0$ with $b \neq 1$, the function $b^{x}$ is strictly monotonic, hence one-to-one. With $b = e$, the graph of $y = e^{x}$ is strictly increasing, passes through $(0, 1)$, approaches $0$ as $x \to -\infty$, and grows without bound as $x \to \infty$. We now use the inverse-function idea.
+
+<DefinitionBlock title="Inverse function">
+Suppose a function never takes the same output value twice. Its **inverse function** sends each output back to the input that produced it. Graphically, the inverse is obtained by reflecting the original graph across the line $y = x$. For example, the inverse of $f(x) = x + 2$ is $f^{-1}(x) = x - 2$.
+</DefinitionBlock>
+
+Applying this to $y = e^{x}$, the reflected curve is defined for every $x > 0$ (since $e^{y}$ ranges over $(0, \infty)$ as $y$ ranges over the real line). For each such positive $x$, exactly one $y$ satisfies $x = e^{y}$. That unique $y$ is named $\ln x$.
+
+<DefinitionBlock title="Natural logarithm">
+For every $x > 0$, the **natural logarithm of $x$**, written $\ln x$, is the unique real number $y$ such that
+$$
+e^{y} = x.
+$$
+Equivalently, the two equations
+$$
+y = \ln x \qquad \text{and} \qquad x = e^{y} \tag{1}
+$$
+describe the same pair $(x, y)$: each one is true exactly when the other is.
+</DefinitionBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-5a-1.png" alt="Graphs of y = e^x and y = ln x on the same axes, with the line y = x drawn dotted as a reflecting mirror. A sample point (a, e^a) on the exponential curve is reflected across y = x to the point (e^a, a) on the logarithm curve, the two points joined by a perpendicular dashed segment. The exponential passes through (0, 1); the logarithm passes through (1, 0)." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
+
+Five facts read directly off the figure.
+
+1. $\ln x$ is defined only for $x > 0$.
+2. $\ln 1 = 0$, since $(0, 1)$ on $y = e^{x}$ reflects to $(1, 0)$ on $y = \ln x$.
+3. $\ln x < 0$ for $0 < x < 1$, and $\ln x > 0$ for $x > 1$.
+4. $\ln x$ is strictly increasing.
+5. $\ln x \to -\infty$ as $x \to 0^{+}$ and $\ln x \to \infty$ as $x \to \infty$.
+
+The two equations expressing the inverse relationship cancel one function with the other:
+
+<TheoremBlock title="Inverse identities">
+For every real $x$ in the appropriate domain,
+$$
+e^{\ln x} = x \quad (x > 0), \tag{2}
+$$
+$$
+\ln(e^{x}) = x \quad (\text{every real } x). \tag{3}
+$$
+</TheoremBlock>
+
+<ProofBlock>
+For (2): pick $x > 0$. The point $(\ln x, x)$ sits on the graph of $y = e^{x}$ by definition, since the reflected point $(x, \ln x)$ sits on $y = \ln x$ and the reflection swaps coordinates. So $e^{\ln x} = x$.
+
+For (3): pick any real $x$. The point $(x, e^{x})$ sits on $y = e^{x}$, so its reflection $(e^{x}, x)$ sits on $y = \ln x$. Since the second coordinate of a point on $y = \ln x$ at first coordinate $e^{x}$ is exactly $\ln(e^{x})$, we read off $\ln(e^{x}) = x$.
+</ProofBlock>
+
+In words: $\ln x$ is the exponent to which $e$ must be raised to get $x$. Identity (2) says that exponentiating after taking a log returns the original positive input; identity (3) says that taking a log after exponentiating returns the original real input.
+
+<ExampleBlock title="Simplifying expressions in $\ln$ and $e$">
+Simplify each expression to a number.
+
+**(a)** $e^{\ln 4 + 2 \ln 3}$.
+
+**(b)** $\ln (e^{5} \cdot e^{-2})$.
+
+**(c)** $e^{3 \ln 2 - \ln 8}$.
+
+**(a)** Split using law (i) of exponents from Recitation 4, then use $e^{2 \ln 3} = (e^{\ln 3})^{2}$ from law (iv):
+$$
+e^{\ln 4 + 2 \ln 3} = e^{\ln 4} \cdot (e^{\ln 3})^{2} = 4 \cdot 3^{2} = 36,
+$$
+where the last step applied identity $(2)$ to each factor.
+
+**(b)** Combine the inside using law (i): $e^{5} \cdot e^{-2} = e^{3}$. Then identity $(3)$ gives $\ln(e^{3}) = 3$.
+
+**(c)** Collapse the $e$-tower in two steps. By law (iv), $e^{3 \ln 2} = (e^{\ln 2})^{3} = 2^{3} = 8$. By law (iii), $e^{3 \ln 2 - \ln 8} = e^{3 \ln 2} / e^{\ln 8} = 8 / 8 = 1$.
+</ExampleBlock>
+
+The two identities are also the only tools needed to *solve* equations involving an exponential or a logarithm.
+
+<ExampleBlock title="An exponential equation">
+Solve $5 \, e^{x - 3} = 4$ for $x$.
+
+Divide each side by $5$:
+$$
+e^{x - 3} = 0{.}8.
+$$
+Take the natural logarithm of each side and apply identity $(3)$ on the left:
+$$
+\ln(e^{x - 3}) = \ln 0{.}8.
+$$
+The left side is just $x - 3$, so
+$$
+x - 3 = \ln 0{.}8, \qquad x = 3 + \ln 0{.}8.
+$$
+The closed-form answer is $x = 3 + \ln 0{.}8$. A scientific calculator returns $\ln 0{.}8 \approx -0{.}22314$, so $x \approx 2{.}77686$ to five decimals, but the symbolic value is the lesson here.
+</ExampleBlock>
+
+<ExampleBlock title="A logarithmic equation">
+Solve $2 \ln x + 7 = 0$ for $x$.
+
+Solve the linear equation for $\ln x$:
+$$
+\ln x = -\tfrac{7}{2}.
+$$
+Exponentiate both sides and use identity $(2)$ on the left:
+$$
+e^{\ln x} = e^{-7/2}, \qquad x = e^{-7/2}.
+$$
+The strict positivity of $e^{-7/2}$ confirms $x$ lies in the domain of $\ln$, as it must.
+</ExampleBlock>
+
+<NoteBlock title="Procedure: solving with $\ln$ and $e$">
+1. If the unknown sits inside an exponential $e^{(\cdot)}$, isolate the exponential and take $\ln$ of both sides; use $(3)$ to drop the $e$.
+2. If the unknown sits inside a logarithm $\ln(\cdot)$, isolate the logarithm and exponentiate both sides; use $(2)$ to drop the $\ln$.
+3. Domain check: any solution involving $\ln$ requires the argument to be strictly positive.
+</NoteBlock>
+
+<ProblemBlock>
+Solve each equation for $x$. Leave answers in closed form involving $\ln$ or $e$.
+
+1. $7 \, e^{2 x} = 21$.
+2. $\ln(3 x - 1) = 4$.
+3. $e^{x^{2}} = e^{4 x - 3}$.
+4. $\ln x + \ln(x - 2) = \ln 15$. (Use the algebraic property of $\ln$ developed below; or verify the answer makes both logarithms defined.)
+</ProblemBlock>
+
+## Algebraic Properties of $\ln$
+
+The four core algebraic identities of natural logarithms transfer directly from the laws of exponents in Recitation 4, by exponentiating both sides and matching exponents.
+
+<NoteBlock title="Real powers with positive base">
+For $x > 0$ and real $b$, we interpret
+$$
+x^{b} = e^{b \ln x}.
+$$
+When $b$ is rational, this agrees with the rational-exponent notation from Recitation 1. For irrational $b$, this equation is the definition that makes $x^{b}$ meaningful.
+</NoteBlock>
+
+<TheoremBlock title="Properties of $\ln$">
+For positive numbers $x, y$ and any real number $b$:
+
+**(LI)** $\ln(x y) = \ln x + \ln y$
+
+**(LII)** $\ln\!\left(\dfrac{1}{x}\right) = -\ln x$
+
+**(LIII)** $\ln\!\left(\dfrac{x}{y}\right) = \ln x - \ln y$
+
+**(LIV)** $\ln(x^{b}) = b \ln x$
+</TheoremBlock>
+
+<ProofBlock>
+**LI.** Raise $e$ to each side and use $(2)$ three times: $e^{\ln(x y)} = x y = e^{\ln x} \cdot e^{\ln y} = e^{\ln x + \ln y}$ by law (i). Both sides are $e^{(\cdot)}$ and equal, and $e^{(\cdot)}$ is one-to-one (Recitation 4), so the exponents match: $\ln(x y) = \ln x + \ln y$.
+
+**LII.** Same template. $e^{\ln(1/x)} = 1/x = 1/e^{\ln x} = e^{-\ln x}$ by law (ii). Match exponents.
+
+**LIII.** Combine LI and LII: $\ln(x/y) = \ln(x \cdot 1/y) = \ln x + \ln(1/y) = \ln x - \ln y$.
+
+**LIV.** By the definition of real powers with positive base, $x^{b} = e^{b \ln x}$. Applying identity $(3)$ gives
+$$
+\ln(x^{b}) = \ln(e^{b \ln x}) = b \ln x.
+$$
+</ProofBlock>
+
+These four properties are used repeatedly below. They convert products into sums, quotients into differences, and powers into multiplications, which is what makes a stack of factors easier to differentiate one term at a time.
+
+<ExampleBlock title="Combining and splitting logarithms">
+Write each expression as a single logarithm.
+
+**(a)** $\ln 5 + 2 \ln 3$.
+
+**(b)** $\tfrac{1}{2} \ln(4 t) - \ln(t^{2} + 1)$.
+
+**(c)** $\ln x + \ln 3 + \ln y - \ln 5$.
+
+**(a)** Apply LIV to the second term, then LI:
+$$
+\ln 5 + 2 \ln 3 = \ln 5 + \ln 9 = \ln 45.
+$$
+
+**(b)** Apply LIV inside, then LIII:
+$$
+\tfrac{1}{2} \ln(4 t) - \ln(t^{2} + 1) = \ln\!\left((4 t)^{1/2}\right) - \ln(t^{2} + 1) = \ln \!\left(\frac{2 \sqrt{t}}{t^{2} + 1}\right).
+$$
+
+**(c)** Apply LI twice, then LIII:
+$$
+\ln x + \ln 3 + \ln y - \ln 5 = \ln(3 x y) - \ln 5 = \ln \!\left(\frac{3 x y}{5}\right).
+$$
+</ExampleBlock>
+
+<ProblemBlock>
+Combine each into a single logarithm.
+
+1. $\ln 6 - \ln 2 + 3 \ln 5$.
+2. $4 \ln u - \tfrac{1}{2} \ln(u^{2} + 9) + \ln 7$.
+3. $\ln(2 a) + \ln(2 b) - 2 \ln 4$.
+</ProblemBlock>
+
+<ProblemBlock>
+Split each into a sum and difference of logarithms of $x$, $\ln 2$, $\ln 5$, etc., as far as the four properties allow. For this problem, take $x > 1$ and take every displayed variable inside a logarithm to be positive.
+
+1. $\ln \!\left(\dfrac{50 x^{3}}{x + 1}\right)$.
+2. $\ln \sqrt{\dfrac{x^{4} (x - 1)}{(2 x + 5)^{3}}}$.
+3. $\ln(x^{2} \, e^{3 x})$. (Use identity $(3)$ alongside LI.)
+</ProblemBlock>
+
+## Closing the Reduction Theorem
+
+The reduction theorem from Lesson 5AM stated that $b^{x} = e^{k x}$ for the unique $k$ with $e^{k} = b$. Identity $(1)$ now names that constant.
+
+<TheoremBlock title="Naming the reduction constant">
+For every $b > 0$,
+$$
+b^{x} = e^{(\ln b) \, x} \qquad \text{for every real } x. \tag{4}
+$$
+Consequently,
+$$
+\frac{d}{dx} (b^{x}) = (\ln b) \, b^{x}. \tag{5}
+$$
+</TheoremBlock>
+
+<ProofBlock>
+The unique $k$ with $e^{k} = b$ is $k = \ln b$, by $(1)$. Substituting into the reduction theorem of Lesson 5AM gives $(4)$. Differentiating $b^{x} = e^{(\ln b) x}$ by the formula for $e^{k x}$ from Lesson 5AM, with $k = \ln b$, yields $(5)$.
+</ProofBlock>
+
+The undetermined slope-at-zero constants $m_{b}$ from Lesson 5AM's tables are now fully named: $m_{b} = \ln b$. The numerics align: $\ln 2 \approx 0.693$, $\ln 3 \approx 1.099$, $\ln 5 \approx 1.609$, the very values that the limit table produced.
+
+<ExampleBlock title="A British investor's marginal growth">
+A British investor's account balance is $B(t) = 1000 \cdot (1{.}15)^{t}$ pounds after $t$ years. Find $B'(t)$ in closed form, and compute the value of $B'(0)$.
+
+By $(5)$ with $b = 1{.}15$,
+$$
+B'(t) = 1000 \cdot (\ln 1{.}15) \cdot (1{.}15)^{t} = (\ln 1{.}15) \, B(t).
+$$
+The proportionality constant in the rate equation $B'(t) = k \, B(t)$ is exactly $\ln 1{.}15 \approx 0{.}1398$, the *continuously compounded* rate equivalent to a $15\%$ annual return. At $t = 0$, $B(0) = 1000$, so
+$$
+B'(0) = 1000 \, \ln 1{.}15 \approx 139{.}8 \text{ £/year}.
+$$
+The closed form $\ln 1{.}15$ replaces the unnamed constant from the analogous problem in Lesson 5AM.
+</ExampleBlock>
+
+<ProblemBlock>
+A bacteria culture grows according to $N(t) = 100 \cdot 3^{t}$, where $t$ is in hours. Use $(5)$ to write $N'(t)$ in closed form, and compute the population's instantaneous rate of growth at the moment the population first reaches $300$.
+</ProblemBlock>
+
+## The Derivative of $\ln x$
+
+Identity $(2)$, $e^{\ln x} = x$, is an equation between two differentiable functions of $x$ on $(0, \infty)$. Differentiating both sides yields the derivative of $\ln$ in one stroke.
+
+<TheoremBlock title="Derivative of $\ln x$">
+For every $x > 0$,
+$$
+\frac{d}{dx} (\ln x) = \frac{1}{x}. \tag{6}
+$$
+</TheoremBlock>
+
+<ProofBlock>
+The right-hand side of $(2)$ has derivative $1$:
+$$
+\frac{d}{dx}(x) = 1.
+$$
+The left-hand side, by the chain rule for exponentials from Lesson 5AM with inner function $g(x) = \ln x$, has derivative
+$$
+\frac{d}{dx} (e^{\ln x}) = e^{\ln x} \cdot \frac{d}{dx}(\ln x) = x \cdot \frac{d}{dx}(\ln x),
+$$
+where the last step replaced $e^{\ln x}$ by $x$ via $(2)$. Setting the two derivatives equal,
+$$
+x \cdot \frac{d}{dx}(\ln x) = 1.
+$$
+Dividing by $x > 0$ gives $\dfrac{d}{dx}(\ln x) = \dfrac{1}{x}$.
+</ProofBlock>
+
+The graph of $\ln x$ has slope $1$ at $x = 1$ (the same point at which $y = e^{x}$ has height $1$, by reflection), slope $1/2$ at $x = 2$, slope $1/e$ at $x = e$, and so on. The slope shrinks toward $0$ as $x \to \infty$, visible as the flattening on the right of $y = \ln x$ in the graph above, and grows without bound as $x \to 0^{+}$.
+
+<ExampleBlock title="Three derivatives involving $\ln x$">
+Differentiate **(a)** $y = (\ln x)^{5}$, **(b)** $y = x \ln x$, **(c)** $y = \ln(x^{3} + 5 x^{2} + 8)$.
+
+**(a)** General power rule with inner function $\ln x$:
+$$
+\frac{dy}{dx} = 5 (\ln x)^{4} \cdot \frac{d}{dx}(\ln x) = 5 (\ln x)^{4} \cdot \frac{1}{x} = \frac{5 (\ln x)^{4}}{x}.
+$$
+
+**(b)** Product rule:
+$$
+\frac{dy}{dx} = x \cdot \frac{1}{x} + (\ln x) \cdot 1 = 1 + \ln x.
+$$
+The derivative is zero at $\ln x = -1$, that is, $x = e^{-1} = 1/e$. By the First-Derivative Test from Lesson 3AM, the sign of $1 + \ln x$ flips from negative to positive there, so $(1/e, -1/e)$ is a relative minimum.
+
+**(c)** Chain rule with outer $\ln(\cdot)$ and inner $x^{3} + 5 x^{2} + 8$. The derivative of $\ln$ at the inner value is $1/(\text{inner})$:
+$$
+\frac{dy}{dx} = \frac{1}{x^{3} + 5 x^{2} + 8} \cdot (3 x^{2} + 10 x) = \frac{3 x^{2} + 10 x}{x^{3} + 5 x^{2} + 8}.
+$$
+</ExampleBlock>
+
+The chain-rule pattern from part (c) generalises in one line.
+
+<TheoremBlock title="Chain rule for $\ln g(x)$">
+For every differentiable $g$ with $g(x) > 0$,
+$$
+\frac{d}{dx} \bigl[\ln g(x)\bigr] = \frac{g'(x)}{g(x)}. \tag{7}
+$$
+In Leibniz form with $u = g(x)$:
+$$
+\frac{d}{dx} (\ln u) = \frac{1}{u} \, \frac{du}{dx}.
+$$
+</TheoremBlock>
+
+<ProofBlock>
+The chain rule from Lesson 4AM with outer function $f(u) = \ln u$ and inner function $u = g(x)$ gives
+$$
+\frac{d}{dx} \ln g(x) = f'(g(x)) \cdot g'(x) = \frac{1}{g(x)} \cdot g'(x),
+$$
+since $f'(u) = 1/u$ by $(6)$.
+</ProofBlock>
+
+The numerator-over-denominator shape of $(7)$, *the derivative of the inside divided by the inside*, is the pattern to recognise. Whenever $\ln$ wraps a differentiable expression, it is often safest to write $g'(x)/g(x)$ first, then simplify.
+
+<ExampleBlock title="Differentiating $\ln g(x)$">
+Differentiate each.
+
+**(a)** $y = \ln \sqrt{x^{2} + 1}$.
+
+**(b)** $y = \ln \!\left(\dfrac{x}{1 - x}\right)$.
+
+**(c)** $y = \ln \bigl(e^{2 x} + 3 x\bigr)$.
+
+**(a)** Two routes. Direct chain rule: $g(x) = \sqrt{x^{2} + 1} = (x^{2} + 1)^{1/2}$, so
+$$
+g'(x) = \tfrac{1}{2}(x^{2} + 1)^{-1/2} \cdot 2 x = \frac{x}{\sqrt{x^{2} + 1}},
+$$
+hence
+$$
+\frac{dy}{dx} = \frac{g'(x)}{g(x)} = \frac{x / \sqrt{x^{2} + 1}}{\sqrt{x^{2} + 1}} = \frac{x}{x^{2} + 1}.
+$$
+Faster route: rewrite using LIV before differentiating, $y = \tfrac{1}{2} \ln(x^{2} + 1)$, then
+$$
+\frac{dy}{dx} = \tfrac{1}{2} \cdot \frac{2 x}{x^{2} + 1} = \frac{x}{x^{2} + 1}.
+$$
+The rewrite is shorter because LIV pulled the square root outside as a constant multiple, and the chain rule then ran over the simpler inside.
+
+**(b)** Rewrite using LIII: $y = \ln x - \ln(1 - x)$ (valid where both arguments are positive, i.e. $0 < x < 1$). Then
+$$
+\frac{dy}{dx} = \frac{1}{x} - \frac{-1}{1 - x} = \frac{1}{x} + \frac{1}{1 - x} = \frac{1}{x(1 - x)}.
+$$
+
+**(c)** No simplification by LI-LIV is available because the inside is a sum, not a product. Apply $(7)$ directly with $g(x) = e^{2 x} + 3 x$, $g'(x) = 2 \, e^{2 x} + 3$:
+$$
+\frac{dy}{dx} = \frac{2 \, e^{2 x} + 3}{e^{2 x} + 3 x}.
+$$
+</ExampleBlock>
+
+<RemarkBlock>
+LI, LIII, and LIV exchange a single $\ln$ of a complicated argument for a sum or difference of $\ln$s of simpler arguments, and the derivative is then the sum or difference of simpler $1/u$ terms. Always inspect a $\ln$ for products, quotients, and powers in its argument before differentiating; every product, quotient, or power that LI-LIV can split usually saves one chain-rule step.
+</RemarkBlock>
+
+<ProblemBlock>
+Differentiate. Use LI-LIV to simplify the argument before differentiating wherever possible, working on the indicated interval.
+
+1. $y = \ln \!\left(x^{2} (x + 1)^{3}\right)$ on $x > 0$.
+2. $y = \ln \sqrt[3]{\dfrac{1 + x}{1 - x}}$ on $-1 < x < 1$.
+3. $y = \ln(\ln x)$ on $x > 1$. (Two nested chain rules.)
+4. $y = \ln \!\left(\dfrac{e^{x}}{x^{2} + 1}\right)$ for all real $x$.
+</ProblemBlock>
+
+## A Relative Maximum of $(\ln x) / x$
+
+The function $f(x) = (\ln x) / x$ has a single critical number on $(0, \infty)$. Locating it shows the chain rule, the quotient rule, and the algebraic properties of $\ln$ working together.
+
+<ExampleBlock title="Relative extreme of $(\ln x)/x$">
+Find every relative extreme point of $f(x) = (\ln x) / x$ on $(0, \infty)$, and classify each.
+
+By the quotient rule from Lesson 4AM with $u = \ln x$ and $v = x$:
+$$
+f'(x) = \frac{x \cdot (1/x) - (\ln x) \cdot 1}{x^{2}} = \frac{1 - \ln x}{x^{2}}.
+$$
+Set $f'(x) = 0$: the denominator never vanishes on $(0, \infty)$, so the critical numbers solve $1 - \ln x = 0$, that is, $\ln x = 1$. Exponentiating both sides and using $(2)$,
+$$
+x = e^{1} = e.
+$$
+
+Apply the Second-Derivative Test from Lesson 3AM. By the quotient rule again,
+$$
+f''(x) = \frac{x^{2} \cdot (-1/x) - (1 - \ln x) \cdot 2 x}{x^{4}} = \frac{-x - 2 x (1 - \ln x)}{x^{4}} = \frac{2 \ln x - 3}{x^{3}}.
+$$
+At $x = e$:
+$$
+f''(e) = \frac{2 - 3}{e^{3}} = -\frac{1}{e^{3}} < 0.
+$$
+So $f$ is concave down at $x = e$, and the critical point is a **relative maximum**. The value there is
+$$
+f(e) = \frac{\ln e}{e} = \frac{1}{e}.
+$$
+</ExampleBlock>
+
+<img src="/pdfs/MA0/Imgs/ma0-5a-3.png" alt="The graph of f(x) = (ln x)/x for x in (0, 9). The curve falls steeply from negative infinity as x approaches 0 from the right, crosses the x-axis at x = 1, climbs to a maximum at the marked point (e, 1/e), then decreases and approaches the x-axis from above as x grows large." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
+
+The relative maximum at $(e, 1/e)$ is also the **absolute** maximum on $(0, \infty)$: the curve crosses zero at $x = 1$ and decays back toward zero as $x \to \infty$ (a fact that follows from the asymptotic flattening of $\ln x$, made rigorous in a later analysis course). The simple constant $1/e$ that appears repeatedly in exponential-decay applications is exactly this peak height.
+
+<ProblemBlock>
+Find and classify every relative extreme point of $f(x) = x^{2} \ln x$ on $(0, \infty)$. Use the sign of $f'(x)$ on the intervals separated by the critical number to show that this point is also an absolute minimum.
+</ProblemBlock>
+
+<ProblemBlock>
+A pharmacology team models the bloodstream concentration of a single dose of a drug by
+$$
+C(t) = \ln(1 + 4 t) - \tfrac{1}{2} t \quad \text{mg/L}, \qquad t \geq 0,
+$$
+where $t$ is measured in hours. Find the time at which the concentration peaks, the peak concentration, and the rate at which the concentration is changing at $t = 0$. State the unit of each rate.
+</ProblemBlock>
+
+## The Derivative of $\ln |x|$
+
+The function $\ln x$ is defined only for $x > 0$. The function $\ln |x|$ is defined for every nonzero $x$, and its graph is the union of $y = \ln x$ on $x > 0$ with its reflection across the $y$-axis.
+
+<img src="/pdfs/MA0/Imgs/ma0-5a-4.png" alt="The graph of y = ln |x|, defined for every nonzero x. The right branch, for x > 0, is the standard logarithm curve passing through (1, 0) and rising. The left branch, for x < 0, is the mirror image across the y-axis, passing through (-1, 0) and rising as x decreases. Both branches descend to negative infinity as x approaches zero from either side." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
+
+A two-case computation, using the chain rule on the negative side, collapses to a single formula.
+
+<TheoremBlock title="Derivative of $\ln|x|$">
+For every $x \neq 0$,
+$$
+\frac{d}{dx} \ln |x| = \frac{1}{x}. \tag{8}
+$$
+</TheoremBlock>
+
+<ProofBlock>
+**Case $x > 0$.** $|x| = x$, so $\ln|x| = \ln x$, and $(6)$ gives $\dfrac{d}{dx} \ln x = 1/x$.
+
+**Case $x < 0$.** $|x| = -x$, so $\ln|x| = \ln(-x)$. Apply $(7)$ with $g(x) = -x$, $g'(x) = -1$:
+$$
+\frac{d}{dx} \ln(-x) = \frac{g'(x)}{g(x)} = \frac{-1}{-x} = \frac{1}{x}.
+$$
+Both cases give $1/x$, identical formulas on either side of zero.
+</ProofBlock>
+
+Equation $(8)$ matters because the same derivative formula now works on both sides of zero, provided the logarithm is written as $\ln|x|$. The point for this lesson is the derivative identity; the integration use of this formula belongs to MA0B.
+
+<ProblemBlock>
+Differentiate each function. Each requires identifying the appropriate branch and applying $(8)$ or $(7)$ as needed.
+
+1. $y = \ln |x^{2} - 4|$, on each interval where the argument is nonzero.
+2. $y = x \ln |x|$ for $x \neq 0$. Show that $y$ has a single critical number on each of $(-\infty, 0)$ and $(0, \infty)$, and locate them.
+3. $y = \ln |1 - 2 x|$ for $x \neq 1/2$.
+</ProblemBlock>
+
+## Logarithmic Differentiation
+
+A product of three or more factors fed through the product rule produces a long expression, each term containing a derivative of one factor multiplied by every other factor. The four properties LI-LIV convert that product into a sum *before* differentiation, and the derivative becomes a sum of $1/u$-type terms.
+
+<ExampleBlock title="Splitting before differentiating">
+Differentiate $f(x) = \ln \bigl[x (x + 1) (x + 2)\bigr]$ on $x > 0$.
+
+By LI applied twice,
+$$
+f(x) = \ln x + \ln(x + 1) + \ln(x + 2).
+$$
+Differentiating term by term:
+$$
+f'(x) = \frac{1}{x} + \frac{1}{x + 1} + \frac{1}{x + 2}.
+$$
+Three one-term derivatives replace one product-rule cascade.
+</ExampleBlock>
+
+The same method also differentiates the *underlying product itself*, by applying $(7)$ in reverse: if $g(x) = x(x+1)(x+2)$, then $\dfrac{d}{dx} \ln g(x) = g'(x)/g(x)$, and the example above computed exactly the left-hand side. So
+$$
+\frac{g'(x)}{g(x)} = \frac{1}{x} + \frac{1}{x + 1} + \frac{1}{x + 2},
+$$
+and multiplying both sides by $g(x)$ yields
+$$
+g'(x) = x(x+1)(x+2) \cdot \!\left[\frac{1}{x} + \frac{1}{x + 1} + \frac{1}{x + 2}\right].
+$$
+This is the derivative of a three-factor product written without ever invoking the product rule directly. The method is to take $\ln$, differentiate, then multiply through; this is **logarithmic differentiation**.
+
+<NoteBlock title="Procedure: logarithmic differentiation">
+To differentiate $g(x)$ when $g$ is a product, quotient, or power of factors:
+
+1. Take $\ln$ of both sides of $y = g(x)$, valid wherever $g(x) > 0$.
+2. Use LI-LIV to split the right side into a sum/difference of simpler logarithms.
+3. Differentiate both sides; the left side becomes $y'/y$ by $(7)$.
+4. Multiply through by $y = g(x)$ to solve for $y'$.
+
+For $g$ that takes negative values, take $\ln |g(x)|$ instead and use $(8)$ in place of $(6)$. The final formula for $g'$ is the same.
+</NoteBlock>
+
+<ExampleBlock title="A three-factor derivative">
+Differentiate $g(x) = (x^{2} + 1)(x^{3} - 3)(2 x + 5)$ by logarithmic differentiation.
+
+**Step 1.** Work on the interval $x > \sqrt[3]{3}$, where all three displayed factors are positive, and take $\ln$ of both sides:
+$$
+\ln g(x) = \ln(x^{2} + 1) + \ln(x^{3} - 3) + \ln(2 x + 5).
+$$
+
+**Step 2.** Differentiate by $(7)$:
+$$
+\frac{g'(x)}{g(x)} = \frac{2 x}{x^{2} + 1} + \frac{3 x^{2}}{x^{3} - 3} + \frac{2}{2 x + 5}.
+$$
+
+**Step 3.** Multiply by $g(x)$:
+$$
+g'(x) = (x^{2} + 1)(x^{3} - 3)(2 x + 5) \cdot \!\left[\frac{2 x}{x^{2} + 1} + \frac{3 x^{2}}{x^{3} - 3} + \frac{2}{2 x + 5}\right].
+$$
+
+The same derivative computed by direct triple application of the product rule would have produced three terms, each a product of three factors and a derivative; the logarithmic form keeps the answer in a single readable structure.
+</ExampleBlock>
+
+<ExampleBlock title="A quotient with roots and powers">
+Differentiate $y = \dfrac{x^{4} \, \sqrt{x^{2} + 1}}{(2 x + 7)^{5}}$ by logarithmic differentiation, on the interval $x > 0$.
+
+By LIII, LI, and LIV in sequence,
+$$
+\ln y = 4 \ln x + \tfrac{1}{2} \ln(x^{2} + 1) - 5 \ln(2 x + 7).
+$$
+Each factor contributes a $\ln$, with the exponent pulled out front by LIV; the denominator picks up a minus sign by LIII.
+
+Differentiate by $(7)$:
+$$
+\frac{y'}{y} = \frac{4}{x} + \frac{1}{2} \cdot \frac{2 x}{x^{2} + 1} - 5 \cdot \frac{2}{2 x + 7} = \frac{4}{x} + \frac{x}{x^{2} + 1} - \frac{10}{2 x + 7}.
+$$
+
+Multiply by $y$:
+$$
+y' = \frac{x^{4} \, \sqrt{x^{2} + 1}}{(2 x + 7)^{5}} \cdot \!\left[\frac{4}{x} + \frac{x}{x^{2} + 1} - \frac{10}{2 x + 7}\right].
+$$
+
+The logarithmic form keeps each factor's contribution visible. A direct quotient-rule computation is longer because it also needs a chain rule on the square root and a separate chain rule on $(2 x + 7)^{5}$.
+</ExampleBlock>
+
+<ProblemBlock>
+Differentiate each function by logarithmic differentiation. Show every step.
+
+1. $y = (x + 1)(x - 2)(x + 5)$ on $x > 2$.
+2. $y = \dfrac{(x^{2} + 4)^{3}}{(x - 1)^{2} (x + 3)}$ on $x > 1$.
+3. $y = x \cdot \sqrt{1 + x^{2}} \cdot \sqrt[3]{1 - x}$ on $0 < x < 1$.
+</ProblemBlock>
+
+## The Power Rule for Every Real Exponent
+
+The general power rule from Recitation 2 differentiated $x^{r}$ for *rational* $r$. Logarithmic differentiation extends the formula to *every* real $r$ in one move.
+
+<TheoremBlock title="Power rule, all real exponents">
+For every real number $r$ and every $x > 0$,
+$$
+\frac{d}{dx} (x^{r}) = r \, x^{r - 1}. \tag{9}
+$$
+</TheoremBlock>
+
+<ProofBlock>
+Let $f(x) = x^{r}$ for $x > 0$. By LIV,
+$$
+\ln f(x) = \ln(x^{r}) = r \ln x.
+$$
+Differentiate both sides on $x > 0$. On the left, by $(7)$, $\dfrac{d}{dx} \ln f(x) = f'(x)/f(x)$. On the right, $r$ is a constant and $\dfrac{d}{dx}(r \ln x) = r/x$. So
+$$
+\frac{f'(x)}{f(x)} = \frac{r}{x}.
+$$
+Multiplying both sides by $f(x) = x^{r}$,
+$$
+f'(x) = r \cdot \frac{f(x)}{x} = r \cdot \frac{x^{r}}{x} = r \, x^{r - 1}.
+$$
+</ProofBlock>
+
+For rational exponents, this agrees with the computational Power Rule already used earlier in MA0A. The verification above has no rationality hypothesis: it works whenever LIV applies, which is for *every* real $r$. So $\dfrac{d}{dx}(x^{\sqrt{2}}) = \sqrt{2} \, x^{\sqrt{2} - 1}$ and $\dfrac{d}{dx}(x^{\pi}) = \pi \, x^{\pi - 1}$ now sit on the same line as the polynomial cases.
+
+<ExampleBlock title="A function with an irrational exponent">
+Differentiate $y = x^{\pi}$ at $x = 2$, and write the equation of the tangent line there.
+
+By $(9)$ with $r = \pi$,
+$$
+\frac{dy}{dx} = \pi \, x^{\pi - 1}.
+$$
+At $x = 2$, the slope is $\pi \cdot 2^{\pi - 1}$, and the point of tangency is $(2, 2^{\pi})$. Point-slope form gives
+$$
+y - 2^{\pi} = \pi \cdot 2^{\pi - 1} \, (x - 2).
+$$
+Simplifying the slope: $\pi \cdot 2^{\pi - 1} = \tfrac{1}{2} \pi \cdot 2^{\pi} \approx 0{.}5 \cdot 3{.}14 \cdot 8{.}82 \approx 13{.}86$, so the tangent line at $x = 2$ rises about $13{.}86$ units per unit gain in $x$.
+</ExampleBlock>
+
+The same method, taking $\ln$, differentiating, and multiplying back, also handles expressions in which the variable appears in *both* the base and the exponent.
+
+<ExampleBlock title="$y = x^{x}$">
+Differentiate $y = x^{x}$ on $x > 0$.
+
+The expression is neither a fixed-base exponential ($b^{x}$) nor a fixed-exponent power ($x^{r}$); $(5)$ and $(9)$ both fail. Take $\ln$:
+$$
+\ln y = x \ln x.
+$$
+Differentiate by the product rule on the right and by $(7)$ on the left:
+$$
+\frac{y'}{y} = 1 \cdot \ln x + x \cdot \frac{1}{x} = \ln x + 1.
+$$
+Multiply by $y = x^{x}$:
+$$
+\frac{d}{dx} (x^{x}) = x^{x} (\ln x + 1).
+$$
+The derivative is zero where $\ln x + 1 = 0$, that is, $x = e^{-1} = 1/e$. Computing $f(1/e) = (1/e)^{1/e}$ and applying the First-Derivative Test confirms a relative *minimum* at $x = 1/e$.
+</ExampleBlock>
+
+<ProblemBlock>
+Differentiate each function on the indicated domain.
+
+1. $y = x^{\sqrt{3}}$, $x > 0$.
+2. $y = (3 x + 1)^{x}$, $x > -1/3$.
+3. $y = (\ln x)^{x}$, $x > 1$.
+4. $y = x^{1/x}$, $x > 0$. Find the unique critical number.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $f(x) = x^{r}$ on $(0, \infty)$, where $r$ is a fixed real exponent. Show, using $(9)$ and the Second-Derivative Test from Lesson 3AM, that $f$ is concave up if and only if $r < 0$ or $r > 1$, and concave down if $0 < r < 1$. State the cases $r = 0$ and $r = 1$ separately.
+</ProblemBlock>
+
+## A Worked Application
+
+The closing application revisits the radioactive-decay setup from Recitation 4 with the new tools in place.
+
+<ExampleBlock title="Half-life of carbon-$14$">
+A pile of carbon-$14$ has half-life $T$ years. Its mass at time $t$ is $M(t) = M_{0} \, e^{-k t}$ for some constant $k > 0$. Express $T$ as a closed form in terms of $k$, and the rate of decay at time $t$ as a closed form in terms of $M(t)$ and $k$.
+
+The half-life is the unique $T > 0$ with $M(T) = M_{0} / 2$. Substituting and dividing by $M_{0}$,
+$$
+e^{-k T} = \tfrac{1}{2}.
+$$
+Take $\ln$ of both sides and apply $(3)$ on the left and LII on the right:
+$$
+-k T = \ln \tfrac{1}{2} = -\ln 2.
+$$
+Dividing by $-k$,
+$$
+T = \frac{\ln 2}{k}.
+$$
+The half-life is therefore $T = (\ln 2) / k$, a closed form replacing the previously unnamed half-life from Lesson 5AM.
+
+The rate of decay is $M'(t) = -k \, e^{-k t} \cdot M_{0} = -k \, M(t)$ by the chain rule (or by Lesson 5AM's $\dfrac{d}{dx}(C \, e^{k x}) = C k \, e^{k x}$). At every $t$,
+$$
+\bigl|M'(t)\bigr| = k \, M(t) = \frac{\ln 2}{T} \cdot M(t).
+$$
+So the *fractional* rate of decay $|M'(t)| / M(t)$ is exactly $(\ln 2) / T$, a constant independent of $t$. Twice the half-life corresponds to half the fractional rate; the expression $(\ln 2) / T$ is the standard quantity for comparing decay rates of different isotopes.
+</ExampleBlock>
+
+<ProblemBlock>
+A culture of *E. coli* doubles every $20$ minutes. Model the population as $N(t) = N_{0} \, e^{k t}$ with $t$ in minutes. Find $k$ in closed form (in terms of $\ln 2$), and compute the time at which the population first reaches $10 \, N_{0}$, in closed form.
+</ProblemBlock>
+
+<ProblemBlock>
+A British investor is offered two accounts:
+
+- Account A: $5\%$ continuous interest, modelled by $A(t) = P \, e^{0{.}05 \, t}$.
+- Account B: a $2\%$ setup fee followed by $5{.}5\%$ annual interest compounded once per year, modelled by $B(t) = 0{.}98 P \, (1{.}055)^{t}$.
+
+Determine the time at which the two balances are equal, in closed form involving natural logarithms. Determine which account grows faster at that time, in absolute terms (£ per year). Compare the *fractional* rates of growth of the two accounts and state which is larger.
+</ProblemBlock>
+
+<ProblemBlock>
+A vat of liquid is stirred so that its temperature $T(t)$ in $^{\circ}\mathrm{C}$ above ambient satisfies $T'(t) = -k \, T(t)$ for a constant $k > 0$, with $T(0) = T_{0}$. Show, using $(5)$ or the chain rule, that any time interval over which the temperature halves has the same length, and that this length is $(\ln 2)/k$. The vat's temperature at $t = 5$ minutes is $40^{\circ}\mathrm{C}$ above ambient and at $t = 25$ minutes is $5^{\circ}\mathrm{C}$ above ambient. Find $k$ and $T_{0}$ in closed form.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $f(x) = x \, e^{-x^{2}}$ on the real line. Find every relative extreme point of $f$ and classify each. Determine the maximum value of $|f|$, and the $x$-values at which it is attained. State, with reasons drawn from this lesson and Lesson 5AM, whether $f$ has any inflection points, and locate them in closed form.
+</ProblemBlock>
+
+<NoteBlock title="Toolkit additions from this lesson">
+<div style="display: flex; justify-content: center; margin: 1rem 0;">
+  <table style="border-collapse: collapse; min-width: min(100%, 620px); text-align: left;">
+    <thead>
+      <tr>
+        <th style="padding: 0.45rem 1.2rem; border-bottom: 1px solid currentColor;">Rule</th>
+        <th style="padding: 0.45rem 1.2rem; border-bottom: 1px solid currentColor;">Form</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Inverse identities</td>
+        <td style="padding: 0.35rem 1.2rem;">$e^{\ln x} = x$ ($x > 0$), $\ln(e^{x}) = x$</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Algebra of $\ln$</td>
+        <td style="padding: 0.35rem 1.2rem;">$\ln(xy) = \ln x + \ln y$, $\ln(x^{b}) = b \ln x$</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Derivative of $\ln x$</td>
+        <td style="padding: 0.35rem 1.2rem;">$\frac{d}{dx} \ln x = 1/x$ ($x > 0$)</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Chain rule for $\ln g(x)$</td>
+        <td style="padding: 0.35rem 1.2rem;">$\frac{d}{dx} \ln g(x) = g'(x)/g(x)$ ($g(x) > 0$)</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Derivative of $\ln |x|$</td>
+        <td style="padding: 0.35rem 1.2rem;">$\frac{d}{dx} \ln |x| = 1/x$ ($x \neq 0$)</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Derivative of $b^{x}$</td>
+        <td style="padding: 0.35rem 1.2rem;">$\frac{d}{dx} (b^{x}) = (\ln b) \, b^{x}$</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.35rem 1.2rem;">Power rule (any real $r$)</td>
+        <td style="padding: 0.35rem 1.2rem;">$\frac{d}{dx} (x^{r}) = r \, x^{r - 1}$ ($x > 0$)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</NoteBlock>

@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=6pt}
+\setlist[enumerate,2]{itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+\section*{Homework}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=9pt]
+    \item \textbf{Implicit Derivative at a Point.}
+    Suppose \(x\) and \(y\) are related by
+    \[
+    x^2+y^2=1.
+    \]
+    Find \(\dfrac{dy}{dx}\) at the point
+    \[
+    x=y=\frac{\sqrt{2}}{2}.
+    \]
+
+    \item \textbf{Implicit Differentiation.}
+    For each equation, find \(\dfrac{dy}{dx}\) in terms of \(x\) and \(y\).
+    \begin{enumerate}[label=(\alph*)]
+        \item \(x^2-y^2=1\).
+        \item \(y^5-3x^2=x\).
+        \item \(y^4-x^4=y^2-x^2\).
+        \item \(2x^3+y=2y^3+x\).
+        \item \(xy=5\).
+        \item \(x(y+2)^5=8\).
+    \end{enumerate}
+
+    \item \textbf{More Implicit Curves.}
+    For each equation, find \(\dfrac{dy}{dx}\), then identify any points where the tangent line is horizontal.
+    \begin{enumerate}[label=(\alph*)]
+        \item \(x^4+y^4=1\).
+        \item \(3xy-3x^2=4\).
+        \item \(x^2+2xy=y^3\).
+    \end{enumerate}
+
+    \item \textbf{Demand Equation.}
+    Suppose that \(x\) and \(y\) represent the amounts of two basic inputs for a production process and that
+    \[
+    10x^{1/2}y^{1/2}=600.
+    \]
+    Find \(\dfrac{dy}{dx}\) when \(x=50\) and \(y=72\).
+
+    \item \textbf{Price and Weekly Sales.}
+    Suppose that the price \(p\), in dollars, and the weekly sales \(x\), in thousands of units, satisfy
+    \[
+    2p^3+x^2=4500.
+    \]
+    Determine the rate at which sales are changing when \(x=50\), \(p=10\), and the price is falling at the rate of \(0.50\) dollars per week.
+
+    \item \textbf{Advertising Revenue.}
+    The monthly advertising revenue \(A\), in thousands of dollars, and the monthly circulation \(x\), in thousands of copies sold, are related approximately by
+    \[
+    A=6\sqrt{x^2-400}, \qquad x\geq 20.
+    \]
+    At what rate is advertising revenue changing when the current circulation is \(25\) thousand copies and circulation is growing at \(2\) thousand copies per month?
+
+    \textit{Hint.} Use
+    \[
+    \frac{dA}{dt}=\frac{dA}{dx}\frac{dx}{dt}.
+    \]
+
+    \item \textbf{Function Rules.}
+    Let \(f\), \(g\), and \(h\) be differentiable functions.
+    \begin{enumerate}[label=(\alph*)]
+        \item Find a formula for \(\dfrac{d}{dx}\bigl(f(g(h(x)))\bigr)\).
+        \item Find a formula for \(\dfrac{d}{dx}\bigl(f(x)^2\bigr)\) in terms of \(f(x)\) and \(f'(x)\).
+        \item Using the product rule, not the quotient rule, find a formula for \(\dfrac{d}{dx}\left(\dfrac{1}{f(x)}\right)\), assuming \(f(x)\neq 0\).
+    \end{enumerate}
+
+    \item \textbf{Recovering an Unknown Derivative.}
+    Suppose \(f\) and \(g\) are differentiable functions satisfying
+    \[
+    f(g(x))=\frac{1}{x}, \qquad g(1)=0, \qquad f'(0)=1.
+    \]
+    Find \(g'(1)\).
+
+    \item \textbf{The Square Root from the Definition.}
+    The Power Rule has been used for rational exponents, but this problem asks you to verify one important case directly. For \(x>0\), prove from the definition of the derivative that
+    \[
+    \frac{d}{dx}\sqrt{x}=\frac{1}{2\sqrt{x}}.
+    \]
+    \textit{Hint.} Rationalise
+    \[
+    \frac{\sqrt{x+h}-\sqrt{x}}{h}
+    \]
+    before taking the limit as \(h\to 0\).
+
+    \item \textbf{Several Rules at Once.}
+    Differentiate each function. State where the derivative is defined.
+    \begin{enumerate}[label=(\alph*)]
+        \item \(y=6x^2(x-1)^3\).
+        \item \(y=2(x^3-1)(3x^2+1)^4\).
+        \item \(y=\left(\dfrac{3x+1}{4x-1}\right)^3\).
+        \item \(y=\dfrac{x+3}{(2x+1)^2}\).
+    \end{enumerate}
+
+    \item \textbf{Exponential Algebra Preview.}
+    Use only the laws of exponents and injectivity of exponential functions to solve.
+    \begin{enumerate}[label=(\alph*)]
+        \item \(5^{2x}=5^x\).
+        \item \((2.5)^{2x+1}=(2.5)^5\).
+        \item \(2^x-\dfrac{8}{2^x}=0\).
+        \item \(2^{2x}-12\cdot 2^x+27=0\).
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}
