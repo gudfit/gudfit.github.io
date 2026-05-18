@@ -35,7 +35,7 @@ A measurement at one time fixes $C$. A measurement at a second time then fixes $
 <ExampleBlock title="A bacteria culture from two readings">
 A bacteria culture grows so that $N'(t) = k \, N(t)$ for some constant $k > 0$, with $t$ measured in hours. At time $t = 0$ there are $20\,000$ bacteria, and at time $t = 5$ there are $400\,000$ bacteria. Find $N(t)$ in closed form.
 
-By the solutions theorem from Lesson 5AM, $N(t) = C \, e^{k t}$. The reading at $t = 0$ gives
+By the solutions theorem, $N(t) = C \, e^{k t}$. The reading at $t = 0$ gives
 $$
 20\,000 = N(0) = C \, e^{0} = C,
 $$
@@ -128,7 +128,7 @@ Numerically, $t \approx 8 \cdot 2{.}303 / 0{.}693 \approx 26{.}6$ days. The hay 
 </ExampleBlock>
 
 <RemarkBlock>
-The bound "$M(t) \leq M_{0}/10$ for all later $t$" is automatic once $M$ first reaches $M_{0}/10$, because $M$ is strictly decreasing. The strict monotonicity of $e^{-\lambda t}$ for $\lambda > 0$ is one application of the formula for $e^{kx}$ from Lesson 5AM with $k = -\lambda < 0$.
+The bound "$M(t) \leq M_{0}/10$ for all later $t$" is automatic once $M$ first reaches $M_{0}/10$, because $M$ is strictly decreasing. The strict monotonicity of $e^{-\lambda t}$ for $\lambda > 0$ is one application of the formula for $e^{kx}$ with $k = -\lambda < 0$.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -148,7 +148,7 @@ A radioactive sample drops from $80$ grams to $5$ grams over a $24$-hour interva
 <ProblemBlock>
 Two radioactive isotopes A and B have decay constants $\lambda_{A}$ and $\lambda_{B} = 2 \lambda_{A}$. Both samples have the same initial mass $M_{0}$.
 
-1. Express the ratio $M_{B}(t) / M_{A}(t)$ in closed form using the formula for $e^{k x}$ from Lesson 5AM, and show that the ratio is itself an exponential decay $e^{-\lambda_{A} t}$.
+1. Express the ratio $M_{B}(t) / M_{A}(t)$ in closed form using the formula for $e^{k x}$, and show that the ratio is itself an exponential decay $e^{-\lambda_{A} t}$.
 2. Show that the time required for B's mass to fall to half of A's mass is the half-life $T_{A,1/2}$ of A.
 3. Compute the time at which $M_{B}(t)$ equals one-eighth of $M_{A}(t)$, in closed form involving $T_{A,1/2}$.
 </ProblemBlock>
@@ -205,7 +205,7 @@ A drug's bloodstream concentration after intravenous injection follows $C(t) = C
 </ProblemBlock>
 
 <ProblemBlock>
-A capacitor in an electronics circuit discharges so that its voltage satisfies $V(t) = V_{0} \, e^{-t / \tau}$ for a fixed positive constant $\tau$. Show, using only the formula for $e^{k x}$ from Lesson 5AM, that the *fractional* rate of discharge $|V'(t)|/V(t)$ is constant in $t$ and equals $1/\tau$. Hence any time interval of length $\tau$ multiplies the voltage by $1/e$, regardless of where the interval starts.
+A capacitor in an electronics circuit discharges so that its voltage satisfies $V(t) = V_{0} \, e^{-t / \tau}$ for a fixed positive constant $\tau$. Show, using only the formula for $e^{k x}$, that the *fractional* rate of discharge $|V'(t)|/V(t)$ is constant in $t$ and equals $1/\tau$. Hence any time interval of length $\tau$ multiplies the voltage by $1/e$, regardless of where the interval starts.
 </ProblemBlock>
 
 ## Mixed-Rule Applications
@@ -215,17 +215,17 @@ The two functions below are useful test cases for the new rules. Each is one cha
 <ExampleBlock title="A Gaussian-shaped curve">
 The function $f(x) = e^{-x^{2}}$ is a Gaussian-shaped curve. Find $f'(x)$, locate every critical number, and find every inflection point.
 
-By the chain rule for exponentials from Lesson 5AM with $g(x) = -x^{2}$,
+By the chain rule for exponentials with $g(x) = -x^{2}$,
 $$
 f'(x) = e^{-x^{2}} \cdot (-2 x) = -2 x \, e^{-x^{2}}.
 $$
-The factor $e^{-x^{2}}$ is strictly positive, so $f'(x) = 0$ exactly when $x = 0$. The First-Derivative Test from Lesson 3AM applies: $f'$ is positive for $x < 0$ and negative for $x > 0$, so there is a relative maximum at $x = 0$. The maximum point is $(0, 1)$, and the maximum value is $1$.
+The factor $e^{-x^{2}}$ is strictly positive, so $f'(x) = 0$ exactly when $x = 0$. The first derivative test applies: $f'$ is positive for $x < 0$ and negative for $x > 0$, so there is a relative maximum at $x = 0$. The maximum point is $(0, 1)$, and the maximum value is $1$.
 
 For inflection points, differentiate again. By the product rule on $-2 x$ and $e^{-x^{2}}$,
 $$
 f''(x) = -2 \, e^{-x^{2}} + (-2 x) \cdot (-2 x) \, e^{-x^{2}} = (4 x^{2} - 2) \, e^{-x^{2}}.
 $$
-Since $e^{-x^{2}} > 0$ always, $f''(x) = 0$ exactly when $4 x^{2} - 2 = 0$, that is, when $x = \pm 1/\sqrt{2}$. The sign of $4 x^{2} - 2$ flips at each value, so by the inflection criterion from Lesson 3AM the inflection points are $\left(-1/\sqrt{2}, e^{-1/2}\right)$ and $\left(1/\sqrt{2}, e^{-1/2}\right)$.
+Since $e^{-x^{2}} > 0$ always, $f''(x) = 0$ exactly when $4 x^{2} - 2 = 0$, that is, when $x = \pm 1/\sqrt{2}$. The sign of $4 x^{2} - 2$ flips at each value, so by the inflection criterion the inflection points are $\left(-1/\sqrt{2}, e^{-1/2}\right)$ and $\left(1/\sqrt{2}, e^{-1/2}\right)$.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-r5-3.png" alt="The Gaussian-shaped curve y = e^{-x²} drawn from x = -2.5 to x = 2.5, peaking at the marked point (0, 1) and decaying symmetrically to both sides. Two inflection points are marked at x = ±1/√2 with their heights, slightly above 0.6." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
@@ -235,7 +235,7 @@ The calculus locates the two bending changes with one application each of the ch
 <ExampleBlock title="The softplus">
 The function $g(x) = \ln(1 + e^{x})$ is often called the **softplus** function. Show that $0 < g'(x) < 1$ for every real $x$, and identify the asymptotic behaviour of $y = g(x)$ as $x \to -\infty$ and as $x \to \infty$.
 
-By the chain rule for $\ln$ from Lesson 5PM with $h(x) = 1 + e^{x}$, $h'(x) = e^{x}$,
+By the chain rule for $\ln$ with $h(x) = 1 + e^{x}$, $h'(x) = e^{x}$,
 $$
 g'(x) = \frac{e^{x}}{1 + e^{x}}.
 $$
@@ -275,7 +275,7 @@ This identity expresses the derivative entirely in terms of $\sigma(x)$.
 </ProblemBlock>
 
 <ProblemBlock>
-For each of the following, find every relative extreme point on the indicated domain and classify it using either the First- or the Second-Derivative Test from Lesson 3AM.
+For each of the following, find every relative extreme point on the indicated domain and classify it using either the first or the second derivative test.
 
 1. $f(x) = x \, e^{-x}$ on the real line.
 2. $f(x) = (\ln x)^{2}$ on $x > 0$.

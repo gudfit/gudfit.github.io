@@ -33,7 +33,7 @@ import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 
 ## Rates of Change
 
-Lesson 1 isolated the slope of a linear function as the geometric record of how its output responds to its input. For $f(x) = mx + b$ the AM Linear Function definition fixed $m$ as the number of vertical units gained for each unit step to the right, and the picture made the sign of $m$ visible: rising lines have $m > 0$, falling lines have $m < 0$, level lines have $m = 0$, and the steeper the line the larger $|m|$ is. The same number admits a second reading worth naming explicitly.
+Lesson 1 isolated the slope of a linear function as the geometric record of how its output responds to its input. For $f(x) = mx + b$ the AM linear function definition fixed $m$ as the number of vertical units gained for each unit step to the right, and the picture made the sign of $m$ visible: rising lines have $m > 0$, falling lines have $m < 0$, level lines have $m = 0$, and the steeper the line the larger $|m|$ is. The same number admits a second reading.
 
 <DefinitionBlock title="Rate of Change of a Linear Function">
 The **rate of change** of the linear function $f(x) = mx + b$ is its slope $m$. Concretely, when the input is increased by any amount $h$, the output changes by exactly $m h$, regardless of the input from which the increase begins.
@@ -44,7 +44,7 @@ $$
 f(x_0 + h) - f(x_0) = \bigl(m(x_0 + h) + b\bigr) - \bigl(m x_0 + b\bigr) = m h,
 $$
 which depends on $h$ but not on $x_0$. Dividing by $h$ recovers $m$, the slope, on the nose.
-For this division we of course assume $h \neq 0$; when $h = 0$ the output change is $0$ but the quotient would be undefined.
+For this division we assume $h \neq 0$; when $h = 0$ the output change is $0$ but the quotient is undefined.
 
 When the linear function carries a physical meaning, its rate of change inherits one too. The PM lesson's printing-cost example is a typical case: a publisher whose total cost satisfies $C(x) = 10{,}000 + 25 x$ pays a fixed overhead of $\pounds 10{,}000$ at the $y$-intercept and an additional $\pounds 25$ for each further copy, so the slope $25$ is the cost incurred when one more copy is produced. This unit-step reading of the slope is common enough in cost models to deserve a name of its own.
 
@@ -98,7 +98,7 @@ Five properties of the slope recur throughout the course; together they amount t
 Starting from any point on a line of slope $m$ and moving one unit to the right, returning to the line requires moving exactly $m$ units in the vertical direction.
 </NoteBlock>
 
-This is the geometric content the AM Linear Function definition recorded as "each unit step in $x$ raises $y$ by exactly $m$"; it is restated here as a property of the line so that the verifications can speak about it cleanly.
+This is the geometric content the AM linear function definition recorded as "each unit step in $x$ raises $y$ by exactly $m$"; it is restated here as a property of the line so that the verifications can speak about it cleanly.
 
 <img src="/pdfs/MA0/Imgs/ma0-2-2.png" alt="A non-vertical line of slope m drawn in the plane. A point P on the line is marked, a horizontal dotted segment of length one runs from P to the right, ending at an auxiliary point Q below the line, and a vertical dotted segment of length m rises from Q to a point R back on the line. The horizontal step is labelled 1 and the vertical step is labelled m." style="display: block; margin: 1.5rem auto; max-width: 520px; width: 100%;" />
 
@@ -133,7 +133,9 @@ Two non-vertical and non-horizontal lines are perpendicular if and only if the p
 ### Calculations using the properties
 
 <ExampleBlock title="Slope and $y$-intercept from a general equation">
-**Find the slope and $y$-intercept of the line $4x - 5y = 20$.** The line is non-vertical because the coefficient of $y$ is non-zero, so we may put the equation in the slope-intercept form of the AM lesson by isolating $y$,
+Find the slope and $y$-intercept of the line $4x - 5y = 20$.
+
+The line is non-vertical because the coefficient of $y$ is non-zero, so we may put the equation in the slope-intercept form of the AM lesson by isolating $y$,
 $$
 -5y = 20 - 4x, \qquad y = \tfrac{4}{5} x - 4.
 $$
@@ -141,7 +143,9 @@ The slope is $\tfrac{4}{5}$ and the $y$-intercept is $(0, -4)$.
 </ExampleBlock>
 
 <ExampleBlock title="Sketching from a point and a slope">
-**Sketch the line of slope $2$ through $(3, -2)$.** By Slope Property 1, starting at $(3, -2)$ and moving one unit right lands at $(4, -2)$, off the line by an amount equal to the slope; moving $2$ units upwards from there lands at $(4, 0)$, which is on the line. The line is then drawn through $(3, -2)$ and $(4, 0)$.
+Sketch the line of slope $2$ through $(3, -2)$.
+
+By slope property 1, starting at $(3, -2)$ and moving one unit right lands at $(4, -2)$, off the line by an amount equal to the slope; moving $2$ units upwards from there lands at $(4, 0)$, which is on the line. The line is then drawn through $(3, -2)$ and $(4, 0)$.
 
 The same procedure with the slope $-\tfrac{3}{4}$ through $(-1, 4)$ proceeds identically: from $(-1, 4)$ a unit step right reaches $(0, 4)$, and a vertical move of $-\tfrac{3}{4}$ reaches $(0, \tfrac{13}{4})$, the second point used to draw the line.
 </ExampleBlock>
@@ -149,11 +153,13 @@ The same procedure with the slope $-\tfrac{3}{4}$ through $(-1, 4)$ proceeds ide
 <img src="/pdfs/MA0/Imgs/ma0-2-4.png" alt="Two lines drawn on the same set of axes. The first, in red, has slope two and passes through the marked point (3, -2), with a small dotted right-triangle showing the unit step right and the two-unit step up to the line. The second, in blue, has slope negative three quarters and passes through the marked point (-1, 4), with a small dotted right-triangle showing the unit step right and the three-quarter unit step down to the line." style="display: block; margin: 1.5rem auto; max-width: 600px; width: 100%;" />
 
 <ProblemBlock>
-Sketch the line of slope $-2$ through $(-3, 1)$ by the unit-step procedure of Slope Property 1, identify a second point on the line by the same construction, and write the line in the form $y = mx + b$.
+Sketch the line of slope $-2$ through $(-3, 1)$ by the unit-step procedure of slope property 1, identify a second point on the line by the same construction, and write the line in the form $y = mx + b$.
 </ProblemBlock>
 
 <ExampleBlock title="Slope through two given points">
-**Find the slope of the line through $(-3, 5)$ and $(4, -2)$.** By Slope Property 2 with $(x_1, y_1) = (-3, 5)$ and $(x_2, y_2) = (4, -2)$,
+Find the slope of the line through $(-3, 5)$ and $(4, -2)$.
+
+By slope property 2 with $(x_1, y_1) = (-3, 5)$ and $(x_2, y_2) = (4, -2)$,
 $$
 m = \frac{-2 - 5}{4 - (-3)} = \frac{-7}{7} = -1.
 $$
@@ -165,7 +171,9 @@ Find the slope of the line through $(-2, 7)$ and $(5, -8)$, and confirm that swa
 </ProblemBlock>
 
 <ExampleBlock title="Equation from a point and a slope">
-**Find an equation of the line of slope $2$ through $(4, -3)$.** Slope Property 3 with $m = 2$ and $(x_1, y_1) = (4, -3)$ gives
+Find an equation of the line of slope $2$ through $(4, -3)$.
+
+Slope property 3 with $m = 2$ and $(x_1, y_1) = (4, -3)$ gives
 $$
 y - (-3) = 2\,(x - 4), \qquad \text{that is,} \qquad y + 3 = 2x - 8.
 $$
@@ -173,11 +181,13 @@ The slope-intercept form follows by isolating $y$, namely $y = 2x - 11$.
 </ExampleBlock>
 
 <ExampleBlock title="Equation through two points">
-**Find an equation of the line through $(2, 1)$ and $(-1, 7)$.** Slope Property 2 furnishes the slope first,
+Find an equation of the line through $(2, 1)$ and $(-1, 7)$.
+
+Slope property 2 furnishes the slope first,
 $$
 m = \frac{7 - 1}{-1 - 2} = \frac{6}{-3} = -2,
 $$
-and Slope Property 3 with the first point completes the equation,
+and slope property 3 with the first point completes the equation,
 $$
 y - 1 = -2\,(x - 2), \qquad \text{that is,} \qquad y = -2x + 5.
 $$
@@ -189,21 +199,25 @@ Find an equation of the line through $(0, -3)$ and $(4, 5)$ in slope-intercept f
 </ProblemBlock>
 
 <ExampleBlock title="A line parallel to a given line">
-**Find an equation of the line through $(1, -2)$ parallel to $3x - 4y = 12$.** First put the given line in slope-intercept form: $-4y = 12 - 3x$, so $y = \tfrac{3}{4} x - 3$, of slope $\tfrac{3}{4}$. Slope Property 4 says any line parallel to it has the same slope, and Slope Property 3 then gives
+Find an equation of the line through $(1, -2)$ parallel to $3x - 4y = 12$.
+
+First put the given line in slope-intercept form: $-4y = 12 - 3x$, so $y = \tfrac{3}{4} x - 3$, of slope $\tfrac{3}{4}$. Slope property 4 says any line parallel to it has the same slope, and slope property 3 then gives
 $$
 y - (-2) = \tfrac{3}{4}\,(x - 1), \qquad \text{that is,} \qquad y = \tfrac{3}{4} x - \tfrac{11}{4}.
 $$
 </ExampleBlock>
 
 <ExampleBlock title="A perpendicular line">
-**Find an equation of the line through $(2, 5)$ perpendicular to $y = \tfrac{1}{3} x + 4$.** The given line has slope $\tfrac{1}{3}$. By Slope Property 5 the perpendicular slope $m$ satisfies $\tfrac{1}{3} \cdot m = -1$, hence $m = -3$. Slope Property 3 then supplies
+Find an equation of the line through $(2, 5)$ perpendicular to $y = \tfrac{1}{3} x + 4$.
+
+The given line has slope $\tfrac{1}{3}$. By slope property 5 the perpendicular slope $m$ satisfies $\tfrac{1}{3} \cdot m = -1$, hence $m = -3$. Slope property 3 then supplies
 $$
 y - 5 = -3\,(x - 2), \qquad \text{that is,} \qquad y = -3x + 11.
 $$
 </ExampleBlock>
 
 <ProblemBlock>
-Find an equation of the line through $(-4, 1)$ that is perpendicular to $2x + 3y = 9$, and confirm by computing the product of the two slopes that Slope Property 5 holds.
+Find an equation of the line through $(-4, 1)$ that is perpendicular to $2x + 3y = 9$, and confirm by computing the product of the two slopes that slope property 5 holds.
 </ProblemBlock>
 
 <ProblemBlock>
@@ -216,11 +230,11 @@ For each of the lines below, state the slope and the $y$-intercept.
 
 ### Slope as a Rate of Change Across an Interval
 
-The previous section read the slope of $L(x) = mx + b$ as the unit-step rate of change. Slope Property 2 upgrades this reading to arbitrary intervals: as $x$ runs from $x_1$ to $x_2$, the value of $L$ runs from $y_1 = L(x_1)$ to $y_2 = L(x_2)$, and the rate of change of $L$ over the interval is
+The previous section read the slope of $L(x) = mx + b$ as the unit-step rate of change. Slope property 2 upgrades this reading to arbitrary intervals: for $x_1 \neq x_2$, as $x$ runs from $x_1$ to $x_2$, the value of $L$ runs from $y_1 = L(x_1)$ to $y_2 = L(x_2)$, and the rate of change of $L$ over the interval is
 $$
 \frac{L(x_2) - L(x_1)}{x_2 - x_1} = \frac{y_2 - y_1}{x_2 - x_1} = m
 $$
-by Slope Property 2. The slope is therefore not merely the unit-step rate but the rate of change of $L$ over every interval. The constancy of this number across all intervals is what makes a function linear; the lessons ahead will show that the failure of this constancy is exactly what forces the limit construction on us when we leave the linear world.
+by slope property 2. The slope is therefore the rate of change of $L$ over every interval, not only over a unit step. This constancy across all intervals is what makes a function linear; later lessons take up what happens when it fails.
 
 <ExampleBlock title="A descending aircraft">
 An airliner descends at a constant rate. Air traffic records show that at fifteen minutes into the descent the aircraft is at $28{,}000$ feet, and the descent rate is $200$ feet per minute. Writing $t$ for the number of minutes since the descent began and $h(t)$ for the altitude, the constancy of the rate makes $h$ a linear function with slope $-200$, so $h(t) = -200 t + b$ for some constant $b$. Substituting the recorded value $h(15) = 28{,}000$,
@@ -265,7 +279,7 @@ shows it is in slope-intercept form, with slope $m$ and $y$-intercept $(0,\, y_1
 </ProofBlock>
 
 <ProofBlock>
-**Property 1.** Let the line have slope $m$ and let $P = (x_1, y_1)$ be a point on it. The point $Q$ obtained from $P$ by moving one unit to the right has coordinates $(x_1 + 1, y_1)$, and we look for the height $y_2$ at which the line crosses the vertical line $x = x_1 + 1$. By Slope Property 2 applied to the points $(x_1, y_1)$ and $(x_1 + 1, y_2)$,
+**Property 1.** Let the line have slope $m$ and let $P = (x_1, y_1)$ be a point on it. The point $Q$ obtained from $P$ by moving one unit to the right has coordinates $(x_1 + 1, y_1)$, and we look for the height $y_2$ at which the line crosses the vertical line $x = x_1 + 1$. By slope property 2 applied to the points $(x_1, y_1)$ and $(x_1 + 1, y_2)$,
 $$
 m = \frac{y_2 - y_1}{(x_1 + 1) - x_1} = y_2 - y_1.
 $$
@@ -305,7 +319,7 @@ The geometric idea is most familiar in the case of a circle. A line is **tangent
 The same picture works for a smooth curve that is not a circle, provided the curve has a definite direction at $P$. Zooming in repeatedly on a small region around $P$ makes the curve look straighter; under sufficiently strong magnification the curve becomes indistinguishable, on the screen, from a single straight line. This line is what we mean by the tangent line to the curve at $P$.
 
 <DefinitionBlock title="Tangent Line, Slope of a Curve">
-The **tangent line** to a curve at a point $P$ on it is the straight line through $P$ that the curve approaches under successively higher magnification near $P$. The **slope of the curve at $P$** is defined to be the slope of its tangent line at $P$.
+The **tangent line** to a curve at a point $P$ on it is the straight line through $P$ that the curve approaches under successively higher magnification near $P$. When this tangent line has a slope, the **slope of the curve at $P$** is defined to be the slope of its tangent line at $P$.
 </DefinitionBlock>
 
 The phrase "approaches under successively higher magnification" carries the same intuition the difference quotient of the previous section gestured at: as the second point on the curve moves towards $P$, the line through the two points approaches the tangent line. A coming lesson will replace this intuition with a precise construction by means of the limit, but the geometry is enough for the present section, in which we work from pictures and from one closed formula.
@@ -314,10 +328,10 @@ A curve does not always carry a tangent line. The absolute value graph $y = |x|$
 
 ### Reading slopes off a graph
 
-When the tangent line is drawn on a graph, its slope can often be read directly by Slope Property 1 of the previous section: starting from the point of tangency, move one unit to the right and observe the vertical shift back to the line.
+When the tangent line is drawn on a graph, its slope can often be read directly by slope property 1 of the previous section: starting from the point of tangency, move one unit to the right and observe the vertical shift back to the line.
 
 <ExampleBlock title="The slope of $y = x^2$ at $(1, 1)$">
-The graph of $y = x^2$ and its tangent line at the point $P = (1, 1)$ are shown below. From the figure, a unit step to the right of $P$ takes the tangent line up by exactly $2$ units, so by Slope Property 1 the tangent slope is $2$, and the slope of the curve $y = x^2$ at $P$ is therefore $2$ as well.
+The graph of $y = x^2$ and its tangent line at the point $P = (1, 1)$ are shown below. From the figure, a unit step to the right of $P$ takes the tangent line up by exactly $2$ units, so by slope property 1 the tangent slope is $2$, and the slope of the curve $y = x^2$ at $P$ is therefore $2$ as well.
 
 <img src="/pdfs/MA0/Imgs/ma0-2-8.png" alt="The parabola y = x squared with its tangent line drawn at the point P = (1, 1). A small dotted right-triangle attached to the tangent line shows a unit step right from P labelled 1 and a vertical step up labelled 2, illustrating that the tangent line has slope 2." style="display: block; margin: 1.5rem auto; max-width: 520px; width: 100%;" />
 </ExampleBlock>
@@ -331,7 +345,7 @@ The tangent line to the graph of a function $g$ at the point $P = (-2, 3)$ is dr
 The previous section read the slope of a linear function as its rate of change, valid at every input because of constancy. For a curve, the slope at $P$ is defined as the slope of the tangent line at $P$, and the tangent line is precisely the linear approximation of the curve near $P$. Replacing the curve by its tangent line near $P$, the same rate-of-change reading carries through, but now restricted to the single input $P$.
 
 <DefinitionBlock title="Instantaneous Rate of Change">
-The **instantaneous rate of change** of a function $f$ at a point $P$ on its graph is the slope of the curve $y = f(x)$ at $P$, that is, the slope of the tangent line at $P$.
+The **instantaneous rate of change** of a function $f$ at a point $P$ on its graph is the slope of the curve $y = f(x)$ at $P$, that is, the slope of the tangent line at $P$ when that tangent line has a slope.
 </DefinitionBlock>
 
 For a linear function the instantaneous rate of change at every input equals the slope $m$, recovering the previous section's definition. For a curve, the instantaneous rate of change varies from point to point and records how fast the function is changing at each individual input.
@@ -360,14 +374,14 @@ $$
 The proof is deferred to a coming lesson, where the limit construction needed to obtain it will be in place.
 </TheoremBlock>
 
-The formula is consistent with the picture: at $a = 1$ it returns slope $2$, agreeing with the previous example; at $a = 0$ it returns slope $0$, agreeing with the horizontal tangent at the vertex of the parabola; for $a < 0$ it returns a negative slope, agreeing with the leftwards descent of the curve into the third quadrant.
+The formula is consistent with the picture: at $a = 1$ it returns slope $2$, agreeing with the previous example; at $a = 0$ it returns slope $0$, agreeing with the horizontal tangent at the vertex of the parabola; for $a < 0$ it returns a negative slope, agreeing with the left branch descending toward the vertex.
 
 <img src="/pdfs/MA0/Imgs/ma0-2-9.png" alt="The parabola y = x squared drawn with three short tangent line segments at three marked points: at (-2, 4) the tangent has slope -4, at (1/2, 1/4) the tangent has slope 1, and at (2, 4) the tangent has slope 4, illustrating that the slope at the point with x-coordinate a is 2a." style="display: block; margin: 1.5rem auto; max-width: 660px; width: 100%;" />
 
 <ExampleBlock title="Using the slope formula">
-**Find the slope of $y = x^2$ at the point $\left(\tfrac{3}{2}, \tfrac{9}{4}\right)$, and write an equation for the tangent line at that point.**
+Find the slope of $y = x^2$ at the point $\left(\tfrac{3}{2}, \tfrac{9}{4}\right)$, and write an equation for the tangent line at that point.
 
-The $x$-coordinate of the point is $a = \tfrac{3}{2}$, so the slope formula gives slope $2 \cdot \tfrac{3}{2} = 3$. By Slope Property 3 of the previous section, the tangent line in point-slope form is
+The $x$-coordinate of the point is $a = \tfrac{3}{2}$, so the slope formula gives slope $2 \cdot \tfrac{3}{2} = 3$. By slope property 3 of the previous section, the tangent line in point-slope form is
 $$
 y - \tfrac{9}{4} = 3\,(x - \tfrac{3}{2}),
 $$

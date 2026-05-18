@@ -1,5 +1,5 @@
 ---
-title: "Lesson 4AM: Product, Quotient, and Chain Rules"
+title: "Lesson 4AM: Product, Quotient, and chain rules"
 date: 2026-03-02
 description: ""
 tags: ["Math", "Differentiation"]
@@ -29,7 +29,7 @@ import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
 
 <CounterInit definition={33} example={101} problem={101} theorem={12} />
 
-# Differentiation Techniques: Product, Quotient, and Chain Rules
+# Differentiation Techniques: Product, Quotient, and chain rules
 
 The differentiation rules from Lesson 2PM and Recitation 2 — power, sum, constant multiple, general power — handle every polynomial we wrote down in Lesson 3. They run out the moment two functions are multiplied together, divided by one another, or composed in a way not already covered by the general power rule. Three expressions flag the gap:
 $$
@@ -41,7 +41,7 @@ This lesson develops three rules in turn: the **product rule** for expressions l
 
 ## When the Naive Guess Fails
 
-The sum rule from Lesson 2PM stated that the derivative of a sum is the sum of the derivatives. A natural reflex is to try the same for products: guess that $\frac{d}{dx}[f(x) g(x)] = f'(x) g'(x)$. A single counterexample buries the guess.
+The sum rule stated that the derivative of a sum is the sum of the derivatives. A natural reflex is to try the same for products: guess that $\frac{d}{dx}[f(x) g(x)] = f'(x) g'(x)$. A single counterexample buries the guess.
 
 Take $f(x) = x^2$ and $g(x) = x^3$. Their product is $x^5$, and the power rule gives
 $$
@@ -183,7 +183,7 @@ Let $h(x) = (x^2 - 4)^2 (x + 1)^3$.
 
 1. Compute $h'(x)$ using the product rule and the general power rule.
 2. Factor $h'(x)$ over the integers as far as possible, then use the quadratic formula for any remaining zeros.
-3. List the critical numbers and classify each as a relative maximum, relative minimum, or neither using the First-Derivative Test from Lesson 3AM.
+3. List the critical numbers and classify each as a relative maximum, relative minimum, or neither using the first derivative test.
 </ProblemBlock>
 
 ## Two Applied Settings
@@ -254,7 +254,7 @@ The concentration peaks at **$t = 11/9$ hours**, well above either endpoint.
 
 <img src="/pdfs/MA0/Imgs/ma0-4-10.png" alt="Concentration curve C(t) = (3t+1)² (2 - t) on [0, 2]. The curve starts at (0, 2), peaks near (11/9, 16.94) with dotted reference lines, and falls to (2, 0)." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
-The factored form of $C'(t)$ also encodes the sign of the derivative directly: on $0 \leq t < 11/9$ both factors are positive so $C$ rises; past $11/9$ the second factor flips sign and $C$ falls. The First-Derivative Test from Lesson 3AM confirms the maximum without a separate sign chart.
+The factored form of $C'(t)$ also encodes the sign of the derivative directly: on $0 \leq t < 11/9$ both factors are positive so $C$ rises; past $11/9$ the second factor flips sign and $C$ falls. The first derivative test confirms the maximum without a separate sign chart.
 
 <ProblemBlock>
 A particle moves so that its position at time $t$ is $s(t) = (t^2 + 1)(t - 3)^2$ meters for $t \geq 0$. The velocity is $v(t) = s'(t)$.
@@ -371,7 +371,7 @@ Cancelling here works because $(x^2 + 1)^3$ is a factor of the **whole** numerat
 <ExampleBlock title="When nothing cancels">
 Differentiate $y = \dfrac{x}{x + (x + 1)^3}$.
 
-Set $f(x) = x$ and $g(x) = x + (x + 1)^3$. Then $f'(x) = 1$ and, by the sum rule and general power rule, $g'(x) = 1 + 3 (x + 1)^2$. The quotient rule gives
+Set $f(x) = x$ and $g(x) = x + (x + 1)^3$. Then $f'(x) = 1$, and by the sum rule and general power rule $g'(x) = 1 + 3 (x + 1)^2$. The quotient rule gives
 $$
 \frac{dy}{dx} = \frac{\bigl[x + (x + 1)^3\bigr](1) - x \bigl[1 + 3 (x + 1)^2\bigr]}{\bigl[x + (x + 1)^3\bigr]^2}.
 $$
@@ -446,14 +446,14 @@ The tangent line to the curve $y = \sqrt{x^{2} + 9}$ at the point with $x = 4$ i
 The quotient rule's most repeated economic application is to averages. Average cost is, by definition, the ratio of total cost to output. Marginal cost is the derivative of total cost. The quotient rule produces a precise relationship between the two at the optimum.
 
 <ExampleBlock title="Average cost meets marginal cost">
-Suppose the total cost of producing $x$ units is $C(x)$. Define the **average cost per unit** $AC(x) = C(x)/x$ and the **marginal cost** $MC(x) = C'(x)$. Show that, at any interior differentiable output level minimizing $AC$ with $x > 0$, the equality $AC = MC$ holds.
+Suppose the total cost of producing $x$ units is $C(x)$. Define the **average cost per unit** $AC(x) = C(x)/x$ and the **marginal cost** $MC(x) = C'(x)$. Show that, at any positive output level where $AC$ has a local minimum, the equality $AC = MC$ holds.
 
 Differentiate $AC$ using the quotient rule with $f(x) = C(x)$ and $g(x) = x$:
 $$
 \frac{d}{dx} (AC) = \frac{x \cdot C'(x) - C(x) \cdot 1}{x^2} = \frac{x \, C'(x) - C(x)}{x^2}.
 $$
 
-At an interior differentiable relative minimum of $AC$, we must have $\dfrac{d}{dx}(AC) = 0$. With $x > 0$ the denominator $x^2$ is positive, so the equation reduces to
+At such a minimum of $AC$, we must have $\dfrac{d}{dx}(AC) = 0$. With $x > 0$ the denominator $x^2$ is positive, so the equation reduces to
 $$
 x \, C'(x) - C(x) = 0.
 $$
@@ -463,12 +463,12 @@ C'(x) = \frac{C(x)}{x},
 $$
 that is, $MC(x) = AC(x)$.
 
-The two cost curves cross at any interior output where the average cost is minimized.
+The two cost curves cross at any positive output where the average cost is minimized.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-4-11.png" alt="Average cost AC(x) = x + 16 + 100/x and marginal cost MC(x) = 2x + 16 plotted on the same axes. AC is U-shaped with minimum at x = 10; MC is a rising line that crosses AC exactly at the minimum, with both curves equal to 36 there." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
 
-The figure makes the geometry concrete. With $C(x) = x^2 + 16 x + 100$, the average cost $AC(x) = x + 16 + 100/x$ is the structurally familiar curve of Lesson 3PM (a linear term plus a reciprocal term, single interior minimum at $x = 10$, where $AC = 36$). The marginal cost $MC(x) = 2 x + 16$ is a straight line with slope $2$, hitting $36$ exactly at $x = 10$. The intersection point and the minimum point coincide — and they do so whenever the average cost has an interior differentiable minimum.
+The figure makes the geometry concrete. With $C(x) = x^2 + 16 x + 100$, the average cost $AC(x) = x + 16 + 100/x$ is the structurally familiar curve of Lesson 3PM (a linear term plus a reciprocal term, single minimum at $x = 10$, where $AC = 36$). The marginal cost $MC(x) = 2 x + 16$ is a straight line with slope $2$, hitting $36$ exactly at $x = 10$. The intersection point and the minimum point coincide.
 
 The economic reading is immediate: while the cost of producing the next unit is below the average, additional production pulls the average down; when the next unit costs more than the average, additional production pushes the average up. Equality is the fixed point.
 
@@ -484,7 +484,7 @@ $$
 </ProblemBlock>
 
 <ProblemBlock>
-The result $AC = MC$ at an interior minimum of $AC$ used only that $AC = C/x$ and that $x > 0$. Adapt the argument to show that, for any differentiable function $h(x) = u(x)/x$ with $x > 0$, every interior differentiable relative extremum of $h$ occurs where $u'(x) = u(x)/x$. State, in plain English, what this says about averages of any non-negative quantity that varies with $x$.
+The result $AC = MC$ at a positive-output minimum of $AC$ used only that $AC = C/x$ and that $x > 0$. Adapt the argument to show that, for any differentiable function $h(x) = u(x)/x$ with $x > 0$, every relative extremum of $h$ occurs where $u'(x) = u(x)/x$. State, in plain English, what this says about averages of any non-negative quantity that varies with $x$.
 </ProblemBlock>
 
 ## A Quotient Optimization
@@ -503,7 +503,7 @@ R'(t) = \frac{(t^2 + 25)(50) - (50 \, t)(2 t)}{(t^2 + 25)^2}
 = \frac{50 \, (25 - t^2)}{(t^2 + 25)^2}.
 $$
 
-The denominator is positive for every $t$, so the sign of $R'(t)$ is determined by $25 - t^2$. Setting $R'(t) = 0$ gives $t^2 = 25$, so $t = 5$ (the negative root is outside the domain). For $0 \leq t < 5$, $25 - t^2 > 0$ and $R$ is increasing; for $t > 5$, $R$ is decreasing. By the First-Derivative Test from Lesson 3AM, $t = 5$ is the absolute maximum on $[0, \infty)$.
+The denominator is positive for every $t$, so the sign of $R'(t)$ is determined by $25 - t^2$. Setting $R'(t) = 0$ gives $t^2 = 25$, so $t = 5$ (the negative root is outside the domain). For $0 \leq t < 5$, $25 - t^2 > 0$ and $R$ is increasing; for $t > 5$, $R$ is decreasing. By the first derivative test, $t = 5$ is the absolute maximum on $[0, \infty)$.
 
 The peak return is
 $$
@@ -515,7 +515,7 @@ The investment yields its highest monthly return — **5 pence per pound** — e
 
 <img src="/pdfs/MA0/Imgs/ma0-4-12.png" alt="Curve R(t) = 50t/(t² + 25) on the displayed interval. The curve rises sharply from the origin, peaks at (5, 5) with dotted reference lines, and decays slowly afterwards as the denominator grows faster than the numerator." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
-The shape has a structural lesson. For small positive $t$, the linear numerator $50 \, t$ outpaces the denominator $t^2 + 25$ (which is dominated by its constant $25$). For large $t$, the denominator's quadratic term takes over and the ratio decays like $50/t$. In this model, those two effects balance at one interior peak, and the quotient rule locates it.
+The shape has a structural lesson. For small positive $t$, the linear numerator $50 \, t$ outpaces the denominator $t^2 + 25$ (which is dominated by its constant $25$). For large $t$, the denominator's quadratic term takes over and the ratio decays like $50/t$. In this model, those two effects balance at one peak, and the quotient rule locates it.
 
 <ProblemBlock>
 Pollutant concentration in a tank, $t$ minutes after a spill, is modeled by
@@ -605,9 +605,9 @@ Each occurrence of $x$ in $f(x)$ is replaced by $g(x)$.
 <ExampleBlock title="Decomposing into outer and inner pieces">
 Identify each function as $f(g(x))$ and name the outer and inner pieces.
 
-**(a)** $h(x) = (x^5 + 9 x + 3)^8$. Outside: $f(x) = x^8$. Inside: $g(x) = x^5 + 9 x + 3$.
+1. $h(x) = (x^5 + 9 x + 3)^8$. Outside: $f(x) = x^8$. Inside: $g(x) = x^5 + 9 x + 3$.
 
-**(b)** $k(x) = \sqrt{4 x^2 + 1}$. Outside: $f(x) = \sqrt{x}$. Inside: $g(x) = 4 x^2 + 1$.
+2. $k(x) = \sqrt{4 x^2 + 1}$. Outside: $f(x) = \sqrt{x}$. Inside: $g(x) = 4 x^2 + 1$.
 
 The decomposition is rarely unique — $h$ above can also be read as $(x^5 + 9 x + 3)^4$ to the power $2$, with $f(x) = x^2$ — but every decomposition leads to the same derivative when the chain rule is applied.
 </ExampleBlock>

@@ -50,7 +50,7 @@ The figure below shows graphs that are increasing and decreasing at $x = c$. Obs
 <img src="/pdfs/MA0/Imgs/ma0-3-2.png" alt="Five graphs showing a function increasing at c, decreasing at c, neither at c, becoming more negative, and becoming less negative" style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
 
 <RemarkBlock>
-The visual reading of increasing and decreasing aligns with the slope of the tangent line from Lesson 2PM. Where the graph is increasing, the tangent line slopes upward, so the derivative is positive. Where the graph is decreasing, the tangent line slopes downward, so the derivative is negative.
+The visual reading of increasing and decreasing aligns with the slope of the tangent line from Lesson 2PM. A positive derivative makes the graph rise as we read from left to right, while a negative derivative makes the graph fall. A horizontal tangent can occur at a single point without changing the overall rise or fall nearby.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -63,15 +63,15 @@ A graph passes through the points $(-2, 5)$, $(0, 1)$, $(3, -1)$, and $(6, 4)$ i
 
 ## Extreme Points
 
-A relative extreme point or an extremum of a function is a point at which its graph changes from increasing to decreasing, or vice versa. We distinguish the two possibilities in an obvious way.
+A relative extreme point or an extremum of a function is a high point or low point compared with nearby points on the graph. We distinguish the two possibilities in an obvious way.
 
 <DefinitionBlock title="Relative Maximum and Minimum">
-A **relative maximum point** is a point at which the graph changes from increasing to decreasing; a **relative minimum point** is a point at which the graph changes from decreasing to increasing. 
+A **relative maximum point** is a point on the graph whose height is at least as large as the heights of nearby points. A **relative minimum point** is a point on the graph whose height is at most as large as the heights of nearby points.
 </DefinitionBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-3-3.png" alt="Left: y increasing then decreasing, giving a relative max at a. Right: y decreasing then increasing, giving a relative min at a." style="display: block; margin: 2rem auto; max-width: 640px; width: 100%;" />
 
-The adjective *relative* in these definitions indicates that a point is maximal or minimal relative only to nearby points on the graph. The adjective *local* is also used in place of relative.
+The adjective *relative* in these definitions indicates that a point is maximal or minimal relative only to nearby points on the graph. The adjective *local* is also used in place of relative. A change from increasing to decreasing gives a relative maximum, and a change from decreasing to increasing gives a relative minimum.
 
 <DefinitionBlock title="Absolute Maximum and Minimum">
 The **maximum value** (or **absolute maximum value**) of a function is the largest value that the function assumes on its domain. The **minimum value** (or **absolute minimum value**) of a function is the smallest value that the function assumes on its domain.
@@ -134,7 +134,7 @@ A ball is thrown vertically upward from the ground. Its height $h(t)$ in metres 
 
 ## Changing Slope
 
-An important but subtle feature of a graph is the way the graph's slope changes (as we look from left to right). The two graphs shown below are both increasing, but there is a fundamental difference in the way they are increasing. 
+Another feature of a graph is the way its slope changes as we look from left to right. The two graphs shown below are both increasing, but they increase in different ways.
 
 Graph I, which could describe a quantity like compound interest or population growth, is steeper on the right than on the left. That is, the slope of graph I **increases** as we move from left to right. A newspaper description of graph I might read, "The quantity rose at an increasing rate."
 
@@ -223,13 +223,13 @@ Use the terms defined earlier to describe the graph shown below.
 
 <img src="/pdfs/MA0/Imgs/ma0-3-13.png" alt="A cubic function with a relative maximum at x=3, inflection point at x=4, and relative minimum at x=5." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
-**(a)** For $x < 3$, $f(x)$ is increasing and concave down.
-**(b)** Relative maximum point at $x = 3$.
-**(c)** For $3 < x < 4$, $f(x)$ is decreasing and concave down.
-**(d)** Inflection point at $x = 4$.
-**(e)** For $4 < x < 5$, $f(x)$ is decreasing and concave up.
-**(f)** Relative minimum point at $x = 5$.
-**(g)** For $x > 5$, $f(x)$ is increasing and concave up.
+1. For $x < 3$, $f(x)$ is increasing and concave down.
+2. Relative maximum point at $x = 3$.
+3. For $3 < x < 4$, $f(x)$ is decreasing and concave down.
+4. Inflection point at $x = 4$.
+5. For $4 < x < 5$, $f(x)$ is decreasing and concave up.
+6. Relative minimum point at $x = 5$.
+7. For $x > 5$, $f(x)$ is increasing and concave up.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -240,7 +240,7 @@ For a graph with the same shape as the example above, explain why $x=4$ is not a
 Suppose a graph is decreasing and concave down on $(-2,0)$, then decreasing and concave up on $(0,3)$. What happens at $x=0$? Does the graph have to stop decreasing there?
 </ProblemBlock>
 
-## The First- and Second-Derivative Rules
+## The First- and Second Derivative rules
 
 The preceding sections built a vocabulary for graphs: increasing, decreasing, concave up, concave down, relative extrema, inflection points. Since Lesson 2PM identified $f'(x)$ as the tangent slope, the sign of $f'$ lets us locate increasing and decreasing intervals without constructing the graph first.
 
@@ -257,17 +257,17 @@ When $f'(a) = 0$, neither interval rule applies at that input alone: the tangent
 <ExampleBlock title="Sketching from Derivative Sign Conditions">
 Sketch the graph of a function $f(x)$ satisfying all of the following:
 
-**(a)** $f(3) = 4$
+1. $f(3) = 4$
 
-**(b)** $f'(x) > 0$ for $x < 3$, $\quad f'(3) = 0$, $\quad f'(x) < 0$ for $x > 3$
+2. $f'(x) > 0$ for $x < 3$, $\quad f'(3) = 0$, $\quad f'(x) < 0$ for $x > 3$
 
-We begin with the single concrete point $(3, 4)$ and draw a horizontal tangent there since $f'(3) = 0$. By the First-Derivative Rule, $f$ is increasing for every $x < 3$ and decreasing for every $x > 3$. The graph rises to $(3, 4)$ and falls away from it on both sides, making $(3, 4)$ a relative maximum.
+We begin with the single concrete point $(3, 4)$ and draw a horizontal tangent there since $f'(3) = 0$. By the first derivative rule, $f$ is increasing for every $x < 3$ and decreasing for every $x > 3$. The graph rises to $(3, 4)$ and falls away from it on both sides, making $(3, 4)$ a relative maximum.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-3-21.png" alt="A smooth arch-shaped curve peaking at (3, 4) with a horizontal tangent line there. The curve rises before x equals 3, labelled increasing, and falls after x equals 3, labelled decreasing. Dotted reference lines run from the peak to both axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
 <ProblemBlock>
-A function $g(x)$ satisfies $g(-1) = 0$, $g'(x) < 0$ for $x < -1$, $g'(-1) = 0$, and $g'(x) > 0$ for $x > -1$. Use the First-Derivative Rule to determine whether $(-1, 0)$ is a relative maximum, a relative minimum, or neither, and sketch a rough graph consistent with these conditions.
+A function $g(x)$ satisfies $g(-1) = 0$, $g'(x) < 0$ for $x < -1$, $g'(-1) = 0$, and $g'(x) > 0$ for $x > -1$. Use the first derivative rule to determine whether $(-1, 0)$ is a relative maximum, a relative minimum, or neither, and sketch a rough graph consistent with these conditions.
 </ProblemBlock>
 
 <ProblemBlock>
@@ -325,13 +325,13 @@ When the signs of $f'$ and $f''$ hold throughout an interval, they pin down both
 <ExampleBlock title="Sketching with Both Derivative Rules">
 Sketch the graph of a function $f$ with the following properties:
 
-**(a)** The points $(2, 3)$, $(4, 5)$, and $(6, 7)$ lie on the graph.
+1. The points $(2, 3)$, $(4, 5)$, and $(6, 7)$ lie on the graph.
 
-**(b)** $f'(2) = 0$ and $f'(6) = 0$.
+2. $f'(2) = 0$ and $f'(6) = 0$.
 
-**(c)** $f''(x) > 0$ for $x < 4$, $\quad f''(4) = 0$, $\quad f''(x) < 0$ for $x > 4$.
+3. $f''(x) > 0$ for $x < 4$, $\quad f''(4) = 0$, $\quad f''(x) < 0$ for $x > 4$.
 
-The Second-Derivative Rule, combined with the zero-derivative conditions, determines the character of each key point. At $(2, 3)$: $f'(2) = 0$ and $f''(2) > 0$ (since $2 < 4$), so a horizontal tangent on a concave-up curve — this is a relative minimum. At $(6, 7)$: $f'(6) = 0$ and $f''(6) < 0$ (since $6 > 4$), so a horizontal tangent on a concave-down curve — a relative maximum. At $x = 4$: concavity changes from up to down, so $(4, 5)$ is an inflection point.
+The second derivative rule, combined with the zero-derivative conditions, determines the character of each key point. At $(2, 3)$: $f'(2) = 0$ and $f''(2) > 0$ (since $2 < 4$), so a horizontal tangent on a concave-up curve — this is a relative minimum. At $(6, 7)$: $f'(6) = 0$ and $f''(6) < 0$ (since $6 > 4$), so a horizontal tangent on a concave-down curve — a relative maximum. At $x = 4$: concavity changes from up to down, so $(4, 5)$ is an inflection point.
 
 Between the two extrema the function increases through a concave-up bowl (for $x < 4$) into a concave-down arch (for $x > 4$), crossing through the inflection point at $(4, 5)$ where the transition occurs.
 </ExampleBlock>
@@ -339,7 +339,7 @@ Between the two extrema the function increases through a concave-up bowl (for $x
 <img src="/pdfs/MA0/Imgs/ma0-3-23.png" alt="A smooth S-shaped curve with a relative minimum at (2, 3), a horizontal tangent there, then rising through an inflection point at (4, 5) with a positive-slope tangent, to a relative maximum at (6, 7) with a horizontal tangent." style="display: block; margin: 2rem auto; max-width: 560px; width: 100%;" />
 
 <ProblemBlock>
-Use the First- and Second-Derivative Rules to analyse $Q(t) = -t^3 + 6t^2 + 1$ on $[0, 5]$.
+Use the first and second derivative rules to analyse $Q(t) = -t^3 + 6t^2 + 1$ on $[0, 5]$.
 
 1. Compute $Q'(t)$ and $Q''(t)$.
 2. Find the intervals on which $Q$ is increasing and decreasing.
@@ -350,13 +350,13 @@ Use the First- and Second-Derivative Rules to analyse $Q(t) = -t^3 + 6t^2 + 1$ o
 <ProblemBlock>
 A manufacturer's profit is modelled by $P(x) = -\tfrac{1}{2}x^2 + 4x$, where $x$ is thousands of units produced.
 
-1. Use the First-Derivative Rule to find the intervals on which $P$ is increasing and decreasing.
+1. Use the first derivative rule to find the intervals on which $P$ is increasing and decreasing.
 2. Identify the production level that gives the relative maximum profit.
-3. Compute $P''(x)$ and use the Second-Derivative Rule to confirm the point is a maximum rather than a minimum.
+3. Compute $P''(x)$ and use the second derivative rule to confirm the point is a maximum rather than a minimum.
 </ProblemBlock>
 
 <RemarkBlock>
-The applied examples in the Real-World Applications section raised a question without the tools to answer it: how do we know where the drug concentration peaks or where profit is maximised? For differentiable interior extrema, the First-Derivative Rule provides the mechanism: a transition from increasing to decreasing or from decreasing to increasing is detected by the sign of $f'$ around a critical input. When $f'(a)=0$ and $f''(a)<0$, concavity then confirms a local maximum; when $f''(a)>0$, it confirms a local minimum. This turns the descriptive vocabulary above into computations, setting up the systematic optimisation treated in subsequent lessons.
+The applied examples in the Real-World Applications section raised a question without the tools to answer it: how do we know where the drug concentration peaks or where profit is maximised? Away from endpoints, the first derivative rule provides the mechanism: a transition from increasing to decreasing or from decreasing to increasing is detected by the sign of $f'$ around a critical input. When $f'(a)=0$ and $f''(a)<0$, concavity then confirms a local maximum; when $f''(a)>0$, it confirms a local minimum. This turns the descriptive vocabulary above into computations, setting up the systematic optimisation treated in subsequent lessons.
 </RemarkBlock>
 
 ## Connections between the Graphs of $f$ and $f'$
@@ -392,7 +392,7 @@ The derivative is $f'(x) = x^2 - 8x + 18$, an upward-opening parabola graphed be
 
 <img src="/pdfs/MA0/Imgs/ma0-3-27.png" alt="Graph of f prime of x equals x squared minus 8x plus 18, an upward-opening parabola with minimum at the point (4, 2). Dotted reference lines confirm the minimum slope value is 2, reached at x equals 4." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
-The $y$-values on the graph of $f'$ decrease and then increase, reaching their minimum at $x = 4$. Since $(f')'(x) = f''(x) = 2x - 8$, we have $f''(4) = 0$, and $f''$ changes sign there from negative to positive. By the Second-Derivative Rule, $x = 4$ is the inflection point of $f$ — where the cost curve transitions from concave down to concave up. The inflection point of the cost curve coincides exactly with the input at which the marginal cost curve is minimised.
+The $y$-values on the graph of $f'$ decrease and then increase, reaching their minimum at $x = 4$. Since $(f')'(x) = f''(x) = 2x - 8$, we have $f''(4) = 0$, and $f''$ changes sign there from negative to positive. By the second derivative rule, $x = 4$ is the inflection point of $f$ — where the cost curve transitions from concave down to concave up. The inflection point of the cost curve coincides exactly with the input at which the marginal cost curve is minimised.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -408,23 +408,23 @@ The graph of $y = f'(x)$ is shown below.
 
 <img src="/pdfs/MA0/Imgs/ma0-3-28.png" alt="Graph of y equals f prime of x, a downward-opening parabola with vertex at (1, 2). The curve is positive between x equals negative 1 and x equals 3, reaches its peak of 2 at x equals 1, and crosses zero at x equals negative 1 and x equals 3. Points at x equals 1, 2, and 3 are marked." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
-**(a)** *What is the slope of $f$ at $x = 1$?*
+1. *What is the slope of $f$ at $x = 1$?*
 
 Since $f'(1) = 2$, the graph of $f$ has slope $2$ at $x = 1$.
 
-**(b)** *Describe how $f'(x)$ changes on $1 \leq x \leq 2$.*
+2. *Describe how $f'(x)$ changes on $1 \leq x \leq 2$.*
 
 The values of $f'(x)$ are positive and decreasing as $x$ increases from $1$ to $2$.
 
-**(c)** *Describe the shape of $f$ on $1 \leq x \leq 2$.*
+3. *Describe the shape of $f$ on $1 \leq x \leq 2$.*
 
 Since $f'(x) > 0$ throughout this interval, $f$ is increasing there. Since $f'$ is decreasing on this interval, the slope of $f$ is decreasing, which by the Concavity definition means $f$ is concave down on $1 \leq x \leq 2$.
 
-**(d)** *For what values of $x$ does $f$ have a horizontal tangent?*
+4. *For what values of $x$ does $f$ have a horizontal tangent?*
 
 Horizontal tangents occur where $f'(x) = 0$. From the graph, these are $x=-1$ and $x=3$.
 
-**(e)** *Explain why $f$ has a relative maximum at $x = 3$.*
+5. *Explain why $f$ has a relative maximum at $x = 3$.*
 
 Just to the left of $x = 3$, $f'(x) > 0$, so $f$ is increasing; just to the right, $f'(x) < 0$, so $f$ is decreasing. By the Relative Maximum definition, $f$ transitions from increasing to decreasing at $x = 3$ and therefore has a relative maximum there.
 
@@ -444,28 +444,28 @@ Referring to the graph of $f'$ in the example above:
 A function $g$ satisfies $g'(x) > 0$ on $(-\infty, 5)$, $g'(5) = 0$, $g'(x) < 0$ on $(5, \infty)$, and $g''(x) < 0$ for all $x$. Without computing $g$ explicitly, describe its shape completely: identify its monotonicity, concavity, and all $x$-coordinates at which extrema occur.
 </ProblemBlock>
 
-## The First-Derivative Test
+## The First Derivative Test
 
 Knowing that $f'(a) = 0$ pins down a candidate for an extremum, but not every such candidate is one. The sign of $f'$ on either side of $a$ decides the issue: if $f'$ is positive to the left and negative to the right, the graph arches over $a$, giving a local maximum; if the signs reverse, the graph dips through $a$, giving a local minimum; if $f'$ keeps the same sign on both sides, the function does not reverse direction and there is no extremum at $a$. The input $a$ in each case is a **critical number**.
 
 <DefinitionBlock title="Critical Number and Critical Point">
 A number $a$ in the domain of $f$ is a **critical number** of $f$ if $f'(a) = 0$ or if $f'(a)$ does not exist. The point $(a, f(a))$ on the graph is called a **critical point**.
 
-The First-Derivative Rule ensures that every local extreme point occurs at a critical number. The converse fails: a critical number is a candidate, and whether it is an extremum depends on the sign change of $f'$ there.
+The first derivative rule ensures that every local extreme point occurs at a critical number. The converse fails: a critical number is a candidate, and whether it is an extremum depends on the sign change of $f'$ there.
 </DefinitionBlock>
 
 The four panels below display each possibility in the common case $f'(a) = 0$.
 
-<img src="/pdfs/MA0/Imgs/ma0-3-30.png" alt="Four panels showing the cases of the First-Derivative Test. Panel (a): arch curve with f prime positive left of a and negative right, giving a local maximum. Panel (b): bowl curve with f prime negative left and positive right, giving a local minimum. Panel (c): S-shaped curve increasing through a, f prime positive on both sides, no extremum. Panel (d): S-shaped curve decreasing through a, f prime negative on both sides, no extremum." style="display: block; margin: 2rem auto; max-width: 880px; width: 100%;" />
+<img src="/pdfs/MA0/Imgs/ma0-3-30.png" alt="Four panels showing the cases of the first derivative test. Panel (a): arch curve with f prime positive left of a and negative right, giving a local maximum. Panel (b): bowl curve with f prime negative left and positive right, giving a local minimum. Panel (c): S-shaped curve increasing through a, f prime positive on both sides, no extremum. Panel (d): S-shaped curve decreasing through a, f prime negative on both sides, no extremum." style="display: block; margin: 2rem auto; max-width: 880px; width: 100%;" />
 
 <TheoremBlock title="First-Derivative Test">
 Suppose $a$ is a critical number of $f$, and suppose $f'$ has a definite sign on each side of $a$ near $a$.
 
-**(a)** If $f'$ changes from positive to negative at $a$, then $f$ has a **local maximum** at $a$.
+1. If $f'$ changes from positive to negative at $a$, then $f$ has a **local maximum** at $a$.
 
-**(b)** If $f'$ changes from negative to positive at $a$, then $f$ has a **local minimum** at $a$.
+2. If $f'$ changes from negative to positive at $a$, then $f$ has a **local minimum** at $a$.
 
-**(c)** If $f'$ does not change sign at $a$, then $f$ has **no local extremum** at $a$.
+3. If $f'$ does not change sign at $a$, then $f$ has **no local extremum** at $a$.
 </TheoremBlock>
 
 To implement the test, first locate the critical numbers: solve $f'(x) = 0$, and also record any inputs where $f'(x)$ does not exist while $f(x)$ itself is defined. These critical numbers divide the real line into open intervals. On each interval the sign of $f'$ is constant for the examples in this lesson. A **sign chart** records these signs by factoring $f'(x)$ and checking the sign of each factor at a sample from each interval; the sign of the product gives the sign of $f'$ and hence the direction of $f$ on that interval.
@@ -473,7 +473,7 @@ To implement the test, first locate the critical numbers: solve $f'(x) = 0$, and
 <ExampleBlock title="A Critical Number Where the Derivative Does Not Exist">
 For $f(x) = |x|$, the derivative is $f'(x) = -1$ for $x < 0$ and $f'(x) = 1$ for $x > 0$, but $f'(0)$ does not exist because the left and right slopes disagree. The input $0$ is still a critical number because $f(0)$ is defined.
 
-The sign of $f'$ changes from negative on the left of $0$ to positive on the right of $0$, so the First-Derivative Test gives a local minimum at $(0,0)$. This is why the definition of critical number includes both $f'(a)=0$ and the case where $f'(a)$ does not exist.
+The sign of $f'$ changes from negative on the left of $0$ to positive on the right of $0$, so the first derivative test gives a local minimum at $(0,0)$. This is why the definition of critical number includes both $f'(a)=0$ and the case where $f'(a)$ does not exist.
 </ExampleBlock>
 
 <ExampleBlock title="Locating and Classifying Extrema">
@@ -559,13 +559,13 @@ Find the local maximum and minimum points of each function, showing a sign chart
 <ExampleBlock title="A Critical Point That Is Not an Extremum">
 Find the local maximum and minimum points of $f(x) = (3x - 1)^3$.
 
-Differentiating by the General Power Rule from Recitation 2,
+Differentiating by the General power rule from Recitation 2,
 $$
 f'(x) = 3(3x - 1)^2 \cdot 3 = 9(3x - 1)^2.
 $$
 Setting $f'(x) = 0$ gives $3x - 1 = 0$, so the only critical number is $x = \tfrac{1}{3}$, with $f\bigl(\tfrac{1}{3}\bigr) = 0$.
 
-Since $(3x - 1)^2$ is a perfect square, it is non-negative for all $x$ and equals zero only at $x = \tfrac{1}{3}$. So $f'(x) > 0$ on both sides of $x = \tfrac{1}{3}$: the sign does not change. By case (c) of the First-Derivative Test, there is no local extremum at $\bigl(\tfrac{1}{3}, 0\bigr)$. The function is increasing on its entire domain; the slope only pauses at zero before continuing upward.
+Since $(3x - 1)^2$ is a perfect square, it is non-negative for all $x$ and equals zero only at $x = \tfrac{1}{3}$. So $f'(x) > 0$ on both sides of $x = \tfrac{1}{3}$: the sign does not change. By case (c) of the first derivative test, there is no local extremum at $\bigl(\tfrac{1}{3}, 0\bigr)$. The function is increasing on its entire domain; the slope only pauses at zero before continuing upward.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-3-32.png" alt="Graph of f of x equals (3x minus 1) cubed. The curve rises through the origin, with a dashed horizontal tangent line drawn at the critical point (1/3, 0). A dotted vertical line marks x equals 1/3. The curve has no extremum there." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
@@ -582,13 +582,13 @@ After a patient takes a dose, the amount of drug in the bloodstream (in mg) is m
 $$
 A(t) = -2t^3 + 12t^2, \qquad 0 \leq t \leq 6.
 $$
-The Real-World Applications section described the shape of this type of curve — rising to a peak, then falling as the body clears the drug. The First-Derivative Test now locates that peak exactly.
+The Real-World Applications section described the shape of this type of curve — rising to a peak, then falling as the body clears the drug. The first derivative test now locates that peak exactly.
 
 Differentiating,
 $$
 A'(t) = -6t^2 + 24t = -6t(t - 4).
 $$
-Setting $A'(t) = 0$ gives critical numbers $t = 0$ and $t = 4$. The factor $-6t$ is negative for $t > 0$; the factor $(t - 4)$ is negative for $t < 4$ and positive for $t > 4$. On the interval $(0, 4)$ the product is $(-)(-)= +$, so $A$ is increasing. On $(4, 6)$ the product is $(-)(+) = -$, so $A$ is decreasing. The sign changes from positive to negative at $t = 4$: a **local maximum**.
+Setting $A'(t) = 0$ gives $t = 0$ and $t = 4$. The value $t=0$ is the left end of the time interval, while $t=4$ is the turning point inside the interval. For $0<t<4$, the factor $-6t$ is negative and the factor $(t-4)$ is negative, so $A'(t)>0$ and $A$ is increasing. For $4<t<6$, the factor $-6t$ is negative and $(t-4)$ is positive, so $A'(t)<0$ and $A$ is decreasing. The sign changes from positive to negative at $t = 4$: a **local maximum**.
 
 The peak concentration is
 $$
@@ -599,20 +599,20 @@ $$
 <img src="/pdfs/MA0/Imgs/ma0-3-33.png" alt="Graph of A of t equals negative 2t cubed plus 12t squared on the interval from 0 to 6. The curve starts at the origin, rises to a peak at (4, 64), then falls back to zero at t equals 6. Dotted reference lines run from the peak to both axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
 <ProblemBlock>
-A market stall owner sets the price of a bowl of soup at $p$ pounds. At this price, $80 - 4p$ bowls are sold per day. Write the daily revenue $R(p)$ as a function of $p$, locate the critical number, apply the First-Derivative Test, and determine the price that maximises revenue. What is that maximum revenue?
+A market stall owner sets the price of a bowl of soup at $p$ pounds. At this price, $80 - 4p$ bowls are sold per day. Write the daily revenue $R(p)$ as a function of $p$, locate the critical number, apply the first derivative test, and determine the price that maximises revenue. What is that maximum revenue?
 </ProblemBlock>
 
 <ProblemBlock>
 For the drug model $A(t) = -2t^3 + 12t^2$ above:
 
 1. Compute $A''(t)$ and evaluate it at $t = 4$.
-2. Use the Second-Derivative Rule to determine whether $A$ is concave up or concave down at $t = 4$.
+2. Use the second derivative rule to determine whether $A$ is concave up or concave down at $t = 4$.
 3. Explain why the sign of $A''(4)$ confirms that $t = 4$ gives a local maximum rather than a local minimum.
 </ProblemBlock>
 
-## The Second-Derivative Test
+## The Second Derivative Test
 
-The First-Derivative Test locates extrema by watching the sign of $f'$ flip across a critical number — a reliable sign chart, but one that requires testing $f'$ on both sides. When $f''$ is straightforward to compute, a single evaluation at the critical number is enough.
+The first derivative test locates extrema by watching the sign of $f'$ flip across a critical number — a reliable sign chart, but one that requires testing $f'$ on both sides. When $f''$ is straightforward to compute, a single evaluation at the critical number is enough.
 
 Return to the drug model $A(t) = -2t^3 + 12t^2$ from the Peak Drug Concentration example. The sign chart confirmed a local maximum at $t = 4$. We also know $A''(t) = -12t + 24$, so
 $$
@@ -623,14 +623,14 @@ Since $A'(4) = 0$ and $A''(4) < 0$, the graph is concave down at $t = 4$ — a h
 <TheoremBlock title="Second-Derivative Test">
 Let $a$ be a critical number of $f$ with $f'(a) = 0$.
 
-**(a)** If $f''(a) < 0$, then $f$ has a **local maximum** at $a$.
+1. If $f''(a) < 0$, then $f$ has a **local maximum** at $a$.
 
-**(b)** If $f''(a) > 0$, then $f$ has a **local minimum** at $a$.
+2. If $f''(a) > 0$, then $f$ has a **local minimum** at $a$.
 
-**(c)** If $f''(a) = 0$, the test is **inconclusive**: $f$ may have a local maximum, a local minimum, or no extremum at $a$.
+3. If $f''(a) = 0$, the test is **inconclusive**: $f$ may have a local maximum, a local minimum, or no extremum at $a$.
 </TheoremBlock>
 
-<img src="/pdfs/MA0/Imgs/ma0-3-34.png" alt="Two panels illustrating the Second-Derivative Test. Panel (a): a concave-down arch with a horizontal dashed tangent at the peak, labelled f-prime of a equals zero and f-double-prime of a less than zero, giving a local maximum. Panel (b): a concave-up bowl with a horizontal dashed tangent at the bottom, labelled f-prime of a equals zero and f-double-prime of a greater than zero, giving a local minimum." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
+<img src="/pdfs/MA0/Imgs/ma0-3-34.png" alt="Two panels illustrating the second derivative test. Panel (a): a concave-down arch with a horizontal dashed tangent at the peak, labelled f-prime of a equals zero and f-double-prime of a less than zero, giving a local maximum. Panel (b): a concave-up bowl with a horizontal dashed tangent at the bottom, labelled f-prime of a equals zero and f-double-prime of a greater than zero, giving a local minimum." style="display: block; margin: 2rem auto; max-width: 820px; width: 100%;" />
 
 <ExampleBlock title="Applying the Second-Derivative Test">
 Locate the extreme point of $f(x) = \tfrac{1}{4}x^2 - x + 2$.
@@ -639,7 +639,7 @@ $$
 f'(x) = \tfrac{1}{2}x - 1, \qquad f''(x) = \tfrac{1}{2}.
 $$
 
-Setting $f'(x) = 0$ gives $x = 2$, the only critical number, with $f(2) = 1 - 2 + 2 = 1$. Since $f''(x) = \tfrac{1}{2} > 0$ everywhere, the Second-Derivative Test gives a **local minimum** at $(2, 1)$.
+Setting $f'(x) = 0$ gives $x = 2$, the only critical number, with $f(2) = 1 - 2 + 2 = 1$. Since $f''(x) = \tfrac{1}{2} > 0$ everywhere, the second derivative test gives a **local minimum** at $(2, 1)$.
 
 Because $f''$ is positive everywhere, the graph is concave up throughout; no other critical numbers exist, so this is also the absolute minimum.
 </ExampleBlock>
@@ -658,7 +658,7 @@ $$
 f(0) = 5, \qquad f(2) = 8 - 12 + 5 = 1.
 $$
 
-Applying the Second-Derivative Test:
+Applying the second derivative test:
 $$
 f''(0) = -6 < 0, \quad \text{so there is a local maximum at } (0,\, 5),
 $$
@@ -670,19 +670,19 @@ $$
 <img src="/pdfs/MA0/Imgs/ma0-3-36.png" alt="Graph of f of x equals x cubed minus 3x squared plus 5 showing a local maximum at (0, 5) and a local minimum at (2, 1), each with a horizontal dashed tangent segment and dotted reference lines to the axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
 
 <ProblemBlock>
-Apply the Second-Derivative Test to find and classify all extreme points.
+Apply the second derivative test to find and classify all extreme points.
 
 1. $f(x) = 2x^3 + 3x^2 - 12x + 1$.
 2. $g(x) = x^4 - 8x^2 + 3$.
 </ProblemBlock>
 
 <ProblemBlock>
-In the profit model $P(x) = -\tfrac{1}{2}x^2 + 4x$ from the First- and Second-Derivative Rules problem, you located a critical number using the First-Derivative Rule. Apply the Second-Derivative Test to classify it and confirm the same answer.
+In the profit model $P(x) = -\tfrac{1}{2}x^2 + 4x$ from the first and second derivative rules problem, you located a critical number using the first derivative rule. Apply the second derivative test to classify it and confirm the same answer.
 </ProblemBlock>
 
 ## Locating Inflection Points
 
-The Second-Derivative Test classifies the critical points but leaves the shape of the graph between them unresolved. The inflection points from the Inflection Points section fill that gap.
+The second derivative test classifies the critical points but leaves the shape of the graph between them unresolved. The inflection points from the Inflection Points section fill that gap.
 
 For the cost curve $f(x) = \tfrac{1}{3}x^3 - 4x^2 + 18x + 10$ in the Connections section, the inflection at $x = 4$ emerged from setting $f''(x) = 0$. More generally, candidates for inflection points occur where $f''(x)=0$ or where $f''(x)$ is undefined, provided the original function is continuous there. A concavity check on each side confirms which candidates are genuine inflection points.
 
@@ -696,7 +696,7 @@ From the previous example, $f''(x) = 6x - 6 = 6(x - 1)$. Setting $f''(x) = 0$ gi
 
 The concavity reverses at $x = 1$, confirming an inflection point at $(1, 3)$.
 
-The Second-Derivative Test found a local maximum at $(0, 5)$ (concave down) and a local minimum at $(2, 1)$ (concave up). Since $f''$ changes sign exactly once — at $x = 1$ between these two points — the concavity transitions through $(1, 3)$ and nowhere else. This rules out the "wiggly" alternative sketch that would require additional concavity changes.
+The second derivative test found a local maximum at $(0, 5)$ (concave down) and a local minimum at $(2, 1)$ (concave up). Since $f''$ changes sign exactly once — at $x = 1$ between these two points — the concavity transitions through $(1, 3)$ and nowhere else. This rules out the "wiggly" alternative sketch that would require additional concavity changes.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-3-37.png" alt="Full graph of f of x equals x cubed minus 3x squared plus 5. Three points are labelled: local maximum at (0, 5) with a horizontal tangent, inflection at (1, 3) with a sloping tangent, and local minimum at (2, 1) with a horizontal tangent. Dotted reference lines run from each point to the axes." style="display: block; margin: 2rem auto; max-width: 520px; width: 100%;" />
@@ -719,7 +719,7 @@ For the drug model $A(t) = -2t^3 + 12t^2$:
 
 With critical points classified and inflection points located, a full sketch follows a three-step sequence.
 
-**Step 1.** Find the critical numbers: inputs in the domain where $f'(x)=0$ or where $f'(x)$ does not exist. Plot the critical points and classify each using the Second-Derivative Test when it applies, or the First-Derivative Test otherwise.
+**Step 1.** Find the critical numbers: inputs in the domain where $f'(x)=0$ or where $f'(x)$ does not exist. Plot the critical points and classify each using the second derivative test when it applies, or the first derivative test otherwise. If the domain has endpoints, plot and check those separately.
 
 **Step 2.** Find candidates for inflection points: inputs where $f''(x)=0$ or where $f''(x)$ does not exist. Verify a concavity change at each candidate.
 
@@ -771,27 +771,27 @@ The weekly output of a factory over the first five weeks of a production run is 
 $$
 Q(t) = -t^3 + 6t^2 + 1, \qquad 0 \leq t \leq 5.
 $$
-From the First- and Second-Derivative Rules problem earlier in this lesson, you have $Q'(t)$ and $Q''(t)$. Use the Second-Derivative Test to classify the interior critical point, state what happens at the endpoint $t=0$, locate the inflection point, and explain in words what the inflection point means for the rate of output growth.
+From the first and second derivative rules problem earlier in this lesson, you have $Q'(t)$ and $Q''(t)$. Use the second derivative test to classify the critical point inside the interval, state what happens at the endpoint $t=0$, locate the inflection point, and explain in words what the inflection point means for the rate of output growth.
 </ProblemBlock>
 
-## When the Second-Derivative Test Fails
+## When the Second Derivative Test Fails
 
-When $f''(a) = 0$, the Second-Derivative Test is inconclusive. The functions $f(x) = x^3$ and $f(x) = x^4$ both satisfy $f'(0) = 0$ and $f''(0) = 0$, yet they behave oppositely at $x = 0$.
+When $f''(a) = 0$, the second derivative test is inconclusive. The functions $f(x) = x^3$ and $f(x) = x^4$ both satisfy $f'(0) = 0$ and $f''(0) = 0$, yet they behave oppositely at $x = 0$.
 
-For $f(x) = x^3$: the derivative $f'(x) = 3x^2$ is non-negative everywhere and equals zero only at $x = 0$. The sign of $f'$ does not change at $x = 0$, so by case (c) of the First-Derivative Test, **there is no local extremum**. The function is increasing throughout and $x = 0$ is an inflection point.
+For $f(x) = x^3$: the derivative $f'(x) = 3x^2$ is non-negative everywhere and equals zero only at $x = 0$. The sign of $f'$ does not change at $x = 0$, so by case (c) of the first derivative test, **there is no local extremum**. The function is increasing throughout and $x = 0$ is an inflection point.
 
-For $f(x) = x^4$: the derivative $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$. The sign changes from negative to positive at $x = 0$, so by case (b) of the First-Derivative Test, **$x = 0$ is a local minimum**.
+For $f(x) = x^4$: the derivative $f'(x) = 4x^3$ is negative for $x < 0$ and positive for $x > 0$. The sign changes from negative to positive at $x = 0$, so by case (b) of the first derivative test, **$x = 0$ is a local minimum**.
 
-<img src="/pdfs/MA0/Imgs/ma0-3-39.png" alt="Graph of f of x equals x to the fourth power, a flat-bottomed upward curve. The minimum point at (0, 0) is marked and labelled relative minimum. The Second-Derivative Test is inconclusive here since f-double-prime of zero equals zero." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
+<img src="/pdfs/MA0/Imgs/ma0-3-39.png" alt="Graph of f of x equals x to the fourth power, a flat-bottomed upward curve. The minimum point at (0, 0) is marked and labelled relative minimum. The second derivative test is inconclusive here since f-double-prime of zero equals zero." style="display: block; margin: 2rem auto; max-width: 480px; width: 100%;" />
 
-Both functions defeat the Second-Derivative Test at $x = 0$; the First-Derivative Test resolves the ambiguity in each case.
+Both functions defeat the second derivative test at $x = 0$; the first derivative test resolves the ambiguity in each case.
 
 <RemarkBlock>
-When $f''$ is easy to compute, try the Second-Derivative Test first — a single evaluation is faster than a sign chart. Revert to the First-Derivative Test when $f''(a) = 0$ or when computing $f''$ is harder than checking the sign of $f'$ directly. The two tests agree on every conclusion whenever both are decisive.
+When $f''$ is easy to compute, try the second derivative test first — a single evaluation is faster than a sign chart. Revert to the first derivative test when $f''(a) = 0$ or when computing $f''$ is harder than checking the sign of $f'$ directly. The two tests agree on every conclusion whenever both are decisive.
 </RemarkBlock>
 
 <ProblemBlock>
-For each function, attempt the Second-Derivative Test. If it fails, use the First-Derivative Test to classify the critical point.
+For each function, attempt the second derivative test. If it fails, use the first derivative test to classify the critical point.
 
 1. $p(x) = x^5 - 5x^4$. (Find all critical numbers, not just $x = 0$.)
 2. $q(x) = (x - 2)^4$.

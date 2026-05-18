@@ -51,6 +51,10 @@ Geometrically, fix an infinite straight line, choose a point on it to mark $0$, 
 
 <img src="/pdfs/MA0/Imgs/ma0-1-1.png" alt="The real number line with integer ticks from -4 to 4, and the points -5/2 and 13/3 marked" style="display: block; margin: 2rem auto; max-width: 800px; width: 100%;" />
 
+<RemarkBlock>
+A **definition** pins down what a word will mean for the rest of the course. Each box in this style is doing one job: fixing the meaning of one or two terms. From the moment a definition appears, every later statement that uses those words means exactly what the box says, no more.
+</RemarkBlock>
+
 <DefinitionBlock title="The Real Number Line">
 The infinite line together with its fixed zero and unit length is called the (real) **number line**. Each point on the number line is identified with a real number, and each real number with a point; we speak of the number $a$ and the point $a$ interchangeably.
 </DefinitionBlock>
@@ -234,7 +238,7 @@ The graph of $y = x^2$ is a parabola opening upward. At $x = 2$ the height is $y
 
 #### Sketching by plotting points
 
-A graph can be approximated directly from a formula by evaluating $f$ at a representative spread of inputs, plotting the resulting points, and joining them by a smooth curve. The more closely spaced the inputs, the closer the approximation.
+A graph can be approximated directly from a formula by evaluating $f$ at a representative spread of inputs, plotting the resulting points, and joining them by the simplest curve consistent with the plotted values. Plotting points suggests the graph; by itself it does not prove what happens between them.
 
 <ExampleBlock>
 Sketch the graph of $f(x) = x^3$.
@@ -358,15 +362,15 @@ These three templates each illustrate one obstruction in isolation. Most formula
 <ExampleBlock>
 Find the natural domain of each of the following.
 
-**(a)** $f(x) = \sqrt{4 + 2x}$.
+1. $f(x) = \sqrt{4 + 2x}$.
 
 The radicand must satisfy $4 + 2x \geq 0$, that is $x \geq -2$. The natural domain is $[-2, \infty)$.
 
-**(b)** $g(x) = \dfrac{1}{\sqrt{2x + 1}}$.
+2. $g(x) = \dfrac{1}{\sqrt{2x + 1}}$.
 
 Two conditions apply: the radicand must be non-negative and the denominator must be non-zero. Both are satisfied precisely when $2x + 1 > 0$, equivalently $x > -\tfrac{1}{2}$. The natural domain is $(-\tfrac{1}{2}, \infty)$.
 
-**(c)** $h(x) = \sqrt{x + 1} - \sqrt{1 - x}$.
+3. $h(x) = \sqrt{x + 1} - \sqrt{1 - x}$.
 
 Both radicands must be non-negative: $x + 1 \geq 0$ and $1 - x \geq 0$. The first gives $x \geq -1$, the second gives $x \leq 1$. Both conditions must hold, so the natural domain is the closed interval $[-1, 1]$.
 </ExampleBlock>
@@ -400,11 +404,11 @@ A great deal of a function's data can be read directly off its graph, without re
 <ExampleBlock>
 Let $f$ be the function whose graph is shown above.
 
-**(a)** The point $(3, 2)$ lies on the graph, so $f(3) = 2$.
+1. The point $(3, 2)$ lies on the graph, so $f(3) = 2$.
 
-**(b)** The point on the graph at $x = -2$ has height $1$, so $f(-2) = 1$.
+2. The point on the graph at $x = -2$ has height $1$, so $f(-2) = 1$.
 
-**(c)** The graph runs horizontally from $x = -3$ to $x = 5$, so the domain of $f$ is $[-3, 5]$. Reading off the heights attained, $f$ takes every value between roughly $-0.6$ at the right endpoint and about $2.5$ near $x = 1$, so the range of $f$ is approximately $[-0.6,\, 2.5]$.
+3. The graph runs horizontally from $x = -3$ to $x = 5$, so the domain of $f$ is $[-3, 5]$. Reading off the heights attained, $f$ takes every value between roughly $-0.6$ at the right endpoint and about $2.5$ near $x = 1$, so the range of $f$ is approximately $[-0.6,\, 2.5]$.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -420,7 +424,7 @@ Two conventions are at work in the picture. The domain is read off the horizonta
 
 <img src="/pdfs/MA0/Imgs/ma0-1-12.png" alt="A smooth curve on the domain -2 to 4, with its domain drawn as a thick segment on the horizontal axis labelled 'domain', and its range drawn as a thick segment on the vertical axis labelled 'range'; dotted projection lines connect the endpoints and extrema of the curve to each shadow" style="display: block; margin: 2rem auto; max-width: 620px; width: 100%;" />
 
-### The vertical line test
+### The Vertical Line Test
 
 Not every curve drawn in the $xy$-plane is the graph of a function. The definition of a function requires each admissible input to yield exactly one output; two points on the curve with the same $x$-coordinate but different $y$-coordinates would mean two candidate outputs at a single input. This geometric failure is easy to detect by eye.
 
@@ -435,11 +439,11 @@ The test is a pictorial restatement of single-valuedness, not a new condition. A
 <ExampleBlock>
 Each panel above shows a curve and a dashed vertical test line.
 
-**(a)** Every vertical line to the right of the vertical axis meets the curve once, and vertical lines to the left of the axis do not meet it at all. The curve therefore passes the test; the gap on the left simply reflects that the underlying function is defined only for $x \geq 0$.
+1. Every vertical line to the right of the vertical axis meets the curve once, and vertical lines to the left of the axis do not meet it at all. The curve therefore passes the test; the gap on the left simply reflects that the underlying function is defined only for $x \geq 0$.
 
-**(b)** The dashed line meets the curve in two points, so single-valuedness fails. The curve is not the graph of any function of $x$.
+2. The dashed line meets the curve in two points, so single-valuedness fails. The curve is not the graph of any function of $x$.
 
-**(c)** Every vertical line with $x \neq 0$ meets the curve in exactly one point; the vertical axis itself misses the curve entirely, reflecting that the underlying function $f(x) = 1/x$ is not defined at $x = 0$. The curve therefore passes the test.
+3. Every vertical line with $x \neq 0$ meets the curve in exactly one point; the vertical axis itself misses the curve entirely, reflecting that the underlying function $f(x) = 1/x$ is not defined at $x = 0$. The curve therefore passes the test.
 </ExampleBlock>
 
 <RemarkBlock>

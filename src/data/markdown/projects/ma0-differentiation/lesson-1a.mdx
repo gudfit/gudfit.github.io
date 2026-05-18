@@ -40,7 +40,7 @@ import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 
 ## Lines in the Plane
 
-The AM lesson introduced a straight line through its slope-intercept formula $y = mx + b$ and, as an instance of the Linear Function definition, the graph was read off directly. That formula misses one family of lines, the perfectly vertical ones, and until we put them back we cannot say cleanly which equations in two variables describe graphs of functions and which do not. Since the lessons ahead will hand us a line at every point where a function has a derivative, it is worth settling the picture now.
+The AM lesson introduced a straight line through its slope-intercept formula $y = mx + b$ and read its graph directly as an instance of the linear function definition. That formula misses one family of lines, the perfectly vertical ones, and until we put them back we cannot say cleanly which equations in two variables describe graphs of functions and which do not.
 
 Every line in the $xy$-plane satisfies an equation of the form
 $$
@@ -61,7 +61,7 @@ A vertical line meets itself at every point on it, in particular at all heights 
 $$
 y = 3x - 2.
 $$
-The equation is now in the form of the AM Linear Function definition, with slope $3$ and $y$-intercept $-2$. Tabulating at four inputs to verify the slope and give a cleaner sketch,
+The equation is now in the form of the AM linear function definition, with slope $3$ and $y$-intercept $-2$. Tabulating at four inputs to verify the slope and give a cleaner sketch,
 
 <div class="my-4 overflow-x-auto">
   <table class="mx-auto border-collapse text-center text-sm">
@@ -95,7 +95,7 @@ Put the equation $x = 2y - 1$ in the form $y = mx + b$, identify its slope and i
 
 ### Intercepts
 
-The AM Linear Function definition already names the point at which the line meets the vertical axis: if $f(x) = mx + b$, then $f(0) = b$, so the $y$-intercept is $(0, b)$. The corresponding point on the horizontal axis has not yet been named.
+The AM linear function definition already names the point at which the line meets the vertical axis: if $f(x) = mx + b$, then $f(0) = b$, so the $y$-intercept is $(0, b)$. The corresponding point on the horizontal axis has not yet been named.
 
 <DefinitionBlock title="$x$-intercept">
 An **$x$-intercept** of the graph of a function $f$ is a point at which the graph meets the horizontal axis. Every point of the horizontal axis has $y$-coordinate zero, so an $x$-intercept has the form $(x_0, 0)$ where $x_0$ is a real number in the domain of $f$ satisfying $f(x_0) = 0$.
@@ -182,6 +182,12 @@ A **quadratic function** is a function of the form $f(x) = ax^2 + bx + c$, where
 </DefinitionBlock>
 
 Every parabola has a single point at which the graph reverses direction, the highest point when the parabola opens downward and the lowest when it opens upward. Completing the square locates that point exactly.
+
+<RemarkBlock>
+A **theorem** is a statement we promise to back up with a proof. The box below states one, and the proof comes immediately after. Once proved, we can quote the theorem by name later on without redoing the argument.
+
+A **proof** is that argument: a chain of steps showing the theorem follows from the definitions and earlier theorems already on the table. Each step has to lean on something already introduced, never on something later in the notes.
+</RemarkBlock>
 
 <TheoremBlock title="Vertex of a Parabola">
 Let $f(x) = ax^2 + bx + c$ with $a \neq 0$. Then $f$ attains its extreme value at
@@ -294,7 +300,7 @@ With $f(x) = 50x/(105 - x)$ on $[0, 100]$ as in the example, compute the additio
 A further family sits between the polynomial and the rational: functions given by a single power of the variable.
 
 <DefinitionBlock title="Power Function">
-A **power function** is a function of the form $f(x) = x^r$, where $r$ is a fixed real constant called the **exponent**.
+A **power function** is a function of the form $f(x) = x^r$, where $r$ is a fixed real constant called the **exponent**, interpreted on the real inputs where that power is defined.
 </DefinitionBlock>
 
 When $r$ is a positive integer, $x^r$ denotes the product of $x$ with itself $r$ times and is defined for every real $x$, so the power function is a polynomial function and its natural domain is the whole number line. When $r$ is a negative integer, $x^r$ means $1/x^{|r|}$, and the natural domain excludes $x = 0$. The meaning of $x^r$ for non-integer $r$, together with the resulting natural domain, will be recovered in a later lesson.

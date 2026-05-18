@@ -39,7 +39,7 @@ To define the position of a point in space algebraically, we require a reference
 
 ### Orientation
 
-Unlike the plane, where the relative orientation of axes is generally fixed by a counter-clockwise convention from $x$ to $y$, three-dimensional space offers a choice of orientation. There are $3! = 6$ possible assignments of axes to three mutually orthogonal lines. These assignments partition into two distinct classes.
+Unlike the plane, where the relative orientation of axes is generally fixed by a counter-clockwise convention from $x$ to $y$, three-dimensional space offers a choice of orientation. Once the three axes have been labelled, there are $2^3 = 8$ choices of positive directions. These choices partition into two distinct classes.
 
 1. **Right-Hand Systems:** Assignments that can be continuously rotated into one another.
 2. **Left-Hand Systems:** Assignments that are mirror images of the first group and cannot be reached via rigid rotation.
@@ -488,7 +488,7 @@ $$
 <ProofBlock>
 Suppose the vectors are dependent. Then one vector, say $\mathbf{c}$, is a linear combination of the others: $\mathbf{c} = u\mathbf{a} + v\mathbf{b}$. This rearranges to $u\mathbf{a} + v\mathbf{b} + (-1)\mathbf{c} = \mathbf{0}$. Since the coefficient of $\mathbf{c}$ is $-1 \neq 0$, a combination exists where the scalars are not all zero.
 
-Conversely, suppose $r\mathbf{a} + s\mathbf{b} + t\mathbf{c} = \mathbf{0}$ with at least one non-zero scalar. Without loss of generality, assume $t \neq 0$. We divide by $t$ and solve for $\mathbf{c}$:
+Conversely, suppose $r\mathbf{a} + s\mathbf{b} + t\mathbf{c} = \mathbf{0}$ with at least one non-zero scalar. Without loss of generality, after relabelling the vectors if necessary, assume $t \neq 0$. We divide by $t$ and solve for $\mathbf{c}$:
 $$
 \mathbf{c} = -\frac{r}{t}\mathbf{a} - \frac{s}{t}\mathbf{b}.
 $$
@@ -622,7 +622,7 @@ It follows at once that any set of five or more vectors in $\mathbb{R}^3$ is als
 This observation reveals a fundamental characteristic of the vector space. We have already seen that $\mathbf{e}_1$, $\mathbf{e}_2$, and $\mathbf{e}_3$ are linearly independent, but the theorem above shows that no fourth vector can be added to an independent set in $\mathbb{R}^3$. The number $3$ is therefore the exact maximum.
 
 <DefinitionBlock title="Dimension">
-The dimension of a vector space is the maximum number of linearly independent vectors that can simultaneously exist within it.
+For the finite-dimensional spaces considered here, the dimension is the maximum number of linearly independent vectors that can simultaneously exist within the space.
 
 * The vector space $\mathbb{R}^3$ has dimension $3$.
 * The vector space $\mathbb{R}^2$ has dimension $2$.

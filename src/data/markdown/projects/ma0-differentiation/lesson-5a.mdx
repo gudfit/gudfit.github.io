@@ -69,7 +69,7 @@ Five facts read directly off the figure.
 2. $\ln 1 = 0$, since $(0, 1)$ on $y = e^{x}$ reflects to $(1, 0)$ on $y = \ln x$.
 3. $\ln x < 0$ for $0 < x < 1$, and $\ln x > 0$ for $x > 1$.
 4. $\ln x$ is strictly increasing.
-5. $\ln x \to -\infty$ as $x \to 0^{+}$ and $\ln x \to \infty$ as $x \to \infty$.
+5. $\ln x \to -\infty$ as $x$ shrinks toward $0$ from the positive side, and $\ln x \to \infty$ as $x \to \infty$.
 
 The two equations expressing the inverse relationship cancel one function with the other:
 
@@ -94,21 +94,21 @@ In words: $\ln x$ is the exponent to which $e$ must be raised to get $x$. Identi
 <ExampleBlock title="Simplifying expressions in $\ln$ and $e$">
 Simplify each expression to a number.
 
-**(a)** $e^{\ln 4 + 2 \ln 3}$.
+1. $e^{\ln 4 + 2 \ln 3}$.
 
-**(b)** $\ln (e^{5} \cdot e^{-2})$.
+2. $\ln (e^{5} \cdot e^{-2})$.
 
-**(c)** $e^{3 \ln 2 - \ln 8}$.
+3. $e^{3 \ln 2 - \ln 8}$.
 
-**(a)** Split using law (i) of exponents from Recitation 4, then use $e^{2 \ln 3} = (e^{\ln 3})^{2}$ from law (iv):
+1. Split using law (i) of exponents from Recitation 4, then use $e^{2 \ln 3} = (e^{\ln 3})^{2}$ from law (iv):
 $$
 e^{\ln 4 + 2 \ln 3} = e^{\ln 4} \cdot (e^{\ln 3})^{2} = 4 \cdot 3^{2} = 36,
 $$
 where the last step applied identity $(2)$ to each factor.
 
-**(b)** Combine the inside using law (i): $e^{5} \cdot e^{-2} = e^{3}$. Then identity $(3)$ gives $\ln(e^{3}) = 3$.
+2. Combine the inside using law (i): $e^{5} \cdot e^{-2} = e^{3}$. Then identity $(3)$ gives $\ln(e^{3}) = 3$.
 
-**(c)** Collapse the $e$-tower in two steps. By law (iv), $e^{3 \ln 2} = (e^{\ln 2})^{3} = 2^{3} = 8$. By law (iii), $e^{3 \ln 2 - \ln 8} = e^{3 \ln 2} / e^{\ln 8} = 8 / 8 = 1$.
+3. Collapse the $e$-tower in two steps. By law (iv), $e^{3 \ln 2} = (e^{\ln 2})^{3} = 2^{3} = 8$. By law (iii), $e^{3 \ln 2 - \ln 8} = e^{3 \ln 2} / e^{\ln 8} = 8 / 8 = 1$.
 </ExampleBlock>
 
 The two identities are also the only tools needed to *solve* equations involving an exponential or a logarithm.
@@ -202,23 +202,23 @@ These four properties are used repeatedly below. They convert products into sums
 <ExampleBlock title="Combining and splitting logarithms">
 Write each expression as a single logarithm.
 
-**(a)** $\ln 5 + 2 \ln 3$.
+1. $\ln 5 + 2 \ln 3$.
 
-**(b)** $\tfrac{1}{2} \ln(4 t) - \ln(t^{2} + 1)$.
+2. $\tfrac{1}{2} \ln(4 t) - \ln(t^{2} + 1)$.
 
-**(c)** $\ln x + \ln 3 + \ln y - \ln 5$.
+3. $\ln x + \ln 3 + \ln y - \ln 5$.
 
-**(a)** Apply LIV to the second term, then LI:
+1. Apply LIV to the second term, then LI:
 $$
 \ln 5 + 2 \ln 3 = \ln 5 + \ln 9 = \ln 45.
 $$
 
-**(b)** Apply LIV inside, then LIII:
+2. Apply LIV inside, then LIII:
 $$
 \tfrac{1}{2} \ln(4 t) - \ln(t^{2} + 1) = \ln\!\left((4 t)^{1/2}\right) - \ln(t^{2} + 1) = \ln \!\left(\frac{2 \sqrt{t}}{t^{2} + 1}\right).
 $$
 
-**(c)** Apply LI twice, then LIII:
+3. Apply LI twice, then LIII:
 $$
 \ln x + \ln 3 + \ln y - \ln 5 = \ln(3 x y) - \ln 5 = \ln \!\left(\frac{3 x y}{5}\right).
 $$
@@ -242,7 +242,7 @@ Split each into a sum and difference of logarithms of $x$, $\ln 2$, $\ln 5$, etc
 
 ## Closing the Reduction Theorem
 
-The reduction theorem from Lesson 5AM stated that $b^{x} = e^{k x}$ for the unique $k$ with $e^{k} = b$. Identity $(1)$ now names that constant.
+The reduction theorem stated that $b^{x} = e^{k x}$ for the unique $k$ with $e^{k} = b$. Identity $(1)$ now names that constant.
 
 <TheoremBlock title="Naming the reduction constant">
 For every $b > 0$,
@@ -256,10 +256,10 @@ $$
 </TheoremBlock>
 
 <ProofBlock>
-The unique $k$ with $e^{k} = b$ is $k = \ln b$, by $(1)$. Substituting into the reduction theorem of Lesson 5AM gives $(4)$. Differentiating $b^{x} = e^{(\ln b) x}$ by the formula for $e^{k x}$ from Lesson 5AM, with $k = \ln b$, yields $(5)$.
+The unique $k$ with $e^{k} = b$ is $k = \ln b$, by $(1)$. Substituting into the reduction theorem gives $(4)$. Differentiating $b^{x} = e^{(\ln b) x}$ by the formula for $e^{k x}$, with $k = \ln b$, yields $(5)$.
 </ProofBlock>
 
-The undetermined slope-at-zero constants $m_{b}$ from Lesson 5AM's tables are now fully named: $m_{b} = \ln b$. The numerics align: $\ln 2 \approx 0.693$, $\ln 3 \approx 1.099$, $\ln 5 \approx 1.609$, the very values that the limit table produced.
+The undetermined slope-at-zero constants $m_{b}$ from Lesson 5AM's tables are now fully named: $m_{b} = \ln b$. The numerics align: $\ln 2 \approx 0.693$, $\ln 3 \approx 1.099$, $\ln 5 \approx 1.609$, the values the limit table produced.
 
 <ExampleBlock title="A British investor's marginal growth">
 A British investor's account balance is $B(t) = 1000 \cdot (1{.}15)^{t}$ pounds after $t$ years. Find $B'(t)$ in closed form, and compute the value of $B'(0)$.
@@ -295,7 +295,7 @@ The right-hand side of $(2)$ has derivative $1$:
 $$
 \frac{d}{dx}(x) = 1.
 $$
-The left-hand side, by the chain rule for exponentials from Lesson 5AM with inner function $g(x) = \ln x$, has derivative
+The left-hand side, by the chain rule for exponentials with inner function $g(x) = \ln x$, has derivative
 $$
 \frac{d}{dx} (e^{\ln x}) = e^{\ln x} \cdot \frac{d}{dx}(\ln x) = x \cdot \frac{d}{dx}(\ln x),
 $$
@@ -306,23 +306,27 @@ $$
 Dividing by $x > 0$ gives $\dfrac{d}{dx}(\ln x) = \dfrac{1}{x}$.
 </ProofBlock>
 
-The graph of $\ln x$ has slope $1$ at $x = 1$ (the same point at which $y = e^{x}$ has height $1$, by reflection), slope $1/2$ at $x = 2$, slope $1/e$ at $x = e$, and so on. The slope shrinks toward $0$ as $x \to \infty$, visible as the flattening on the right of $y = \ln x$ in the graph above, and grows without bound as $x \to 0^{+}$.
+The graph of $\ln x$ has slope $1$ at $x = 1$ (the same point at which $y = e^{x}$ has height $1$, by reflection), slope $1/2$ at $x = 2$, slope $1/e$ at $x = e$, and so on. The slope shrinks toward $0$ as $x \to \infty$, visible as the flattening on the right of $y = \ln x$ in the graph above, and grows without bound as $x$ approaches $0$ from the positive side.
 
 <ExampleBlock title="Three derivatives involving $\ln x$">
-Differentiate **(a)** $y = (\ln x)^{5}$, **(b)** $y = x \ln x$, **(c)** $y = \ln(x^{3} + 5 x^{2} + 8)$.
+Differentiate:
 
-**(a)** General power rule with inner function $\ln x$:
+1. $y = (\ln x)^{5}$.
+2. $y = x \ln x$.
+3. $y = \ln(x^{3} + 5 x^{2} + 8)$.
+
+1. General power rule with inner function $\ln x$:
 $$
 \frac{dy}{dx} = 5 (\ln x)^{4} \cdot \frac{d}{dx}(\ln x) = 5 (\ln x)^{4} \cdot \frac{1}{x} = \frac{5 (\ln x)^{4}}{x}.
 $$
 
-**(b)** Product rule:
+2. Product rule:
 $$
 \frac{dy}{dx} = x \cdot \frac{1}{x} + (\ln x) \cdot 1 = 1 + \ln x.
 $$
-The derivative is zero at $\ln x = -1$, that is, $x = e^{-1} = 1/e$. By the First-Derivative Test from Lesson 3AM, the sign of $1 + \ln x$ flips from negative to positive there, so $(1/e, -1/e)$ is a relative minimum.
+The derivative is zero at $\ln x = -1$, that is, $x = e^{-1} = 1/e$. By the first derivative test, the sign of $1 + \ln x$ flips from negative to positive there, so $(1/e, -1/e)$ is a relative minimum.
 
-**(c)** Chain rule with outer $\ln(\cdot)$ and inner $x^{3} + 5 x^{2} + 8$. The derivative of $\ln$ at the inner value is $1/(\text{inner})$:
+3. Chain rule with outer $\ln(\cdot)$ and inner $x^{3} + 5 x^{2} + 8$, on the part of the domain where $x^{3} + 5 x^{2} + 8 > 0$. The derivative of $\ln$ at the inner value is $1/(\text{inner})$:
 $$
 \frac{dy}{dx} = \frac{1}{x^{3} + 5 x^{2} + 8} \cdot (3 x^{2} + 10 x) = \frac{3 x^{2} + 10 x}{x^{3} + 5 x^{2} + 8}.
 $$
@@ -342,7 +346,7 @@ $$
 </TheoremBlock>
 
 <ProofBlock>
-The chain rule from Lesson 4AM with outer function $f(u) = \ln u$ and inner function $u = g(x)$ gives
+The chain rule with outer function $f(u) = \ln u$ and inner function $u = g(x)$ gives
 $$
 \frac{d}{dx} \ln g(x) = f'(g(x)) \cdot g'(x) = \frac{1}{g(x)} \cdot g'(x),
 $$
@@ -354,13 +358,13 @@ The numerator-over-denominator shape of $(7)$, *the derivative of the inside div
 <ExampleBlock title="Differentiating $\ln g(x)$">
 Differentiate each.
 
-**(a)** $y = \ln \sqrt{x^{2} + 1}$.
+1. $y = \ln \sqrt{x^{2} + 1}$.
 
-**(b)** $y = \ln \!\left(\dfrac{x}{1 - x}\right)$.
+2. $y = \ln \!\left(\dfrac{x}{1 - x}\right)$.
 
-**(c)** $y = \ln \bigl(e^{2 x} + 3 x\bigr)$.
+3. $y = \ln \bigl(e^{2 x} + 3 x\bigr)$.
 
-**(a)** Two routes. Direct chain rule: $g(x) = \sqrt{x^{2} + 1} = (x^{2} + 1)^{1/2}$, so
+1. Two routes. Direct chain rule: $g(x) = \sqrt{x^{2} + 1} = (x^{2} + 1)^{1/2}$, so
 $$
 g'(x) = \tfrac{1}{2}(x^{2} + 1)^{-1/2} \cdot 2 x = \frac{x}{\sqrt{x^{2} + 1}},
 $$
@@ -374,12 +378,12 @@ $$
 $$
 The rewrite is shorter because LIV pulled the square root outside as a constant multiple, and the chain rule then ran over the simpler inside.
 
-**(b)** Rewrite using LIII: $y = \ln x - \ln(1 - x)$ (valid where both arguments are positive, i.e. $0 < x < 1$). Then
+2. Rewrite using LIII: $y = \ln x - \ln(1 - x)$ (valid where both arguments are positive, i.e. $0 < x < 1$). Then
 $$
 \frac{dy}{dx} = \frac{1}{x} - \frac{-1}{1 - x} = \frac{1}{x} + \frac{1}{1 - x} = \frac{1}{x(1 - x)}.
 $$
 
-**(c)** No simplification by LI-LIV is available because the inside is a sum, not a product. Apply $(7)$ directly with $g(x) = e^{2 x} + 3 x$, $g'(x) = 2 \, e^{2 x} + 3$:
+3. No simplification by LI-LIV is available because the inside is a sum, not a product. Apply $(7)$ directly with $g(x) = e^{2 x} + 3 x$, $g'(x) = 2 \, e^{2 x} + 3$:
 $$
 \frac{dy}{dx} = \frac{2 \, e^{2 x} + 3}{e^{2 x} + 3 x}.
 $$
@@ -405,7 +409,7 @@ The function $f(x) = (\ln x) / x$ has a single critical number on $(0, \infty)$.
 <ExampleBlock title="Relative extreme of $(\ln x)/x$">
 Find every relative extreme point of $f(x) = (\ln x) / x$ on $(0, \infty)$, and classify each.
 
-By the quotient rule from Lesson 4AM with $u = \ln x$ and $v = x$:
+By the quotient rule with $u = \ln x$ and $v = x$:
 $$
 f'(x) = \frac{x \cdot (1/x) - (\ln x) \cdot 1}{x^{2}} = \frac{1 - \ln x}{x^{2}}.
 $$
@@ -414,7 +418,7 @@ $$
 x = e^{1} = e.
 $$
 
-Apply the Second-Derivative Test from Lesson 3AM. By the quotient rule again,
+Apply the second derivative test. By the quotient rule again,
 $$
 f''(x) = \frac{x^{2} \cdot (-1/x) - (1 - \ln x) \cdot 2 x}{x^{4}} = \frac{-x - 2 x (1 - \ln x)}{x^{4}} = \frac{2 \ln x - 3}{x^{3}}.
 $$
@@ -595,7 +599,7 @@ f'(x) = r \cdot \frac{f(x)}{x} = r \cdot \frac{x^{r}}{x} = r \, x^{r - 1}.
 $$
 </ProofBlock>
 
-For rational exponents, this agrees with the computational Power Rule already used earlier in MA0A. The verification above has no rationality hypothesis: it works whenever LIV applies, which is for *every* real $r$. So $\dfrac{d}{dx}(x^{\sqrt{2}}) = \sqrt{2} \, x^{\sqrt{2} - 1}$ and $\dfrac{d}{dx}(x^{\pi}) = \pi \, x^{\pi - 1}$ now sit on the same line as the polynomial cases.
+For rational exponents, this agrees with the computational power rule already used earlier in MA0A. The verification above has no rationality hypothesis: it works whenever LIV applies, which is for *every* real $r$. So $\dfrac{d}{dx}(x^{\sqrt{2}}) = \sqrt{2} \, x^{\sqrt{2} - 1}$ and $\dfrac{d}{dx}(x^{\pi}) = \pi \, x^{\pi - 1}$ now sit on the same line as the polynomial cases.
 
 <ExampleBlock title="A function with an irrational exponent">
 Differentiate $y = x^{\pi}$ at $x = 2$, and write the equation of the tangent line there.
@@ -628,7 +632,7 @@ Multiply by $y = x^{x}$:
 $$
 \frac{d}{dx} (x^{x}) = x^{x} (\ln x + 1).
 $$
-The derivative is zero where $\ln x + 1 = 0$, that is, $x = e^{-1} = 1/e$. Computing $f(1/e) = (1/e)^{1/e}$ and applying the First-Derivative Test confirms a relative *minimum* at $x = 1/e$.
+The derivative is zero where $\ln x + 1 = 0$, that is, $x = e^{-1} = 1/e$. Computing $f(1/e) = (1/e)^{1/e}$ and applying the first derivative test confirms a relative *minimum* at $x = 1/e$.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -641,7 +645,7 @@ Differentiate each function on the indicated domain.
 </ProblemBlock>
 
 <ProblemBlock>
-Let $f(x) = x^{r}$ on $(0, \infty)$, where $r$ is a fixed real exponent. Show, using $(9)$ and the Second-Derivative Test from Lesson 3AM, that $f$ is concave up if and only if $r < 0$ or $r > 1$, and concave down if $0 < r < 1$. State the cases $r = 0$ and $r = 1$ separately.
+Let $f(x) = x^{r}$ on $(0, \infty)$, where $r$ is a fixed real exponent. Show, using $(9)$ and the second derivative test, that $f$ is concave up if and only if $r < 0$ or $r > 1$, and concave down if $0 < r < 1$. State the cases $r = 0$ and $r = 1$ separately.
 </ProblemBlock>
 
 ## A Worked Application

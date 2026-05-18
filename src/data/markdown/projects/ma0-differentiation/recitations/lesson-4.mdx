@@ -60,7 +60,7 @@ $$
 = \frac{(2x + 1)^{2}(4x^{2} - x + 24)}{(x^{2} + 4)^{3/2}}.
 $$
 
-The discriminant of $4x^{2} - x + 24$ is $1 - 384 < 0$, so the second factor is positive for every real $x$. Critical numbers come only from $(2x + 1)^{2} = 0$, giving $x = -\tfrac{1}{2}$. Since the squared factor is nonnegative on both sides of $-\tfrac{1}{2}$ and the remaining factor is always positive, the slope vanishes there but does not change sign. By the First-Derivative Test from Lesson 3AM, this gives a horizontal tangent but not a relative extremum.
+The discriminant of $4x^{2} - x + 24$ is $1 - 384 < 0$, so the second factor is positive for every real $x$. Critical numbers come only from $(2x + 1)^{2} = 0$, giving $x = -\tfrac{1}{2}$. Since the squared factor is nonnegative on both sides of $-\tfrac{1}{2}$ and the remaining factor is always positive, the slope vanishes there but does not change sign. By the first derivative test, this gives a horizontal tangent but not a relative extremum.
 </ExampleBlock>
 
 <ExampleBlock title="A square-root inside a power">
@@ -97,7 +97,7 @@ Differentiate each function. For the first two, simplify until critical numbers 
 
 ## Tangent Lines on Implicit Curves
 
-The static slope formula from Lesson 4PM gives $\dfrac{dy}{dx}$ as a ratio in $x$ and $y$. When this ratio is finite at the point, it combines with the point-slope form from Lesson 2AM to give the tangent line; if the slope is undefined, the tangent is vertical.
+The static slope formula from Lesson 4PM gives $\dfrac{dy}{dx}$ as a ratio in $x$ and $y$. When this ratio is finite at the point, it combines with the point-slope form from Lesson 2AM to give the tangent line. In the examples below, a zero denominator with nonzero numerator signals a vertical tangent.
 
 <ExampleBlock title="Tangent to a lemniscate">
 The curve
@@ -284,7 +284,7 @@ A second tank has the shape of an inverted cone with height $H = 4$ meters and t
 
 1. Express $V$ in terms of $h$ alone using the similar-triangle ratio between the water surface radius and the depth, as in the *Water rising in a conical tank* example.
 2. Use the chain rule to find $\dfrac{dh}{dt}$ in terms of $h$, $k$, and the geometric constants. Simplify to a single expression with no $V$ or $r$ remaining.
-3. Describe what happens to the formula as $h \to 0^{+}$, and explain why this proportional-outflow model stops being physically reliable near an empty tank.
+3. Describe what happens to the formula as $h$ approaches $0$ from above, and explain why this proportional-outflow model stops being physically reliable near an empty tank.
 </ProblemBlock>
 
 The examples above track rates after the formula is already known. The next question is different: which functions have a rate of change proportional to their current value?
@@ -356,32 +356,32 @@ This is the conversion that makes a comparison of two seemingly different expone
 <ExampleBlock title="Rewriting in a common base">
 Use the laws of exponents to write each expression in the form $2^{kx}$ for a suitable constant $k$.
 
-**(a)** $4^{5x/2}$
+1. $4^{5x/2}$
 
-**(b)** $\bigl(2^{4x} \cdot 2^{-x}\bigr)^{1/2}$
+2. $\bigl(2^{4x} \cdot 2^{-x}\bigr)^{1/2}$
 
-**(c)** $8^{x/3} \cdot 16^{3x/4}$
+3. $8^{x/3} \cdot 16^{3x/4}$
 
-**(d)** $\dfrac{10^{x}}{5^{x}}$
+4. $\dfrac{10^{x}}{5^{x}}$
 
 **Solution.** Each part picks out one or two of the six laws.
 
-**(a)** Replace the base $4 = 2^{2}$ and apply law (iv):
+1. Replace the base $4 = 2^{2}$ and apply law (iv):
 $$
 4^{5x/2} = (2^{2})^{5x/2} = 2^{2 \cdot (5x/2)} = 2^{5x}.
 $$
 
-**(b)** Combine the two factors inside the parentheses using law (i), then law (iv):
+2. Combine the two factors inside the parentheses using law (i), then law (iv):
 $$
 (2^{4x} \cdot 2^{-x})^{1/2} = (2^{4x - x})^{1/2} = (2^{3x})^{1/2} = 2^{(3/2) x}.
 $$
 
-**(c)** Replace $8 = 2^{3}$ and $16 = 2^{4}$, apply law (iv) to each factor, and finish with law (i):
+3. Replace $8 = 2^{3}$ and $16 = 2^{4}$, apply law (iv) to each factor, and finish with law (i):
 $$
 8^{x/3} \cdot 16^{3x/4} = (2^{3})^{x/3} \cdot (2^{4})^{3x/4} = 2^{x} \cdot 2^{3x} = 2^{4x}.
 $$
 
-**(d)** Two routes. First, apply law (v) to $10^{x} = (2 \cdot 5)^{x} = 2^{x} \cdot 5^{x}$, then cancel:
+4. Two routes. First, apply law (v) to $10^{x} = (2 \cdot 5)^{x} = 2^{x} \cdot 5^{x}$, then cancel:
 $$
 \frac{10^{x}}{5^{x}} = \frac{2^{x} \cdot 5^{x}}{5^{x}} = 2^{x}.
 $$

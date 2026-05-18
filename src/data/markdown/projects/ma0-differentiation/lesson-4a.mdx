@@ -38,7 +38,7 @@ Lesson 4AM closed with the chain rule and a small toolkit for *time rates of cha
 
 Plenty of curves in geometry and economics are not given as a function. The circle $x^2 + y^2 = 4$ assigns *two* values of $y$ to most $x$ in $(-2, 2)$, and so fails the vertical-line test from Lesson 1AM. The production isoquant $60 \, x^{3/4} y^{1/4} = 3240$ that an economist scrawls on a board is a curve in the plane, but solving for $y$ algebraically is rarely what one wants to do. These equations *implicitly* define a relationship; the question is whether the slope of that relationship can be read off without first untangling $y$ from $x$.
 
-The chain rule — already in hand — is exactly the tool, and it lets us answer two different questions about the same equation. Treating $y$ as an unknown function $y = g(x)$ and differentiating with respect to $x$ produces a linear equation in $\frac{dy}{dx}$, solvable by ordinary algebra. Treating *both* $x$ and $y$ as unknown functions of a third variable $t$ — typically time — and differentiating with respect to $t$ produces a linear equation in $\frac{dx}{dt}$ and $\frac{dy}{dt}$, expressing the **related rates** of two quantities tied together by the curve. The first half of this lesson develops the static slope picture; the second half upgrades it to motion.
+The chain rule (already in hand) handles the job, and it lets us answer two different questions about the same equation. Treating $y$ as an unknown function $y = g(x)$ and differentiating with respect to $x$ produces a linear equation in $\frac{dy}{dx}$, solvable by ordinary algebra. Treating *both* $x$ and $y$ as unknown functions of a third variable $t$ (typically time) and differentiating with respect to $t$ produces a linear equation in $\frac{dx}{dt}$ and $\frac{dy}{dt}$, expressing the **related rates** of two quantities tied together by the curve. The first half of this lesson develops the static slope picture; the second half upgrades it to motion.
 
 ## Curves That Aren't Function Graphs
 
@@ -60,11 +60,11 @@ An equation $F(x, y) = 0$ is said to define $y$ **implicitly** as a function of 
 
 <img src="/pdfs/MA0/Imgs/ma0-4a-1.png" alt="Circle x² + y² = 4 with the points (1, √3) and (1, -√3) marked. Tangent lines drawn at each point, with the upper tangent sloping at -1/√3 and the lower tangent sloping at +1/√3." style="display: block; margin: 2rem auto; max-width: 460px; width: 100%;" />
 
-The figure shows the two tangent slopes that this lesson is about to compute. Throughout, we assume the equation in question implicitly defines a differentiable function near every point we sample; the points where this fails — the leftmost and rightmost points of the circle, where the tangent is vertical — appear naturally as the points at which the slope formula divides by zero.
+The figure shows the two tangent slopes that this lesson is about to compute. Throughout, we assume the equation in question implicitly defines a differentiable function near every point we sample; the points where this fails (the leftmost and rightmost points of the circle, where the tangent is vertical) appear as the points at which the slope formula divides by zero.
 
 ## The Implicit Differentiation Move
 
-Treat $y$ as an unspecified differentiable function of $x$, write $y = g(x)$ in your head, and apply the chain rule from Lesson 4AM whenever a power or composition of $y$ is differentiated. Every other rule from the toolkit table at the end of Lesson 4AM applies as before.
+Treat $y$ as an unspecified differentiable function of $x$, write $y = g(x)$ in your head, and apply the chain rule whenever a power or composition of $y$ is differentiated. Every other rule from the toolkit table at the end of Lesson 4AM applies as before.
 
 The single new pattern is this: differentiating $y^r$ with respect to $x$ is *not* the same as differentiating it with respect to $y$. The general power rule, with $g(x)$ playing the role of the inner function, gives
 $$
@@ -91,7 +91,7 @@ The factor $\frac{dy}{dx}$ is the bookkeeping that distinguishes a $y$-power fro
 
 ## A First Slope: The Circle
 
-<ExampleBlock title="Tangent slopes on the unit-radius-2 circle">
+<ExampleBlock title="Tangent slopes on the radius-2 circle">
 Use implicit differentiation to find $\dfrac{dy}{dx}$ for the circle $x^2 + y^2 = 4$ from $(1)$. Then evaluate the slope at the points $(1, \sqrt{3})$ and $(1, -\sqrt{3})$.
 
 Differentiate both sides of $x^2 + y^2 = 4$ with respect to $x$. The left side splits by the sum rule. The first piece $x^2$ has derivative $2 x$ as usual. The second piece $y^2$ is a power of $y$, so by $(2)$,
@@ -168,7 +168,7 @@ For the ellipse $\dfrac{x^2}{9} + \dfrac{y^2}{4} = 1$:
 
 ## Products, Sums, and Mixed Terms
 
-Two short examples cover the rest of the technique. Whenever $y$ multiplies $x$, the product rule from Lesson 4AM applies; whenever $y$ is raised to a power, $(2)$ applies; and the two combine without surprises.
+Two short examples cover the rest of the technique. Whenever $y$ multiplies $x$, the product rule applies; whenever $y$ is raised to a power, $(2)$ applies; and the two combine without surprises.
 
 <ExampleBlock title="A two-factor implicit equation">
 Use implicit differentiation to compute $\dfrac{dy}{dx}$ for $x^2 y^6 = 1$.
@@ -261,7 +261,7 @@ $$
 y^{3} + y = x^{2}. \tag{$\star$}
 $$
 
-1. Show that for every real $x$, equation $(\star)$ has exactly one real solution $y$. (Hint: the function $\varphi(y) = y^{3} + y$ is strictly increasing on $\mathbb{R}$ — verify with its derivative — and has range $\mathbb{R}$, so it is invertible.) Conclude that $(\star)$ defines $y$ implicitly as a function of $x$ on all of $\mathbb{R}$.
+1. Show that for every real $x$, equation $(\star)$ has exactly one real solution $y$. (Hint: the function $\varphi(y) = y^{3} + y$ is strictly increasing for every real $y$ — verify with its derivative — and takes every real value, so it is invertible.) Conclude that $(\star)$ defines $y$ implicitly as a function of $x$ at every real $x$.
 2. Use implicit differentiation to find $\dfrac{dy}{dx}$ in terms of $x$ and $y$.
 3. Show that $\dfrac{dy}{dx} > 0$ for $x > 0$ and $\dfrac{dy}{dx} < 0$ for $x < 0$, and identify the unique point on the curve at which $\dfrac{dy}{dx} = 0$. Tie the sign-change picture to the symmetry $x \mapsto -x$ of equation $(\star)$.
 </ProblemBlock>
@@ -421,9 +421,12 @@ The variables $x$ and $y$ are both differentiable functions of $t$ that satisfy
 $$
 x^2 + 5 \, y^2 = 36 \tag{8}
 $$
-at every instant. **(a)** Differentiate $(8)$ with respect to $t$ and solve for $\dfrac{dy}{dt}$. **(b)** Evaluate $\dfrac{dy}{dt}$ at the moment when $x = 4$, $y = 2$, and $\dfrac{dx}{dt} = 5$.
+at every instant.
 
-**(a)** Differentiating each term of $(8)$ with respect to $t$, the chain rule supplies one factor of $\dfrac{dx}{dt}$ for the $x^2$ term and one factor of $\dfrac{dy}{dt}$ for the $5 \, y^2$ term:
+1. Differentiate $(8)$ with respect to $t$ and solve for $\dfrac{dy}{dt}$.
+2. Evaluate $\dfrac{dy}{dt}$ at the moment when $x = 4$, $y = 2$, and $\dfrac{dx}{dt} = 5$.
+
+1. Differentiating each term of $(8)$ with respect to $t$, the chain rule supplies one factor of $\dfrac{dx}{dt}$ for the $x^2$ term and one factor of $\dfrac{dy}{dt}$ for the $5 \, y^2$ term:
 $$
 \frac{d}{dt}(x^2) + \frac{d}{dt}(5 \, y^2) = \frac{d}{dt}(36),
 $$
@@ -435,11 +438,11 @@ $$
 \frac{dy}{dt} = -\frac{x}{5 \, y} \, \frac{dx}{dt}. \tag{9}
 $$
 
-**(b)** Substituting $x = 4$, $y = 2$, and $\dfrac{dx}{dt} = 5$:
+2. Substituting $x = 4$, $y = 2$, and $\dfrac{dx}{dt} = 5$:
 $$
 \frac{dy}{dt} = -\frac{4}{5 \cdot 2} \cdot 5 = -2.
 $$
-At this instant, the point is moving so that its $y$-coordinate is *decreasing* at $2$ units per minute while the $x$-coordinate is *increasing* at $5$ units per minute. The signs encode direction along the curve.
+At this instant, the point is moving so that its $y$-coordinate is *decreasing* at $2$ units per unit time while the $x$-coordinate is *increasing* at $5$ units per unit time. The signs encode direction along the curve.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-4a-4.png" alt="Ellipse x² + 5y² = 36 with semi-axes 6 along x and 6/√5 along y. The point (4, 2) is marked, with a velocity arrow pointing down and to the right showing dx/dt = 5, dy/dt = -2." style="display: block; margin: 2rem auto; max-width: 540px; width: 100%;" />
@@ -537,7 +540,7 @@ A boat is being pulled toward a dock by a rope passing over a pulley fixed $h = 
 
 1. Use the right triangle formed by the rope, the pulley height, and the horizontal distance to write the relation $L^{2} = x^{2} + h^{2}$. Differentiate with respect to $t$ and solve symbolically for $\dfrac{dx}{dt}$ in terms of $x$, $L$, and $\dfrac{dL}{dt}$.
 2. Find $\dfrac{dx}{dt}$ at the moment the boat is $x = 8$ meters from the dock.
-3. Show that $\dfrac{dx}{dt} \to -\infty$ as $x \to 0^{+}$. Reconcile this with physical reality: the boat does *not* actually accelerate to infinite speed at the dock, so where does the model break down?
+3. Show that $\dfrac{dx}{dt} \to -\infty$ as $x \to 0$ from the positive side. Reconcile this with physical reality: the boat does *not* actually accelerate to infinite speed at the dock, so where does the model break down?
 </ProblemBlock>
 
 ## Why It Works

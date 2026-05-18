@@ -23,9 +23,9 @@ import ExerciseBlock from "../../../../../components/mdx/ExerciseBlock.astro";
 
 # Rules for Differentiation
 
-Lesson 2PM verified the Power Rule for several special exponents and stated it for every rational $r$, but the Rule reaches only the bare power function $x^{r}$. Most functions of interest in this course are built from such powers by two further operations: multiplication by a constant, as in $7 x^{4}$, and addition, as in $x^{3} + 5 x - 2$. Each operation interacts with differentiation in a way fixed by the limit definition itself, and the resulting two rules are enough to differentiate every polynomial by inspection. A third rule, generalising the Power Rule from $x$ to an arbitrary differentiable expression $g(x)$, is recorded at the end of the section for use later in the course.
+Lesson 2PM verified the power rule for several special exponents and stated it for every rational $r$, but the Rule reaches only the bare power function $x^{r}$. Most functions of interest in this course are built from such powers by two further operations: multiplication by a constant, as in $7 x^{4}$, and addition, as in $x^{3} + 5 x - 2$. Each operation interacts with differentiation in a way fixed by the limit definition itself, and the resulting two rules are enough to differentiate every polynomial by inspection. A third rule, generalising the power rule from $x$ to an arbitrary differentiable expression $g(x)$, is recorded at the end of the section for use later in the course.
 
-## The Constant-Multiple Rule
+## The constant multiple rule
 
 <TheoremBlock title="Constant-Multiple Rule">
 Let $f$ be differentiable at $x$ in the sense of Lesson 2PM, and let $k$ be a real number independent of $x$. Then $kf$ is differentiable at $x$ and
@@ -37,7 +37,7 @@ $$
 A constant multiplier rides along through differentiation, untouched. The factor $k$ scales the rise of every secant of $f$ by exactly the same amount $k$ without altering its run, so the slope of every secant of $kf$ is $k$ times the slope of the corresponding secant of $f$, and the same factor survives the limit. The verification at the end of the section makes the remark precise.
 
 <ExampleBlock title="A constant multiplier on a single power">
-For $f(x) = 7 x^{4}$ take $k = 7$ and the inner function $x^{4}$, whose derivative is $4 x^{3}$ by the Power Rule of Lesson 2PM. The Constant-Multiple Rule then gives
+For $f(x) = 7 x^{4}$ take $k = 7$ and the inner function $x^{4}$, whose derivative is $4 x^{3}$ by the power rule of Lesson 2PM. The constant multiple rule then gives
 $$
 f'(x) = 7 \cdot \frac{d}{dx}\bigl(x^{4}\bigr) = 7 \cdot 4 x^{3} = 28 x^{3}.
 $$
@@ -47,7 +47,7 @@ The same step handles a negative scalar without ceremony: $\frac{d}{dx}\bigl(-\t
 <img src="/pdfs/MA0/Imgs/ma0-r2-1.png" alt="The cubic curve y equals x cubed drawn alongside its vertical scaling y equals 2 x cubed in a contrasting colour. At the point with x equal to 1 each curve carries a short dashed tangent segment, the lower one labelled with slope 3 and the upper one with slope 6, illustrating that vertical scaling by 2 doubles the slope of the tangent at every point." style="display: block; margin: 1.5rem auto; max-width: 540px; width: 100%;" />
 
 <ExampleBlock title="Carrying a fractional multiplier through a root">
-For $f(x) = \tfrac{2}{5} \sqrt{x}$ on $x > 0$, write $\sqrt{x} = x^{1/2}$ as in Recitation 1 and apply the Power Rule with $r = \tfrac{1}{2}$,
+For $f(x) = \tfrac{2}{5} \sqrt{x}$ on $x > 0$, write $\sqrt{x} = x^{1/2}$ as in Recitation 1 and apply the power rule with $r = \tfrac{1}{2}$,
 $$
 f'(x) = \tfrac{2}{5} \cdot \frac{d}{dx}\bigl(x^{1/2}\bigr) = \tfrac{2}{5} \cdot \tfrac{1}{2} x^{-1/2} = \frac{1}{5\sqrt{x}}.
 $$
@@ -55,7 +55,7 @@ The constant $\tfrac{2}{5}$ rides along to the end and never participates in the
 </ExampleBlock>
 
 <ProblemBlock>
-Compute the derivative of each function below by the Constant-Multiple Rule and the Power Rule, stating the inputs at which the derivative is defined.
+Compute the derivative of each function below by the constant multiple rule and the power rule, stating the inputs at which the derivative is defined.
 1. $f(x) = 9 x^{6}$.
 2. $f(x) = -\tfrac{1}{2} x^{-3}$.
 3. $f(x) = 4 / x^{2}$.
@@ -75,10 +75,10 @@ $$
 $$
 </TheoremBlock>
 
-The derivative of a sum is the sum of the derivatives, and the same is true for differences. Applied to a polynomial term by term, the Sum Rule together with the Constant-Multiple Rule and the Power Rule reduces every differentiation to the mechanical procedure of dropping each exponent by one and bringing it round to the front.
+The derivative of a sum is the sum of the derivatives, and the same is true for differences. Applied to a polynomial term by term, the sum rule together with the constant multiple rule and the power rule reduces every differentiation to the mechanical procedure of dropping each exponent by one and bringing it round to the front.
 
 <ExampleBlock title="Differentiating a polynomial term by term">
-For $f(x) = 2 x^{4} - 5 x^{3} + x - 7$ the Sum and Difference Rules apply across the four terms, the Constant-Multiple Rule strips each leading coefficient, and the Power Rule handles each remaining power. The constant term contributes $0$ by the constant case from Lesson 2PM, so
+For $f(x) = 2 x^{4} - 5 x^{3} + x - 7$ the Sum and Difference Rules apply across the four terms, the constant multiple rule strips each leading coefficient, and the power rule handles each remaining power. The constant term contributes $0$ by the constant case from Lesson 2PM, so
 $$
 f'(x) = 2 \cdot 4 x^{3} - 5 \cdot 3 x^{2} + 1 \cdot 1 - 0 = 8 x^{3} - 15 x^{2} + 1.
 $$
@@ -92,15 +92,15 @@ For $f(x) = 6 \sqrt{x} + 3 / x$ on $x > 0$, rewrite the function in power notati
 $$
 f'(x) = 6 \cdot \tfrac{1}{2} x^{-1/2} + 3 \cdot (-1) x^{-2} = \frac{3}{\sqrt{x}} - \frac{3}{x^{2}}.
 $$
-Care with the natural domain matches the Power Rule itself: the first term restricts to $x > 0$, the second to $x \neq 0$, and the intersection $(0, \infty)$ is the domain of $f'$.
+Care with the natural domain matches the power rule itself: the first term restricts to $x > 0$, the second to $x \neq 0$, and the intersection $(0, \infty)$ is the domain of $f'$.
 </ExampleBlock>
 
 <RemarkBlock title="A sum is not a product">
-The Sum Rule splits a derivative across $+$ and $-$, and across nothing else. The corresponding statement for a product is **false**: writing $h(x) = x \cdot x = x^{2}$ and treating each factor separately would give $h'(x) = 1 \cdot 1 = 1$, while the Power Rule supplies the correct $h'(x) = 2 x$. Products are governed by a separate rule developed in a later MA0A lesson, and until that rule is in place every product must be either expanded into a sum first, as in $h$ above, or left alone.
+The sum rule splits a derivative across $+$ and $-$, and across nothing else. The corresponding statement for a product is **false**: writing $h(x) = x \cdot x = x^{2}$ and treating each factor separately would give $h'(x) = 1 \cdot 1 = 1$, while the power rule supplies the correct $h'(x) = 2 x$. Products are governed by a separate rule developed in a later MA0A lesson, and until that rule is in place every product must be either expanded into a sum first, as in $h$ above, or left alone.
 </RemarkBlock>
 
 <ProblemBlock>
-Compute the derivative of each function by combining the Sum, Constant-Multiple, and Power Rules.
+Compute the derivative of each function by combining the Sum, Constant-Multiple, and power rules.
 1. $f(x) = x^{5} + 4 x^{3} - 6 x + 2$.
 2. $f(x) = \tfrac{1}{3} x^{6} - \tfrac{1}{2} x^{4} + 9$.
 3. $f(x) = 2 x^{1/2} - 5 x^{-1/2}$.
@@ -109,17 +109,17 @@ Compute the derivative of each function by combining the Sum, Constant-Multiple,
 
 ## The General Power Rule
 
-The Power Rule of Lesson 2PM differentiates $x^{r}$, the $r$th power of the bare identity $x$. When the inner expression is replaced by a more complicated differentiable function $g(x)$, the form of the answer survives essentially unchanged, with one extra factor.
+The power rule of Lesson 2PM differentiates $x^{r}$, the $r$th power of the bare identity $x$. When the inner expression is replaced by a more complicated differentiable function $g(x)$, the form of the answer survives essentially unchanged, with one extra factor.
 
 <TheoremBlock title="General Power Rule">
-Let $g$ be differentiable at $x$ and let $r$ be a rational number for which the power $g(x)^{r}$ is defined on inputs near $x$ and at $x$ itself. Then $g(x)^{r}$ is differentiable at $x$ and
+Let $g$ be differentiable at $x$ and let $r$ be a rational number for which the power $g(x)^{r}$ is defined on inputs near $x$ and at $x$ itself. Assume also that the outer power function is differentiable at $g(x)$; this is automatic when $r$ is a positive integer or when $g(x) > 0$, but zeros of $g$ require separate checking. Then $g(x)^{r}$ is differentiable at $x$ and
 $$
 \frac{d}{dx}\bigl(g(x)^{r}\bigr) = r\,g(x)^{r - 1} \cdot \frac{d}{dx}\,g(x).
 $$
 The proof is deferred to a later MA0A lesson, where the chain-like manipulation needed to obtain it is treated systematically.
 </TheoremBlock>
 
-The factor $r\,g(x)^{r - 1}$ is the answer the Power Rule would supply if $g(x)$ were itself the variable; the additional $g'(x)$ corrects for the fact that the inner expression is itself changing with $x$ at its own rate. With $g(x) = x$ the correction collapses to $1$ and the General Rule reduces to the Power Rule with no information gained; the gain comes when $g$ is genuinely non-trivial.
+The factor $r\,g(x)^{r - 1}$ is the answer the power rule would supply if $g(x)$ were itself the variable; the additional $g'(x)$ corrects for the fact that the inner expression is itself changing with $x$ at its own rate. With $g(x) = x$ the correction collapses to $1$ and the General Rule reduces to the power rule with no information gained; the gain comes when $g$ is genuinely non-trivial.
 
 <ExampleBlock title="Verification of the rule on a tractable case">
 The Rule was stated without proof, but a small case can be checked directly. Take $f(x) = (x^{2} + 3)^{2}$, with $g(x) = x^{2} + 3$ and $r = 2$. The General Rule supplies
@@ -138,11 +138,11 @@ For $f(x) = (3 x + 5)^{4}$ take $g(x) = 3 x + 5$ and $r = 4$. The inner derivati
 $$
 f'(x) = 4\,(3 x + 5)^{3} \cdot 3 = 12\,(3 x + 5)^{3}.
 $$
-Expanding $(3 x + 5)^{4}$ first by the binomial theorem and differentiating term by term reproduces the same answer at greater length; the General Power Rule packages the entire expansion into a single line.
+Expanding $(3 x + 5)^{4}$ first by the binomial theorem and differentiating term by term reproduces the same answer at greater length; the General power rule packages the entire expansion into a single line.
 </ExampleBlock>
 
 <ExampleBlock title="A fractional power of a quadratic">
-For $f(x) = (x^{2} + 1)^{3/2}$ on the whole real line take $g(x) = x^{2} + 1$ and $r = \tfrac{3}{2}$. The Sum and Power Rules give $g'(x) = 2 x$, and the General Rule supplies
+For $f(x) = (x^{2} + 1)^{3/2}$ on the whole real line take $g(x) = x^{2} + 1$ and $r = \tfrac{3}{2}$. The Sum and power rules give $g'(x) = 2 x$, and the General Rule supplies
 $$
 f'(x) = \tfrac{3}{2}\,(x^{2} + 1)^{1/2} \cdot 2 x = 3 x \sqrt{x^{2} + 1}.
 $$
@@ -158,11 +158,11 @@ The natural domain of $f'$ is the same $|x| \neq 2$ that $f$ itself carried, the
 </ExampleBlock>
 
 <ExampleBlock title="Combining the Constant-Multiple Rule with the General Power Rule">
-For $f(x) = 4\,(2 x^{3} + 1)^{1/2}$ on the inputs at which $2 x^{3} + 1 \geq 0$, the outermost operation is multiplication by the constant $4$, and the Constant-Multiple Rule pulls it through differentiation untouched. The remaining derivative is supplied by the General Rule with $g(x) = 2 x^{3} + 1$, $g'(x) = 6 x^{2}$, and $r = \tfrac{1}{2}$,
+For $f(x) = 4\,(2 x^{3} + 1)^{1/2}$ on the inputs at which $2 x^{3} + 1 \geq 0$, the outermost operation is multiplication by the constant $4$, and the constant multiple rule pulls it through differentiation untouched. The remaining derivative is supplied by the General Rule with $g(x) = 2 x^{3} + 1$, $g'(x) = 6 x^{2}$, and $r = \tfrac{1}{2}$,
 $$
 f'(x) = 4 \cdot \frac{d}{dx}\bigl((2 x^{3} + 1)^{1/2}\bigr) = 4 \cdot \tfrac{1}{2}\,(2 x^{3} + 1)^{-1/2} \cdot 6 x^{2} = \frac{12 x^{2}}{\sqrt{2 x^{3} + 1}}.
 $$
-The cancellation of $4 \cdot \tfrac{1}{2}$ to $2$ is part of the calculation; the rules themselves do nothing more than authorise the chain of equalities.
+The derivative formula is defined only where $2x^{3} + 1 > 0$; at the boundary $2x^{3}+1=0$ the original function is defined but the derivative is not. The cancellation of $4 \cdot \tfrac{1}{2}$ to $2$ is part of the calculation; the rules themselves do nothing more than authorise the chain of equalities.
 </ExampleBlock>
 
 <NoteBlock title="Constant times a power, in a single line">
@@ -170,11 +170,11 @@ The combination just performed arises often enough to be worth recording as a si
 $$
 \frac{d}{dx}\bigl(k\,g(x)^{r}\bigr) = k\,r\,g(x)^{r - 1} \cdot g'(x),
 $$
-the right-hand side reading exactly as the General Rule output with the constant $k$ retained at the front. The identity is a corollary of the Constant-Multiple and General Power Rules and adds no new content beyond their conjunction; the cost-function example below is one further application of the same line.
+the right-hand side reading exactly as the General Rule output with the constant $k$ retained at the front. The identity is a corollary of the Constant-Multiple and General power rules and adds no new content beyond their conjunction; the cost-function example below is one further application of the same line.
 </NoteBlock>
 
 <ProblemBlock>
-Differentiate each function using the General Power Rule, stating the natural domain of the result.
+Differentiate each function using the General power rule, stating the natural domain of the result.
 1. $f(x) = (x^{3} - 2 x)^{5}$.
 2. $f(x) = \sqrt{4 x + 1}$.
 3. $f(x) = (1 - x^{2})^{-1/2}$.
@@ -183,10 +183,10 @@ Differentiate each function using the General Power Rule, stating the natural do
 
 ## Verifications
 
-The Sum and Constant-Multiple Rules follow directly from the limit definition together with two of the limit theorems of Lesson 2PM. The General Power Rule needs heavier machinery and is left to a later MA0A lesson.
+The Sum and constant multiple rules follow directly from the limit definition together with two of the limit theorems of Lesson 2PM. The General power rule needs heavier machinery and is left to a later MA0A lesson.
 
 <ProofBlock>
-**Constant-Multiple Rule.** Let $f$ be differentiable at $x$, with $f'(x) = \lim_{h \to 0} (f(x + h) - f(x))/h$, and let $k$ be a real number independent of $h$. The difference quotient of $kf$ at $x$ is
+**constant multiple rule.** Let $f$ be differentiable at $x$, with $f'(x) = \lim_{h \to 0} (f(x + h) - f(x))/h$, and let $k$ be a real number independent of $h$. The difference quotient of $kf$ at $x$ is
 $$
 \frac{k\,f(x + h) - k\,f(x)}{h} = k \cdot \frac{f(x + h) - f(x)}{h}
 $$
@@ -198,7 +198,7 @@ which is the claim.
 </ProofBlock>
 
 <ProofBlock>
-**Sum Rule.** Let $f$ and $g$ be differentiable at $x$. The difference quotient of $f + g$ at $x$ separates into two pieces by ordinary arithmetic,
+**sum rule.** Let $f$ and $g$ be differentiable at $x$. The difference quotient of $f + g$ at $x$ separates into two pieces by ordinary arithmetic,
 $$
 \frac{(f + g)(x + h) - (f + g)(x)}{h} = \frac{f(x + h) - f(x)}{h} + \frac{g(x + h) - g(x)}{h},
 $$
@@ -206,7 +206,7 @@ valid for every $h \neq 0$. Both summands have a limit as $h \to 0$, namely $f'(
 $$
 \lim_{h \to 0} \frac{(f + g)(x + h) - (f + g)(x)}{h} = f'(x) + g'(x),
 $$
-which is the claim. The difference rule follows on replacing $g$ by $-g$ and applying the Constant-Multiple Rule with $k = -1$.
+which is the claim. The difference rule follows on replacing $g$ by $-g$ and applying the constant multiple rule with $k = -1$.
 </ProofBlock>
 
 ## Applications
@@ -214,9 +214,9 @@ which is the claim. The difference rule follows on replacing $g$ by $-g$ and app
 With the three rules in hand, every problem from Lesson 2PM that called for a derivative through the limit definition is settled by inspection, and the time freed is spent on the geometry the derivative is meant to capture.
 
 <ExampleBlock title="Tangent line to a cubic">
-**Find the tangent line to $y = x^{3} - 6 x + 4$ at the point with $x = 2$.**
+Find the tangent line to $y = x^{3} - 6 x + 4$ at the point with $x = 2$.
 
-The Sum, Constant-Multiple, and Power Rules give the derivative in a single line,
+The Sum, Constant-Multiple, and power rules give the derivative in a single line,
 $$
 f'(x) = 3 x^{2} - 6,
 $$
@@ -227,7 +227,7 @@ $$
 </ExampleBlock>
 
 <ExampleBlock title="Horizontal tangents on a quartic">
-**Locate every point at which the curve $y = x^{4} - 4 x^{3}$ has a horizontal tangent.**
+Locate every point at which the curve $y = x^{4} - 4 x^{3}$ has a horizontal tangent.
 
 The derivative is $f'(x) = 4 x^{3} - 12 x^{2}$ by the rules of this section, and a horizontal tangent occurs exactly when $f'(x) = 0$. Factoring,
 $$
@@ -239,9 +239,9 @@ the product-zero principle of Recitation 1 gives $x = 0$ or $x = 3$. The corresp
 <img src="/pdfs/MA0/Imgs/ma0-r2-3.png" alt="The curve y equals x to the fourth minus four x cubed plotted from x slightly less than zero to x just past four, with a dashed horizontal tangent line drawn at the origin and another dashed horizontal tangent drawn at the point with coordinates three and minus twenty-seven. The two tangent points are marked with filled circles, showing the only two locations on this curve where the tangent line is horizontal." style="display: block; margin: 1.5rem auto; max-width: 580px; width: 100%;" />
 
 <ExampleBlock title="A point with prescribed slope">
-**Find every point on $y = \sqrt{x}$ at which the tangent line is parallel to $y = \tfrac{1}{6} x + 1$.**
+Find every point on $y = \sqrt{x}$ at which the tangent line is parallel to $y = \tfrac{1}{6} x + 1$.
 
-The given line has slope $\tfrac{1}{6}$, and parallelism by Slope Property 4 of Lesson 2AM forces the curve to have the same slope at the point of contact. The Constant-Multiple and Power Rules give
+The given line has slope $\tfrac{1}{6}$, and parallelism by slope property 4 of Lesson 2AM forces the curve to have the same slope at the point of contact. The Constant-Multiple and power rules give
 $$
 f'(x) = \frac{1}{2 \sqrt{x}}, \qquad x > 0,
 $$
@@ -253,7 +253,7 @@ The publisher of Lesson 2AM treated a *linear* total cost $C(x) = 10{,}000 + 25 
 $$
 C(x) = 100\,(2 x + 25)^{3/2}, \qquad x \geq 0,
 $$
-where additional production wears the equipment progressively faster. By the Constant-Multiple Rule and the General Power Rule with $g(x) = 2 x + 25$, $g'(x) = 2$, and $r = \tfrac{3}{2}$,
+where additional production wears the equipment progressively faster. By the constant multiple rule and the General power rule with $g(x) = 2 x + 25$, $g'(x) = 2$, and $r = \tfrac{3}{2}$,
 $$
 C'(x) = 100 \cdot \tfrac{3}{2}\,(2 x + 25)^{1/2} \cdot 2 = 300\,\sqrt{2 x + 25}.
 $$
@@ -273,7 +273,7 @@ The rules above were written in $x$ and $y$, but the slope formula does not depe
 
 ### Independent variables other than $x$
 
-When the input is called $t$ rather than $x$, the operator $\frac{d}{dx}$ is replaced by $\frac{d}{dt}$ throughout, and the prime notation $f'(t)$ is read as the derivative of $f$ with respect to $t$. Transferring the slope formula for $x^{2}$ from Lesson 2PM,
+When the input is called $t$ rather than $x$, the operator $\frac{d}{dx}$ is replaced by $\frac{d}{dt}$ throughout, and the prime notation $f'(t)$ is read as the derivative of $f$ with respect to $t$. Transferring the slope formula for $x^{2}$,
 $$
 \frac{d}{dt}\bigl(t^{2}\bigr) = 2 t,
 $$
@@ -284,17 +284,21 @@ $$
 records exactly the same statement three times over.
 
 <ExampleBlock title="Differentiating with respect to a specific variable">
-**Compute $\dfrac{d}{dq}\bigl((q^{3} - 2 q + 4)^{7}\bigr)$.** The General Power Rule with $g(q) = q^{3} - 2 q + 4$ and $r = 7$ gives
+Compute $\dfrac{d}{dq}\bigl((q^{3} - 2 q + 4)^{7}\bigr)$.
+
+The General power rule with $g(q) = q^{3} - 2 q + 4$ and $r = 7$ gives
 $$
 \frac{d}{dq}\bigl((q^{3} - 2 q + 4)^{7}\bigr) = 7\,(q^{3} - 2 q + 4)^{6} \cdot \frac{d}{dq}\bigl(q^{3} - 2 q + 4\bigr) = 7\,(q^{3} - 2 q + 4)^{6}(3 q^{2} - 2),
 $$
-the inner derivative supplied by the Sum, Constant-Multiple, and Power Rules in $q$.
+the inner derivative supplied by the Sum, Constant-Multiple, and power rules in $q$.
 </ExampleBlock>
 
-When several letters appear in one expression, the operator $\frac{d}{dt}$ singles out $t$ as the variable and treats every other letter as a constant. The Constant-Multiple Rule then carries those letters through differentiation untouched, and the constant case from Lesson 2PM annihilates any term that contains no $t$ at all.
+When several letters appear in one expression, the operator $\frac{d}{dt}$ singles out $t$ as the variable and treats every other letter as a constant. The constant multiple rule then carries those letters through differentiation untouched, and the constant case from Lesson 2PM annihilates any term that contains no $t$ at all.
 
 <ExampleBlock title="Several letters, one variable">
-**Compute $\dfrac{d}{dt}\bigl(b\,t^{4} + c\,t^{-2} + d^{3}\bigr)$, where $b$, $c$, $d$ are real numbers independent of $t$.** Treating $b$, $c$, $d$ as constants, the Sum, Constant-Multiple, and Power Rules apply in turn,
+Compute $\dfrac{d}{dt}\bigl(b\,t^{4} + c\,t^{-2} + d^{3}\bigr)$, where $b$, $c$, $d$ are real numbers independent of $t$.
+
+Treating $b$, $c$, $d$ as constants, the Sum, Constant-Multiple, and power rules apply in turn,
 $$
 \frac{d}{dt}\bigl(b\,t^{4} + c\,t^{-2} + d^{3}\bigr) = b \cdot 4 t^{3} + c \cdot (-2)\,t^{-3} + 0 = 4 b\,t^{3} - \frac{2 c}{t^{3}},
 $$
@@ -308,7 +312,7 @@ Compute each derivative, treating every letter other than the variable indicated
 3. $\dfrac{d}{du}\bigl(k\,(1 + u^{2})^{3/2}\bigr)$ for a constant $k$.
 </ProblemBlock>
 
-### The second derivative
+### The Second Derivative
 
 The derivative $f'$ produced by differentiating $f$ is itself a function, and may therefore be differentiated again. The result is the **second derivative**.
 
@@ -323,11 +327,11 @@ The function $f''$ whose value at each such input is $f''(x)$ is itself called t
 The first derivative records the slope of the graph of $f$ at each input; the second derivative records the rate at which that slope is itself changing, and so reads off the bending of the curve. The geometric significance is taken up systematically in the lesson on concavity to come.
 
 <ExampleBlock title="Second derivatives by repeated differentiation">
-**Compute $f''(x)$ for each of the following.**
+Compute $f''(x)$ for each of the following.
 
 1. **$f(x) = 5 x - 3$.** Lesson 2PM gives $f'(x) = 5$, a constant function, and the constant case gives $f''(x) = 0$ in turn.
-2. **$f(x) = x^{4} - 2 x^{2}$.** Two applications of the Power and Sum Rules give $f'(x) = 4 x^{3} - 4 x$ and then $f''(x) = 12 x^{2} - 4$.
-3. **$f(x) = \sqrt{x}$ on $x > 0$.** Writing $f(x) = x^{1/2}$, the Power Rule with $r = \tfrac{1}{2}$ gives $f'(x) = \tfrac{1}{2}\,x^{-1/2}$, and a second application with $r = -\tfrac{1}{2}$ gives $f''(x) = \tfrac{1}{2} \cdot \bigl(-\tfrac{1}{2}\bigr) x^{-3/2} = -\tfrac{1}{4}\,x^{-3/2}$.
+2. **$f(x) = x^{4} - 2 x^{2}$.** Two applications of the Power and sum rules give $f'(x) = 4 x^{3} - 4 x$ and then $f''(x) = 12 x^{2} - 4$.
+3. **$f(x) = \sqrt{x}$ on $x > 0$.** Writing $f(x) = x^{1/2}$, the power rule with $r = \tfrac{1}{2}$ gives $f'(x) = \tfrac{1}{2}\,x^{-1/2}$, and a second application with $r = -\tfrac{1}{2}$ gives $f''(x) = \tfrac{1}{2} \cdot \bigl(-\tfrac{1}{2}\bigr) x^{-3/2} = -\tfrac{1}{4}\,x^{-3/2}$.
 </ExampleBlock>
 
 ### Other notation
@@ -357,7 +361,7 @@ $$
 The bar carries no operational content; it is shorthand for *first compute the derivative, then substitute $x = a$*.
 
 <ExampleBlock title="A second derivative at a specific input">
-**For $y = 2 x^{4} - 3 x^{2} + 5$, compute $\left.\dfrac{d^{2} y}{dx^{2}}\right|_{x = 2}$.**
+For $y = 2 x^{4} - 3 x^{2} + 5$, compute $\left.\dfrac{d^{2} y}{dx^{2}}\right|_{x = 2}$.
 
 Differentiating once,
 $$
@@ -374,7 +378,7 @@ $$
 </ExampleBlock>
 
 <ExampleBlock title="First and second derivatives at a specific input">
-**For $s = t^{3} + t^{2} - 4 t$, compute $\left.\dfrac{ds}{dt}\right|_{t = -1}$ and $\left.\dfrac{d^{2} s}{dt^{2}}\right|_{t = -1}$.**
+For $s = t^{3} + t^{2} - 4 t$, compute $\left.\dfrac{ds}{dt}\right|_{t = -1}$ and $\left.\dfrac{d^{2} s}{dt^{2}}\right|_{t = -1}$.
 
 The first derivative is
 $$
@@ -404,7 +408,7 @@ the qualifier *at $x = a$* now genuinely needed because the rate is no longer co
 
 ### Linear approximation by the tangent line
 
-The tangent line at $P$ is the straight-line approximation of the graph near $P$, in the sense of Lesson 2AM. For one unit step from $a$ to $a + 1$ the tangent rises by exactly $f'(a)$, by Slope Property 1 of Lesson 2AM. The graph rises by approximately the same amount, the approximation closer the smaller the step and the less the curve bends over $[a, a + 1]$.
+The tangent line at $P$ is the straight-line approximation of the graph near $P$, in the sense of Lesson 2AM. For one unit step from $a$ to $a + 1$ the tangent rises by exactly $f'(a)$, by slope property 1 of Lesson 2AM. The graph rises by approximately the same amount, the approximation closer the smaller the step and the less the curve bends over $[a, a + 1]$.
 
 <NoteBlock title="Linear approximation at a point">
 For $f$ differentiable at $x = a$,
@@ -417,9 +421,9 @@ The right-hand side replaces the curve over the interval $[a, a + 1]$ by its tan
 A later MA0A lesson generalises the formula to displacements other than one and quantifies the error.
 
 <ExampleBlock title="Approximating $\sqrt{10}$ from $\sqrt{9}$">
-**Estimate $\sqrt{10}$ using the tangent line to $y = \sqrt{x}$ at $x = 9$, and compare with the exact value.**
+Estimate $\sqrt{10}$ using the tangent line to $y = \sqrt{x}$ at $x = 9$, and compare with the exact value.
 
-By the Power Rule, $f'(x) = \tfrac{1}{2}\,x^{-1/2} = 1/(2 \sqrt{x})$, so at $a = 9$,
+By the power rule, $f'(x) = \tfrac{1}{2}\,x^{-1/2} = 1/(2 \sqrt{x})$, so at $a = 9$,
 $$
 f(9) = 3, \qquad f'(9) = \tfrac{1}{6}.
 $$
@@ -433,17 +437,17 @@ The exact value is $\sqrt{10} = 3.1623$ to four decimal places, so the approxima
 </ExampleBlock>
 
 <ExampleBlock title="Falling sign-ups for a launched product">
-A small platform records the number of new sign-ups on each day after launch. The empirical fit, valid for the first fortnight, is
+A small platform records the number of new sign-ups per day after launch. The empirical fit, valid for the first fortnight, is
 $$
-N(t) = 4 + \frac{16}{(t + 1)^{2}}, \qquad t = 0, 1, 2, \ldots, 14,
+N(t) = 4 + \frac{16}{(t + 1)^{2}}, \qquad 0 \leq t \leq 14,
 $$
-with $t$ measured in days since launch and $N$ in thousands of sign-ups. **Compute $N(3)$ and $N'(3)$, interpret each, and use the linear approximation to estimate the sign-ups on day $4$.**
+with $t$ measured in days since launch and treated as a continuous variable, and $N$ in thousands of sign-ups per day. **Compute $N(3)$ and $N'(3)$, interpret each, and use the linear approximation to estimate the daily sign-ups on day $4$.**
 
 The height supplies the actual count on day $3$,
 $$
 N(3) = 4 + \frac{16}{16} = 5 \text{ thousand sign-ups}.
 $$
-The slope is computed by writing the second term as $16\,(t + 1)^{-2}$ and applying the Constant-Multiple Rule together with the General Power Rule with $g(t) = t + 1$ and $r = -2$,
+The slope is computed by writing the second term as $16\,(t + 1)^{-2}$ and applying the constant multiple rule together with the General power rule with $g(t) = t + 1$ and $r = -2$,
 $$
 N'(t) = 16 \cdot (-2)(t + 1)^{-3} = -\frac{32}{(t + 1)^{3}}.
 $$
@@ -546,9 +550,9 @@ $$
 the same expression whose limit as $h \to 0$ is $f'(a)$. Letting the interval shrink to a single point therefore turns the average rate into the instantaneous rate, and the two are one construction read at its two extremes. From this point onwards, unless the qualifier *average* is used explicitly, the phrase *rate of change* will mean the instantaneous rate $f'(a)$.
 
 <ExampleBlock title="Average rates approaching the instantaneous rate">
-**For $f(x) = x^{2}$, compute the average rate of change of $f$ over each of the intervals $[1, 2]$, $[1, 1.1]$, and $[1, 1.01]$, and compare with the instantaneous rate $f'(1)$.**
+For $f(x) = x^{2}$, compute the average rate of change of $f$ over each of the intervals $[1, 2]$, $[1, 1.1]$, and $[1, 1.01]$, and compare with the instantaneous rate $f'(1)$.
 
-The Power Rule gives $f'(x) = 2 x$ and $f'(1) = 2$. The three average rates are
+The power rule gives $f'(x) = 2 x$ and $f'(1) = 2$. The three average rates are
 $$
 \frac{f(2) - f(1)}{2 - 1} = \frac{4 - 1}{1} = 3,
 $$
@@ -560,16 +564,16 @@ $$
 $$
 The averages drop from $3$ to $2.1$ to $2.01$ as the right endpoint approaches $1$, in agreement with $f'(1) = 2$ in the limit. The pattern is the secant slopes of Lesson 2PM tending to the tangent slope as the second point slides towards the first.
 
-<img src="/pdfs/MA0/Imgs/ma0-r2-6.png" alt="The parabola y equals x squared drawn near the point one comma one. Three dashed secant lines are drawn from one comma one to the points two comma four, one point four comma one point nine six, and one point one comma one point two one, with the second points of each secant marked. A solid black tangent line of slope two passes through one comma one as well, with the secant slopes labelled three, two point four, and two point one approaching the tangent slope of two as the second point slides towards the first." style="display: block; margin: 1.5rem auto; max-width: 540px; width: 100%;" />
+<img src="/pdfs/MA0/Imgs/ma0-r2-6.png" alt="The parabola y equals x squared drawn near the point one comma one. Three dashed secant lines are drawn from one comma one to the points two comma four, one point one comma one point two one, and one point zero one comma one point zero two zero one, with the second points of each secant marked. A solid black tangent line of slope two passes through one comma one as well, with the secant slopes labelled three, two point one, and two point zero one approaching the tangent slope of two as the second point slides towards the first." style="display: block; margin: 1.5rem auto; max-width: 540px; width: 100%;" />
 </ExampleBlock>
 
 <ProblemBlock>
-For $f(x) = x^{3}$, compute the average rate of change over each of the intervals $[2, 3]$, $[2, 2.1]$, and $[2, 2.01]$, then compute $f'(2)$ by the Power Rule and verify that the averages approach it.
+For $f(x) = x^{3}$, compute the average rate of change over each of the intervals $[2, 3]$, $[2, 2.1]$, and $[2, 2.01]$, then compute $f'(2)$ by the power rule and verify that the averages approach it.
 </ProblemBlock>
 
 ### Reading rates from a graph
 
-When $f$ is supplied by a graph rather than a formula, both rates can be read off without any algebra. The average rate over an interval is the slope of the secant line connecting the two endpoints, supplied by Slope Property 2 of Lesson 2AM. The instantaneous rate at a point is the slope of the tangent line at that point, read either by Slope Property 1 or, when a second point on the tangent is available, by Slope Property 2 again.
+When $f$ is supplied by a graph rather than a formula, both rates can be read off without any algebra. The average rate over an interval is the slope of the secant line connecting the two endpoints, supplied by slope property 2 of Lesson 2AM. The instantaneous rate at a point is the slope of the tangent line at that point, read either by slope property 1 or, when a second point on the tangent is available, by slope property 2 again.
 
 <ExampleBlock title="A population model read off a graph">
 The function $f(t)$ records the population of a coastal city, in thousands of inhabitants, $t$ years after $1900$. The graph of $f$ shows
@@ -584,7 +588,7 @@ $$
 $$
 so over those forty years the city's population grew on average at $1{,}200$ inhabitants per year.
 
-**(b) Rate of growth in $1920$.** The tangent line at $(20, 25)$ passes through $(70, 50)$, so by Slope Property 2 of Lesson 2AM its slope is
+**(b) Rate of growth in $1920$.** The tangent line at $(20, 25)$ passes through $(70, 50)$, so by slope property 2 of Lesson 2AM its slope is
 $$
 f'(20) = \frac{50 - 25}{70 - 20} = 0.5 \text{ thousand inhabitants per year},
 $$
@@ -601,9 +605,9 @@ $$
 F(0) = 200, \qquad F(2) = 168, \qquad F(4) = 144,
 $$
 in litres after $t$ hours, and a tangent line drawn at $(2, 168)$ passes through $(4, 142)$.
-1. Compute the average rate at which fuel is consumed over the first two hours.
+1. Compute the average rate of change of $F$ over the first two hours.
 2. Compute the average rate over the second two hours.
-3. Compute the instantaneous rate of fuel consumption at $t = 2$.
+3. Compute the instantaneous rate of change of $F$ at $t = 2$.
 4. Order the three numbers and explain what the ordering says about the bending of $F$.
 </ProblemBlock>
 
@@ -617,7 +621,7 @@ Suppose an object moves along a straight line, and let $s(t)$ denote its directe
 $$
 \frac{s(t + h) - s(t)}{h},
 $$
-the average rate of change of position over $[t, t + h]$ in the sense of the previous section. Letting $h$ shrink to zero turns the average into an instantaneous rate, and the resulting limit is the speedometer reading at the instant $t$.
+the average rate of change of position over $[t, t + h]$ in the sense of the previous section. Letting $h$ shrink to zero turns the average into an instantaneous velocity at the instant $t$. Its absolute value is the speed.
 
 <DefinitionBlock title="Velocity and Acceleration">
 Let $s(t)$ be the position of an object moving along a straight line at time $t$. The **velocity** of the object at time $t$ is the derivative $v(t) = s'(t)$. The **acceleration** at time $t$ is the derivative of the velocity, $a(t) = v'(t)$, equivalently the second derivative of the position,
@@ -636,7 +640,7 @@ s(t) = -5\,t^{2} + 40\,t + 1 \text{ metres},
 $$
 the coefficient $-5$ being half the gravitational acceleration of about $10$ metres per second per second.
 
-**(a) Velocity at $t = 2$.** The Sum and Power Rules give $v(t) = s'(t) = -10\,t + 40$, so $v(2) = 20$ metres per second; the stone is rising at $20$ metres per second two seconds into its flight.
+**(a) Velocity at $t = 2$.** The Sum and power rules give $v(t) = s'(t) = -10\,t + 40$, so $v(2) = 20$ metres per second; the stone is rising at $20$ metres per second two seconds into its flight.
 
 **(b) Acceleration at $t = 2$.** Differentiating again, $a(t) = v'(t) = -10$ metres per second per second for every $t$. The acceleration is negative because gravity acts downwards, the convention having taken upward as positive, and is the same number at every $t$ because the gravitational pull does not vary over the flight.
 
@@ -667,7 +671,7 @@ For $f$ differentiable at $x = a$ and a small displacement $h$, positive or nega
 $$
 f(a + h) - f(a) \approx f'(a) \cdot h, \qquad \text{equivalently,} \qquad f(a + h) \approx f(a) + f'(a) \cdot h.
 $$
-Setting $h = 1$ recovers the formula of two sections back. The right-hand side is the change in $y$ along the tangent line at $(a, f(a))$ over a horizontal step of $h$, by Slope Property 1 of Lesson 2AM scaled by $h$; for small $h$ the curve $y = f(x)$ stays close to the tangent line, and the change along the curve is well approximated by the change along the line.
+Setting $h = 1$ recovers the formula of two sections back. The right-hand side is the change in $y$ along the tangent line at $(a, f(a))$ over a horizontal step of $h$, by slope property 1 of Lesson 2AM scaled by $h$; for small $h$ the curve $y = f(x)$ stays close to the tangent line, and the change along the curve is well approximated by the change along the line.
 </NoteBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-r2-9.png" alt="A smooth curve y equals f of x drawn alongside its tangent line at the marked point a comma f of a. A horizontal step of length h is shown along the x-axis from a to a plus h. Two vertical double-headed arrows on the right show the actual change f of a plus h minus f of a along the curve in one colour, and the linear approximation f prime of a times h along the tangent line in a contrasting colour, with the two endpoints marked separately to make the small discrepancy between the curve value and the tangent value visible." style="display: block; margin: 1.5rem auto; max-width: 600px; width: 100%;" />
@@ -711,9 +715,9 @@ A workshop's total cost of producing $x$ units of a commodity is
 $$
 C(x) = 4\,x^{2} + 5\,x + 20 \text{ thousand pounds}.
 $$
-**Find the marginal cost function, evaluate the cost and the marginal cost at the production level $x = 8$, estimate the cost of the ninth unit, and estimate the additional cost of raising production from $8$ to $8.5$ units.**
+Find the marginal cost function, evaluate the cost and the marginal cost at the production level $x = 8$, estimate the cost of the ninth unit, and estimate the additional cost of raising production from $8$ to $8.5$ units.
 
-The Sum, Constant-Multiple, and Power Rules give $C'(x) = 8\,x + 5$, the marginal cost function in thousand pounds per unit. At $x = 8$,
+The Sum, Constant-Multiple, and power rules give $C'(x) = 8\,x + 5$, the marginal cost function in thousand pounds per unit. At $x = 8$,
 $$
 C(8) = 256 + 40 + 20 = 316, \qquad C'(8) = 64 + 5 = 69.
 $$
@@ -747,7 +751,7 @@ Show that the curve $y = x^{4} - 2 x^{2} + 3$ has exactly three horizontal tange
 </ExerciseBlock>
 
 <ExerciseBlock>
-Differentiate $f(x) = (5 x - 2)^{6}$ by the General Power Rule, and confirm the answer at $x = 1$ by expanding $(5 x - 2)^{6}$ to a polynomial in $x$ and differentiating term by term.
+Differentiate $f(x) = (5 x - 2)^{6}$ by the General power rule, and confirm the answer at $x = 1$ by expanding $(5 x - 2)^{6}$ to a polynomial in $x$ and differentiating term by term.
 </ExerciseBlock>
 
 <ExerciseBlock>
@@ -755,15 +759,15 @@ Differentiate $f(x) = \sqrt{x^{2} + 9}$, state the natural domain of $f'$, and w
 </ExerciseBlock>
 
 <ExerciseBlock>
-For $f(x) = (1 + 2 x)^{-2}$ on $x \neq -\tfrac{1}{2}$, compute $f'(x)$ by the General Power Rule, then verify by writing $f(x) = 1 / (1 + 2 x)^{2}$ and applying the General Power Rule with $r = -2$ instead.
+For $f(x) = (1 + 2 x)^{-2}$ on $x \neq -\tfrac{1}{2}$, compute $f'(x)$ by the General power rule, then verify by writing $f(x) = 1 / (1 + 2 x)^{2}$ and applying the General power rule with $r = -2$ instead.
 </ExerciseBlock>
 
 <ExerciseBlock>
-Differentiate $f(r) = \pi r^{2}$ with respect to $r$, treating $\pi$ as a constant by the Constant-Multiple Rule. Recognising $f(r)$ as the area of a disc of radius $r$, identify the geometric quantity the derivative equals.
+Differentiate $f(r) = \pi r^{2}$ with respect to $r$, treating $\pi$ as a constant by the constant multiple rule. Recognising $f(r)$ as the area of a disc of radius $r$, identify the geometric quantity the derivative equals.
 </ExerciseBlock>
 
 <ExerciseBlock>
-Compute $\dfrac{d}{dz}\bigl((z^{2} - 6 z + 9)^{5}\bigr)$ by the General Power Rule, and verify the answer by first writing $z^{2} - 6 z + 9 = (z - 3)^{2}$ and so $(z^{2} - 6 z + 9)^{5} = (z - 3)^{10}$, then differentiating the rewritten form.
+Compute $\dfrac{d}{dz}\bigl((z^{2} - 6 z + 9)^{5}\bigr)$ by the General power rule, and verify the answer by first writing $z^{2} - 6 z + 9 = (z - 3)^{2}$ and so $(z^{2} - 6 z + 9)^{5} = (z - 3)^{10}$, then differentiating the rewritten form.
 </ExerciseBlock>
 
 <ExerciseBlock>
@@ -777,7 +781,7 @@ by differentiating twice and substituting.
 <ExerciseBlock>
 After a publicity drive ends, the daily downloads of a mobile app, in thousands, are modelled by
 $$
-D(t) = -2\,t^{2} + 24\,t + 80, \qquad t = 0, 1, 2, \ldots, 12,
+D(t) = -2\,t^{2} + 24\,t + 80, \qquad 0 \leq t \leq 12,
 $$
 days from the end of the drive. Compute the average rate of change of $D$ over the interval $[3, 4]$, and the instantaneous rate of change at $t = 2$.
 </ExerciseBlock>

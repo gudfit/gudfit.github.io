@@ -94,10 +94,10 @@ f'(x) = r\,x^{r - 1}.
 $$
 </TheoremBlock>
 
-The proof requires the limit construction developed later in this lesson, together with the algebraic expansion of $(x + h)^r$, and the full rational-exponent case is deferred to a later MA0A lesson. The special cases $r = 1, 2, 3$ recover the linear, parabolic, and cubic results already obtained, and $r = 0$ recovers the constant-function result via $f(x) = x^0 = 1$ on $x \neq 0$ with $f'(x) = 0 \cdot x^{-1} = 0$. The remaining rational $r$ extend the toolkit to every root and reciprocal of a root.
+The proof requires the limit construction developed later in this lesson, and the full rational-exponent case is deferred to a later MA0A lesson. The special cases $r = 1, 2, 3$ recover the linear, parabolic, and cubic results already obtained, and $r = 0$ recovers the constant-function result via $f(x) = x^0 = 1$ on $x \neq 0$ with $f'(x) = 0 \cdot x^{-1} = 0$. The remaining rational $r$ extend the toolkit to every root and reciprocal of a root.
 
 <ExampleBlock title="Derivative of $\sqrt{x}$">
-Writing $\sqrt{x} = x^{1/2}$ as in Recitation 1, the Power Rule with $r = \tfrac{1}{2}$ gives
+Writing $\sqrt{x} = x^{1/2}$ as in Recitation 1, the power rule with $r = \tfrac{1}{2}$ gives
 $$
 f'(x) = \tfrac{1}{2} x^{1/2 - 1} = \tfrac{1}{2} x^{-1/2} = \frac{1}{2 \sqrt{x}}.
 $$
@@ -105,7 +105,7 @@ The derivative is defined for every $x > 0$. At $x = 0$ the original $\sqrt{x}$ 
 </ExampleBlock>
 
 <ExampleBlock title="Derivative of $1/x$">
-Writing $1/x = x^{-1}$, the Power Rule with $r = -1$ gives
+Writing $1/x = x^{-1}$, the power rule with $r = -1$ gives
 $$
 f'(x) = (-1) \, x^{-1 - 1} = -x^{-2} = -\frac{1}{x^2}.
 $$
@@ -113,7 +113,7 @@ The derivative is defined for every $x \neq 0$, the same restriction $1/x$ itsel
 </ExampleBlock>
 
 <ExampleBlock title="Derivative of $x^{2/3}$">
-The Power Rule with $r = \tfrac{2}{3}$ gives
+The power rule with $r = \tfrac{2}{3}$ gives
 $$
 f'(x) = \tfrac{2}{3} x^{2/3 - 1} = \tfrac{2}{3} x^{-1/3} = \frac{2}{3\, x^{1/3}}.
 $$
@@ -121,7 +121,7 @@ The original $x^{2/3}$ is defined on every real $x$, since $\tfrac{2}{3}$ has od
 </ExampleBlock>
 
 <ProblemBlock>
-Use the Power Rule to compute $f'(x)$ for each of the following, and state the inputs at which the derivative is defined.
+Use the power rule to compute $f'(x)$ for each of the following, and state the inputs at which the derivative is defined.
 1. $f(x) = x^{7}$.
 2. $f(x) = x^{-4}$.
 3. $f(x) = x^{3/2}$.
@@ -133,7 +133,7 @@ The slope of $y = \sqrt{x}$ at $(4, 2)$ is, by the previous example with $x = 4$
 $$
 f'(4) = \frac{1}{2 \sqrt{4}} = \frac{1}{4}.
 $$
-By Slope Property 3 of Lesson 2AM, the tangent line at $(4, 2)$ has equation
+By slope property 3 of Lesson 2AM, the tangent line at $(4, 2)$ has equation
 $$
 y - 2 = \tfrac{1}{4}\,(x - 4), \qquad \text{equivalently,} \qquad y = \tfrac{1}{4} x + 1.
 $$
@@ -145,7 +145,7 @@ Find the slope of the curve $y = 1/x$ at the point $(2, \tfrac{1}{2})$, and writ
 </ProblemBlock>
 
 <RemarkBlock>
-The Power Rule was stated above without proof, in the same spirit the slope formula for $y = x^2$ was stated in Lesson 2AM: enough to compute with, not yet enough to justify. The justification rests on the **limit**, developed later in this lesson, which makes precise the informal "approaches under successively higher magnification" used so far to describe a tangent line.
+The power rule was stated above without proof, in the same spirit the slope formula for $y = x^2$ was stated in Lesson 2AM: enough to compute with, not yet enough to justify. The justification rests on the **limit**, developed later in this lesson, which makes precise the informal "approaches under successively higher magnification" used so far to describe a tangent line.
 </RemarkBlock>
 
 ## Geometric Meaning and the Tangent Line
@@ -169,7 +169,7 @@ so the curve passes through $(2, \tfrac{1}{2})$ with slope $-\tfrac{1}{4}$: the 
 
 ### Equation of the tangent line at $x = a$
 
-Combining the point of contact $(a, f(a))$ with the slope $f'(a)$ in Slope Property 3 of Lesson 2AM supplies the line uniquely.
+Combining the point of contact $(a, f(a))$ with the slope $f'(a)$ in slope property 3 of Lesson 2AM supplies the line uniquely.
 
 <NoteBlock title="Equation of the Tangent Line at $x = a$">
 The tangent line to the graph of $y = f(x)$ at the point with first coordinate $x = a$ has equation
@@ -189,7 +189,7 @@ Substituting both into the point-slope form completes the equation. There is not
 <ExampleBlock title="Tangent to $y = 1/x^2$ at $x = 2$">
 **Step 1.** The height is $f(2) = 1/2^2 = 1/4$, so the point of contact is $(2, \tfrac{1}{4})$.
 
-**Step 2.** Writing $1/x^2 = x^{-2}$ and applying the Power Rule with $r = -2$,
+**Step 2.** Writing $1/x^2 = x^{-2}$ and applying the power rule with $r = -2$,
 $$
 f'(x) = -2\,x^{-3} = -\frac{2}{x^3},
 $$
@@ -203,9 +203,9 @@ or, isolating $y$, $y = -\tfrac{x}{4} + \tfrac{3}{4}$.
 </ExampleBlock>
 
 <ExampleBlock title="A perpendicular tangent">
-**Find the point on the parabola $y = x^2$ at which the tangent line is perpendicular to the line $y = \tfrac{1}{4} x + 5$, and write the tangent line at that point.**
+Find the point on the parabola $y = x^2$ at which the tangent line is perpendicular to the line $y = \tfrac{1}{4} x + 5$, and write the tangent line at that point.
 
-The given line has slope $\tfrac{1}{4}$; by Slope Property 5 of Lesson 2AM, the perpendicular slope is $-4$. The derivative of $y = x^2$ is $f'(x) = 2x$, so the perpendicular condition becomes $2a = -4$, giving $a = -2$ and the point of contact $(-2, 4)$.
+The given line has slope $\tfrac{1}{4}$; by slope property 5 of Lesson 2AM, the perpendicular slope is $-4$. The derivative of $y = x^2$ is $f'(x) = 2x$, so the perpendicular condition becomes $2a = -4$, giving $a = -2$ and the point of contact $(-2, 4)$.
 
 By the formula above, the tangent line at $(-2, 4)$ with slope $-4$ is
 $$
@@ -241,11 +241,12 @@ $$
 All three notations $f'(x)$, $\frac{d}{dx} f(x)$, and $\frac{dy}{dx}$ denote the same function and are used interchangeably.
 </NoteBlock>
 
-In the new notation the Power Rule reads
+In the new notation the power rule reads
 $$
 \frac{d}{dx}\bigl(x^{r}\bigr) = r\,x^{r - 1},
 $$
 which is convenient because no auxiliary name $f$ has to be introduced before differentiating.
+The equality is read only at inputs where the expression involved makes sense.
 
 <ExampleBlock title="Power Rule in operator form">
 The derivatives already computed acquire shorter expressions:
@@ -265,7 +266,7 @@ Compute each of the following using the operator notation, and state the inputs 
 
 ## The Secant Line and the Derivative
 
-The Power Rule of the previous section was stated without justification, and the slope formula for $y = x^2$ was deferred from Lesson 2AM on the same grounds. This section supplies the missing construction: a procedure that derives the slope of any smooth curve at any point from the function alone, using only the algebra of the line through two points and the geometric idea of one point approaching another along the curve.
+The power rule of the previous section was stated without justification, and the slope formula for $y = x^2$ was deferred from Lesson 2AM on the same grounds. This section supplies the missing construction: a procedure that derives the slope of any smooth curve at any point from the function alone, using only the algebra of the line through two points and the geometric idea of one point approaching another along the curve.
 
 ### Secant lines
 
@@ -275,7 +276,7 @@ A **secant line** to a curve at a point $P$ on it is a straight line that passes
 
 <img src="/pdfs/MA0/Imgs/ma0-2a-3.png" alt="A smooth curve y = f(x) drawn in the plane with two marked points P and Q on it. P is at x-coordinate x with y-coordinate f of x, and Q is at x-coordinate x plus h with y-coordinate f of x plus h. A straight secant line is drawn through P and Q, extending past both. A horizontal dotted segment of length h connects the foot of P with the foot of Q, and a vertical dotted segment of length f of x plus h minus f of x rises from the foot of Q to Q itself, forming the rise-and-run triangle for the secant slope." style="display: block; margin: 1.5rem auto; max-width: 600px; width: 100%;" />
 
-The slope of the secant through $P$ and $Q$ is determined by the two points alone, and Slope Property 2 of Lesson 2AM supplies it directly. Writing $P = (x, f(x))$ and $Q = (x + h,\, f(x + h))$ for some non-zero displacement $h$, the slope of the secant is
+The slope of the secant through $P$ and $Q$ is determined by the two points alone, and slope property 2 of Lesson 2AM supplies it directly. Writing $P = (x, f(x))$ and $Q = (x + h,\, f(x + h))$ for some non-zero displacement $h$, the slope of the secant is
 $$
 \frac{f(x + h) - f(x)}{(x + h) - x} = \frac{f(x + h) - f(x)}{h},
 $$
@@ -283,7 +284,7 @@ the **difference quotient**. The secant line is the geometric object whose slope
 
 ### From secant to tangent
 
-Hold $P$ fixed and slide $Q$ along the curve towards $P$, so that $h$ shrinks towards zero. The secant pivots about $P$ and, when the curve has a tangent line at $P$, the secant approaches that tangent in the same magnification sense as in Lesson 2AM: at progressively smaller $h$ the secant and the tangent become indistinguishable. Translated into numbers, the slope of the secant approaches the slope of the tangent, which is by definition $f'(x)$.
+Hold $P$ fixed and slide $Q$ along the curve towards $P$, so that $h$ shrinks towards zero. The secant pivots about $P$, and if the curve has a tangent line at $P$ the secant approaches that tangent in the same magnification sense as in Lesson 2AM: at progressively smaller $h$ the secant and the tangent become indistinguishable. Translated into numbers, the slope of the secant approaches the slope of the tangent, which is by definition $f'(x)$.
 
 <img src="/pdfs/MA0/Imgs/ma0-2a-4.png" alt="The same curve y = f(x) with the point P fixed and three secant lines drawn through P and successively closer second points on the curve, each lighter in shade than the last to suggest progression. The actual tangent line at P is drawn as a darker, thicker line, and the secants visibly converge towards the tangent as the second point approaches P." style="display: block; margin: 1.5rem auto; max-width: 600px; width: 100%;" />
 
@@ -305,7 +306,7 @@ The recipe converts a problem about tangent lines into a problem of algebraic si
 3. Read off the value the simplified expression approaches as $h \to 0$. That value is $f'(x)$.
 </NoteBlock>
 
-The first three special cases of the Power Rule, together with formulas (1) and (2) of the previous section, fall out at once.
+The first three special cases of the power rule, together with formulas (1) and (2) of the previous section, fall out at once.
 
 ### Verifying the special cases
 
@@ -354,7 +355,7 @@ and substituting back,
 $$
 \frac{f(x + h) - f(x)}{h} = \frac{-h}{x(x + h) \cdot h} = \frac{-1}{x(x + h)}
 $$
-for every $h \neq 0$ with $x + h \neq 0$, the cancellation of $h$ relying on $h \neq 0$. As $h \to 0$ the denominator approaches $x \cdot x = x^2$, and the difference quotient approaches $-1/x^2$. Hence $f'(x) = -1/x^2$ for $x \neq 0$, in agreement with the Power Rule at $r = -1$.
+for every $h \neq 0$ with $x + h \neq 0$, the cancellation of $h$ relying on $h \neq 0$. As $h \to 0$ the denominator approaches $x \cdot x = x^2$, and the difference quotient approaches $-1/x^2$. Hence $f'(x) = -1/x^2$ for $x \neq 0$, in agreement with the power rule at $r = -1$.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -366,7 +367,7 @@ Apply the three-step recipe to compute the derivative of each function below. In
 </ProblemBlock>
 
 <RemarkBlock>
-The derivations above prove the Power Rule for $r = 0, 1, 2, 3$ and for $r = -1$ directly from the limit. The same secant argument with the binomial expansion of $(x + h)^n$ handles every positive integer exponent at once, and slightly more elaborate manipulations recover the rule for negative integers and for rational $r$. The general statement, together with a more careful theory of limits to back the informal "approaches" used here, awaits a later MA0A lesson.
+The derivations above prove the power rule for $r = 0, 1, 2, 3$ and for $r = -1$ directly from the limit. The same secant argument with the binomial expansion of $(x + h)^n$ handles every positive integer exponent at once, and slightly more elaborate manipulations recover the rule for negative integers and for rational $r$. The general statement, together with a more careful theory of limits to back the informal "approaches" used here, awaits a later MA0A lesson.
 </RemarkBlock>
 
 ## Limits
@@ -404,7 +405,9 @@ This does not contradict $g(2) = 100$: the limit ignores the value at the point 
 ### Computing a limit from a table
 
 <ExampleBlock title="A linear limit by tabulation">
-**Compute $\displaystyle \lim_{x \to 2}\,(3x - 5)$.** Tabulating $3x - 5$ at inputs progressively closer to $2$ from each side,
+Compute $\displaystyle \lim_{x \to 2}\,(3x - 5)$.
+
+Tabulating $3x - 5$ at inputs progressively closer to $2$ from each side,
 
 <div style="display: flex; justify-content: center; margin: 1.25rem 0;">
   <table style="border-collapse: collapse; min-width: min(100%, 520px); text-align: center;">
@@ -454,7 +457,7 @@ the outputs from both sides plainly approach $1$, and they can be made as close 
 
 The three panels illustrate the three behaviours that decide whether $\lim_{x \to 2} g(x)$ exists.
 
-In panel (a) the values approach the single number $1$ from both sides, even though $g$ is not defined at $x = 2$, so the limit exists and equals $1$. In panel (b) the values approach $1$ from the left and $2$ from the right; the two one-sided behaviours disagree, so no single number $L$ satisfies the definition and the limit does not exist. In panel (c) the values grow without bound as $x$ approaches $2$ from either side; no real number is approached, and again the limit does not exist.
+In panel (a) the values approach the single number $1$ from both sides, even though $g$ is not defined at $x = 2$, so the limit exists and equals $1$. In panel (b) the values approach $1$ from the left and $2$ from the right; the two approaches disagree, so no single number $L$ satisfies the definition and the limit does not exist. In panel (c) the values grow without bound as $x$ approaches $2$ from either side; no real number is approached, and again the limit does not exist.
 
 ### Limit theorems
 
@@ -514,7 +517,9 @@ $$
 When direct substitution returns the indeterminate form $0/0$, no theorem applies until algebra has cleared the obstruction. Two algebraic moves cover almost every elementary case: factoring, and rationalising.
 
 <ExampleBlock title="Factoring out the obstruction">
-**Compute $\displaystyle \lim_{x \to 3} \frac{x^{2} - 9}{x - 3}$.** Direct substitution gives $\tfrac{0}{0}$. Factoring the numerator,
+Compute $\displaystyle \lim_{x \to 3} \frac{x^{2} - 9}{x - 3}$.
+
+Direct substitution gives $\tfrac{0}{0}$. Factoring the numerator,
 $$
 \frac{x^{2} - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3 \qquad (x \neq 3),
 $$
@@ -532,7 +537,9 @@ Because the limit ignores the value at $x = 3$ entirely, the two functions have 
 </RemarkBlock>
 
 <ExampleBlock title="Rationalising the obstruction">
-**Compute $\displaystyle \lim_{x \to 0} \frac{\sqrt{x + 4} - 2}{x}$.** Direct substitution again gives $\tfrac{0}{0}$. Multiplying numerator and denominator by the conjugate $\sqrt{x + 4} + 2$,
+Compute $\displaystyle \lim_{x \to 0} \frac{\sqrt{x + 4} - 2}{x}$.
+
+Direct substitution again gives $\tfrac{0}{0}$. Multiplying numerator and denominator by the conjugate $\sqrt{x + 4} + 2$,
 $$
 \frac{\sqrt{x + 4} - 2}{x} \cdot \frac{\sqrt{x + 4} + 2}{\sqrt{x + 4} + 2} = \frac{(x + 4) - 4}{x \bigl(\sqrt{x + 4} + 2\bigr)} = \frac{1}{\sqrt{x + 4} + 2}
 $$
@@ -580,7 +587,7 @@ The recipe of the previous section restates without change, now backed by the li
 <NoteBlock title="Computing $f'(x)$ from the definition">
 1. Write the difference quotient $\dfrac{f(x + h) - f(x)}{h}$ for $h \neq 0$.
 2. Simplify algebraically until the cancellation $h \neq 0$ has done its work.
-3. Take the limit as $h \to 0$, using Limit Theorems VII and VIII where applicable. The value is $f'(x)$.
+3. Take the limit as $h \to 0$, using limit theorems VII and VIII where applicable. The value is $f'(x)$.
 </NoteBlock>
 
 The recipe produces either a number or a function depending on what is asked: holding $x = a$ throughout produces the **derivative at $a$**, the single number $f'(a)$; carrying $x$ symbolically produces the **derivative function** $f'$, whose value at any chosen input can then be read off. The two outputs are distinct objects and should be kept apart.
@@ -698,32 +705,32 @@ The output is a function; evaluating it at any specific input gives the correspo
 
 ### Verifying the Power Rule from the limit
 
-The Power Rule was stated without proof and verified by hand for $r = 0, 1, 2, 3$ in the secant section, and the case $r = -1$ was treated alongside as $f(x) = 1/x$. The case $r = \tfrac{1}{2}$ is the next standard one, predicted by the rule to yield $f'(x) = \tfrac{1}{2}\,x^{-1/2} = 1/(2 \sqrt{x})$.
+The power rule was stated without proof and verified by hand for $r = 0, 1, 2, 3$ in the secant section, and the case $r = -1$ was treated alongside as $f(x) = 1/x$. The case $r = \tfrac{1}{2}$ is the next standard one, predicted by the rule to yield $f'(x) = \tfrac{1}{2}\,x^{-1/2} = 1/(2 \sqrt{x})$.
 
 <ProofBlock>
 **The case $f(x) = \sqrt{x}$ on $x > 0$.** Rationalising the difference quotient by multiplying numerator and denominator by the conjugate $\sqrt{x + h} + \sqrt{x}$,
 $$
 \frac{\sqrt{x + h} - \sqrt{x}}{h} \cdot \frac{\sqrt{x + h} + \sqrt{x}}{\sqrt{x + h} + \sqrt{x}} = \frac{(x + h) - x}{h\,\bigl(\sqrt{x + h} + \sqrt{x}\bigr)} = \frac{1}{\sqrt{x + h} + \sqrt{x}}
 $$
-for every $h \neq 0$ with $x + h > 0$, the cancellation of $h$ legitimate because $h \neq 0$. As $h \to 0$ the denominator approaches $\sqrt{x} + \sqrt{x} = 2 \sqrt{x}$ by Limit Theorems II and III applied to the square-root expression, so
+for every $h \neq 0$ with $x + h > 0$, the cancellation of $h$ legitimate because $h \neq 0$. As $h \to 0$ the denominator approaches $\sqrt{x} + \sqrt{x} = 2 \sqrt{x}$ by limit theorems II and III applied to the square-root expression, so
 $$
 f'(x) = \lim_{h \to 0} \frac{1}{\sqrt{x + h} + \sqrt{x}} = \frac{1}{2 \sqrt{x}},
 $$
-in agreement with the Power Rule at $r = \tfrac{1}{2}$.
+in agreement with the power rule at $r = \tfrac{1}{2}$.
 </ProofBlock>
 
 ### Recognising a limit as a derivative
 
-The defining formula reads in both directions. A limit of the form $\lim_{h \to 0} (f(a + h) - f(a))/h$ is by definition $f'(a)$, so a limit that can be massaged into this shape computes a derivative at a point and yields its value via the Power Rule or any other available calculation.
+The defining formula reads in both directions. A limit of the form $\lim_{h \to 0} (f(a + h) - f(a))/h$ is by definition $f'(a)$, so a limit that can be massaged into this shape computes a derivative at a point and yields its value via the power rule or any other available calculation.
 
 <ExampleBlock title="A cube-root limit">
-**Compute $\displaystyle \lim_{x \to 0} \frac{(1 + x)^{1/3} - 1}{x}$.**
+Compute $\displaystyle \lim_{x \to 0} \frac{(1 + x)^{1/3} - 1}{x}$.
 
 Renaming the dummy variable $x$ as $h$ leaves the limit unchanged,
 $$
 \lim_{x \to 0} \frac{(1 + x)^{1/3} - 1}{x} = \lim_{h \to 0} \frac{(1 + h)^{1/3} - 1}{h}.
 $$
-Setting $f(x) = x^{1/3}$ and $a = 1$, the right-hand side is exactly $f'(1)$ by the limit definition. The Power Rule with $r = \tfrac{1}{3}$ gives $f'(x) = \tfrac{1}{3}\,x^{-2/3}$, so
+Setting $f(x) = x^{1/3}$ and $a = 1$, the right-hand side is exactly $f'(1)$ by the limit definition. The power rule with $r = \tfrac{1}{3}$ gives $f'(x) = \tfrac{1}{3}\,x^{-2/3}$, so
 $$
 f'(1) = \tfrac{1}{3} \cdot 1^{-2/3} = \tfrac{1}{3},
 $$
@@ -738,7 +745,7 @@ Apply the limit definition step by step.
 </ProblemBlock>
 
 <ProblemBlock>
-Recognise each limit as $f'(a)$ for a suitable $f$ and $a$, and evaluate it via the Power Rule.
+Recognise each limit as $f'(a)$ for a suitable $f$ and $a$, and evaluate it via the power rule.
 
 1. $\displaystyle \lim_{h \to 0} \frac{(2 + h)^4 - 16}{h}$.
 2. $\displaystyle \lim_{h \to 0} \frac{\sqrt{9 + h} - 3}{h}$.
@@ -761,7 +768,7 @@ The symbol $\infty$ is not a real number; the notation $x \to \infty$ describes 
 
 <img src="/pdfs/MA0/Imgs/ma0-2a-6.png" alt="Two side-by-side panels. The left panel shows a curve that rises from below toward the horizontal dashed line y = 2, getting closer to it as x grows large to the right; the panel is labelled limit as x approaches infinity equals 2. The right panel shows a curve that approaches the horizontal dashed line y = 0 from above as x grows large in the negative direction; the panel is labelled limit as x approaches minus infinity equals 0." style="display: block; margin: 1.5rem auto; max-width: 880px; width: 100%;" />
 
-The Limit Theorems of the previous section apply to limits at infinity without modification, with $a$ replaced by the symbol $\infty$ or $-\infty$ throughout. The polynomial-and-rational rule (Theorem VIII) is replaced by the algebraic divide-by-the-largest-power trick illustrated below.
+The arithmetic limit theorems of the previous section apply to limits at infinity in the examples below. The polynomial-and-rational direct-substitution rule (Theorem VIII) is replaced, for rational functions, by the algebraic divide-by-the-largest-power trick illustrated below.
 
 ### Computing limits at infinity
 
@@ -776,7 +783,7 @@ Both numerator and denominator grow without bound, so direct inspection is incon
 $$
 \frac{6 x - 1}{2 x + 1} = \frac{6 - 1/x}{2 + 1/x}.
 $$
-As $x \to \infty$, the term $1/x$ approaches $0$, so by Limit Theorems III and IV the numerator approaches $6$ and the denominator approaches $2$, and Limit Theorem VI then gives
+As $x \to \infty$, the term $1/x$ approaches $0$, so by limit theorems III and IV the numerator approaches $6$ and the denominator approaches $2$, and Limit Theorem VI then gives
 $$
 \lim_{x \to \infty} \frac{6 x - 1}{2 x + 1} = \frac{6}{2} = 3.
 $$
@@ -796,7 +803,7 @@ Compute each of the following limits.
 The arithmetic rules (I)–(VI) of the previous section read identically for limits at infinity, and the same algebra recombines limits of constituent expressions into the limit of a combination. The next example applies the rules to information read off a graph.
 
 <ExampleBlock title="Combining a graphed limit with the rules">
-Suppose a function $f$ satisfies $\displaystyle \lim_{x \to \infty} f(x) = 2$, as one might read off a horizontal asymptote drawn into a graph. By Limit Theorems IV and I,
+Suppose a function $f$ satisfies $\displaystyle \lim_{x \to \infty} f(x) = 2$, as one might read off a horizontal asymptote drawn into a graph. By limit theorems IV and I,
 $$
 \lim_{x \to \infty} \bigl(1 - 3 f(x)\bigr) = \lim_{x \to \infty} 1 - 3 \lim_{x \to \infty} f(x) = 1 - 3 \cdot 2 = -5,
 $$
@@ -811,7 +818,7 @@ Both calculations rest only on the value $\lim_{x \to \infty} f(x) = 2$; no furt
 
 <img src="/pdfs/MA0/Imgs/ma0-2a-7.png" alt="A smooth curve y = f(x) drawn over the interval from x = -3 to x = 7. The curve passes through the marked point (0, 4) at the y-axis, descends symmetrically to either side toward the horizontal dashed asymptote y = 2 that the curve approaches as x grows large in either direction. Dotted reference lines are drawn from (0, 4) to both axes." style="display: block; margin: 1.5rem auto; max-width: 660px; width: 100%;" />
 
-The function $f$ graphed above satisfies $\lim_{x \to 0} f(x) = 4$ (the value $f(0) = 4$ being attained continuously) and $\lim_{x \to \infty} f(x) = 2$ (the horizontal asymptote $y = 2$). Each of the limits below combines these two facts through the Limit Theorems of the previous section.
+The function $f$ graphed above satisfies $\lim_{x \to 0} f(x) = 4$ (the value $f(0) = 4$ being attained continuously) and $\lim_{x \to \infty} f(x) = 2$ (the horizontal asymptote $y = 2$). Each of the limits below combines these two facts through the limit theorems of the previous section.
 
 <ProblemBlock>
 Refer to the graph above for the values of $f$. Compute each limit.
@@ -825,12 +832,12 @@ Refer to the graph above for the values of $f$. Compute each limit.
 </ProblemBlock>
 
 <RemarkBlock>
-The two limit styles, $x \to a$ and $x \to \pm\infty$, share the same algebraic theory and the same intuition: the value the function settles on as the input is sent to a chosen limiting position. The mechanical difference is that $\infty$ is not a real number and cannot be substituted into a formula, so direct evaluation is replaced by the divide-by-the-largest-power trick of the worked example. The two together cover almost every limit needed in the lessons ahead.
+The two limit styles, $x \to a$ and $x \to \pm\infty$, share the same algebraic intuition: the value the function settles on as the input is sent to a chosen limiting position. The mechanical difference is that $\infty$ is not a real number and cannot be substituted into a formula. For rational functions, direct evaluation is replaced by the divide-by-the-largest-power trick of the worked example. The two styles together cover almost every limit needed in the lessons ahead.
 </RemarkBlock>
 
 ## Differentiability and Continuity
 
-The limit definition of the derivative declared $f$ to be differentiable at $x$ when the difference-quotient limit exists, and **nondifferentiable** otherwise. Up to now this exception has been a footnote: most of the functions in the course are differentiable at every input of their natural domain. The exceptions deserve attention in their own right, both because they arise in honest applied problems (any tariff that changes its rate at a threshold produces one) and because they reveal the conceptual gap between the strictly weaker notion of **continuity** and the stronger one of differentiability. This section catalogues the failure modes for each, proves that differentiability is the stricter condition, and derives the standard continuity statements for polynomial and rational functions.
+The limit definition of the derivative declared $f$ to be differentiable at $x$ when the difference-quotient limit exists, and **nondifferentiable** otherwise. Up to now this exception has been a footnote: most of the functions in the course are differentiable at every input of their natural domain. The exceptions arise in applied problems (a tariff that changes its rate at a threshold produces one) and sit at the boundary between **continuity** and the stronger notion of differentiability. This section catalogues the failure modes for each, shows that differentiability is the stricter condition, and gives the standard continuity statements for polynomial and rational functions.
 
 ### Geometric failures of differentiability
 
@@ -840,7 +847,7 @@ A function fails to be differentiable at an input $a$ in one of three principal 
 
 The three failure modes admit clean descriptions in the language already in place.
 
-A **corner** at $a$, like the absolute value graph $y = |x|$ at the origin from Lesson 1PM, has the property that the secant slopes computed from the right approach a different value from the secant slopes computed from the left. The two-sided limit $\lim_{h \to 0}(f(a + h) - f(a))/h$ therefore fails to exist and $f'(a)$ is undefined.
+A **corner** at $a$, like the absolute value graph $y = |x|$ at the origin from Lesson 1PM, has the property that the secant slopes computed from the right approach a different value from the secant slopes computed from the left. The difference-quotient limit therefore fails to exist and $f'(a)$ is undefined.
 
 A **vertical tangent** at $a$, like the cube root $y = x^{1/3}$ at the origin, has the property that the secant slopes grow without bound as $h$ approaches $0$. No real number is approached, so once again the limit fails and $f'(a)$ is undefined; geometrically, slope is not defined for vertical lines.
 
@@ -928,7 +935,7 @@ For each function below, state whether it is continuous at the indicated input, 
 
 ### Continuity of polynomial and rational functions
 
-The Limit Theorems of the polynomial and rational sections turn into continuity statements at every input of the natural domain.
+The limit theorems of the polynomial and rational sections turn into continuity statements at every input of the natural domain.
 
 <TheoremBlock title="Continuity of Polynomial and Rational Functions">
 Every polynomial function $p$ is continuous at every real number. Every rational function $r = p/q$ is continuous at every real number $a$ with $q(a) \neq 0$.
@@ -940,7 +947,7 @@ For the polynomial case, Limit Theorem VII of the previous section gives $\lim_{
 For the rational case, the natural domain of $r = p/q$ excludes precisely those $a$ with $q(a) = 0$. At every other $a$, Limit Theorem VIII gives $\lim_{x \to a} r(x) = r(a)$, and the continuity definition is again satisfied.
 </ProofBlock>
 
-In particular, every algebraic function written as a polynomial or rational expression is continuous on its natural domain, and the same applies to power functions $x^r$ at every input where the power is defined. The exceptional inputs for which continuity must be checked individually are confined to boundaries between piecewise definitions and to roots of denominators.
+In particular, every algebraic function written as a polynomial or rational expression is continuous on its natural domain, and the same applies to power functions $x^r$ at every input where the power is defined. The exceptional inputs for which continuity must be checked individually include boundaries between piecewise definitions, roots of denominators, and other inputs where the formula changes its behaviour.
 
 ### Differentiability is stronger than continuity
 

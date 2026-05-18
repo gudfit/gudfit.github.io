@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=7pt}
+\setlist[enumerate,2]{itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+\section*{Homework}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+    \item \textbf{Percentage Rate of Change.}
+    \begin{enumerate}[label=(\alph*)]
+        \item Determine the percentage rate of change of \(f(t)=t^2\) at \(t=10\) and at \(t=50\).
+        \item The annual sales \(S\), in pounds, of a company are modelled by
+        \[
+        S(t)=50000e^{\sqrt{t}},
+        \]
+        where \(t\) is the number of years after a fixed reference date. Use a logarithmic derivative to determine the percentage rate of growth of sales at \(t=4\).
+    \end{enumerate}
+
+    \item \textbf{Elasticity of Demand.} For a demand function \(q=f(p)\), use
+    \[
+    E(p)=-\frac{p f'(p)}{f(p)}.
+    \]
+    Find \(E(p)\) and decide whether demand is elastic, inelastic, or unit-elastic at the indicated price.
+    \begin{enumerate}[label=(\alph*)]
+        \item \(q=700-5p\), at \(p=80\).
+        \item \(q=400(116-p^2)\), at \(p=6\).
+    \end{enumerate}
+
+    \item \textbf{Commuter Train Revenue.} Currently \(1800\) people ride a certain commuter train each day and pay \(\$4\) for a ticket. The number of people \(q\) willing to ride the train at price \(p\) is
+    \[
+    q=600(5-\sqrt{p}).
+    \]
+    The railroad would like to increase its revenue.
+    \begin{enumerate}[label=(\alph*)]
+        \item Check that the model agrees with the current data at \(p=4\).
+        \item Is demand elastic or inelastic at \(p=4\)?
+        \item Should the price of a ticket be raised or lowered if the goal is to increase revenue? Justify using elasticity.
+    \end{enumerate}
+
+    \item \textbf{Bounded Growth.} Consider
+    \[
+    f(x)=5(1-e^{-2x}), \qquad x\geq 0.
+    \]
+    \begin{enumerate}[label=(\alph*)]
+        \item Show that \(f\) is increasing and concave down for all \(x\geq 0\).
+        \item Explain why \(f(x)\) approaches \(5\) as \(x\) gets large.
+        \item Sketch the graph of \(f\) on \(x\geq 0\), labelling the horizontal asymptote.
+        \item If \(y=2(1-e^{-x})\), compute \(y'\) and show that \(y'=2-y\).
+    \end{enumerate}
+
+    \item \textbf{Spread of News.} A news item spreads by word of mouth to a potential audience of \(10000\) people. After \(t\) days,
+    \[
+    f(t)=\frac{10000}{1+50e^{-0.4t}}
+    \]
+    people have heard the news.
+    \begin{enumerate}[label=(\alph*)]
+        \item Approximately how many people have heard the news after \(7\) days?
+        \item At approximately what rate is the news spreading after \(14\) days?
+        \item Approximately when have \(7000\) people heard the news?
+        \item Approximately when is the news spreading at \(600\) people per day?
+        \item When is the news spreading at the greatest rate?
+        \item Verify that \(f\) satisfies a differential equation of the form
+        \[
+        f'(t)=c\,f(t)(10000-f(t))
+        \]
+        for a constant \(c\), and find \(c\).
+        \item At what rate is the news spreading when half the potential audience has heard the news?
+    \end{enumerate}
+\end{enumerate}
+
+\end{document}

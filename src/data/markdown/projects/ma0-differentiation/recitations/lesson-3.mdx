@@ -22,7 +22,7 @@ import ExerciseBlock from "../../../../../components/mdx/ExerciseBlock.astro";
 
 # Further Optimization Problems
 
-Lesson 3PM fixed the two-equation template, an objective equation and a constraint equation, against geometric and physical problems: the garden against a wall, the minimum-cost enclosure, the mailable cylinder. The same template carries directly into stockrooms, into lung physiology, into the budget for advertising. Calculus changes nothing in the procedure; only the meaning of the symbols moves. The structural wrinkle this recitation forces into view is bounded domains. When the variable is confined to a closed interval, an interior critical number gives only a *local* extremum, and the absolute optimum can sit at an endpoint instead.
+Lesson 3PM fixed the two-equation template, an objective equation and a constraint equation, against geometric and physical problems: the garden against a wall, the minimum-cost enclosure, the mailable cylinder. The same template carries directly into stockrooms, into lung physiology, into the budget for advertising. Calculus changes nothing in the procedure; only the meaning of the symbols moves. The structural wrinkle this recitation forces into view is bounded domains. When the variable is confined to a closed interval, a critical number inside the interval gives only a *local* extremum, and the absolute optimum can sit at an endpoint instead.
 
 ## Inventory Control
 
@@ -31,13 +31,17 @@ A retailer who orders an entire year's stock in one delivery pays heavily on sto
 The setup is best handled in two steps: first carrying cost alone, with the number of orders treated as a free integer parameter; then the total cost, with the order size treated as a continuous variable.
 
 <ExampleBlock title="Carrying cost under different ordering frequencies">
-A supermarket expects to sell 1200 cases of frozen orange juice at a steady rate over the next year. Carrying one case in inventory for one year costs £8, computed on the **average** inventory during a single order–reorder period. Equally spaced orders of equal size are placed. Find the annual carrying cost when the manager places **(a)** one order, **(b)** two orders, **(c)** four orders.
+A supermarket expects to sell 1200 cases of frozen orange juice at a steady rate over the next year. Carrying one case in inventory for one year costs £8, computed on the **average** inventory during a single order–reorder period. Equally spaced orders of equal size are placed. Find the annual carrying cost when the manager places:
 
-**(a)** A single delivery of 1200 cases. Inventory starts at 1200 and runs steadily down to 0, so the average inventory over the year is $\frac{1200}{2}=600$ cases. Carrying cost: $600 \times 8 = £4800$.
+1. one order,
+2. two orders,
+3. four orders.
 
-**(b)** Two deliveries of $1200/2 = 600$ cases each. Across each half-year the inventory drops from 600 to 0; the average is 300 cases. Carrying cost: $300 \times 8 = £2400$.
+1. A single delivery of 1200 cases. Inventory starts at 1200 and runs steadily down to 0, so the average inventory over the year is $\frac{1200}{2}=600$ cases. Carrying cost: $600 \times 8 = £4800$.
 
-**(c)** Four deliveries of 300 cases each. The average inventory per quarter is 150 cases. Carrying cost: $150 \times 8 = £1200$.
+2. Two deliveries of $1200/2 = 600$ cases each. Across each half-year the inventory drops from 600 to 0; the average is 300 cases. Carrying cost: $300 \times 8 = £2400$.
+
+3. Four deliveries of 300 cases each. The average inventory per quarter is 150 cases. Carrying cost: $150 \times 8 = £1200$.
 
 More frequent orders cut the carrying cost, and the cut is sizeable. Putting back a fixed cost per delivery will pull in the other direction; the optimum sits where the two marginal effects cancel.
 </ExampleBlock>
@@ -111,11 +115,11 @@ Differentiating,
 $$
 v'(r) = \tilde{k}\,(2 r_{0} r - 3 r^{2}) = \tilde{k}\, r\,(2 r_{0} - 3 r).
 $$
-The zeros of $v'$ are $r = 0$ and $r = \tfrac{2}{3} r_{0}$. The interior critical number is the substantive candidate, the other being an endpoint. The second derivative,
+The zeros of $v'$ are $r = 0$ and $r = \tfrac{2}{3} r_{0}$. The critical number inside the interval is the substantive candidate, the other being an endpoint. The second derivative,
 $$
 v''(r) = \tilde{k}\,(2 r_{0} - 6 r),
 $$
-evaluated at $r = \tfrac{2}{3} r_{0}$ gives $v''\!\bigl(\tfrac{2}{3} r_{0}\bigr) = -2 \tilde{k} r_{0} < 0$, so the interior critical number gives a local maximum. The endpoint values are $v(0) = 0$ and $v(r_{0}) = 0$, both lying below $v\!\bigl(\tfrac{2}{3} r_{0}\bigr) > 0$, so the local maximum is in fact the absolute maximum on the closed interval.
+evaluated at $r = \tfrac{2}{3} r_{0}$ gives $v''\!\bigl(\tfrac{2}{3} r_{0}\bigr) = -2 \tilde{k} r_{0} < 0$, so that critical number gives a local maximum. The endpoint values are $v(0) = 0$ and $v(r_{0}) = 0$, both below $v\!\bigl(\tfrac{2}{3} r_{0}\bigr) > 0$, so the local maximum is the absolute maximum on the closed interval.
 
 The optimal contraction during a cough is to **two-thirds of the resting radius**, independent of the empirical constants $a$ and $b$. The ratio is forced by the structure of the model.
 </ExampleBlock>
@@ -123,12 +127,12 @@ The optimal contraction during a cough is to **two-thirds of the resting radius*
 <img src="/pdfs/MA0/Imgs/ma0-r4-3.png" alt="Graph of v(r) = k(r0 r squared minus r cubed) on the interval from r equals 0 to r equals r0. The curve rises from zero at the left endpoint, peaks at r equals two-thirds of r0, and returns to zero at r equals r0. The peak is marked, with dotted reference lines drawn to both axes." style="display: block; margin: 1.5rem auto; max-width: 480px; width: 100%;" />
 
 <RemarkBlock title="The endpoint candidates were not optional">
-Both ends of the interval, $r = 0$ and $r = r_{0}$, were checked alongside the interior critical number. They turned out to be tied at $v = 0$ and so could not displace the interior maximum, but the sample was forced rather than freely chosen: on a closed interval, any candidate for the absolute optimum that lies on the boundary must be evaluated and compared against the interior critical numbers. The next section makes the warning bite.
+Both ends of the interval, $r = 0$ and $r = r_{0}$, were checked alongside the critical number inside the interval. They turned out to be tied at $v = 0$ and so could not displace the maximum, but the sample was forced rather than freely chosen: on a closed interval, any candidate for the absolute optimum that lies on the boundary must be evaluated and compared against the critical numbers. The next section makes the warning bite.
 </RemarkBlock>
 
 ## When the Optimum Sits at an Endpoint
 
-In the inventory problem and the cough model the interior critical number won outright. The next example shows the opposite outcome: the global maximum lies at an endpoint, while the interior critical number gives only a local *minimum*. A zero of the derivative still pins down a local extremum; the trouble is that local extrema need not be the answer to the applied question.
+In the inventory problem and the cough model the critical number inside the interval won outright. The next example shows the opposite outcome: the global maximum lies at an endpoint, while the critical number inside the interval gives only a local *minimum*. A zero of the derivative gives a candidate, no more; the trouble is that local extrema need not be the answer to the applied question.
 
 <ExampleBlock title="Maximizing the combined area of two corrals with a fixed length of fencing">
 A rancher has 204 meters of fencing to enclose two separate corrals: one square, the other a rectangle whose length is twice its width. Non-negative dimensions are admissible, so either corral may degenerate to width zero. Find the dimensions giving the largest combined area.
@@ -171,14 +175,14 @@ A(34) &= 2601 - 153(34) + \tfrac{17}{4}(34)^{2} \\
       &= 2601 - 5202 + 4913 = 2312.
 \end{aligned}
 $$
-The absolute maximum on $[0, 34]$ is $A(0) = 2601$ square meters, attained at $x = 0$. From the constraint $h = 51$. The rancher should build **only the square corral**, of side 51 m, and omit the rectangle altogether. The interior critical number $x = 18$ gives the *smallest* combined area, $A(18) = 1224$ square meters.
+The absolute maximum on $[0, 34]$ is $A(0) = 2601$ square meters, attained at $x = 0$. From the constraint $h = 51$. The rancher should build **only the square corral**, of side 51 m, and omit the rectangle altogether. The critical number $x = 18$ gives the *smallest* combined area, $A(18) = 1224$ square meters.
 
-A zero of the derivative announces a local extremum, no more. The applied question may demand the opposite kind, and on a closed interval the answer can sit at the boundary while the interior critical number sits in the wrong direction.
+A zero of the derivative gives a candidate, no more. The applied question may demand the opposite kind, and on a closed interval the answer can sit at the boundary while the critical number points in the wrong direction.
 </ExampleBlock>
 
 <img src="/pdfs/MA0/Imgs/ma0-r4-4.png" alt="Diagram of the two corrals drawn separately. The square corral on the left has all four sides labeled h. The rectangular corral on the right has width x and length 2x. A heading above the figure records the total fencing constraint 4h plus 6x equals 204." style="display: block; margin: 1.5rem auto; max-width: 400px; width: 100%;" />
 
-<img src="/pdfs/MA0/Imgs/ma0-r4-5.png" alt="Graph of A(x) equals 2601 minus 153x plus seventeen-quarters x squared on the closed interval from 0 to 34, an upward-opening parabola. The left endpoint at (0, 2601) is the absolute maximum, the interior critical number x equals 18 attains the minimum value A equals 1224, and the right endpoint at (34, 2312) sits between the two. All three points are marked." style="display: block; margin: 1.5rem auto; max-width: 480px; width: 100%;" />
+<img src="/pdfs/MA0/Imgs/ma0-r4-5.png" alt="Graph of A(x) equals 2601 minus 153x plus seventeen-quarters x squared on the closed interval from 0 to 34, an upward-opening parabola. The left endpoint at (0, 2601) is the absolute maximum, the critical number x equals 18 attains the minimum value A equals 1224, and the right endpoint at (34, 2312) sits between the two. All three points are marked." style="display: block; margin: 1.5rem auto; max-width: 480px; width: 100%;" />
 
 <ProblemBlock>
 A farmer has 300 meters of fencing to enclose a rectangular field and divide it into two equal pens by a fence parallel to one side. Let $x$ be the length of the side perpendicular to the dividing fence.
@@ -203,7 +207,7 @@ P(s) = R(s) - s = 20 \sqrt{s} - s, \qquad s \geq 0.
 $$
 Find the spend that maximizes net profit.
 
-Writing $P(s) = 20 s^{1/2} - s$, the Power Rule and the Sum Rule give
+Writing $P(s) = 20 s^{1/2} - s$, the power rule and the sum rule give
 $$
 P'(s) = 20 \cdot \tfrac{1}{2} s^{-1/2} - 1 = \frac{10}{\sqrt{s}} - 1.
 $$
@@ -224,7 +228,7 @@ The second derivative is $P''(s) = -5 s^{-3/2} < 0$ for all $s > 0$, so $s = 100
 The firm revises its revenue model to $R(s) = 30 s^{2/3}$ (in thousands of pounds) for the same weekly advertising spend $s$.
 1. Write the new net profit function $P(s)$.
 2. Find the spend maximizing net profit.
-3. Confirm with the Second-Derivative Test.
+3. Confirm with the second derivative test.
 4. Compare the optimum with that of the square-root model. Which model prescribes the more aggressive spend, and why does the comparison run that way?
 </ProblemBlock>
 
@@ -276,7 +280,7 @@ When a firm faces many competitors, its own sales barely move the market price, 
 $$
 R(x) = x \cdot p = x \cdot f(x),
 $$
-no longer a straight line but typically a downward-opening curve with an interior maximum.
+no longer a straight line but typically a downward-opening curve with a maximum.
 
 <ExampleBlock title="Maximizing revenue under a linear demand curve">
 The demand equation for a monopolist's product is $p = 6 - \tfrac{1}{2} x$ pounds. Find the production level giving the greatest total revenue.
@@ -330,7 +334,7 @@ Of the two prices already tested, the £6 price was already at the optimum; the 
 
 ### Maximizing Profit
 
-With the cost function and the revenue function in hand, the profit function $P(x) = R(x) - C(x)$ is differentiated like any other; the critical number gives the optimum production level whenever the Second-Derivative Test confirms a maximum.
+With the cost function and the revenue function in hand, the profit function $P(x) = R(x) - C(x)$ is differentiated like any other; the critical number gives the optimum production level whenever the second derivative test confirms a maximum.
 
 <ExampleBlock title="Maximizing profit for a monopolist">
 The demand equation for a monopolist is $p = 100 - 0.01 x$ pounds, and the cost function is $C(x) = 50 x + 10{,}000$ pounds. Find the production level maximizing profit, the corresponding price, and the maximum profit.
@@ -407,7 +411,7 @@ Profit is maximized at the production level where marginal revenue equals margin
 A firm has cost function $C(x) = 0.002 x^{3} - 0.6 x^{2} + 75 x + 100$ and faces the demand equation $p = 200 - x$.
 1. Write the revenue function $R(x)$ and the profit function $P(x)$.
 2. Compute $R'(x)$, $C'(x)$, and the critical number satisfying $R'(x) = C'(x)$.
-3. Confirm with the Second-Derivative Test that the critical number maximizes $P$.
+3. Confirm with the second derivative test that the critical number maximizes $P$.
 4. Compute the optimal price and the maximum profit.
 </ProblemBlock>
 
