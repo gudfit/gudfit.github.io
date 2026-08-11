@@ -1,0 +1,494 @@
+/*
+ * The Lean exercise widget.
+ *
+ * Same furniture as the code listings elsewhere on the site: a flush-left
+ * panel on a raised ground, a hairline down the left edge, numbers in the margin and a
+ * small caption above. No cards, no shadows, no rounded corners; the state of
+ * the proof is carried by the colour of that one hairline.
+ */
+
+.lean-widget {
+  --lean-gutter: 2ch;
+  --lean-pad: 1rem;
+  --lean-line-height: 1.65;
+  --lean-edge: rgb(var(--fg) / 0.14);
+  position: relative;
+  margin: 1.1rem 0 0;
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  line-height: var(--lean-line-height);
+  text-align: left;
+  hyphens: none;
+}
+
+/* The caption names the listing, as the language label does on a code block. */
+.lean-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(var(--fg) / 0.28);
+  user-select: none;
+}
+
+.lean-caption-kind {
+  color: rgb(var(--fg) / 0.22);
+}
+
+.lean-code {
+  background: rgb(var(--raised));
+  border-left: 2px solid var(--lean-edge);
+  transition: border-color 0.25s ease;
+}
+
+.lean-widget[data-state="ok"] .lean-code {
+  border-left-color: rgb(var(--worked));
+}
+
+.lean-widget[data-state="error"] .lean-code {
+  border-left-color: rgb(var(--error));
+}
+
+/* Lines are blocks so that an error can be marked across the full measure. */
+.lean-line {
+  display: block;
+  white-space: pre;
+}
+
+.lean-line-number {
+  display: inline-block;
+  width: var(--lean-gutter);
+  margin-right: var(--lean-pad);
+  padding-right: 0.75rem;
+  box-sizing: content-box;
+  text-align: right;
+  color: rgb(var(--fg) / 0.15);
+  border-right: 1px solid rgb(var(--fg) / 0.06);
+  user-select: none;
+}
+
+.lean-line-error {
+  background: rgb(var(--error) / 0.09);
+}
+
+.lean-line-error .lean-line-number {
+  color: rgb(var(--error));
+  border-right-color: rgb(var(--error) / 0.45);
+}
+
+/* The statement is given, not written: it reads a shade back from the proof. */
+.lean-widget .lean-frozen {
+  margin: 0;
+  padding: 0.75rem var(--lean-pad) 0;
+  background: transparent;
+  border: 0;
+  overflow-x: auto;
+  color: rgb(var(--ink) / 0.62);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lean-frozen .lean-constant,
+.lean-frozen .lean-keyword,
+.lean-frozen .lean-type,
+.lean-frozen .lean-connective {
+  opacity: 0.78;
+}
+
+/* The editable region: a highlighted layer with a transparent textarea on top. */
+.lean-edit {
+  position: relative;
+  min-height: calc(2 * var(--lean-line-height) * 1em);
+}
+
+/* The listing runs continuously: the statement's last line and the proof's
+   first line sit one line apart, as they would in a file. */
+.lean-widget .lean-frozen + .lean-edit .lean-render {
+  padding-top: 0;
+}
+
+.lean-widget .lean-render,
+.lean-widget .lean-input {
+  margin: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.lean-widget .lean-render {
+  padding: 0 var(--lean-pad) 0.75rem;
+  background: transparent;
+  color: rgb(var(--ink));
+  overflow-x: auto;
+  pointer-events: none;
+}
+
+.lean-widget .lean-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--lean-pad) 0.75rem
+    calc(var(--lean-pad) + var(--lean-gutter) + 0.75rem + var(--lean-pad));
+  background: transparent;
+  color: transparent;
+  caret-color: rgb(var(--worked));
+  resize: none;
+  overflow: auto;
+  outline: none;
+}
+
+.lean-input::selection {
+  background: rgb(var(--worked) / 0.22);
+}
+
+.lean-input:focus-visible + .lean-focus-ring,
+.lean-edit:focus-within {
+  outline: none;
+}
+
+.lean-widget:focus-within .lean-code {
+  border-left-color: rgb(var(--fg) / 0.3);
+}
+
+.lean-widget[data-state="ok"]:focus-within .lean-code {
+  border-left-color: rgb(var(--worked));
+}
+
+/* --- the bar of actions --------------------------------------------------- */
+
+.lean-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding-top: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.lean-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: rgb(var(--fg) / 0.4);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.lean-button:hover {
+  color: rgb(var(--worked));
+}
+
+.lean-button:disabled {
+  color: rgb(var(--fg) / 0.18);
+  cursor: default;
+}
+
+.lean-shortcut {
+  color: rgb(var(--fg) / 0.2);
+}
+
+.lean-status {
+  margin-left: auto;
+  color: rgb(var(--fg) / 0.32);
+  text-align: right;
+}
+
+.lean-widget[data-state="ok"] .lean-status {
+  color: rgb(var(--worked));
+}
+
+.lean-widget[data-state="error"] .lean-status {
+  color: rgb(var(--error));
+}
+
+/* --- the info view -------------------------------------------------------- */
+
+.lean-info {
+  margin-top: 0.55rem;
+  padding: 0.6rem 0 0.15rem var(--lean-pad);
+  border-left: 2px solid rgb(var(--fg) / 0.07);
+  color: rgb(var(--muted));
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.lean-info:empty {
+  display: none;
+}
+
+.lean-info-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(var(--fg) / 0.24);
+}
+
+.lean-info-block + .lean-info-block {
+  margin-top: 0.75rem;
+}
+
+.lean-turnstile {
+  color: rgb(var(--worked));
+}
+
+.lean-case {
+  color: rgb(var(--fg) / 0.35);
+  font-style: italic;
+}
+
+.lean-error {
+  color: rgb(var(--error));
+}
+
+.lean-error .lean-info-label {
+  color: rgb(var(--error) / 0.6);
+}
+
+.lean-warning {
+  color: rgb(var(--flag));
+}
+
+.lean-done {
+  color: rgb(var(--worked));
+}
+
+/* --- token colours -------------------------------------------------------- */
+
+.lean-keyword {
+  color: rgb(var(--accent));
+}
+
+.lean-tactic {
+  color: rgb(var(--accent));
+}
+
+.lean-constant {
+  color: rgb(var(--flag));
+}
+
+.lean-type {
+  color: rgb(var(--worked));
+}
+
+.lean-number {
+  color: rgb(var(--flag));
+}
+
+.lean-connective {
+  color: rgb(var(--ink));
+}
+
+.lean-symbol {
+  color: rgb(var(--muted));
+}
+
+.lean-comment {
+  color: rgb(var(--faint));
+  font-style: italic;
+}
+
+.lean-sorry {
+  color: rgb(var(--error));
+  text-decoration: underline wavy rgb(var(--error) / 0.4);
+  text-underline-offset: 3px;
+}
+
+/* --- the exercise heading ------------------------------------------------- */
+
+.lean-exercise-heading {
+  color: rgb(var(--worked));
+}
+
+.lean-exercise-heading .mdx-block-anchor {
+  color: inherit;
+}
+
+/* A finished exercise is marked in the margin, like a proof's tombstone. */
+.lean-exercise[data-solved="true"] > .lean-exercise-heading::before {
+  content: "∎ ";
+  color: rgb(var(--worked));
+}
+
+/* --- the section that collects them --------------------------------------- */
+
+/*
+ * Prose on a sheet.
+ *
+ * The section opts out of the site's typography so that the tally, the note
+ * and the reference are not restyled around it. A sheet that teaches as it
+ * goes needs its prose back, so the text is set here to match the book. Only
+ * direct children are touched: the body of an exercise carries its own.
+ */
+.exercise-sheet > :is(p, ul, ol) {
+  margin: 0.85rem 0;
+  font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: rgb(var(--ink));
+  text-align: justify;
+  hyphens: auto;
+}
+
+.exercise-sheet > :is(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+.exercise-sheet > ul {
+  list-style: disc;
+}
+
+.exercise-sheet > ol {
+  list-style: decimal;
+}
+
+.exercise-sheet > :is(ul, ol) li {
+  margin: 0.25rem 0;
+}
+
+/*
+ * Headings are left to the page: a division of a sheet should look like every
+ * other division of the chapter, and the book already says how those are set.
+ *
+ * Justification is not left to the page. It is switched off inside `not-prose`,
+ * which is right for the furniture and wrong for a sheet that is mostly text,
+ * so it is switched back on here with the weight needed to outrank that.
+ */
+.prose-book [data-exercise-section].not-prose .exercise-sheet > :is(p, li) {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.exercise-sheet a {
+  color: rgb(var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/*
+ * A name from the language, set as the page sets one anywhere else. The prose
+ * of a sheet carries a great many of them, and the chip is what keeps a tactic
+ * and the sentence around it apart.
+ */
+.exercise-sheet code {
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.exercise-sheet > :is(p, li) code {
+  border: 1px solid rgb(var(--fg) / 0.08);
+  border-radius: 0.25rem;
+  background: rgb(var(--fg) / 0.05);
+  padding: 0.05rem 0.3rem;
+  font-size: 0.875em;
+  color: rgb(var(--ink));
+}
+
+/* A tactic that titles a division is the title, and takes no chip. */
+.exercise-sheet > :is(h3, h4) code {
+  font-size: 0.92em;
+  color: rgb(var(--accent));
+}
+
+.lean-tally {
+  font-variant-numeric: tabular-nums;
+}
+
+.lean-tally[data-complete="true"] {
+  color: rgb(var(--worked));
+}
+
+/*
+ * The reference is an appendix, not part of the text: a reader consults it and
+ * closes it again, so this one stays a disclosure. It opts out of the panelled
+ * accordion the site gives a <details> in prose, and is just a line of type.
+ */
+.lean-reference {
+  border-left: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+.lean-reference:hover {
+  border-left: 0;
+  background: none;
+}
+
+.lean-reference > .lean-reference-title {
+  display: block;
+  padding: 0;
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(var(--fg) / 0.35);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.lean-reference > .lean-reference-title:hover {
+  color: rgb(var(--accent));
+}
+
+.lean-reference > .lean-reference-title::-webkit-details-marker {
+  display: none;
+}
+
+/* One marker, from here: the site-wide accordion adds its own. The space is
+   non-breaking, since a trailing space in `content` collapses. */
+.lean-reference > .lean-reference-title::before {
+  content: "▸\00a0\00a0";
+  transform: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.lean-reference[open] > .lean-reference-title::before {
+  content: "▾\00a0\00a0";
+}
+
+.lean-reference table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lean-reference td {
+  padding: 0.18rem 1rem 0.18rem 0;
+  vertical-align: baseline;
+  border: 0;
+}
+
+.lean-reference td:first-child {
+  width: 1%;
+  white-space: nowrap;
+  color: rgb(var(--accent));
+}
+
+/* Lean in the reference is set in the code face, the glosses in the book face. */
+.lean-reference td:first-child,
+.lean-reference .lean-statement {
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.94em;
+}
+
+@media (max-width: 640px) {
+  .lean-widget {
+    font-size: 0.78rem;
+    --lean-pad: 0.6rem;
+  }
+}

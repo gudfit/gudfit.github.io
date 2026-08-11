@@ -1,0 +1,203 @@
+/*
+ * Theorem environments, set the way `amsthm` sets them.
+ *
+ * LaTeX gives three theorem styles, and each fixes the shape of the head and of
+ * the body. They are declared here as classes so a block picks a style rather
+ * than re-deciding its own italics:
+ *
+ *   \theoremstyle{plain}       bold head, italic body
+ *                              theorem, lemma, corollary, proposition
+ *   \theoremstyle{definition}  bold head, roman body
+ *                              definition, example, exercise, problem
+ *   \theoremstyle{remark}      italic head, roman body
+ *                              remark, note
+ *
+ * and `proof`, which is not a theorem style: italic head, roman body, closed by
+ * a tombstone rather than numbered.
+ *
+ * The head runs in — `Theorem 1 (Name).` followed by the statement on the same
+ * line — with amsthm's `headpunct={.}` and its 5pt space before the body. No
+ * rules, no panels: the head carries the weight and the colour names the kind.
+ */
+
+/*
+ * A chapter is one page, and a page of mathematics is an enormous document:
+ * a lesson runs to some twenty-seven thousand elements, most of them the spans
+ * KaTeX sets a formula from. Laying all of that out costs a quarter of a second
+ * a pass, and the pass is repeated each time a web font arrives.
+ *
+ * `content-visibility: auto` lets the browser skip layout and paint for a block
+ * that is off screen, which on a page read one screen at a time is nearly all
+ * of them; the size beside it is what the block is assumed to be until it has
+ * been laid out once, after which its real size is remembered. The figures are
+ * the measured medians for each kind, so the scrollbar barely moves.
+ *
+ * Nothing about the content changes: the text is in the document, findable,
+ * reachable by anchor, and read by a screen reader as it always was.
+ */
+.mdx-block {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+  /* amsthm's \topsep. */
+  margin: 1.2em 0;
+  scroll-margin-top: 2rem;
+  /*
+   * Computer Modern, from the fonts KaTeX ships, so a block is set in the same
+   * face as the mathematics inside it wherever it appears. Course pages get this
+   * from .prose-book; a block dropped into a blog or a note would otherwise come
+   * out in the mono UI face.
+   */
+  font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+}
+
+/* A block carrying a widget is a good deal taller than a stated theorem. */
+.lean-exercise {
+  contain-intrinsic-size: auto 260px;
+}
+
+.answer-exercise {
+  contain-intrinsic-size: auto 460px;
+}
+
+/* On paper there is no such thing as off screen. */
+@media print {
+  .mdx-block {
+    content-visibility: visible;
+  }
+}
+
+.mdx-block::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Code keeps the code face; only the prose is Computer Modern. */
+.mdx-block code,
+.mdx-block pre,
+.mdx-block kbd,
+.mdx-block samp {
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * The run-in head. Floating it lets the statement wrap under the head the way a
+ * run-in paragraph does in TeX, instead of hanging in a column of its own.
+ */
+.mdx-block-heading {
+  float: left;
+  margin: 0 0.42em 0 0;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.mdx-block-body {
+  color: rgb(var(--ink));
+}
+
+.mdx-block-body > *:first-child {
+  margin-top: 0;
+}
+
+.mdx-block-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* --- \theoremstyle{plain} ------------------------------------------------- */
+
+/*
+ * One deliberate departure from amsthm: its `plain` style sets the statement in
+ * italic, and a theorem the length of De Morgan's laws is hard going that way.
+ * Statements are upright here. Add `mdx-block-italic` to a block that wants the
+ * LaTeX default back.
+ */
+
+.mdx-block-italic p,
+.mdx-block-italic li {
+  font-style: italic;
+}
+
+/* --- \theoremstyle{definition} -------------------------------------------- */
+
+/* Bold head, roman body: the default shape above, so nothing to add. */
+
+/* --- \theoremstyle{remark} ------------------------------------------------ */
+
+.thm-remark > .mdx-block-heading {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.thm-remark > .mdx-block-body p,
+.thm-remark > .mdx-block-body li {
+  font-style: normal;
+}
+
+/*
+ * Mathematics stays upright inside an italic statement: TeX switches to text
+ * italic for the prose but math mode is unaffected.
+ */
+.mdx-block-italic .katex,
+.thm-plain .katex {
+  font-style: normal;
+}
+
+.mdx-block-anchor {
+  text-decoration: none;
+}
+
+.mdx-block-anchor::after {
+  content: " #";
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mdx-block:hover .mdx-block-anchor::after,
+.mdx-block-anchor:focus-visible::after {
+  opacity: 0.4;
+}
+
+/* A cross-reference lands somewhere visible. */
+.mdx-block:target {
+  background: rgb(var(--fg) / 0.04);
+  box-shadow: 0 0 0 0.6rem rgb(var(--fg) / 0.04);
+  border-radius: 2px;
+}
+
+/* --- proof ---------------------------------------------------------------- */
+
+/* Closed by a tombstone on the last line, not by a box. */
+.proof-body > *:last-child::after {
+  content: "□";
+  float: right;
+  margin-left: 0.5em;
+  color: rgb(var(--faint));
+}
+
+.proof-heading,
+.solution-heading {
+  font-weight: 400;
+  font-style: italic;
+  color: rgb(var(--muted));
+}
+
+.proof-body,
+.solution-body {
+  color: rgb(var(--muted));
+}
+
+/* A proof belongs to the statement above it, so it sits closer than \topsep. */
+.thm-plain + .thm-proof {
+  margin-top: 0.7em;
+}
+
+.note-body a {
+  color: rgb(var(--accent));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+
+.note-body a:hover {
+  color: rgb(var(--accent));
+}

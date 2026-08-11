@@ -1,4 +1,8 @@
 ---
+/**
+ * \theoremstyle{remark}: italic head, roman body. The head is what leans, not
+ * the statement — the opposite of a theorem.
+ */
 interface Props {
   title?: string;
   label?: string;
@@ -9,17 +13,19 @@ const { title, label, number }: Props = Astro.props;
 const id = label ? String(label) : undefined;
 const heading = `Remark${number !== undefined ? ` ${number}` : ""}${
   title ? ` (${title})` : ""
-}`;
+}.`;
 ---
 
 <section
   id={id}
-  class="not-prose my-5 rounded-sm border-l-2 border-dashed border-zinc-600 bg-white/[0.015] py-2.5 pl-4 pr-3"
+  class="mdx-block thm-remark"
+  data-block
+  data-kind="Remark"
+  data-number={number !== undefined ? String(number) : ""}
+  data-title={title}
 >
-  <div class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-    {heading}
-  </div>
-  <div class="mdx-block-body mt-1.5 text-[0.94rem] italic leading-[1.6] text-zinc-400">
+  <p class="mdx-block-heading text-muted">{heading}</p>
+  <div class="mdx-block-body text-muted">
     <slot />
   </div>
 </section>

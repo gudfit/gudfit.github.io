@@ -6,25 +6,28 @@ import { Image } from "astro:assets";
 <div
   class="flex lg:max-w-[400px] text-white flex-col space-y-2 lg:space-y-0 lg:pt-2"
 >
-  <h1 class="text-3xl text-center lg:text-left lg:text-xs lg:font-bold h-auto">
+  <h1 class="text-3xl text-center lg:text-left lg:text-xs lg:font-bold h-auto tracking-wider text-white/90">
     Gudfit
   </h1>
   <div
-    class="border-2 flex-1 flex flex-col justify-between text-base overflow-hidden p-2"
+    class="border-2 border-white/20 flex-1 flex flex-col justify-between text-base overflow-hidden p-3 bg-white/[0.01]"
   >
-    <p class="mb-2">Welcome to my personal blog.</p>
+    <p class="mb-3 text-sm leading-snug text-zinc-300">
+      A dedicated study blog. The maths and physics I'm taking, written up lecture by
+      lecture and never ahead of the class.
+    </p>
     <a
       href="/about"
-      class="border-2 p-2 tracking-wider font-bold text-center bg-white text-[#000000] hover:invert"
+      class="border-2 border-white/40 p-2 tracking-wider font-bold text-center bg-ink text-paper hover:bg-accent hover:text-paper hover:border-accent transition-all duration-150"
     >
-      <button> ABOUT ME </button>
+      <button class="cursor-pointer"> ABOUT ME </button>
     </a>
   </div>
   <div class="lg:pt-2">
     <Image
       src={wingedPicture}
       alt={"Image of an winged being holding a sword."}
-      class={"border-2 p-1 w-full lg:w-auto"}
+      class={"border-2 border-white/20 p-1 w-full lg:w-auto object-cover"}
     />
   </div>
 </div>

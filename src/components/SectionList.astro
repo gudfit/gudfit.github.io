@@ -30,7 +30,16 @@ const sortedEntries = [...entries].sort(sortByNewest);
           );
         })
       ) : (
-        <li class="text-sm text-white/50">{`No ${label} published yet.`}</li>
+        <li class="text-sm text-white/50">
+          {type === "notes" ? (
+            <span>
+              Nothing here yet. Lecture material lives under{" "}
+              <a href="/courses" class="text-notes underline underline-offset-4">courses</a>.
+            </span>
+          ) : (
+            `No ${label} published yet.`
+          )}
+        </li>
       )}
     </ol>
   </nav>

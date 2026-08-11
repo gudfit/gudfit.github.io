@@ -1,0 +1,93 @@
+---
+/**
+ * Cross-reference to a labelled block on the same page, in the spirit of \ref.
+ *
+ *   <DefinitionBlock label="def:derivative" title="Derivative"> ... </DefinitionBlock>
+ *   ... as in <Ref to="def:derivative" />           -> "Definition 12"
+ *   ... see <Ref to="def:derivative" short />       -> "12"
+ *   ... the <Ref to="def:derivative" text="definition above" />
+ *
+ * The number is filled in on load from the target block, so a reference may point
+ * forwards to something defined later on the page.
+ */
+interface Props {
+  to: string;
+  /** Number only, for "see (12)" style references. */
+  short?: boolean;
+  /** Replace the generated label with your own wording. */
+  text?: string;
+  /**
+   * Filled in by the numbering plugin when the target is on the same page, so
+   * the reference reads correctly in the HTML itself rather than waiting for a
+   * script. Left empty for a target in another lesson, which only the
+   * whole-course book has to hand.
+   */
+  kind?: string;
+  number?: string;
+}
+
+const { to, short = false, text, kind, number }: Props = Astro.props;
+const mode = text ? "text" : short ? "short" : "full";
+
+const resolved =
+  text ??
+  (number === undefined
+    ? undefined
+    : short
+      ? number
+      : `${kind ?? ""} ${number}`.trim());
+---
+
+<a href={`#${to}`} class="xref" data-xref={to} data-xref-mode={mode}>{resolved ?? to}</a>
+
+<style>
+  .xref {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(var(--fg) / 0.35);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .xref:hover {
+    color: rgb(var(--accent));
+    text-decoration-color: rgb(var(--accent));
+  }
+  .xref[data-xref-missing] {
+    color: rgb(var(--error));
+    text-decoration-style: wavy;
+  }
+</style>
+
+<script>
+  // Blocks are numbered while the page renders, so a reference cannot know its
+  // target's number until the whole document exists. Resolve them here instead.
+  function resolveReferences() {
+    document.querySelectorAll<HTMLAnchorElement>("a[data-xref]").forEach((ref) => {
+      const id = ref.dataset.xref;
+      if (!id) return;
+
+      const target = document.getElementById(id);
+      if (!target || !target.hasAttribute("data-block")) {
+        ref.dataset.xrefMissing = "";
+        ref.title = `No block is labelled "${id}"`;
+        return;
+      }
+
+      const kind = target.dataset.kind ?? "";
+      const num = target.dataset.number ?? "";
+      const title = target.dataset.title;
+
+      if (ref.dataset.xrefMode === "short") {
+        ref.textContent = num;
+      } else if (ref.dataset.xrefMode === "full") {
+        ref.textContent = `${kind} ${num}`.trim();
+      }
+
+      ref.title = title ? `${kind} ${num} (${title})` : `${kind} ${num}`;
+    });
+  }
+
+  resolveReferences();
+  document.addEventListener("astro:after-swap", resolveReferences);
+</script>

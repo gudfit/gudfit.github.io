@@ -1,0 +1,43 @@
+---
+import { getRecentActivity } from "../utils/courses";
+import { formatDate, formatMachineDate } from "../utils/dates";
+
+interface Props {
+  limit?: number;
+}
+
+// Only the newest one. The rest of the course is a click away in its contents,
+// and a list of three here just repeated what the course row already said.
+const { limit = 1 } = Astro.props;
+const activity = await getRecentActivity(limit);
+---
+
+<div class="flex-col text-white">
+  <div class="flex justify-between text-sm text-faint">
+    <h4>// latest lecture</h4>
+    <span class="text-white/40">new + revised</span>
+  </div>
+  <hr class="text-faint" />
+  <nav>
+    <ol class="max-w-full my-2 space-y-1">
+      {activity.length > 0 ? (
+        activity.map(({ entry, course, touched, revised }) => (
+          <li class="text-md">
+            <a class="flex gap-2 hover:text-accent" href={`/courses/${entry.id}`}>
+              <time class="shrink-0" datetime={formatMachineDate(touched)}>
+                {formatDate(touched)}
+              </time>
+              <span class="shrink-0 text-white/45">{course.hub.data.courseCode ?? ""}</span>
+              <span class="min-w-0 truncate">{entry.data.title}</span>
+              {revised && (
+                <span class="ml-auto shrink-0 text-muted text-sm">revised</span>
+              )}
+            </a>
+          </li>
+        ))
+      ) : (
+        <li class="text-sm text-white/50">No lectures published yet.</li>
+      )}
+    </ol>
+  </nav>
+</div>

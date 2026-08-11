@@ -2,21 +2,19 @@
 interface Props {
   title?: string;
   label?: string;
+  /** Name what is being proved, e.g. of={"Theorem 6.2"}. */
+  of?: string;
 }
 
-const { title = "Proof", label }: Props = Astro.props;
+const { title = "Proof", label, of }: Props = Astro.props;
 const id = label ? String(label) : undefined;
+const heading = `${title}${of ? ` of ${of}` : ""}.`;
 ---
 
-<section
-  id={id}
-  class="not-prose my-5 rounded-sm border-l-2 border-zinc-700 bg-white/[0.015] py-2.5 pl-4 pr-3"
->
-  <div class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-    {title}
-  </div>
-  <div class="mdx-block-body proof-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-400">
+<section id={id} class="mdx-block thm-proof">
+  <p class="mdx-block-heading proof-heading">{heading}</p>
+  <div class="mdx-block-body proof-body">
     <slot />
-    <span class="proof-tombstone float-right text-zinc-500">■</span>
   </div>
 </section>
+

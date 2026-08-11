@@ -1,0 +1,176 @@
+---
+import type { Course } from "../utils/courses";
+import { buildContents } from "../utils/courses";
+import { formatShortDate, formatMachineDate } from "../utils/dates";
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const { hub, lessons, latestLesson } = course;
+const contents = buildContents(course);
+const preface = hub.data.overview?.text || hub.data.description;
+const prerequisites = hub.data.prerequisites?.items ?? [];
+const resources = hub.data.resources ?? [];
+---
+
+<div class="not-prose mx-auto w-full max-w-[46rem]">
+  <header class="border-y border-white/12 py-12 text-center">
+    {hub.data.courseCode && (
+      <p class="m-0 text-xs uppercase tracking-[0.4em] text-white/40">{hub.data.courseCode}</p>
+    )}
+    <h1 class="m-0 mt-5 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
+      {hub.data.title}
+    </h1>
+    <p class="m-0 mt-5 text-sm text-white/45">
+      {[hub.data.term, hub.data.meetingPattern].filter(Boolean).join(" · ")}
+    </p>
+  </header>
+
+  <section class="mt-10">
+    <p class="m-0 text-[0.98rem] leading-[1.7] text-white/75">{preface}</p>
+    {prerequisites.length > 0 && (
+      <p class="m-0 mt-4 text-sm italic leading-[1.6] text-white/45">
+        {prerequisites.join(" ")}
+      </p>
+    )}
+  </section>
+
+  <section class="mt-12">
+    <div class="flex items-baseline gap-4 border-b border-white/12 pb-2">
+      <h2 class="m-0 text-xs uppercase tracking-[0.3em] text-white/50">Contents</h2>
+      {latestLesson && (
+        <p class="m-0 ml-auto text-xs text-white/35">
+          {`taught through ${formatShortDate(latestLesson.data.date)}`}
+        </p>
+      )}
+    </div>
+
+    {contents.length > 0 ? (
+      <ol class="m-0 mt-4 list-none space-y-0 p-0">
+        {contents.map((row, index) => (
+          <li
+            class:list={[
+              "contents-row",
+              row.sub && "pl-6 md:pl-10",
+              index > 0 && contents[index - 1].chapter !== row.chapter && "contents-group",
+            ]}
+          >
+            <a
+              href={`/courses/${row.entry.id}`}
+              class="group flex flex-col gap-0 py-1 no-underline md:flex-row md:items-baseline md:gap-3"
+            >
+              <span class="flex min-w-0 items-baseline gap-3">
+                <span
+                  class:list={[
+                    "w-6 shrink-0 text-left text-[0.78rem] tabular-nums",
+                    row.sub ? "text-white/25" : "text-white/45",
+                  ]}
+                >
+                  {row.label}
+                </span>
+                <span
+                  class:list={[
+                    "min-w-0 leading-snug transition group-hover:text-projects",
+                    row.sub ? "text-[0.85rem] text-white/50" : "text-[0.94rem] text-white/90",
+                  ]}
+                >
+                  {row.entry.data.title}
+                </span>
+              </span>
+              <span class="contents-leader hidden flex-1 md:block"></span>
+              <span class="flex shrink-0 items-baseline gap-2 pl-10 text-[0.72rem] text-white/30 md:pl-0">
+                {row.revised && <span class="italic text-white/40">revised</span>}
+                <time datetime={formatMachineDate(row.entry.data.date)}>
+                  {formatShortDate(row.entry.data.date)}
+                </time>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="m-0 mt-4 text-sm italic text-white/45">
+        Nothing has been taught yet. The first lecture goes up after the first class.
+      </p>
+    )}
+
+    <p class="m-0 mt-5 text-xs text-white/30">
+      {`${lessons.length} ${lessons.length === 1 ? "lecture" : "lectures"} so far. Pages are added after the class they cover, and earlier ones keep growing.`}
+    </p>
+
+    {lessons.length > 0 && (
+      <p class="m-0 mt-5">
+        <a href={`/courses/${hub.id}/book`} class="read-as-book">
+          Read as one book →
+        </a>
+      </p>
+    )}
+  </section>
+
+  {resources.length > 0 && (
+    <section class="mt-12">
+      <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-white/50">
+        Further reading
+      </h2>
+      <ul class="m-0 mt-4 list-none space-y-3 p-0">
+        {resources.map((resource) => (
+          <li class="flex flex-col gap-0.5">
+            <a
+              href={resource.url}
+              class="text-[0.95rem] leading-snug text-white/80 underline decoration-white/20 underline-offset-4 transition hover:text-projects hover:decoration-projects"
+            >
+              {resource.label}
+            </a>
+            <span class="text-xs text-white/35">
+              {resource.kind?.trim() || "reference"}
+              {resource.description ? ` · ${resource.description}` : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="course-book-body mt-12">
+    <slot />
+  </div>
+</div>
+
+<style>
+  /* Dotted leaders, the way a printed table of contents runs the eye to the date. */
+  .contents-leader {
+    align-self: center;
+    border-bottom: 1px dotted rgb(var(--fg) / 0.18);
+    margin: 0 0.25rem;
+  }
+
+  /* One rule per lecture group, so the weeks read as separate blocks. */
+  .contents-group {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgb(var(--fg) / 0.08);
+  }
+
+  .course-book-body:empty {
+    display: none;
+  }
+
+  .read-as-book {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgb(var(--fg) / 0.2);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: rgb(var(--fg) / 0.75);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .read-as-book:hover {
+    color: rgb(var(--accent));
+    border-color: rgb(var(--accent));
+    background: rgb(var(--fg) / 0.03);
+  }
+</style>

@@ -4,9 +4,9 @@ import { Image } from "astro:assets";
 ---
 
 <div class="flex flex-1 text-white max-h-48 lg:max-h-full lg:pt-6">
-  <div class="border-2 flex">
+  <div class="border-2 border-white/20 flex bg-white/[0.01]">
     <a
-      class="flex flex-auto border-r-2"
+      class="flex flex-auto border-r-2 border-white/20"
       href="https://github.com/gudfit"
       target="_blank"
     >
@@ -17,13 +17,13 @@ import { Image } from "astro:assets";
       />
     </a>
     <div class="flex flex-col justify-between">
-      <div class="border-b-2 p-1">
-        <h3 class="font-bold text-[0.7rem]">
+      <div class="border-b-2 border-white/20 p-1.5">
+        <h3 class="font-bold text-[0.7rem] text-zinc-200">
           TORPEDO: Topological ORder book Pattern Evolution Detection through
           Deep learning Optimization
         </h3>
       </div>
-      <p class="flex-1 p-1 overflow-hidden text-xs">
+      <p class="flex-1 p-1.5 overflow-hidden text-xs text-zinc-400">
         In high-frequency trading, assets are typically traded in a limit order
         book on an electronic exchange. The limit order book contains buy and
         sell orders at different price levels. Agents execute trades by posting
@@ -39,13 +39,15 @@ import { Image } from "astro:assets";
         can be useful in developing new strategies related to systematic risk
         detection and assessing the performance of automated trading systems...
       </p>
-      <button
-        class="flex justify-center items-center border-t-2 p-2 tracking-wider font-bold text-center bg-[#A31547]"
+      <!-- A filled bar competed with the abstract above it for attention. The
+           button now reads as the foot of the card, and lights on hover. -->
+      <a
+        class="flex justify-center items-center border-t-2 border-white/20 p-2 tracking-wider font-bold text-center text-white/70 hover:text-accent hover:bg-white/[0.03] transition-colors"
+        href="/pdfs/ResearchProposalDraft.pdf"
+        target="_blank"
       >
-        <a class="w-full" href="/pdfs/ResearchProposalDraft.pdf" target="_blank"
-          >READ</a
-        >
-      </button>
+        READ
+      </a>
     </div>
   </div>
 </div>

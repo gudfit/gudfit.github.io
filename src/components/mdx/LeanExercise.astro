@@ -1,0 +1,416 @@
+---
+/**
+ * An exercise that is checked rather than marked.
+ *
+ * The statement is given and fixed; the reader writes only the proof. What they
+ * write is verified in the browser by the small Lean in `src/lib/lean`, so the
+ * page can say whether a proof is right without ever printing the answer.
+ *
+ *   <LeanExercise statement={`theorem mp (p q : Prop) (hp : p) (hpq : p → q) : q := by`}>
+ *     Prose statement of the exercise.
+ *   </LeanExercise>
+ */
+import { increment } from "../../utils/counterStore";
+import { check, openingGoal } from "../../lib/lean/check";
+import { highlightLines, renderGoals } from "../../lib/lean/highlight";
+import "../../styles/lean.css";
+
+interface Props {
+  /** The Lean statement, ending in `:= by`. Shown but not editable. */
+  statement: string;
+  /** What the editor starts with. */
+  template?: string;
+  label?: string;
+  number?: number | string;
+  /** `proof` asks for an argument; `computation` only asks for a value. */
+  kind?: "proof" | "computation";
+  /**
+   * A proof already written out, shown for reading rather than set as work: it
+   * is not numbered, not counted, and not something a reference can point at.
+   * Use `<LeanExample>` rather than passing this by hand.
+   */
+  worked?: boolean;
+  /**
+   * Only results the course established on or before this lesson may be cited.
+   * Leave it out to open the whole library.
+   */
+  lesson?: number;
+}
+
+const {
+  statement,
+  template = "  sorry",
+  label,
+  number,
+  kind = "proof",
+  worked = false,
+  lesson,
+}: Props = Astro.props;
+
+const displayNumber = number ?? increment(Astro.url.pathname, "Exercise");
+const id = worked ? undefined : label ? String(label) : undefined;
+
+const frozen = statement.replace(/\s+$/, "");
+const offset = frozen.length > 0 ? frozen.split("\n").length : 0;
+
+const frozenHtml = frozen.length > 0 ? highlightLines(frozen, 0) : "";
+const templateHtml = highlightLines(template, offset);
+
+const source = frozen.length > 0 ? `${frozen}\n${template}` : template;
+
+/*
+ * A worked example is checked here rather than in the browser.
+ *
+ * Its proof is written out, so the verdict is known when the page is built and
+ * there is nothing for the reader's machine to work out: the panel arrives
+ * verified. It also means a worked example that is wrong stops the build, which
+ * is the right moment to hear about it.
+ */
+if (worked) {
+  const result = check(source, { lesson });
+  if (!result.ok) {
+    const why = result.diagnostics.map((d) => `line ${d.line}: ${d.message}`).join("\n");
+    throw new Error(`this worked example does not check:\n${source}\n\n${why}`);
+  }
+}
+
+// The opening goal is rendered at build time too, so the reader sees what they
+// have to work with even before any script has run. It is built as one string,
+// the way the script rebuilds it, so that nothing shifts when the page wakes up.
+const opening = openingGoal(source);
+const infoHtml = worked
+  ? `<div class="lean-info-block"><span class="lean-info-label">goal</span>` +
+    `<span class="lean-done">Goals accomplished.</span></div>`
+  : opening
+    ? `<div class="lean-info-block"><span class="lean-info-label">goal</span>${renderGoals([opening])}</div>`
+    : "";
+
+const storageKey = `lean:${Astro.url.pathname}:${worked ? `worked-${displayNumber}` : (label ?? displayNumber)}`;
+const kindLabel = worked ? "worked" : kind === "computation" ? "computation" : "proof";
+---
+
+<section
+  id={id}
+  class="mdx-block thm-definition lean-exercise"
+  data-block={worked ? undefined : true}
+  data-kind={worked ? undefined : "Exercise"}
+  data-kind-label={kindLabel}
+  data-number={worked ? undefined : String(displayNumber)}
+  data-solvable={worked ? undefined : true}
+>
+  <p class="mdx-block-heading lean-exercise-heading">
+    {worked ? (
+      <Fragment>Example.</Fragment>
+    ) : id ? (
+      <a href={`#${id}`} class="mdx-block-anchor">Exercise {displayNumber}.</a>
+    ) : (
+      <Fragment>Exercise {displayNumber}.</Fragment>
+    )}
+  </p>
+  <div class="mdx-block-body">
+    <slot />
+
+    <div
+      class="lean-widget not-prose"
+      data-lean-widget
+      data-state={worked ? "ok" : "idle"}
+      data-statement={frozen}
+      data-template={template}
+      data-offset={String(offset)}
+      data-lesson={lesson === undefined ? undefined : String(lesson)}
+      data-key={storageKey}
+    >
+      <div class="lean-caption">
+        <span class="lean-caption-name">lean</span>
+        <span class="lean-caption-kind">{kindLabel}</span>
+      </div>
+
+      <div class="lean-code">
+        {frozen.length > 0 && <pre class="lean-frozen" set:html={frozenHtml} />}
+        <div class="lean-edit">
+          <pre class="lean-render" data-render aria-hidden="true" set:html={templateHtml} />
+          <textarea
+            class="lean-input"
+            data-input
+            spellcheck="false"
+            autocapitalize="off"
+            autocorrect="off"
+            aria-label={`Lean proof for exercise ${displayNumber}`}>{template}</textarea>
+        </div>
+      </div>
+
+      <div class="lean-bar">
+        <button type="button" class="lean-button" data-check>
+          check <span class="lean-shortcut">⌃↵</span>
+        </button>
+        <button type="button" class="lean-button" data-reset>reset</button>
+        <span class="lean-status" data-status>{worked ? "verified" : ""}</span>
+      </div>
+
+      <div class="lean-info" data-info set:html={infoHtml} />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { check } from "../../lib/lean/check";
+  import { highlightLines, renderGoals, escapeHtml } from "../../lib/lean/highlight";
+  import { expansionAt } from "../../lib/lean/abbrev";
+
+  type Widget = HTMLElement;
+
+  function setup(widget: Widget) {
+    const input = widget.querySelector<HTMLTextAreaElement>("[data-input]");
+    const render = widget.querySelector<HTMLElement>("[data-render]");
+    const info = widget.querySelector<HTMLElement>("[data-info]");
+    const status = widget.querySelector<HTMLElement>("[data-status]");
+    const checkButton = widget.querySelector<HTMLButtonElement>("[data-check]");
+    const resetButton = widget.querySelector<HTMLButtonElement>("[data-reset]");
+    if (!input || !render || !info || !status) return;
+
+    const statement = widget.dataset.statement ?? "";
+    const offset = Number(widget.dataset.offset ?? "0");
+    const template = widget.dataset.template ?? "";
+    const storageKey = widget.dataset.key ?? "";
+    const lesson = widget.dataset.lesson ? Number(widget.dataset.lesson) : undefined;
+    const exercise = widget.closest<HTMLElement>(".lean-exercise");
+    // The goal rendered at build time, kept as the fallback for when there is
+    // no better state to show — a proof that is still just `sorry`, say.
+    const openingInfo = info.innerHTML;
+
+    let latest: ReturnType<typeof check> | null = null;
+    let timer: number | undefined;
+
+    const read = () => {
+      try {
+        return localStorage.getItem(storageKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const save = (value: string) => {
+      try {
+        if (value === template) localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, value);
+      } catch {
+        /* private browsing: the proof simply is not kept */
+      }
+    };
+
+    const source = () => (statement ? `${statement}\n${input.value}` : input.value);
+
+    /** The line the caret sits on, numbered as the gutter numbers it. */
+    const caretLine = () =>
+      offset + input.value.slice(0, input.selectionStart ?? 0).split("\n").length;
+
+    const paint = () => {
+      const errorLines = (latest?.diagnostics ?? [])
+        .filter((d) => d.severity === "error")
+        .map((d) => d.line);
+      render.innerHTML = highlightLines(input.value, offset, errorLines);
+      render.scrollLeft = input.scrollLeft;
+    };
+
+    const showInfo = () => {
+      const blocks: string[] = [];
+
+      for (const diagnostic of latest?.diagnostics ?? []) {
+        const cls = diagnostic.severity === "error" ? "lean-error" : "lean-warning";
+        const where = diagnostic.severity === "error" ? ` line ${diagnostic.line}` : "";
+        blocks.push(
+          `<div class="lean-info-block ${cls}">` +
+            `<span class="lean-info-label">${diagnostic.severity}${where}</span>` +
+            escapeHtml(diagnostic.message) +
+            `</div>`,
+        );
+      }
+
+      // Follow the caret, the way Lean's info view follows the cursor.
+      const line = caretLine();
+      const trace = latest?.trace ?? [];
+      let goals = latest?.goals ?? [];
+      let label = "goal";
+
+      if (latest?.ok) {
+        blocks.push(
+          `<div class="lean-info-block"><span class="lean-info-label">goal</span>` +
+            `<span class="lean-done">Goals accomplished.</span></div>`,
+        );
+      } else {
+        const point = [...trace].reverse().find((entry) => entry.line <= line);
+        if (point) {
+          goals = point.goals;
+          label = "goal after line " + point.line;
+        }
+        if (goals.length > 0) {
+          blocks.push(
+            `<div class="lean-info-block"><span class="lean-info-label">${label}</span>` +
+              renderGoals(goals) +
+              `</div>`,
+          );
+        } else {
+          blocks.push(openingInfo);
+        }
+      }
+
+      info.innerHTML = blocks.join("");
+    };
+
+    const run = () => {
+      let result;
+      try {
+        result = check(source(), { lesson });
+      } catch (error) {
+        latest = null;
+        widget.dataset.state = "error";
+        status.textContent = "internal error";
+        info.innerHTML =
+          `<div class="lean-info-block lean-error"><span class="lean-info-label">error</span>` +
+          escapeHtml(String(error)) +
+          `</div>`;
+        return;
+      }
+
+      latest = result;
+      const errors = result.diagnostics.filter((d) => d.severity === "error").length;
+      const admitted = result.diagnostics.some((d) => d.severity === "warning");
+
+      widget.dataset.state = result.ok ? "ok" : errors > 0 ? "error" : "idle";
+      status.textContent = result.ok
+        ? "verified"
+        : errors > 0
+          ? `${errors} error${errors === 1 ? "" : "s"}`
+          : admitted
+            ? "unfinished"
+            : "";
+
+      if (exercise) {
+        const solved = result.ok ? "true" : "false";
+        if (exercise.dataset.solved !== solved) {
+          exercise.dataset.solved = solved;
+          exercise.dispatchEvent(
+            new CustomEvent("exercise:solved", { bubbles: true, detail: { solved: result.ok } }),
+          );
+        }
+      }
+
+      paint();
+      showInfo();
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, 400);
+    };
+
+    // --- editing ---------------------------------------------------------
+
+    const replaceBeforeCaret = (count: number, text: string) => {
+      const caret = input.selectionStart ?? 0;
+      input.setRangeText(text, caret - count, caret, "end");
+    };
+
+    input.addEventListener("input", () => {
+      const before = input.value.slice(0, input.selectionStart ?? 0);
+      const expansion = expansionAt(before, false);
+      if (expansion) replaceBeforeCaret(expansion.replace, expansion.text);
+      paint();
+      save(input.value);
+      schedule();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        window.clearTimeout(timer);
+        run();
+        return;
+      }
+
+      if (event.key === " ") {
+        const before = input.value.slice(0, input.selectionStart ?? 0);
+        const expansion = expansionAt(before, true);
+        if (expansion) {
+          event.preventDefault();
+          replaceBeforeCaret(expansion.replace, expansion.text);
+          paint();
+          save(input.value);
+          schedule();
+        }
+        return;
+      }
+
+      if (event.key === "Tab") {
+        event.preventDefault();
+        const caret = input.selectionStart ?? 0;
+        input.setRangeText("  ", caret, input.selectionEnd ?? caret, "end");
+        paint();
+        save(input.value);
+        schedule();
+        return;
+      }
+
+      if (event.key === "Enter") {
+        // Keep the indentation of the line just finished: tactic blocks are
+        // laid out by indentation, so losing it would change the proof.
+        const caret = input.selectionStart ?? 0;
+        const line = input.value.slice(0, caret).split("\n").pop() ?? "";
+        const indent = /^\s*/.exec(line)?.[0] ?? "";
+        if (indent.length > 0) {
+          event.preventDefault();
+          input.setRangeText(`\n${indent}`, caret, input.selectionEnd ?? caret, "end");
+          paint();
+          save(input.value);
+          schedule();
+        }
+      }
+    });
+
+    input.addEventListener("scroll", () => {
+      render.scrollLeft = input.scrollLeft;
+    });
+
+    ["click", "keyup"].forEach((event) =>
+      input.addEventListener(event, () => {
+        if (latest) showInfo();
+      }),
+    );
+
+    checkButton?.addEventListener("click", () => {
+      window.clearTimeout(timer);
+      run();
+      input.focus();
+    });
+
+    resetButton?.addEventListener("click", () => {
+      input.value = template;
+      save(template);
+      window.clearTimeout(timer);
+      run();
+      input.focus();
+    });
+
+    // --- start -----------------------------------------------------------
+
+    /*
+     * Only work already done is checked on load.
+     *
+     * The opening goal is rendered when the page is built, so an exercise
+     * nobody has touched has nothing to say that the page does not already
+     * say: running the checker over it would cost a kernel pass apiece, and on
+     * a sheet of twenty that was most of a second of the main thread spent
+     * announcing that twenty untouched proofs are untouched. A proof the reader
+     * left behind is a different matter, and is checked as the page settles.
+     */
+    const stored = read();
+    if (stored !== null && stored !== input.value) {
+      input.value = stored;
+      const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
+      idle(() => run());
+    }
+    paint();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-lean-widget]").forEach(setup);
+</script>

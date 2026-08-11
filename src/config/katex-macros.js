@@ -13,6 +13,7 @@ export const katexMacros = {
   "\\norm": "\\left\\lVert #1 \\right\\rVert",
   "\\inner": "\\left\\langle #1, #2 \\right\\rangle",
   "\\set": "\\left\\{ #1 \\right\\}",
+  "\\defeq": "\\mathrel{\\overset{\\mathrm{def}}{=}}",
   "\\chapter": "\\text{Chapter\\;#1}",
   "\\section": "\\text{Section\\;#1}",
   "\\subsection": "\\text{Subsection\\;#1}",

@@ -1,0 +1,13 @@
+---
+import SectionLayout from "../../layouts/SectionLayout.astro";
+import CoursesAbout from "../../components/CoursesAbout.astro";
+import Tags from "../../components/Tags.astro";
+import CourseIndex from "../../components/CourseIndex.astro";
+import { getSectionTitle } from "../../utils/sections";
+---
+
+<SectionLayout title={getSectionTitle("courses")}>
+  <CoursesAbout />
+  <Tags type="courses" />
+  <CourseIndex />
+</SectionLayout>

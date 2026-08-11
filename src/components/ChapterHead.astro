@@ -1,0 +1,118 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getLastTouched, wasRevised } from "../utils/content";
+import { formatShortDate, formatMachineDate } from "../utils/dates";
+
+interface Props {
+  lesson: CollectionEntry<"courses">;
+  overview: CollectionEntry<"courses"> | null;
+}
+
+const { lesson, overview } = Astro.props;
+
+const SUPPLEMENT_NAMES: Record<string, string> = {
+  recitations: "Recitation",
+  exercises: "Exercises",
+  homework: "Homework",
+};
+
+function locator(): string {
+  if (lesson.data.kind === "supplement") {
+    const segments = lesson.id.split("/");
+    const folder = segments.length > 1 ? segments[segments.length - 2] : "";
+    return SUPPLEMENT_NAMES[folder] ?? "Supplement";
+  }
+  return lesson.data.lesson === undefined ? "Lecture" : `Lesson ${lesson.data.lesson}`;
+}
+
+function runningHead(): string {
+  if (!overview) return "";
+  const code = overview.data.courseCode;
+  const [, name] = overview.data.title.split(/:\s*/, 2);
+  return [code, name || overview.data.title].filter(Boolean).join(" · ");
+}
+
+const revised = wasRevised(lesson);
+const video = lesson.data.video;
+const resources = lesson.data.resources ?? [];
+const videoEmbed = video?.embed || null;
+const materials = [
+  ...(video?.url && !videoEmbed
+    ? [{ label: video.title || "Lecture video", url: video.url, kind: "video" }]
+    : []),
+  ...(video?.alternateUrl
+    ? [{ label: video.alternateTitle || "Alternate video", url: video.alternateUrl, kind: "video" }]
+    : []),
+  ...resources.map((resource) => ({
+    label: resource.label,
+    url: resource.url,
+    kind: resource.kind?.trim() || "link",
+  })),
+];
+---
+
+<header class="not-prose mb-10">
+  {overview && (
+    <a
+      href={`/courses/${overview.id}`}
+      class="block text-[0.7rem] uppercase tracking-[0.3em] text-white/35 no-underline transition hover:text-projects"
+    >
+      {`← ${runningHead()}`}
+    </a>
+  )}
+
+  <div class="mt-5 border-t border-white/12 pt-5">
+    <p class="m-0 text-xs uppercase tracking-[0.3em] text-white/40">{locator()}</p>
+    <h1 class="m-0 mt-3 text-3xl font-bold leading-tight tracking-tight text-white">
+      {lesson.data.title}
+    </h1>
+    {lesson.data.description && (
+      <p class="m-0 mt-3 text-[0.95rem] italic leading-[1.6] text-white/50">
+        {lesson.data.description}
+      </p>
+    )}
+    <p class="m-0 mt-4 text-xs text-white/30">
+      <span>Taught </span>
+      <time datetime={formatMachineDate(lesson.data.date)}>
+        {formatShortDate(lesson.data.date)}
+      </time>
+      {revised && (
+        <>
+          <span> · revised </span>
+          <time datetime={formatMachineDate(getLastTouched(lesson))}>
+            {formatShortDate(getLastTouched(lesson))}
+          </time>
+        </>
+      )}
+    </p>
+  </div>
+
+  {materials.length > 0 && (
+    <p class="m-0 mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-white/40">
+      {materials.map((item) => (
+        <a
+          href={item.url}
+          class="text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-projects hover:decoration-projects"
+        >
+          {`${item.label} (${item.kind})`}
+        </a>
+      ))}
+    </p>
+  )}
+
+  {videoEmbed && (
+    <figure class="m-0 mt-5">
+      <div class="aspect-video w-full border border-white/12">
+        <iframe
+          class="h-full w-full"
+          src={videoEmbed}
+          title={video?.title || lesson.data.title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      </div>
+      <figcaption class="mt-2 text-xs text-white/35">
+        {video?.title ? `Lecture video · ${video.title}` : "Lecture video"}
+      </figcaption>
+    </figure>
+  )}
+</header>

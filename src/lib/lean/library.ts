@@ -1,0 +1,233 @@
+/*
+ * Everything a reader is allowed to cite, and the lesson from which they may
+ * cite it.
+ *
+ * The rule the blog runs on applies to the proof environment too: nothing is
+ * available before the class that established it. An exercise in Lesson 3 sees
+ * Lesson 3's entries and everything below; it does not see Lesson 4's.
+ *
+ * To let a result be used from Lesson n onwards, add its *statement* here with
+ * `lesson: n`. Only the statement is needed — the proof lives in whichever
+ * exercise or lecture established it, and the reader has already checked it.
+ */
+
+export type Origin = "core" | "axiom" | "definition" | "theorem" | "exercise";
+
+export interface LibraryEntry {
+  /** The name written in a proof, e.g. `Or.elim`. */
+  name: string;
+  /** Its type, in Lean notation. */
+  statement: string;
+  /** The first lesson from which it may be cited. `0` means always. */
+  lesson: number;
+  origin: Origin;
+  /** A line for the reference sheet under the exercises. */
+  note?: string;
+}
+
+/**
+ * Lesson 0: the logical core. These are part of Lean itself rather than results
+ * of the course, so they are available from the first exercise onwards.
+ */
+const CORE: LibraryEntry[] = [
+  { name: "And.intro", statement: "∀ {a b : Prop}, a → b → a ∧ b", lesson: 0, origin: "core", note: "build a conjunction from both halves" },
+  { name: "And.left", statement: "∀ {a b : Prop}, a ∧ b → a", lesson: 0, origin: "core", note: "also written h.1 or h.left" },
+  { name: "And.right", statement: "∀ {a b : Prop}, a ∧ b → b", lesson: 0, origin: "core", note: "also written h.2 or h.right" },
+  { name: "And.symm", statement: "∀ {a b : Prop}, a ∧ b → b ∧ a", lesson: 0, origin: "core" },
+  { name: "Or.inl", statement: "∀ {a b : Prop}, a → a ∨ b", lesson: 0, origin: "core", note: "prove a disjunction by its left half" },
+  { name: "Or.inr", statement: "∀ {a b : Prop}, b → a ∨ b", lesson: 0, origin: "core", note: "prove a disjunction by its right half" },
+  { name: "Or.elim", statement: "∀ {a b c : Prop}, a ∨ b → (a → c) → (b → c) → c", lesson: 0, origin: "core", note: "argue by cases on a disjunction" },
+  { name: "Or.symm", statement: "∀ {a b : Prop}, a ∨ b → b ∨ a", lesson: 0, origin: "core" },
+  { name: "Iff.intro", statement: "∀ {a b : Prop}, (a → b) → (b → a) → (a ↔ b)", lesson: 0, origin: "core", note: "an equivalence is two implications" },
+  { name: "Iff.mp", statement: "∀ {a b : Prop}, (a ↔ b) → a → b", lesson: 0, origin: "core", note: "the forward direction; also h.mp" },
+  { name: "Iff.mpr", statement: "∀ {a b : Prop}, (a ↔ b) → b → a", lesson: 0, origin: "core", note: "the backward direction; also h.mpr" },
+  { name: "Iff.symm", statement: "∀ {a b : Prop}, (a ↔ b) → (b ↔ a)", lesson: 0, origin: "core" },
+  { name: "Iff.rfl", statement: "∀ {a : Prop}, a ↔ a", lesson: 0, origin: "core" },
+  { name: "Iff.trans", statement: "∀ {a b c : Prop}, (a ↔ b) → (b ↔ c) → (a ↔ c)", lesson: 0, origin: "core" },
+  { name: "True.intro", statement: "True", lesson: 0, origin: "core" },
+  { name: "False.elim", statement: "∀ {a : Prop}, False → a", lesson: 0, origin: "core", note: "anything follows from a contradiction" },
+  { name: "absurd", statement: "∀ {a b : Prop}, a → ¬a → b", lesson: 0, origin: "core" },
+  { name: "id", statement: "∀ {a : Prop}, a → a", lesson: 0, origin: "core" },
+  { name: "mt", statement: "∀ {a b : Prop}, (a → b) → ¬b → ¬a", lesson: 0, origin: "core", note: "modus tollens" },
+  { name: "Eq.refl", statement: "∀ {α : Type} (a : α), a = a", lesson: 0, origin: "core" },
+  { name: "Eq.symm", statement: "∀ {α : Type} {a b : α}, a = b → b = a", lesson: 0, origin: "core", note: "also h.symm" },
+  { name: "Eq.trans", statement: "∀ {α : Type} {a b c : α}, a = b → b = c → a = c", lesson: 0, origin: "core" },
+  { name: "congrArg", statement: "∀ {α : Type} {β : Type} {a b : α} (f : α → β), a = b → f a = f b", lesson: 0, origin: "core", note: "equals applied to equals" },
+  { name: "Exists.intro", statement: "∀ {α : Type} {p : α → Prop} (w : α), p w → ∃ x : α, p x", lesson: 0, origin: "core" },
+  { name: "Exists.elim", statement: "∀ {α : Type} {p : α → Prop} {b : Prop}, (∃ x : α, p x) → (∀ y : α, p y → b) → b", lesson: 0, origin: "core" },
+];
+
+/**
+ * The course proper. Each entry becomes citable in the lesson recorded against
+ * it — the lesson in which the class established it.
+ */
+const COURSE: LibraryEntry[] = [
+  // --- Lesson 1: propositional logic ------------------------------------
+  {
+    name: "Classical.em",
+    statement: "∀ (a : Prop), a ∨ ¬a",
+    lesson: 1,
+    origin: "axiom",
+    note: "the law of excluded middle",
+  },
+  {
+    name: "Classical.byContradiction",
+    statement: "∀ {a : Prop}, (¬a → False) → a",
+    lesson: 1,
+    origin: "theorem",
+    note: "proof by contradiction; the tactic by_contra does this for you",
+  },
+  {
+    name: "Classical.byCases",
+    statement: "∀ {a b : Prop}, (a → b) → (¬a → b) → b",
+    lesson: 1,
+    origin: "theorem",
+    note: "split on whether a holds",
+  },
+  {
+    name: "not_not",
+    statement: "∀ {a : Prop}, ¬¬a ↔ a",
+    lesson: 1,
+    origin: "theorem",
+    note: "double negation",
+  },
+  {
+    name: "not_and_or",
+    statement: "∀ {a b : Prop}, ¬(a ∧ b) ↔ ¬a ∨ ¬b",
+    lesson: 1,
+    origin: "theorem",
+    note: "De Morgan",
+  },
+  {
+    name: "not_or",
+    statement: "∀ {a b : Prop}, ¬(a ∨ b) ↔ ¬a ∧ ¬b",
+    lesson: 1,
+    origin: "theorem",
+    note: "De Morgan",
+  },
+  {
+    name: "not_imp",
+    statement: "∀ {a b : Prop}, ¬(a → b) ↔ a ∧ ¬b",
+    lesson: 1,
+    origin: "theorem",
+  },
+  {
+    name: "and_comm",
+    statement: "∀ {a b : Prop}, a ∧ b ↔ b ∧ a",
+    lesson: 1,
+    origin: "exercise",
+  },
+  {
+    name: "or_comm",
+    statement: "∀ {a b : Prop}, a ∨ b ↔ b ∨ a",
+    lesson: 1,
+    origin: "exercise",
+  },
+];
+
+export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
+
+/**
+ * The tactics, under the same rule as the results.
+ *
+ * A sheet whose point is `intro`, `exact` and `apply` is not a sheet if
+ * `tauto` is to hand: every goal on it is true by pure logic, so one word
+ * would close the lot. So a tactic, like a theorem, becomes available in the
+ * lesson that introduces it, and until then the checker does not know it.
+ *
+ * `sorry` and the focus dot are lesson 0: one is what an unfinished proof is
+ * made of, the other is punctuation.
+ */
+export interface TacticEntry {
+  /** The name written in a proof. */
+  name: string;
+  /** Other spellings of the same tactic. */
+  aliases?: string[];
+  /** How it is shown in the reference, arguments and all. */
+  usage: string;
+  note: string;
+  lesson: number;
+  /** Kept out of the reference sheet. */
+  unlisted?: boolean;
+}
+
+const TACTICS: TacticEntry[] = [
+  { name: "sorry", usage: "sorry", note: "leave the goal unproved", lesson: 0, unlisted: true },
+  { name: "·", aliases: ["case"], usage: "·", note: "a focus dot: prove one goal, indented under it", lesson: 0, unlisted: true },
+
+  // --- Lesson 1: implication, True and False, negation --------------------
+  { name: "intro", aliases: ["intros"], usage: "intro h", note: "assume the hypothesis of an implication, naming it h", lesson: 1 },
+  { name: "exact", usage: "exact e", note: "give the proof outright", lesson: 1 },
+  { name: "apply", usage: "apply f", note: "reduce the goal to the hypotheses of f", lesson: 1 },
+  { name: "assumption", usage: "assumption", note: "close the goal with a hypothesis already present", lesson: 1 },
+  { name: "trivial", usage: "trivial", note: "close the goal True", lesson: 1 },
+  { name: "exfalso", usage: "exfalso", note: "replace the goal with False", lesson: 1 },
+  { name: "by_contra", usage: "by_contra h", note: "assume the negation of the goal", lesson: 1 },
+
+  // --- Lesson 2: conjunction, disjunction, equivalence ---------------------
+  { name: "constructor", usage: "constructor", note: "split ∧ into both halves, or ↔ into both directions", lesson: 2 },
+  { name: "left", aliases: ["right"], usage: "left / right", note: "choose which half of a ∨ to prove", lesson: 2 },
+  { name: "rcases", usage: "rcases h with a | b", note: "argue by cases on a disjunction", lesson: 2 },
+  { name: "obtain", usage: "obtain ⟨a, b⟩ := h", note: "take a conjunction or an existential apart", lesson: 2 },
+  { name: "cases", usage: "cases h", note: "as above, keeping the name", lesson: 2 },
+
+  // --- Later: everything the propositional sheets do not need --------------
+  { name: "refine", usage: "refine e", note: "give the proof with holes left in it", lesson: 3 },
+  { name: "have", usage: "have h : p := …", note: "record an intermediate result", lesson: 3 },
+  { name: "show", usage: "show p", note: "restate the goal in an equal form", lesson: 3 },
+  { name: "use", usage: "use w", note: "give a witness for ∃", lesson: 3 },
+  { name: "specialize", usage: "specialize h a", note: "instantiate a ∀ hypothesis", lesson: 3 },
+  { name: "rw", aliases: ["rewrite"], usage: "rw [h]", note: "rewrite with an equation, ← to go backwards", lesson: 3 },
+  { name: "rfl", usage: "rfl", note: "both sides compute to the same thing", lesson: 3 },
+  { name: "decide", aliases: ["norm_num", "native_decide", "simp_arith"], usage: "decide / norm_num", note: "settle a closed computation", lesson: 3 },
+  { name: "tauto", usage: "tauto", note: "close a goal that is true by pure logic", lesson: 4 },
+];
+
+/** The tactics the reference sheet shows for a lesson. */
+export function tacticsUpTo(lesson?: number): TacticEntry[] {
+  return TACTICS.filter(
+    (entry) => !entry.unlisted && (lesson === undefined || entry.lesson <= lesson),
+  );
+}
+
+const TACTIC_LESSON = new Map<string, number>();
+for (const entry of TACTICS) {
+  TACTIC_LESSON.set(entry.name, entry.lesson);
+  for (const alias of entry.aliases ?? []) TACTIC_LESSON.set(alias, entry.lesson);
+}
+
+/** The lesson that introduces a tactic, or `undefined` if it is not one. */
+export function tacticLesson(name: string): number | undefined {
+  return TACTIC_LESSON.get(name);
+}
+
+/** Constants that are part of the language rather than the library. */
+export const BUILTINS: Record<string, string> = {
+  And: "Prop → Prop → Prop",
+  Or: "Prop → Prop → Prop",
+  Iff: "Prop → Prop → Prop",
+  Not: "Prop → Prop",
+  Eq: "∀ {α : Type}, α → α → Prop",
+  Exists: "∀ {α : Type}, (α → Prop) → Prop",
+  "Nat.add": "ℕ → ℕ → ℕ",
+  "Nat.sub": "ℕ → ℕ → ℕ",
+  "Nat.mul": "ℕ → ℕ → ℕ",
+  "Nat.div": "ℕ → ℕ → ℕ",
+  "Nat.mod": "ℕ → ℕ → ℕ",
+  "Nat.pow": "ℕ → ℕ → ℕ",
+  "Nat.lt": "ℕ → ℕ → Prop",
+  "Nat.le": "ℕ → ℕ → Prop",
+  and: "Bool → Bool → Bool",
+  or: "Bool → Bool → Bool",
+  not: "Bool → Bool",
+  xor: "Bool → Bool → Bool",
+};
+
+/**
+ * The names in scope for a given lesson. Omitting the lesson opens the whole
+ * library, which is what a scratch page or the tactic reference wants.
+ */
+export function entriesUpTo(lesson?: number): LibraryEntry[] {
+  if (lesson === undefined) return LIBRARY;
+  return LIBRARY.filter((entry) => entry.lesson <= lesson);
+}

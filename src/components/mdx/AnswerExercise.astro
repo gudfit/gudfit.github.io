@@ -1,0 +1,73 @@
+---
+/**
+ * An exercise whose answer the page can settle for itself.
+ *
+ * The reader types an answer, presses check, and is told whether it is right —
+ * as often as they like, with nothing recorded and nothing sent anywhere. The
+ * exercise holds one or more `<Answer>` parts; with more than one they letter
+ * themselves (a), (b), (c).
+ *
+ *   <AnswerExercise>
+ *     Prose statement of the exercise.
+ *
+ *     <Answer kind="formula" vars="p q" equivalentTo="p → q">…</Answer>
+ *   </AnswerExercise>
+ *
+ * The heading is numbered by `remark-theorem-numbers`, on the same counter as
+ * the Lean exercises, so the two halves of a sheet run in one series.
+ */
+import "../../styles/answer.css";
+
+interface Props {
+  label?: string;
+  number?: number | string;
+}
+
+const { label, number }: Props = Astro.props;
+---
+
+<section
+  id={label}
+  class="mdx-block thm-definition answer-exercise"
+  data-block
+  data-kind="Exercise"
+  data-number={number === undefined ? undefined : String(number)}
+  data-solvable
+  data-answer-exercise
+>
+  <p class="mdx-block-heading answer-exercise-heading">
+    {label ? (
+      <a href={`#${label}`} class="mdx-block-anchor">Exercise {number}.</a>
+    ) : (
+      <Fragment>Exercise {number}.</Fragment>
+    )}
+  </p>
+  <div class="mdx-block-body">
+    <slot />
+  </div>
+</section>
+
+<script>
+  /**
+   * An exercise is done when every part of it is. Each part announces itself
+   * when its verdict changes; the exercise adds them up and passes the news on
+   * to the section, which keeps the tally.
+   */
+  document.querySelectorAll<HTMLElement>("[data-answer-exercise]").forEach((exercise) => {
+    const parts = exercise.querySelectorAll<HTMLElement>("[data-answer]");
+    if (parts.length === 0) return;
+
+    const update = () => {
+      const done = [...parts].every((part) => part.dataset.state === "correct");
+      const solved = done ? "true" : "false";
+      if (exercise.dataset.solved === solved) return;
+      exercise.dataset.solved = solved;
+      exercise.dispatchEvent(
+        new CustomEvent("exercise:solved", { bubbles: true, detail: { solved: done } }),
+      );
+    };
+
+    exercise.addEventListener("answer:checked", update);
+    update();
+  });
+</script>

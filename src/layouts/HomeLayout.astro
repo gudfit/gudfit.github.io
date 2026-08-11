@@ -1,4 +1,5 @@
 ---
+import "../styles/theme.css";
 import "@fontsource/lekton";
 import "@fontsource-variable/jetbrains-mono";
 ---
@@ -8,6 +9,10 @@ import "@fontsource-variable/jetbrains-mono";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="Gudfit's study blog: maths and physics lecture notes, written up class by class."
+    />
     <meta name="generator" content={Astro.generator} />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -28,6 +33,7 @@ import "@fontsource-variable/jetbrains-mono";
     margin: 0;
     width: 100%;
     height: 100%;
-    background: #131313;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 </style>

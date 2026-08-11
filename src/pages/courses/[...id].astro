@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Prose from "../../components/Prose.astro";
+import ArticleNavbar from "../../components/ArticleNavbar.astro";
+import CourseBook from "../../components/CourseBook.astro";
+import ChapterHead from "../../components/ChapterHead.astro";
+import ChapterRevisions from "../../components/ChapterRevisions.astro";
+import TutorialPager from "../../components/TutorialPager.astro";
+import { isPublishedEntry } from "../../utils/content";
+import { getCourses } from "../../utils/courses";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("courses")).filter((p) => isPublishedEntry(p));
+
+  return projects.map((project) => {
+    return {
+      params: { id: project.id },
+      props: { project },
+    };
+  });
+}
+
+const { project } = Astro.props;
+const courses = await getCourses();
+const course =
+  courses.find(
+    (candidate) =>
+      candidate.hub.id === project.id ||
+      candidate.lessons.some((lesson) => lesson.id === project.id) ||
+      candidate.supplements.some((supplement) => supplement.id === project.id),
+  ) ?? null;
+
+const overview = course?.hub ?? null;
+const lessons = course?.lessons ?? [];
+const currentLessonIndex =
+  project.data.kind === "lesson" ? lessons.findIndex((entry) => entry.id === project.id) : -1;
+const previousLesson = currentLessonIndex > 0 ? lessons[currentLessonIndex - 1] : null;
+const nextLesson =
+  currentLessonIndex >= 0 && currentLessonIndex < lessons.length - 1
+    ? lessons[currentLessonIndex + 1]
+    : null;
+
+const { Content } = await render(project);
+const isChapter = project.data.kind === "lesson" || project.data.kind === "supplement";
+const pageTitle =
+  isChapter && overview ? `${project.data.title} | ${overview.data.title}` : project.data.title;
+---
+
+<Layout title={pageTitle}>
+  <ArticleNavbar type="courses" />
+  <Prose type="courses">
+    {isChapter ? (
+      <>
+        <ChapterHead lesson={project} overview={overview} />
+        <Content />
+        <ChapterRevisions lesson={project} />
+        {project.data.kind === "lesson" && (
+          <TutorialPager previousLesson={previousLesson} nextLesson={nextLesson} />
+        )}
+      </>
+    ) : course ? (
+      <CourseBook course={course}>
+        <Content />
+      </CourseBook>
+    ) : (
+      <Content />
+    )}
+  </Prose>
+</Layout>

@@ -1,18 +1,22 @@
 ---
 import { Image } from "astro:assets";
+import CourseBoard from "./CourseBoard.astro";
 import List from "./List.astro";
+import StudyLog from "./StudyLog.astro";
 import magicCircle from "../assets/magic_circle.webp";
 ---
 
 <div class="max-h-full lg:overflow-hidden">
   <div class="my-4">
-    <h3 class="text-white text-sm">Latest Works</h3>
-    <hr class="text-[#DB0045]" />
+    <h3 class="text-white text-sm font-semibold tracking-wide">// study stream</h3>
+    <hr class="border-white/15 my-1.5" />
   </div>
   <div class="space-y-3">
-    <List type="blogs" />
-    <List type="notes" />
+    <CourseBoard />
+    <StudyLog />
     <List type="projects" />
+    <List type="blogs" />
+    <List type="notes" hideWhenEmpty />
     <Image
       src={magicCircle}
       alt={"Magic circle."}

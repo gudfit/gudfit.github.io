@@ -1,0 +1,474 @@
+/*
+ * The term language.
+ *
+ * Everything is an application of constants, the way Lean itself does it:
+ * `p ∧ q` is `App (App (Const "And") p) q`, `p → q` is a non-dependent `Pi`,
+ * and `∃ x : t, b` is `Exists t (fun x : t => b)`. Keeping one uniform shape
+ * means substitution, unification and the pretty printer each get written once.
+ *
+ * Binders are named rather than de Bruijn: the terms here are a few dozen nodes
+ * at most, and a goal state that prints the names the student typed is worth
+ * more than the speed.
+ */
+
+export type Expr =
+  | { k: "var"; name: string }
+  | { k: "const"; name: string }
+  | { k: "mvar"; id: number }
+  | { k: "lit"; n: number }
+  | { k: "app"; fn: Expr; arg: Expr }
+  | { k: "lam"; x: string; dom: Expr | null; body: Expr }
+  | { k: "pi"; x: string; dom: Expr; body: Expr; imp: boolean }
+  | { k: "sort"; s: "Prop" | "Type" };
+
+export const Var = (name: string): Expr => ({ k: "var", name });
+export const Const = (name: string): Expr => ({ k: "const", name });
+export const MVar = (id: number): Expr => ({ k: "mvar", id });
+export const Lit = (n: number): Expr => ({ k: "lit", n });
+export const Sort = (s: "Prop" | "Type"): Expr => ({ k: "sort", s });
+export const Lam = (x: string, dom: Expr | null, body: Expr): Expr => ({ k: "lam", x, dom, body });
+
+export const Pi = (x: string, dom: Expr, body: Expr, imp = false): Expr => ({
+  k: "pi",
+  x,
+  dom,
+  body,
+  imp,
+});
+
+/** `a → b`. The binder name `_` marks it as non-dependent for the printer. */
+export const Arrow = (dom: Expr, cod: Expr): Expr => Pi("_", dom, cod, false);
+
+export function app(fn: Expr, ...args: Expr[]): Expr {
+  return args.reduce<Expr>((f, arg) => ({ k: "app", fn: f, arg }), fn);
+}
+
+export const And = (l: Expr, r: Expr) => app(Const("And"), l, r);
+export const Or = (l: Expr, r: Expr) => app(Const("Or"), l, r);
+export const Iff = (l: Expr, r: Expr) => app(Const("Iff"), l, r);
+export const Not = (e: Expr) => app(Const("Not"), e);
+export const Eq = (l: Expr, r: Expr) => app(Const("Eq"), l, r);
+export const Exists = (x: string, dom: Expr, body: Expr) =>
+  app(Const("Exists"), dom, Lam(x, dom, body));
+
+export const False_ = Const("False");
+export const True_ = Const("True");
+export const NatT = Const("Nat");
+export const BoolT = Const("Bool");
+export const PropT = Sort("Prop");
+
+/** Peels an application into its head and arguments, left to right. */
+export function unfoldApp(e: Expr): { head: Expr; args: Expr[] } {
+  const args: Expr[] = [];
+  let head = e;
+  while (head.k === "app") {
+    args.unshift(head.arg);
+    head = head.fn;
+  }
+  return { head, args };
+}
+
+/** Matches `C a₁ … aₙ` for a named constant, returning the arguments. */
+export function asConst(e: Expr, name: string, arity: number): Expr[] | null {
+  const { head, args } = unfoldApp(e);
+  if (head.k !== "const" || head.name !== name || args.length !== arity) return null;
+  return args;
+}
+
+export const asAnd = (e: Expr) => asConst(e, "And", 2);
+export const asOr = (e: Expr) => asConst(e, "Or", 2);
+export const asIff = (e: Expr) => asConst(e, "Iff", 2);
+export const asNot = (e: Expr) => asConst(e, "Not", 1);
+export const asEq = (e: Expr) => asConst(e, "Eq", 2);
+
+export function asExists(e: Expr): { x: string; dom: Expr; body: Expr } | null {
+  const args = asConst(e, "Exists", 2);
+  if (!args) return null;
+  const [dom, pred] = args;
+  if (pred.k !== "lam") return null;
+  return { x: pred.x, dom, body: pred.body };
+}
+
+/** True for `a → b`, i.e. a `Pi` whose bound variable the body never mentions. */
+export function isArrow(e: Expr): e is Extract<Expr, { k: "pi" }> {
+  return e.k === "pi" && !occurs(e.x, e.body);
+}
+
+// ---------------------------------------------------------------------------
+// Variables and substitution
+// ---------------------------------------------------------------------------
+
+export function occurs(name: string, e: Expr): boolean {
+  switch (e.k) {
+    case "var":
+      return e.name === name;
+    case "const":
+    case "mvar":
+    case "lit":
+    case "sort":
+      return false;
+    case "app":
+      return occurs(name, e.fn) || occurs(name, e.arg);
+    case "lam":
+      if (e.dom && occurs(name, e.dom)) return true;
+      return e.x === name ? false : occurs(name, e.body);
+    case "pi":
+      if (occurs(name, e.dom)) return true;
+      return e.x === name ? false : occurs(name, e.body);
+  }
+}
+
+export function freeVars(e: Expr, acc = new Set<string>()): Set<string> {
+  switch (e.k) {
+    case "var":
+      acc.add(e.name);
+      break;
+    case "app":
+      freeVars(e.fn, acc);
+      freeVars(e.arg, acc);
+      break;
+    case "lam": {
+      if (e.dom) freeVars(e.dom, acc);
+      const inner = freeVars(e.body);
+      inner.delete(e.x);
+      inner.forEach((v) => acc.add(v));
+      break;
+    }
+    case "pi": {
+      freeVars(e.dom, acc);
+      const inner = freeVars(e.body);
+      inner.delete(e.x);
+      inner.forEach((v) => acc.add(v));
+      break;
+    }
+    default:
+      break;
+  }
+  return acc;
+}
+
+export function metaVars(e: Expr, acc = new Set<number>()): Set<number> {
+  switch (e.k) {
+    case "mvar":
+      acc.add(e.id);
+      break;
+    case "app":
+      metaVars(e.fn, acc);
+      metaVars(e.arg, acc);
+      break;
+    case "lam":
+      if (e.dom) metaVars(e.dom, acc);
+      metaVars(e.body, acc);
+      break;
+    case "pi":
+      metaVars(e.dom, acc);
+      metaVars(e.body, acc);
+      break;
+    default:
+      break;
+  }
+  return acc;
+}
+
+/** A name close to `base` that is free in every expression in `avoid`. */
+export function freshName(base: string, avoid: Set<string>): string {
+  const stem = base.replace(/[✝\d]+$/, "") || "x";
+  if (!avoid.has(base)) return base;
+  for (let i = 1; ; i++) {
+    const candidate = `${stem}✝${i > 1 ? i : ""}`;
+    if (!avoid.has(candidate)) return candidate;
+  }
+}
+
+/** Capture-avoiding substitution of `value` for the free variable `name`. */
+export function subst(e: Expr, name: string, value: Expr): Expr {
+  switch (e.k) {
+    case "var":
+      return e.name === name ? value : e;
+    case "const":
+    case "mvar":
+    case "lit":
+    case "sort":
+      return e;
+    case "app":
+      return { k: "app", fn: subst(e.fn, name, value), arg: subst(e.arg, name, value) };
+    case "lam": {
+      const dom = e.dom ? subst(e.dom, name, value) : null;
+      if (e.x === name) return { ...e, dom };
+      if (occurs(e.x, value)) {
+        const fresh = freshName(e.x, freeVars(value, freeVars(e.body)));
+        const body = subst(subst(e.body, e.x, Var(fresh)), name, value);
+        return Lam(fresh, dom, body);
+      }
+      return Lam(e.x, dom, subst(e.body, name, value));
+    }
+    case "pi": {
+      const dom = subst(e.dom, name, value);
+      if (e.x === name) return { ...e, dom };
+      if (occurs(e.x, value)) {
+        const fresh = freshName(e.x, freeVars(value, freeVars(e.body)));
+        const body = subst(subst(e.body, e.x, Var(fresh)), name, value);
+        return Pi(fresh, dom, body, e.imp);
+      }
+      return Pi(e.x, dom, subst(e.body, name, value), e.imp);
+    }
+  }
+}
+
+/** Replaces solved metavariables throughout, following chains to a fixed point. */
+export function instantiate(e: Expr, sub: Map<number, Expr>): Expr {
+  if (sub.size === 0) return e;
+  switch (e.k) {
+    case "mvar": {
+      const value = sub.get(e.id);
+      return value === undefined ? e : instantiate(value, sub);
+    }
+    case "app": {
+      const fn = instantiate(e.fn, sub);
+      const arg = instantiate(e.arg, sub);
+      return fn === e.fn && arg === e.arg ? e : { k: "app", fn, arg };
+    }
+    case "lam":
+      return Lam(e.x, e.dom ? instantiate(e.dom, sub) : null, instantiate(e.body, sub));
+    case "pi":
+      return Pi(e.x, instantiate(e.dom, sub), instantiate(e.body, sub), e.imp);
+    default:
+      return e;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Reduction
+// ---------------------------------------------------------------------------
+
+const ARITH: Record<string, (a: number, b: number) => number> = {
+  "Nat.add": (a, b) => a + b,
+  "Nat.mul": (a, b) => a * b,
+  "Nat.sub": (a, b) => Math.max(0, a - b), // truncated subtraction, as in Lean
+  "Nat.pow": (a, b) => a ** b,
+  "Nat.div": (a, b) => (b === 0 ? 0 : Math.floor(a / b)),
+  "Nat.mod": (a, b) => (b === 0 ? a : a % b),
+};
+
+const COMPARE: Record<string, (a: number, b: number) => boolean> = {
+  "Nat.lt": (a, b) => a < b,
+  "Nat.le": (a, b) => a <= b,
+};
+
+const BOOL_OPS: Record<string, (a: boolean, b: boolean) => boolean> = {
+  and: (a, b) => a && b,
+  or: (a, b) => a || b,
+  xor: (a, b) => a !== b,
+  beq: (a, b) => a === b,
+};
+
+function asBool(e: Expr): boolean | null {
+  if (e.k !== "const") return null;
+  if (e.name === "true") return true;
+  if (e.name === "false") return false;
+  return null;
+}
+
+/**
+ * One step of head reduction: beta, arithmetic on literals, and unfolding of
+ * the definitions Lean also treats as transparent (`¬a` is `a → False`).
+ */
+function whnfStep(e: Expr): Expr | null {
+  if (e.k === "app") {
+    const { head, args } = unfoldApp(e);
+
+    if (head.k === "lam") {
+      const reduced = subst(head.body, head.x, args[0]);
+      return args.slice(1).reduce<Expr>((f, a) => app(f, a), reduced);
+    }
+
+    if (head.k === "const") {
+      if (head.name === "Not" && args.length === 1) return Arrow(args[0], False_);
+      if (head.name === "Ne" && args.length === 2) return Not(Eq(args[0], args[1]));
+
+      const arith = ARITH[head.name];
+      if (arith && args.length === 2) {
+        const [l, r] = args.map(whnf);
+        if (l.k === "lit" && r.k === "lit") return Lit(arith(l.n, r.n));
+      }
+
+      const compare = COMPARE[head.name];
+      if (compare && args.length === 2) {
+        const [l, r] = args.map(whnf);
+        if (l.k === "lit" && r.k === "lit") return compare(l.n, r.n) ? True_ : False_;
+      }
+
+      const boolOp = BOOL_OPS[head.name];
+      if (boolOp && args.length === 2) {
+        const l = asBool(whnf(args[0]));
+        const r = asBool(whnf(args[1]));
+        if (l !== null && r !== null) return Const(boolOp(l, r) ? "true" : "false");
+      }
+      if (head.name === "not" && args.length === 1) {
+        const b = asBool(whnf(args[0]));
+        if (b !== null) return Const(b ? "false" : "true");
+      }
+    }
+  }
+  return null;
+}
+
+export function whnf(e: Expr): Expr {
+  let current = e;
+  for (let fuel = 0; fuel < 1000; fuel++) {
+    const next = whnfStep(current);
+    if (!next) return current;
+    current = next;
+  }
+  return current;
+}
+
+/**
+ * Full normalisation, used by `decide`, `rfl` and `norm_num` to settle closed
+ * computations such as `2 + 3 = 5`.
+ */
+export function normalize(e: Expr): Expr {
+  const head = whnf(e);
+  switch (head.k) {
+    case "app": {
+      const fn = normalize(head.fn);
+      const arg = normalize(head.arg);
+      const rebuilt: Expr = { k: "app", fn, arg };
+      // Normalising the arguments may have exposed a redex (`2 + 3` under `=`).
+      const stepped = whnfStep(rebuilt);
+      return stepped ? normalize(stepped) : rebuilt;
+    }
+    case "lam":
+      return Lam(head.x, head.dom ? normalize(head.dom) : null, normalize(head.body));
+    case "pi":
+      return Pi(head.x, normalize(head.dom), normalize(head.body), head.imp);
+    default:
+      return head;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Equality
+// ---------------------------------------------------------------------------
+
+function alphaEq(a: Expr, b: Expr, ren: Map<string, string>): boolean {
+  if (a.k !== b.k) return false;
+  switch (a.k) {
+    case "var":
+      return (ren.get(a.name) ?? a.name) === (b as typeof a).name;
+    case "const":
+      return a.name === (b as typeof a).name;
+    case "mvar":
+      return a.id === (b as typeof a).id;
+    case "lit":
+      return a.n === (b as typeof a).n;
+    case "sort":
+      return a.s === (b as typeof a).s;
+    case "app": {
+      const other = b as typeof a;
+      return alphaEq(a.fn, other.fn, ren) && alphaEq(a.arg, other.arg, ren);
+    }
+    case "lam": {
+      const other = b as typeof a;
+      if (!!a.dom !== !!other.dom) return false;
+      if (a.dom && other.dom && !alphaEq(a.dom, other.dom, ren)) return false;
+      return alphaEq(a.body, other.body, new Map(ren).set(a.x, other.x));
+    }
+    case "pi": {
+      const other = b as typeof a;
+      if (!alphaEq(a.dom, other.dom, ren)) return false;
+      return alphaEq(a.body, other.body, new Map(ren).set(a.x, other.x));
+    }
+  }
+}
+
+/** Definitional equality: alpha, beta, arithmetic, and transparent constants. */
+export function defEq(a: Expr, b: Expr): boolean {
+  if (alphaEq(a, b, new Map())) return true;
+  return alphaEq(normalize(a), normalize(b), new Map());
+}
+
+// ---------------------------------------------------------------------------
+// Unification
+// ---------------------------------------------------------------------------
+
+export class Metas {
+  private next = 0;
+  readonly assignments = new Map<number, Expr>();
+
+  fresh(): Expr {
+    return MVar(this.next++);
+  }
+
+  resolve(e: Expr): Expr {
+    return instantiate(e, this.assignments);
+  }
+
+  assign(id: number, value: Expr): void {
+    this.assignments.set(id, value);
+  }
+}
+
+/**
+ * First-order unification. Enough for `apply`, where the unknowns are the
+ * implicit arguments of a lemma and never appear applied to bound variables.
+ */
+export function unify(a: Expr, b: Expr, metas: Metas): boolean {
+  const l = metas.resolve(a);
+  const r = metas.resolve(b);
+
+  if (l.k === "mvar") {
+    if (r.k === "mvar" && r.id === l.id) return true;
+    if (metaVars(r).has(l.id)) return false; // occurs check
+    metas.assign(l.id, r);
+    return true;
+  }
+  if (r.k === "mvar") return unify(r, l, metas);
+
+  if (l.k === "app" && r.k === "app") {
+    if (unify(l.fn, r.fn, metas) && unify(l.arg, r.arg, metas)) return true;
+    // Fall through: the two sides may still agree after computation.
+  }
+
+  if (l.k === r.k) {
+    switch (l.k) {
+      case "const":
+        return l.name === (r as typeof l).name;
+      case "var":
+        return l.name === (r as typeof l).name;
+      case "lit":
+        return l.n === (r as typeof l).n;
+      case "sort":
+        return l.s === (r as typeof l).s;
+      case "pi": {
+        const other = r as typeof l;
+        if (!unify(l.dom, other.dom, metas)) return false;
+        const shared = Var(freshName(l.x, freeVars(other.body, freeVars(l.body))));
+        return unify(subst(l.body, l.x, shared), subst(other.body, other.x, shared), metas);
+      }
+      case "lam": {
+        const other = r as typeof l;
+        const shared = Var(freshName(l.x, freeVars(other.body, freeVars(l.body))));
+        return unify(subst(l.body, l.x, shared), subst(other.body, other.x, shared), metas);
+      }
+      default:
+        break;
+    }
+  }
+
+  const ln = normalize(l);
+  const rn = normalize(r);
+  if (alphaEq(ln, rn, new Map())) return true;
+  // `¬a` unfolds to `a → False`, so a normalised pair may still be unifiable.
+  if ((ln.k === "app" || ln.k === "pi") && (rn.k === "app" || rn.k === "pi")) {
+    if (ln.k === "pi" && rn.k === "pi") {
+      if (!unify(ln.dom, rn.dom, metas)) return false;
+      const shared = Var(freshName(ln.x, freeVars(rn.body, freeVars(ln.body))));
+      return unify(subst(ln.body, ln.x, shared), subst(rn.body, rn.x, shared), metas);
+    }
+    if (ln.k === "app" && rn.k === "app") {
+      return unify(ln.fn, rn.fn, metas) && unify(ln.arg, rn.arg, metas);
+    }
+  }
+  return false;
+}

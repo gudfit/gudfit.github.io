@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Prose from "../../components/Prose.astro";
+import ArticleHeader from "../../components/ArticleHeader.astro";
+import ArticleNavbar from "../../components/ArticleNavbar.astro";
+import { isPublishedEntry } from "../../utils/content";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).filter((project) =>
+    isPublishedEntry(project),
+  );
+
+  return projects.map((project) => {
+    return {
+      params: { id: project.id },
+      props: { project },
+    };
+  });
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { repo, url, status, stack } = project.data;
+---
+
+<Layout title={project.data.title}>
+  <ArticleNavbar type="projects" />
+  <Prose type="projects">
+    <ArticleHeader post={project} type={"projects"} />
+    {
+      (repo || url || status || stack.length > 0) && (
+        <p class="not-prose m-0 mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-white/40">
+          {status && <span class="italic">{status}</span>}
+          {stack.length > 0 && <span>{stack.join(" · ")}</span>}
+          {repo && (
+            <a
+              href={repo}
+              class="text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-accent"
+            >
+              source
+            </a>
+          )}
+          {url && (
+            <a
+              href={url}
+              class="text-white/60 underline decoration-white/20 underline-offset-4 transition hover:text-accent"
+            >
+              live
+            </a>
+          )}
+        </p>
+      )
+    }
+    <Content />
+  </Prose>
+</Layout>

@@ -1,5 +1,5 @@
 ---
-type Section = "blogs" | "notes" | "projects";
+type Section = "blogs" | "notes" | "courses" | "projects";
 
 interface Props {
   tag: string;
@@ -20,32 +20,9 @@ const isYearTag = /^Y\d[AB]$/i.test(tag);
 >
 
 <script>
-  // Year color mapping
-  const yearColors: Record<string, string> = {
-    "Y0A": "#9F7BFF",
-    "Y0B": "#6F4BD2",
-    "Y1A": "#FF5457",
-    "Y1B": "#CC4345",
-    "Y2A": "#5B8FFF",
-    "Y2B": "#3A6FD9",
-    "Y3A": "#3CFF93",
-    "Y3B": "#2ACC75",
-  };
-
-  function getTagColor(tag: string, type: string): string {
-    // Check if it's a year tag
-    const upperTag = tag.toUpperCase();
-    if (yearColors[upperTag]) {
-      return yearColors[upperTag];
-    }
-    // Default section colors
-    switch (type) {
-      case "blogs": return "#FF5457";
-      case "notes": return "#7F5BF2";
-      case "projects": return "#3CFF93";
-      default: return "white";
-    }
-  }
+  // Tags are metadata, so an active one is marked in the single accent rather
+  // than in a colour of its own. The year and section palettes are gone.
+  const ACTIVE = "rgb(var(--accent))";
 
   function hideBlogs(evt: Event) {
     const target = evt.currentTarget as HTMLElement;
@@ -54,13 +31,12 @@ const isYearTag = /^Y\d[AB]$/i.test(tag);
 
     if (target.classList.contains("tag-active")) {
       target.classList.remove("tag-active");
-      target.style.color = "white";
-      target.style.borderColor = "white";
+      target.style.color = "rgb(var(--fg))";
+      target.style.borderColor = "rgb(var(--fg))";
     } else {
       target.classList.add("tag-active");
-      const color = getTagColor(tag, type);
-      target.style.color = color;
-      target.style.borderColor = color;
+      target.style.color = ACTIVE;
+      target.style.borderColor = ACTIVE;
     }
 
     const selectedTags = document.getElementsByClassName("tag-active");

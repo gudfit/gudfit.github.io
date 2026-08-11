@@ -1,0 +1,29 @@
+---
+title: "Structure of Proof Systems"
+date: 2026-03-09
+description: ""
+tags: ["Logic"]
+kind: "lesson"
+tutorial: "analysis-I"
+lesson: 2
+resources:
+  - kind: "recitation"
+    label: "Recitation 1 PDF"
+    url: "/pdfs/MCE0/HW/EX1.pdf"
+    description: ""
+  - kind: "hw"
+    label: "Homework 1 PDF"
+    url: "/pdfs/MCE0/HW/HW1a.pdf"
+    description: ""
+---
+
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+
+

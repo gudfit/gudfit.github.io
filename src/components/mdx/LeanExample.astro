@@ -1,0 +1,27 @@
+---
+/**
+ * A Lean proof written out, for reading rather than for doing.
+ *
+ * The same widget as `<LeanExercise>`, with the proof already in it. It comes
+ * up verified, and the info view still follows the caret, so a reader can put
+ * the cursor between two tactics and watch the goal change — which is the only
+ * way to see what a tactic actually did.
+ *
+ * It is a separate component so that the numbering plugin does not count it:
+ * a worked example is not an exercise and must not take an exercise's number.
+ */
+import LeanExercise from "./LeanExercise.astro";
+
+interface Props {
+  statement: string;
+  /** The proof, indented as it would be in a file. */
+  template: string;
+  lesson?: number;
+}
+
+const { statement, template, lesson }: Props = Astro.props;
+---
+
+<LeanExercise worked statement={statement} template={template} lesson={lesson}>
+  <slot />
+</LeanExercise>

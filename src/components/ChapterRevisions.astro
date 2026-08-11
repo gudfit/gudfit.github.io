@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRevisions } from "../utils/content";
+import { formatShortDate, formatMachineDate } from "../utils/dates";
+
+interface Props {
+  lesson: CollectionEntry<"courses">;
+}
+
+const { lesson } = Astro.props;
+const revisions = getRevisions(lesson);
+---
+
+{revisions.length > 0 && (
+  <section class="not-prose mt-12 border-t border-white/12 pt-6">
+    <h2 class="m-0 text-xs uppercase tracking-[0.3em] text-white/50">Added since the lecture</h2>
+    <ol class="m-0 mt-4 list-none space-y-2 p-0">
+      {revisions.map((revision) => (
+        <li class="flex flex-col gap-0.5 md:flex-row md:items-baseline md:gap-4">
+          <time
+            class="shrink-0 text-xs tabular-nums text-white/30"
+            datetime={formatMachineDate(revision.date)}
+          >
+            {formatShortDate(revision.date)}
+          </time>
+          <p class="m-0 text-sm leading-snug text-white/65">{revision.note}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

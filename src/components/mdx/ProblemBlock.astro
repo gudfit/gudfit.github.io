@@ -1,62 +1,47 @@
 ---
 import { increment } from "../../utils/counterStore";
+import katex from "katex";
+import { katexMacros } from "../../config/katex-macros";
 
 interface Props {
   title?: string;
   label?: string;
   number?: number | string;
+  accent?: string;
 }
 
-const { title, label, number }: Props = Astro.props;
+const { title, label, number, accent = "rgb(var(--worked))" }: Props = Astro.props;
+
 const id = label ? String(label) : undefined;
 const displayNumber = number ?? increment(Astro.url.pathname, "Problem");
-const heading = `Problem ${displayNumber}${title ? ` (${title})` : ""}`;
+
+function renderLatex(text: string): string {
+  return text.replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex.renderToString(tex, { throwOnError: false, macros: katexMacros })
+  );
+}
+
+const heading = `Problem ${displayNumber}${title ? ` (${renderLatex(title)})` : ""}.`;
 ---
 
-<details id={id} class="problem-block not-prose my-5 rounded-sm border-l-2 border-dashed bg-white/[0.035] py-2.5 pl-4 pr-3">
-  <summary class="flex items-center justify-between text-xs font-semibold italic uppercase tracking-[0.18em] cursor-pointer select-none">
-    <span>{heading}</span>
-  </summary>
-  <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
+<section
+  id={id}
+  class="mdx-block thm-definition problem-block not-prose"
+  data-block
+  data-kind="Problem"
+  data-number={String(displayNumber)}
+  data-title={title}
+>
+  <p class="mdx-block-heading" style={`color: ${accent}`}>
+    {id ? (
+      <a href={`#${id}`} class="mdx-block-anchor" style={`color: ${accent}`}>
+        <Fragment set:html={heading} />
+      </a>
+    ) : (
+      <Fragment set:html={heading} />
+    )}
+  </p>
+  <div class="mdx-block-body">
     <slot />
   </div>
-</details>
-
-<style>
-  .problem-block {
-    border-color: rgb(161 161 170);
-    transition: border-color 0.2s ease;
-  }
-  .problem-block[open] {
-    border-color: #2ACC75;
-  }
-  .problem-block summary {
-    list-style: none;
-    color: rgb(161 161 170);
-    transition: color 0.2s ease;
-  }
-  .problem-block[open] > summary {
-    color: #2ACC75;
-  }
-  .problem-block summary::-webkit-details-marker {
-    display: none;
-  }
-  .problem-block summary::marker {
-    content: none;
-  }
-  .problem-block summary::after {
-    content: "";
-    display: block;
-    width: 0;
-    height: 0;
-    border-left: 4px solid rgb(161 161 170);
-    border-top: 3px solid transparent;
-    border-bottom: 3px solid transparent;
-    transition: transform 0.15s ease, border-left-color 0.2s ease;
-    flex-shrink: 0;
-  }
-  .problem-block[open] > summary::after {
-    transform: rotate(90deg);
-    border-left-color: #2ACC75;
-  }
-</style>
+</section>

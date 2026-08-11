@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
-
-type Section = "blogs" | "notes" | "projects";
+import type { Section } from "../utils/sections";
+import { getLastTouched, wasRevised } from "../utils/content";
+import { formatDate, formatMachineDate, formatShortDate } from "../utils/dates";
 
 interface Props {
   post: CollectionEntry<Section>;
@@ -10,33 +11,20 @@ interface Props {
 
 const { post, type } = Astro.props;
 const color =
-  type === "blogs"
-    ? "text-blogs"
-    : type == "notes"
-      ? "text-notes"
-      : "text-projects";
+  type === "blogs" ? "text-blogs" : type === "notes" ? "text-notes" : "text-projects";
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
-
-function formatMachineDate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
-const frontMatter = post.data;
-let tags = frontMatter.tags;
-let tagsArr = tags.join(" ");
+const { date, tags } = post.data;
+const revised = wasRevised(post);
 ---
 
-<div class={"flex justify-between" + " " + color}>
-  <time datetime={formatMachineDate(post.data.date)}
-    >{dateFormat.format(post.data.date)}</time
-  >
+<div class:list={["flex flex-wrap items-baseline justify-between gap-2", color]}>
+  <p class="m-0 space-x-2">
+    <time datetime={formatMachineDate(date)}>{formatDate(date)}</time>
+    {revised && (
+      <span class="text-xs text-white/35">
+        {`revised ${formatShortDate(getLastTouched(post))}`}
+      </span>
+    )}
+  </p>
   <div class="space-x-2">{tags.map((tag) => <span>#{tag}</span>)}</div>
 </div>

@@ -4,16 +4,11 @@ import Layout from "../../layouts/Layout.astro";
 import Prose from "../../components/Prose.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import ArticleNavbar from "../../components/ArticleNavbar.astro";
+import { isPublishedEntry } from "../../utils/content";
 export async function getStaticPaths() {
-  const notes = await getCollection("notes");
-  const now = new Date();
-
-  // Filter out notes with released: ["Y"] that have a future date
-  const availableNotes = notes.filter((note) => {
-    const hasReleaseControl = note.data.released?.includes("Y");
-    if (!hasReleaseControl) return true;
-    return note.data.date <= now;
-  });
+  const availableNotes = (await getCollection("notes")).filter((note) =>
+    isPublishedEntry(note),
+  );
 
   return availableNotes.map((note) => {
     return {

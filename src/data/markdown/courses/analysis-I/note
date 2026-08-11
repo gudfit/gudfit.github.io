@@ -1,0 +1,156 @@
+
+### Implications and Biconditionals
+
+Mathematical theorems fundamentally rely on establishing dependencies between propositions, achieved through conditional statements.
+
+**Implication ($\to$).** The conditional statement $p \to q$ (read "if $p$, then $q$") establishes $p$ as the antecedent (or premise) and $q$ as the consequent (or conclusion). 
+
+The logic of the implication is occasionally counter-intuitive to beginners because $p \to q$ evaluates to $\bot$ in exactly one scenario: when $p$ is $\top$ but $q$ is $\bot$. To understand this, it is helpful to view an implication as a contract. Consider the statement: "If the employee finishes the project by Friday ($p$), then they will receive a bonus ($q$)."
+1. **$p$ is $\top$, $q$ is $\top$**: The employee finishes on time and gets the bonus. The contract is upheld ($\top$).
+2. **$p$ is $\top$, $q$ is $\bot$**: The employee finishes on time, but does not receive the bonus. The contract is violated ($\bot$).
+3. **$p$ is $\bot$, $q$ is $\top$**: The employee misses the deadline but receives a bonus anyway (perhaps for previous good work). The original statement only specified what happens *if* the project is finished on time; it did not prohibit a bonus otherwise. The statement remains true ($\top$).
+4. **$p$ is $\bot$, $q$ is $\bot$**: The employee misses the deadline and receives no bonus. The statement remains true ($\top$).
+
+Cases 3 and 4 illustrate a vital mathematical concept known as **vacuous truth**: if the antecedent is $\bot$, the implication makes no assertions about the consequent and is automatically evaluated as $\top$.
+
+**Biconditional ($\leftrightarrow$).** 
+
+When dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is said to be "necessary and sufficient" for $q$.
+
+$$
+\begin{array}{cc|cc}
+p & q & p \to q & p \leftrightarrow q \\
+\hline
+\top & \top & \top & \top \\
+\top & \bot & \bot & \bot \\
+\bot & \top & \top & \bot \\
+\bot & \bot & \top & \top 
+\end{array}
+$$
+
+### The Language of Necessary and Sufficient Conditions
+
+In mathematical prose, standard logical notation is frequently replaced by variations of English phrasing. Understanding these translations is vital for interpreting theorems. Consider the implication $p \to q$, where $p$ is "It is raining" and $q$ is "The ground is wet". Assuming the implication evaluates to $\top$, we may express this dependency in several logically equivalent ways:
+
+* **Standard form:** If it rains, the ground is wet.
+* **Sufficiency:** It raining is *sufficient* for the ground to be wet. (Knowing $p$ is $\top$ guarantees $q$ is $\top$).
+* **Necessity:** The ground being wet is *necessary* for it to rain. (If $q$ is $\bot$, then $p$ cannot possibly be $\top$).
+* **Only if:** It rains *only if* the ground is wet.
+
+When dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is said to be "necessary and sufficient" for $q$.
+
+
+
+This concept formally justifies a critical structural rule of mathematics: implication is strictly directional. A pervasive logical fallacy is to assume that an implication $p \to q$ is equivalent to its converse $q \to p$. We may rigorously disprove this by identifying a single counterexample via a truth table.
+
+$$
+\begin{array}{cc|cc}
+p & q & p \to q & q \to p \\
+\hline
+\top & \top & \top & \top \\
+\top & \bot & \bot & \top \\
+\bot & \top & \top & \bot \\
+\bot & \bot & \top & \top 
+\end{array}
+$$
+
+Consider the assignment where $p$ is $\top$ and $q$ is $\bot$. Under this assignment, the implication $p \to q$ evaluates to $\bot$, whereas its converse $q \to p$ evaluates to $\top$. Since we have isolated a case where their truth values diverge, this single counterexample is sufficient proof that $p \to q \not\equiv q \to p$. The truth of an implication provides absolutely no guarantees regarding its converse.
+
+
+
+
+
+
+
+
+
+
+
+### Logical Equivalence and Nonequivalence
+
+From these operations and negation we can assemble as elaborate a statement as we have patience for. Take three statements $p$, $q$, $r$ and consider
+$$
+\neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r).
+$$
+Strictly, we never defined the disjunction of three statements, but it should be easy to see that: it is true when at least one of the three disjuncts is true or "at least one $p,q,r$ is false." Suppose $p$ and $q$ are true and $r$ is false. Then $p \land q$ is true, so $\neg(p \land q)$ is false; but $p \land r$ and $q \land r$ are false, so their negations are true, and one true disjunct already makes the whole thing true. Repeating this for all assignments of truth values gives the truth table
+$$
+\begin{array}{c|c|c|c}
+p & q & r & \neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r)\\\hline
+\top & \top & \top & \bot\\
+\top & \top & \bot & \top\\
+\top & \bot & \top & \top\\
+\top & \bot & \bot & \top\\
+\bot & \top & \top & \top\\
+\bot & \top & \bot & \top\\
+\bot & \bot & \top & \top\\
+\bot & \bot & \bot & \top
+\end{array}
+$$
+Now consider $\neg(p \land q \land r)$, where the threefold conjunction is, just as obviously, true only when all three conjuncts are. Even before writing a row we could have seen that it too says "at least one of $p$, $q$, $r$ is false," and indeed its truth table repeats the same eight rows.
+$$
+\begin{array}{c|c|c|c}
+p & q & r & \neg(p \land q \land r)\\\hline
+\top & \top & \top & \bot\\
+\top & \top & \bot & \top\\
+\top & \bot & \top & \top\\
+\top & \bot & \bot & \top\\
+\bot & \top & \top & \top\\
+\bot & \top & \bot & \top\\
+\bot & \bot & \top & \top\\
+\bot & \bot & \bot & \top
+\end{array}
+$$
+This phenomenon happens often enough to deserve a name.
+
+<DefinitionBlock title="Logical Equivalence">
+Let $A$ and $B$ be statements built from the same simpler statements using $\neg$, $\land$ and $\lor$. They are *logically equivalent*, written $A \equiv B$, if every assignment of truth values to those simpler statements gives $A$ and $B$ the same value.
+</DefinitionBlock>
+
+<DefinitionBlock title="Logical Nonequivalence">
+Two statements $A$ and $B$ are not logically equivalent, written $A \not\equiv B$, if there exists at least one assignment of truth values to their variables for which their resulting truth values differ. Such an assignment is termed a counterexample.
+</DefinitionBlock>
+
+Equivalent statements are interchangeable, and we will often, slightly sloppily, call them the same. Establishing an equivalence means checking every row, whereas a single counterexample settles nonequivalence.
+
+Two equivalences worth recording now, each an eight-row check:
+$$
+(p \land q) \land r \equiv p \land (q \land r), \qquad (p \lor q) \lor r \equiv p \lor (q \lor r).
+$$
+These license the missing parentheses from before: whichever pair-by-pair order we take, the conjunction of three statements means "all three hold" and the disjunction means "at least one does." With more work (honestly, a lot more) the same goes for $p_1 \land p_2 \land \cdots \land p_n$ and $p_1 \lor p_2 \lor \cdots \lor p_n$ (the general case), which we take on trust.
+
+
+
+
+
+
+
+
+
+<DefinitionBlock title="Logical Duality">
+Two binary logical connectives $f$ and $g$ are logically dual if the negation of the output of one yields the same truth value as applying the other to the negated inputs. Formally, $f$ and $g$ are duals if $\neg f(p, q)$ always shares the exact truth value of $g(\neg p, \neg q)$.
+</DefinitionBlock>
+
+Conjunction and disjunction form a foundational dual pair within propositional logic. Negating a conjunction is logically equivalent to the disjunction of the negations, a property that forms a cornerstone of Boolean algebra.
+
+
+
+
+
+
+
+Two additional axioms disintegrate the conditional connectives into the core trio $\neg, \land, \lor$:
+
+$$
+\begin{aligned}
+\textbf{Conditional:} \quad & p \to q \equiv \neg p \lor q \\
+\textbf{Biconditional:} \quad & p \leftrightarrow q \equiv (p \to q) \land (q \to p)
+\end{aligned}
+$$
+
+The Conditional axiom deserves special attention. It asserts that every implication can be rewritten using only negation and disjunction. This means the implication symbol $\to$ is, strictly speaking, syntactic convenience rather than a primitive operation. Its presence in the "antecedent position" introduces a hidden negation, which is the source of much confusion when manipulating implications algebraically.
+
+
+
+<RemarkBlock title="Implication Between Formulas">
+When we later say that a formula $A$ *implies* a formula $B$ in the logical sense (denoted $A \Rightarrow B$), we mean precisely that $A \to B$ is a tautology. This agrees with the truth‑table definition: $A$ implies $B$ if every assignment that makes $A$ true also makes $B$ true.
+</RemarkBlock>

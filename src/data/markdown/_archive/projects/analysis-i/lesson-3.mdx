@@ -1,0 +1,1129 @@
+---
+title: "Lesson 3AM: Quantifiers"
+date: 2026-03-23
+description: ""
+tags: ["EECS", "Python", "Intro"]
+kind: "lesson"
+tutorial: "analysis-I"
+lesson: 3a
+video:
+  title: "CS50P Lecture 0: Functions, Variables"
+  url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
+  embed: "https://www.youtube.com/embed/JP7ITIXGpHk"
+  description: ""
+  alternateTitle: "Alternate video: freeCodeCamp Python basics"
+  alternateUrl: "https://www.youtube.com/watch?v=rfscVS0vtbw"
+  alternateDescription: "A longer outside walkthrough if you want the same foundations taught with a different pacing and style."
+resources:
+  - kind: "exercise"
+    label: "Lesson 3 Exercises"
+    url: "/pdfs/MCE0/HW/HW3.pdf"
+    description: ""
+---
+
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+
+<CounterInit definition={38} example={27} problem={42} theorem={10} corollary={3} />
+
+# Quantifiers
+
+In Lesson 2, we introduced predicates: expressions like $P(x)$ whose truth value depends on the variable substituted. The natural next step is to make claims about *all* values in a domain, or to assert that *at least one* satisfying value exists. These are the universal and existential quantifiers, the final logical apparatus for formal mathematical reasoning. But verifying such claims computationally, checking a property across an entire domain or searching until a witness is found, requires a mechanism for repeating instructions. We begin with this mechanism: **iteration**.
+
+## Iteration
+
+At the close of Lesson 2, we established that branching programmes are fundamentally bound by constant time (Definition 36): each instruction is executed at most once, so the total computation is capped by the static length of the source code. The base-expansion algorithm exposed this limitation directly. Each step applied the same pair of operations (`//` and `%`) to the current quotient, but without a way to repeat those operations automatically, we wrote every step out by hand. Computing the factorial of $n$, testing whether a number is prime, or extracting the digits of an arbitrarily large base expansion: these are tasks whose duration scales with the input, and no branching programme can accommodate them.
+
+The remedy is **iteration**: a control structure that redirects execution back to a previously encountered instruction, creating a cycle. Where branching gives us trees, iteration gives us loops.
+
+<DefinitionBlock title="Iteration">
+An **iteration** (or **loop**) is a control structure that redirects execution back to a previously encountered instruction, allowing a block of code to be executed repeatedly. The number of repetitions is determined dynamically by the state of the computation, not by the static length of the programme.
+</DefinitionBlock>
+
+The generic iteration mechanism follows the flowchart below. A logical test is evaluated. If the result is $\top$, the interpreter executes a block of instructions called the **loop body** and returns to re-evaluate the test. This cycle continues until the test evaluates to $\bot$, at which point control passes to the code following the loop.
+
+<img src="/pdfs/MCE0/Imgs/img3-1.png" alt="Flowchart for iteration" style="display: block; margin: 2rem auto; max-width: 700px; width: 100%;" />
+
+### The While Loop
+
+Python implements the generic iteration mechanism using the `while` statement. Its syntax mirrors that of the `if` statement: a test expression followed by an indented block.
+
+```python
+# Structure of a while loop:
+# while test:
+#     body
+```
+
+When the interpreter reaches a `while` statement, it evaluates the test. If the test is `True`, the body executes in full, and control returns to the test. If the test is `False`, the body is skipped entirely and execution continues with the first statement after the loop.
+
+Consider the following programme, which computes $x^2$ by repeated addition.
+
+```python
+x = 3
+ans = 0
+num_iterations = 0
+
+while num_iterations != x:
+    ans = ans + x
+    num_iterations = num_iterations + 1
+
+print(f"{x} squared is {ans}")
+```
+
+The code binds `x` to $3$, then adds `x` to `ans` once per iteration, incrementing `num_iterations` each time. The table below records the value of each variable every time the test `num_iterations != x` is evaluated. Constructing this table by hand, pretending to be the interpreter and tracing the programme with pencil and paper, is called **hand simulation**. It is the most reliable method for understanding what a loop actually does.
+
+| Test evaluation | `x` | `ans` | `num_iterations` | Test result |
+| --- | --- | --- | --- | --- |
+| 1st | 3 | 0 | 0 | $\top$ |
+| 2nd | 3 | 3 | 1 | $\top$ |
+| 3rd | 3 | 6 | 2 | $\top$ |
+| 4th | 3 | 9 | 3 | $\bot$ |
+
+On the fourth evaluation, `num_iterations` equals `x`, the test evaluates to `False`, and the loop terminates. The programme prints `3 squared is 9`.
+
+**Termination.** For what values of `x` does this programme terminate? There are three cases.
+
+If $x = 0$: the initial value of `num_iterations` is $0$, so `num_iterations != x` is immediately `False`. The body never executes, and the programme prints `0 squared is 0`. Correct.
+
+If $x > 0$: the initial value of `num_iterations` is $0 < x$, so the body executes at least once. Each iteration increases `num_iterations` by exactly $1$. After exactly $x$ iterations, `num_iterations` equals $x$, the test fails, and the loop terminates. The programme prints the correct value $x^2$.
+
+If $x < 0$: something goes badly wrong. `num_iterations` starts at $0$ and increases by $1$ on each iteration: $0, 1, 2, 3, \ldots$ Since $x$ is negative, `num_iterations` will never equal $x$. The test never evaluates to `False`, and the programme runs forever. This is an **infinite loop**.
+
+How do we fix this? Changing the test to `num_iterations < abs(x)` nearly works: the loop now terminates for negative `x`, running `abs(x)` times. But each iteration adds `x` (a negative number) to `ans`, producing a negative result. The programme would report `(-3) squared is -9`. The fix is to also change the body to add `abs(x)` instead of `x`:
+
+```python
+x = -3
+ans = 0
+num_iterations = 0
+
+while num_iterations < abs(x):
+    ans = ans + abs(x)
+    num_iterations = num_iterations + 1
+
+print(f"{x} squared is {ans}")   # -3 squared is 9
+```
+
+<ProblemBlock>
+The following programme should print the letter `X` a specified number of times. Replace the comment with a `while` loop that concatenates `'X'` to `to_print` exactly `num_x` times.
+
+```python
+num_x = int(input('How many times should I print the letter X? '))
+to_print = ''
+# concatenate X to to_print num_x times
+print(to_print)
+```
+</ProblemBlock>
+
+<ExampleBlock title="Extracting the Leading Digit">
+Given a positive integer, its **leading digit** (or leftmost digit) can be extracted by repeatedly applying floor division by $10$ until a single digit remains. We do not know in advance how many digits the number has, so we cannot predict the number of iterations. This is a natural task for a `while` loop.
+
+```python
+n = 72658489290098
+n = abs(n)
+
+while n >= 10:
+    n = n // 10
+
+print(n)   # 7
+```
+
+Each iteration discards the last digit. The loop terminates when `n` is a single digit ($0 \leqslant n \leqslant 9$).
+</ExampleBlock>
+
+<RemarkBlock title="When to Use a While Loop">
+A `while` loop is the natural choice when the number of iterations is not known before the loop begins. The leading-digit extraction and the squaring fix both illustrate this: the stopping condition depends on the input, and no formula predicts the number of steps needed. When the iteration count *is* known in advance, a different construct, the `for` loop (introduced below), is both cleaner and less error-prone.
+</RemarkBlock>
+
+### The Break Statement
+
+It is sometimes convenient to exit a loop without re-evaluating the test at the top. Executing a `break` statement terminates the loop in which it appears and transfers control immediately to the first statement after the loop.
+
+```python
+# Find the smallest positive integer divisible by both 11 and 12
+x = 1
+
+while True:
+    if x % 11 == 0 and x % 12 == 0:
+        break
+    x = x + 1
+
+print(x, 'is divisible by 11 and 12')   # 132 is divisible by 11 and 12
+```
+
+The test `while True` creates a loop that, without a `break`, would run forever. The `break` inside the body provides the actual termination condition. This pattern is useful when the exit test is most naturally checked partway through the body rather than at the top.
+
+If a `break` is executed inside a **nested loop** (a loop within another loop), only the innermost enclosing loop is terminated. The outer loop continues its own iteration unaffected.
+
+<ProblemBlock>
+Write a programme that asks the user to input $10$ integers (one at a time, using `input` and `int`) and then prints the largest odd number entered. If no odd number was entered, it should print a message to that effect.
+</ProblemBlock>
+
+### The For Loop
+
+The `while` loops above share a common structural pattern: a counter variable is initialised, tested on each iteration, and incremented inside the body. Python provides a dedicated construct, the `for` loop, that handles this bookkeeping automatically.
+
+The general form is:
+
+```python
+# for variable in sequence:
+#     code block
+```
+
+The variable following `for` is bound to the first value in the sequence, and the code block executes. The variable is then assigned the second value, and the block executes again. This continues until the sequence is exhausted or a `break` is encountered.
+
+```python
+total = 0
+
+for num in (77, 11, 3):
+    total = total + num
+
+print(total)   # 91
+```
+
+The expression `(77, 11, 3)` is a **tuple**, a type of ordered sequence we will study in detail later.
+
+#### The Range Function
+
+The sequence of values bound to the loop variable is most commonly generated by the built-in `range` function, which produces a progression of integers. It accepts one, two, or three arguments.
+
+**One argument:** `range(stop)` produces $0, 1, 2, \ldots, \text{stop} - 1$.
+
+```python
+for i in range(4):
+    print(i)
+
+# prints:
+# 0
+# 1
+# 2
+# 3
+```
+
+**Two arguments:** `range(start, stop)` produces $\text{start}, \text{start} + 1, \ldots, \text{stop} - 1$.
+
+```python
+# Sum the integers from 5 to 10
+total = 0
+
+for x in range(5, 11):
+    total = total + x
+
+print(total == 5 + 6 + 7 + 8 + 9 + 10)   # True
+```
+
+Note that `range(5, 11)` includes $5$ but excludes $11$. This half-open convention matches the slicing behaviour of strings (Lesson 2).
+
+**Three arguments:** `range(start, stop, step)` produces $\text{start}, \text{start} + \text{step}, \text{start} + 2 \cdot \text{step}, \ldots$, stopping before `stop`.
+
+```python
+# Sum every 7th integer from 5 to 20
+total = 0
+
+for x in range(5, 21, 7):
+    total = total + x
+
+print(total == 5 + 12 + 19)   # True
+```
+
+If `step` is positive, the last element is the largest integer of the form $\text{start} + i \cdot \text{step}$ that is strictly less than `stop`. If `step` is negative, the progression descends:
+
+```python
+# Sum the odd numbers from 10 down to 4
+total = 0
+
+for x in range(10, 3, -1):
+    if x % 2 == 1:
+        total = total + x
+
+print(total)   # 9 + 7 + 5 = 21
+```
+
+The expression `range(40, 5, -10)` yields $40, 30, 20, 10$, and `range(0, 3)` produces the same sequence as `range(3)`. The numbers in the progression are generated on demand, so even `range(1000000)` consumes negligible memory.
+
+Filtering inside a loop is often cleaner than engineering the step size. The following sums the odd numbers between $m$ and $n$ regardless of whether $m$ itself is odd:
+
+```python
+m, n = 4, 10
+total = 0
+
+for x in range(m, n + 1):
+    if x % 2 == 1:
+        total = total + x
+
+print(total)   # 5 + 7 + 9 = 21
+```
+
+<ExampleBlock title="Squaring by Repeated Addition, Revisited">
+The squaring algorithm from the `while` loop section can be reimplemented using a `for` loop. The explicit counter variable and its manual increment disappear entirely:
+
+```python
+x = -3
+ans = 0
+
+for num_iterations in range(abs(x)):
+    ans = ans + abs(x)
+
+print(f"{x} squared is {ans}")   # -3 squared is 9
+```
+
+Unlike the `while` version, the number of iterations is not controlled by an explicit test, and the index variable `num_iterations` is not explicitly incremented. The `for` loop automates both.
+</ExampleBlock>
+
+#### Modifying the Index Variable
+
+What happens if the loop variable is reassigned inside the body?
+
+```python
+for i in range(2):
+    print(i)
+    i = 0
+    print(i)
+```
+
+This prints `0, 0, 1, 0` and then halts, not an infinite stream of zeros. Before the first iteration, `range(2)` is evaluated and its first value ($0$) is assigned to `i`. At the start of each subsequent iteration, `i` is reassigned to the next value in the sequence, regardless of any modifications made inside the body. The sequence produced by `range` is fixed at the moment the `for` statement is first reached.
+
+This loop is equivalent to:
+
+```python
+index = 0
+last_index = 1
+
+while index <= last_index:
+    i = index
+    print(i)
+    i = 0
+    print(i)
+    index = index + 1
+```
+
+The `while` version is considerably more cumbersome. The `for` loop is a convenient linguistic mechanism that eliminates the manual bookkeeping.
+
+Similarly, modifying a variable that was used in the `range` call has no effect on the loop, because `range` is evaluated exactly once:
+
+```python
+x = 1
+
+for i in range(x):
+    print(i)
+    x = 4
+
+# prints only: 0
+```
+
+However, if a `range` call appears in an **inner** loop, it is re-evaluated each time the inner `for` statement is reached:
+
+```python
+x = 3
+
+for j in range(x):
+    print('Outer iteration')
+    for i in range(x):
+        print('  Inner iteration')
+        x = 2
+```
+
+The outer `range(x)` is evaluated once (when $x = 3$), so the outer loop runs three times. The inner `range(x)` is evaluated afresh each time the inner `for` is reached. On the first pass, $x = 3$, so the inner loop runs three times. On subsequent passes, $x = 2$, so the inner loop runs twice. The total output is three outer iterations and $3 + 2 + 2 = 7$ inner iterations:
+
+```
+Outer iteration
+  Inner iteration
+  Inner iteration
+  Inner iteration
+Outer iteration
+  Inner iteration
+  Inner iteration
+Outer iteration
+  Inner iteration
+  Inner iteration
+```
+
+#### Iterating Over Strings
+
+The `for` statement combined with the `in` operator iterates directly over the characters of a string, binding the loop variable to each character in turn:
+
+```python
+total = 0
+
+for c in '12345678':
+    total = total + int(c)
+
+print(total)   # 36
+```
+
+This sums the digits of the string `'12345678'` without requiring `range` or indexing.
+
+<ProblemBlock>
+Using a `for` loop and `range`, compute the sum $5 + 6 + 7 + \cdots + 100$ in two ways: (a) by accumulating in a loop variable, and (b) by verifying against the closed-form formula $\frac{n(n+1)}{2} - \frac{(m-1)m}{2}$ for the sum of integers from $m$ to $n$.
+</ProblemBlock>
+
+### Nested Loops
+
+Placing one loop inside another creates a **nested loop**. The inner loop runs to completion on every iteration of the outer loop.
+
+<ExampleBlock title="Repetitive Patterns">
+The following programme prints an $n \times n$ grid of asterisks:
+
+```python
+n = 5
+
+for row in range(n):
+    for col in range(n):
+        print('*', end='')
+    print()
+```
+
+Output:
+```
+*****
+*****
+*****
+*****
+*****
+```
+
+For each value of `row`, the inner loop runs `n` times, printing one `*` per column. The `print()` after the inner loop moves to a new line.
+
+Modifying the inner loop's range to depend on the outer variable produces more interesting shapes:
+
+```python
+n = 5
+
+for row in range(n):
+    print(row, end=' ')
+    for col in range(row):
+        print('*', end=' ')
+    print()
+```
+
+Output:
+```
+0
+1 *
+2 * *
+3 * * *
+4 * * * *
+```
+
+In the $k$-th row, exactly $k$ asterisks appear: a right triangle.
+</ExampleBlock>
+
+### Continue, Break, and Pass
+
+We have already seen `break`, which terminates the enclosing loop entirely. Two related keywords modify loop control.
+
+`continue` skips the remainder of the current iteration and returns immediately to the test (for `while`) or advances to the next value (for `for`).
+
+`pass` does nothing at all. It serves as a syntactic placeholder where Python requires a statement but no action is needed.
+
+```python
+for n in range(200):
+    if n % 3 == 0:
+        continue       # skip multiples of 3
+    elif n == 8:
+        break           # stop entirely at 8
+    else:
+        pass            # does nothing
+    print(n, end=' ')
+
+# prints: 1 2 4 5 7
+```
+
+The numbers $0, 3, 6$ are skipped by `continue` (they are multiples of $3$). When `n` reaches $8$, `break` terminates the loop before `print` is reached. The values $1, 2, 4, 5, 7$ pass through the `else` branch and reach the `print` statement.
+
+### Primality Testing
+
+We can now tackle a problem that has appeared implicitly since Lesson 1. In that lesson, the proof-system example (Example 3) verified that $91$ is composite by exhibiting the divisor $d = 7$, and the verification was a single check: `91 % 7 == 0`. But *finding* the divisor required knowledge we did not justify. With iteration, we can systematically test every candidate.
+
+<DefinitionBlock title="Prime and Composite Integers">
+An integer $n \geqslant 2$ is **prime** if its only positive divisors (Definition 37) are $1$ and $n$ itself: equivalently, no integer in $\{2, 3, \ldots, n-1\}$ divides $n$. An integer $n \geqslant 2$ that is not prime is **composite**.
+</DefinitionBlock>
+
+Translating this directly into a `for` loop:
+
+```python
+n = 91
+is_prime = n >= 2
+
+for factor in range(2, n):
+    if n % factor == 0:
+        is_prime = False
+        break
+
+if is_prime:
+    print(f'{n} is prime')
+else:
+    print(f'{n} is not prime')
+
+# 91 is not prime
+```
+
+The loop checks every integer from $2$ to $n - 1$. If any divides `n`, it sets `is_prime` to `False` and breaks immediately, since a single witness suffices to establish compositeness. This is a direct computational implementation of the verification procedure from Lesson 1.
+
+We can use this pattern to list all primes below $100$:
+
+```python
+for n in range(2, 100):
+    is_prime = True
+    for factor in range(2, n):
+        if n % factor == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(n, end=' ')
+
+# 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
+```
+
+#### A Faster Primality Test
+
+The programme above checks all potential factors up to $n - 1$, but this is wasteful. If $n = d \cdot q$ with $d \leqslant q$, then $d^2 \leqslant d \cdot q = n$, so $d \leqslant \sqrt{n}$. It therefore suffices to check factors up to the largest integer not exceeding $\sqrt{n}$ (in Python, `round(n ** 0.5)`). We can also handle $2$ separately and then check only odd factors, halving the work again:
+
+```python
+n = 1010809
+is_prime = n >= 2
+
+if n > 2 and n % 2 == 0:
+    is_prime = False
+else:
+    max_factor = round(n ** 0.5)
+    for factor in range(3, max_factor + 1, 2):
+        if n % factor == 0:
+            is_prime = False
+            break
+
+print(f'{n} is prime: {is_prime}')   # 1010809 is prime: True
+```
+
+The difference in speed is substantial. The basic test checks up to $n - 1$ candidate factors; the optimised test checks roughly $\sqrt{n}/2$. For $n = 1{,}010{,}809$, this is the difference between over a million checks and roughly five hundred. We can measure this directly using Python's `time` module. (The statement `import time` loads additional tools built into Python; we will discuss the `import` mechanism in a later lesson.)
+
+```python
+import time
+
+n = 1010809
+
+# Basic primality test
+time0 = time.time()
+is_prime_basic = True
+for factor in range(2, n):
+    if n % factor == 0:
+        is_prime_basic = False
+        break
+time1 = time.time()
+print(f'Basic: {(time1 - time0) * 1000:.2f} ms')
+
+# Optimised primality test
+time0 = time.time()
+is_prime_fast = n >= 2
+if n > 2 and n % 2 == 0:
+    is_prime_fast = False
+else:
+    max_factor = round(n ** 0.5)
+    for factor in range(3, max_factor + 1, 2):
+        if n % factor == 0:
+            is_prime_fast = False
+            break
+time1 = time.time()
+print(f'Optimised: {(time1 - time0) * 1000:.2f} ms')
+
+print(is_prime_basic == is_prime_fast)   # True
+```
+
+We first verify that both tests agree, then observe the timing gap. On a typical machine, the basic test takes tens of milliseconds while the optimised version completes in a fraction of one.
+
+#### The $n$-th Element Search
+
+A recurring pattern in computation is finding the $n$-th object satisfying some property. We do not know in advance which integer it will be, so a `for` loop over a fixed range is inadequate. A `while` loop is the natural choice: increment a candidate, test whether it has the desired property, and count the successes.
+
+To find the $n$-th positive integer divisible by either $4$ or $7$:
+
+```python
+target = 5
+found = 0
+guess = 0
+
+while found <= target:
+    guess = guess + 1
+    if guess % 4 == 0 or guess % 7 == 0:
+        found = found + 1
+
+print(f'The {target}th positive multiple of 4 or 7 (0-indexed) is {guess}')
+# The 5th positive multiple of 4 or 7 (0-indexed) is 16
+```
+
+The same pattern extends to any testable property. Combining it with the optimised primality test above, we can locate the $n$-th prime:
+
+```python
+target = 10
+found = 0
+guess = 1
+
+while found <= target:
+    guess = guess + 1
+    # Optimised primality check (inline)
+    is_prime = guess >= 2
+    if guess > 2 and guess % 2 == 0:
+        is_prime = False
+    else:
+        max_factor = round(guess ** 0.5)
+        for factor in range(3, max_factor + 1, 2):
+            if guess % factor == 0:
+                is_prime = False
+                break
+    if is_prime:
+        found = found + 1
+
+print(f'The {target}th prime (0-indexed) is {guess}')
+# The 10th prime (0-indexed) is 31
+```
+
+We can verify by listing the first few primes: $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31$, confirming that the $10$th (counting from $0$) is indeed $31$.
+
+<ProblemBlock>
+Write a programme that prints the sum of all prime numbers greater than $2$ and less than $1000$. You will need a `for` loop that tests primality nested inside a `for` loop that iterates over the odd integers between $3$ and $999$.
+</ProblemBlock>
+
+### Automating Base Expansions
+
+In Lesson 2, we computed the base-$b$ expansion of a natural number by repeatedly applying the Division Theorem (Theorem 9): divide by $b$, record the remainder as the next digit (read right to left), and continue with the quotient until it reaches zero. We observed at the time that "automating this process requires a mechanism for repeating instructions until a condition is met, which we do not yet possess." We can now fulfil that promise.
+
+```python
+n = 12345
+b = 17
+digits = ''
+
+while n > 0:
+    remainder = n % b
+    if remainder < 10:
+        digits = str(remainder) + digits
+    else:
+        digits = chr(ord('A') + remainder - 10) + digits
+    n = n // b
+
+print(digits)   # 28C3
+```
+
+Each iteration extracts the rightmost digit via `n % b` and removes it via `n // b`. The conditional handles digits above $9$ by converting them to letters using `chr` and `ord` (Lesson 2). Since digits are extracted right to left, each new digit is prepended to the string.
+
+<ExampleBlock title="Verifying the Base Expansion">
+We can verify the result by converting back to decimal:
+
+```python
+result = 2 * 17**3 + 8 * 17**2 + 12 * 17 + 3
+print(result)   # 12345
+```
+
+This confirms that $(28\text{C}3)_{17} = 12345$, matching the hand calculation from Lesson 2 (Example 27).
+</ExampleBlock>
+
+<ProblemBlock>
+Modify the base-expansion programme above to handle the case $n = 0$ (which should output `'0'`). Then use it to compute the base-$7$ and hexadecimal expansions of $9999$, and verify your answers against your hand calculations from Lesson 2 (Problem 37).
+</ProblemBlock>
+
+<ProblemBlock>
+Using a `while` loop and the `input` function, write a programme that repeatedly asks the user to enter a string. After each entry, it prints the string back to the user. When the user enters `'done'`, the programme prints `'Bye!'` followed by the total number of strings entered (not counting `'done'` itself).
+</ProblemBlock>
+
+## Quantification
+
+In Lesson 2, we encountered an argument that propositional logic could not express: "Every prime number greater than $2$ is odd. The number $7$ is a prime number greater than $2$. Therefore, $7$ is odd." The obstacle was that propositional logic treats each sentence as an indivisible whole and cannot look inside to connect a claim about *all* primes with a claim about a *specific* number. With predicates (Definition 15) and the universe of discourse in hand, we now introduce the two symbols that overcome this limitation.
+
+### The Universal Quantifier
+
+<DefinitionBlock title="Universal Quantifier">
+Let $\varphi(x)$ be a predicate with variable $x$ ranging over a universe of discourse $U$. The **universal quantification** of $x$ in $\varphi$, written $\forall x\, \varphi(x)$, is the proposition asserting that $\varphi(a)$ is $\top$ for every element $a \in U$. It is read "for all $x$, $\varphi(x)$."
+</DefinitionBlock>
+
+Determining the truth of $\forall x\, \varphi(x)$ amounts to exhaustive verification: examine every object in the universe, and if even one makes $\varphi$ false, the entire statement is false. If every object passes, the statement is true. A value $a$ for which $\varphi(a) = \bot$ is called a **counterexample**.
+
+If the universe is a finite set $U = \{a_1, a_2, \ldots, a_n\}$, the universal quantifier reduces to a conjunction:
+$$
+\forall x\, \varphi(x) \equiv \varphi(a_1) \land \varphi(a_2) \land \cdots \land \varphi(a_n)
+$$
+
+<RemarkBlock title="Indexed Conjunction and Disjunction">
+When a conjunction or disjunction extends over a collection of terms, we write
+$$
+\bigwedge_{i=1}^{n} \varphi(a_i) \;:=\; \varphi(a_1) \land \varphi(a_2) \land \cdots \land \varphi(a_n), \qquad \bigvee_{i=1}^{n} \varphi(a_i) \;:=\; \varphi(a_1) \lor \varphi(a_2) \lor \cdots \lor \varphi(a_n)
+$$
+More generally, for any index set $S$ the notations $\bigwedge_{a \in S} \varphi(a)$ and $\bigvee_{a \in S} \varphi(a)$ denote the conjunction and disjunction, respectively, of $\varphi(a)$ over every $a$ in $S$. In this notation, the finite-universe equivalences above become $\forall x\, \varphi(x) \equiv \bigwedge_{a \in U} \varphi(a)$ and, as we shall see shortly, $\exists x\, \varphi(x) \equiv \bigvee_{a \in U} \varphi(a)$.
+</RemarkBlock>
+
+This is precisely what a `for` loop does. To check $\forall x\, \varphi(x)$ computationally, iterate over every element of the domain and test $\varphi$ at each step. If the loop completes without finding a counterexample, the universal claim holds. If any element fails, `break` terminates the loop early:
+
+```python
+# Check: is every integer from 1 to 100 positive?
+all_hold = True
+
+for x in range(1, 101):
+    if not (x > 0):
+        all_hold = False
+        break
+
+print(all_hold)   # True
+```
+
+The primality test from the previous section is an instance of this pattern: it checks $\forall d \in \{2, \ldots, n-1\}$, "$d$ does not divide $n$", and breaks on the first counterexample.
+
+<ExampleBlock>
+Let $P(x)$ denote "$x > 0$."
+
+If $U = \mathbb{Z}$, then $\forall x\, P(x)$ is $\bot$: the value $x = 0$ is a counterexample, since $P(0)$ is false. If $U$ is the positive integers, then $\forall x\, P(x)$ is $\top$. The truth value of a universally quantified statement depends on the choice of universe.
+</ExampleBlock>
+
+### The Existential Quantifier
+
+<DefinitionBlock title="Existential Quantifier">
+Let $\varphi(x)$ be a predicate with variable $x$ ranging over a universe $U$. The **existential quantification** of $x$ in $\varphi$, written $\exists x\, \varphi(x)$, is the proposition asserting that there is at least one element $a \in U$ for which $\varphi(a)$ is $\top$. It is read "there exists an $x$ such that $\varphi(x)$."
+</DefinitionBlock>
+
+Where the universal quantifier demands exhaustive verification, the existential quantifier demands a search: examine objects in the universe until one satisfies $\varphi$. If such an object is found, it is called a **witness** and the statement is true. If the entire universe is exhausted without finding a witness, the statement is false.
+
+If the universe is finite:
+$$
+\exists x\, \varphi(x) \equiv \varphi(a_1) \lor \varphi(a_2) \lor \cdots \lor \varphi(a_n)
+$$
+
+Computationally, this is again a `for` loop, but now searching for a single success rather than checking all:
+
+```python
+# Check: does there exist an integer from -5 to 5 that is negative?
+witness_found = False
+
+for x in range(-5, 6):
+    if x < 0:
+        witness_found = True
+        break
+
+print(witness_found)   # True
+```
+
+If $\forall x\, \varphi(x)$ is true and $U$ is non-empty, then $\exists x\, \varphi(x)$ must also be true: if every element satisfies $\varphi$, at least one does.
+
+<ExampleBlock>
+Let $P(x)$ denote "$x > 0$."
+
+$\exists x\, P(x)$ is $\top$ when $U = \mathbb{Z}$ (witness: $x = 1$), $\top$ when $U$ is the positive integers, and $\bot$ when $U$ is the negative integers.
+</ExampleBlock>
+
+The following table summarises the two quantifiers:
+
+| Statement | True when | False when |
+| --- | --- | --- |
+| $\forall x\, P(x)$ | $P(x)$ is $\top$ for every $x \in U$ | There exists a counterexample: some $a$ with $P(a) = \bot$ |
+| $\exists x\, P(x)$ | There exists a witness: some $a$ with $P(a) = \top$ | $P(x)$ is $\bot$ for every $x \in U$ |
+
+<RemarkBlock title="Quantifiers and Finite Domains">
+If the domain is finite, quantifiers are technically unnecessary: $\forall x\, P(x)$ is a conjunction and $\exists x\, P(x)$ is a disjunction, both expressible in propositional logic. The power of quantifiers lies in their ability to make claims about infinite domains, where no finite conjunction or disjunction suffices.
+</RemarkBlock>
+
+### Scope and Variable Binding
+
+<DefinitionBlock title="Scope, Bound Variables, and Free Variables">
+The **scope** of a quantifier is the portion of the formula to which it applies, typically delimited by parentheses. A variable that falls within the scope of a quantifier is **bound** to that quantifier. A variable not bound by any quantifier is **free**. A formula with free variables is a predicate (Definition 15), not a proposition (Definition 1); it becomes a proposition only when all free variables are either substituted by terms or bound by quantifiers.
+</DefinitionBlock>
+
+Quantifiers bind more tightly than all propositional connectives. Consequently:
+$$
+\forall x\, P(x) \lor Q(x) \quad \text{means} \quad (\forall x\, P(x)) \lor Q(x)
+$$
+
+This expression has a free variable $x$ in $Q(x)$ and is therefore a predicate, not a proposition. The two $x$'s are in fact independent: the expression could equivalently be written $(\forall y\, P(y)) \lor Q(x)$. By contrast, $\forall x\,(P(x) \lor Q(x))$ binds both occurrences of $x$ and is a proposition.
+
+### The Unique Existential Quantifier
+
+It is often useful to assert that exactly one object satisfies a predicate.
+
+<DefinitionBlock title="Unique Existential Quantifier">
+The **unique existential quantification** $\exists!\, x\, \varphi(x)$ asserts that exactly one element of $U$ satisfies $\varphi$. It is defined in terms of the other quantifiers:
+$$
+\exists!\, x\, \varphi(x) \;:\equiv\; \exists x\,\bigl(\varphi(x) \land \forall y\,(\varphi(y) \to y = x)\bigr)
+$$
+This reads: "there exists an $x$ such that $\varphi(x)$, and any $y$ satisfying $\varphi(y)$ must equal $x$."
+</DefinitionBlock>
+
+<ExampleBlock>
+Let $P(x)$ denote "$x + 1 = 0$" with $U = \mathbb{Z}$. Then $\exists!\, x\, P(x)$ is $\top$: the unique witness is $x = -1$. If instead $P(x)$ denotes "$x > 0$" over $\mathbb{Z}$, then $\exists!\, x\, P(x)$ is $\bot$, since infinitely many positive integers exist.
+</ExampleBlock>
+
+### Formalising Arguments
+
+We can now symbolise the prime-number argument that propositional logic could not handle. Let $P(x)$ denote "$x$ is a prime number greater than $2$" and $O(x)$ denote "$x$ is odd."
+
+1. "Every prime number greater than $2$ is odd" becomes $\forall x\,(P(x) \to O(x))$.
+2. "The number $7$ is a prime number greater than $2$" becomes $P(7)$.
+3. By substituting $x = 7$ into (1) we obtain $P(7) \to O(7)$. Since $P(7)$ is true by (2) and the conditional $P(7) \to O(7)$ is true, bivalence forces $O(7)$ to be true: "$7$ is odd."
+
+The deduction is no longer blocked by syntactic limitations.
+
+More broadly, the four classical categorical propositions of Aristotelian logic can be expressed in first-order form. Given predicates $S(x)$ and $R(x)$:
+
+| Type | Statement | First-order form |
+| --- | --- | --- |
+| A | All $S$ are $R$ | $\forall x\,(S(x) \to R(x))$ |
+| E | No $S$ is $R$ | $\forall x\,(S(x) \to \neg R(x))$ |
+| I | Some $S$ is $R$ | $\exists x\,(S(x) \land R(x))$ |
+| O | Some $S$ is not $R$ | $\exists x\,(S(x) \land \neg R(x))$ |
+
+<RemarkBlock title="The Connective Trap">
+Note the use of $\to$ in the universal forms versus $\land$ in the existential forms. A common error is to write $\forall x\,(S(x) \land R(x))$, which makes the much stronger claim that *everything* in the universe is both $S$ and $R$. Equally, $\exists x\,(S(x) \to R(x))$ is almost always vacuously true: any element that is not $S$ makes the implication true and serves as a witness.
+</RemarkBlock>
+
+<ExampleBlock title="Translating Natural Language">
+Let $S(x)$ denote "$x$ is a student in this class" and $P(x)$ denote "$x$ has written a programme in Python." Let $U$ be all people.
+
+"Every student in this class has written a programme in Python" is formalised as $\forall x\,(S(x) \to P(x))$.
+
+"Some student in this class has written a programme in Python" is formalised as $\exists x\,(S(x) \land P(x))$.
+
+Note the connective change: $\to$ for the universal, $\land$ for the existential.
+</ExampleBlock>
+
+We can verify such statements computationally. Suppose we have a small universe of five students, with a string recording whether each has written a programme (`'Y'` or `'N'`):
+
+```python
+# Student IDs 0 through 4; wrote_python[i] is 'Y' if student i has written a programme
+wrote_python = 'YYNYY'
+
+# ∀x (S(x) → P(x)): has every student written a programme?
+all_wrote = True
+for x in range(5):
+    if wrote_python[x] != 'Y':
+        all_wrote = False
+        break
+print(f'All wrote Python: {all_wrote}')   # False (student 2 did not)
+
+# ∃x (S(x) ∧ P(x)): has at least one student written a programme?
+some_wrote = False
+for x in range(5):
+    if wrote_python[x] == 'Y':
+        some_wrote = True
+        break
+print(f'Some wrote Python: {some_wrote}')   # True (student 0)
+```
+
+### Quantifier Negation
+
+The universal and existential quantifiers are duals, connected by negation in a manner analogous to De Morgan's laws for conjunction and disjunction.
+
+<TheoremBlock title="Quantifier Negation">
+For any predicate $\varphi(x)$ with universe $U$:
+
+**(1)** $\neg(\forall x\, \varphi(x)) \equiv \exists x\,(\neg\varphi(x))$
+
+**(2)** $\neg(\exists x\, \varphi(x)) \equiv \forall x\,(\neg\varphi(x))$
+</TheoremBlock>
+
+<ProofBlock>
+**(1)** By definition, $\forall x\, \varphi(x)$ asserts that $\varphi(a)$ is true for every $a \in U$. Equivalently, it is the conjunction
+$$
+\forall x\, \varphi(x) \equiv \bigwedge_{a \in U} \varphi(a)
+$$
+
+Negating and applying De Morgan's law (extended to possibly infinite conjunctions):
+$$
+\neg\Bigl(\bigwedge_{a \in U} \varphi(a)\Bigr) \equiv \bigvee_{a \in U} \neg\varphi(a) \equiv \exists x\,(\neg\varphi(x))
+$$
+
+**(2)** Similarly, $\exists x\, \varphi(x) \equiv \bigvee_{a \in U} \varphi(a)$. Negating:
+$$
+\neg\Bigl(\bigvee_{a \in U} \varphi(a)\Bigr) \equiv \bigwedge_{a \in U} \neg\varphi(a) \equiv \forall x\,(\neg\varphi(x))
+$$
+</ProofBlock>
+
+As immediate consequences: $\forall x\, \varphi(x) \equiv \neg(\exists x\,(\neg\varphi(x)))$ and $\exists x\, \varphi(x) \equiv \neg(\forall x\,(\neg\varphi(x)))$.
+
+```python
+# Demonstrating quantifier negation over {-2, -1, 0, 1, 2}
+# ¬(∀x: x > 0)  should equal  ∃x: x ≤ 0
+
+all_positive = True
+for x in range(-2, 3):
+    if not (x > 0):
+        all_positive = False
+        break
+
+exists_non_positive = False
+for x in range(-2, 3):
+    if x <= 0:
+        exists_non_positive = True
+        break
+
+# The negation of the universal equals the existential of the negation
+print((not all_positive) == exists_non_positive)   # True
+```
+
+### Shorthand Notation
+
+When the universe of discourse is restricted to a specific set $S$, we write:
+$$
+\forall x \in S\, P(x) \equiv \forall x\,(x \in S \to P(x))
+$$
+$$
+\exists x \in S\, P(x) \equiv \exists x\,(x \in S \land P(x))
+$$
+
+This notation is coherent with negation. Applying the quantifier negation theorem:
+$$
+\neg(\forall x \in S\, P(x)) \equiv \exists x \in S\,(\neg P(x))
+$$
+$$
+\neg(\exists x \in S\, P(x)) \equiv \forall x \in S\,(\neg P(x))
+$$
+
+The restricted domain is preserved under negation: only the predicate is negated, not the domain condition.
+
+### Distribution of Quantifiers over Connectives
+
+The universal quantifier distributes over conjunction, and the existential quantifier distributes over disjunction:
+$$
+\forall x\,(P(x) \land Q(x)) \equiv \forall x\, P(x) \land \forall x\, Q(x)
+$$
+$$
+\exists x\,(P(x) \lor Q(x)) \equiv \exists x\, P(x) \lor \exists x\, Q(x)
+$$
+
+However, the reverse pairings do **not** hold in general:
+$$
+\exists x\,(P(x) \land Q(x)) \;\not\equiv\; \exists x\, P(x) \land \exists x\, Q(x)
+$$
+$$
+\forall x\,(P(x) \lor Q(x)) \;\not\equiv\; \forall x\, P(x) \lor \forall x\, Q(x)
+$$
+
+For both non-equivalences, a single counterexample suffices. Let $P(x)$ denote "$x$ is even" and $Q(x)$ denote "$x$ is odd" over $U = \mathbb{Z}$. Then $\exists x\, P(x) \land \exists x\, Q(x)$ is $\top$ (witness $2$ for $P$, witness $3$ for $Q$), but $\exists x\,(P(x) \land Q(x))$ is $\bot$ (no integer is both even and odd). Similarly, $\forall x\,(P(x) \lor Q(x))$ is $\top$ (every integer is even or odd), but $\forall x\, P(x) \lor \forall x\, Q(x)$ is $\bot$ (not every integer is even, and not every integer is odd).
+
+### Validity and Satisfiability in Predicate Logic
+
+Just as in propositional logic (Lesson 1), a quantified statement with all variables bound can be classified by its truth behaviour across all possible interpretations. A statement is **valid** if it is true for every domain and every choice of predicates (the analogue of a tautology). It is **satisfiable** if there exists at least one domain and choice of predicates making it true, and **unsatisfiable** if no such choice exists.
+
+<ExampleBlock>
+The statement $\forall x\, \neg S(x) \leftrightarrow \neg\exists x\, S(x)$ is valid: it is an instance of the quantifier negation theorem and holds for any predicate $S$ and any domain.
+
+The statement $\forall x\,(F(x) \leftrightarrow T(x))$ is satisfiable: taking $F \equiv T$ makes it true, but choosing $F(x) \equiv (x > 0)$ and $T(x) \equiv (x < 0)$ over $\mathbb{Z}$ makes it false.
+
+The statement $\forall x\,(F(x) \land \neg F(x))$ is unsatisfiable: it asserts that every element simultaneously satisfies and fails to satisfy $F$, contradicting the Principle of Bivalence (Lesson 1).
+</ExampleBlock>
+
+<ProblemBlock>
+Determine whether each of the following statements is valid, satisfiable, or unsatisfiable. Justify your answer.
+
+**(a)** $\exists!\, x\, P(x) \to \exists x\, P(x)$
+
+**(b)** $\forall x\, P(x) \to \exists!\, x\, P(x)$
+
+**(c)** $\exists!\, x\, \neg P(x) \to \neg\forall x\, P(x)$
+</ProblemBlock>
+
+<ProblemBlock>
+Let $P(x)$, $Q(x)$ and $R(x)$ denote "$x$ is a clear explanation", "$x$ is satisfactory", and "$x$ is an excuse" respectively, with the domain being all English texts. Formalise the following in predicate logic:
+
+**(a)** All clear explanations are satisfactory.
+
+**(b)** Some excuses are unsatisfactory.
+
+**(c)** Some excuses are not clear explanations.
+</ProblemBlock>
+
+<ProblemBlock>
+Using the quantifier negation theorem, negate each of the following statements and simplify. State whether the original or its negation is true.
+
+**(a)** $\forall x \in \mathbb{Z}\,(x^2 \geqslant 0)$
+
+**(b)** $\exists x \in \mathbb{R}\,(x^2 < 0)$
+
+**(c)** $\forall x \in \mathbb{R}\,\exists y \in \mathbb{R}\,(x + y = 0)$
+</ProblemBlock>
+
+### Nested Quantifiers
+
+The statements encountered so far have involved a single quantifier binding a single variable. Many mathematical claims, however, involve multiple variables and require several quantifiers applied in sequence. A **nested quantifier** is a quantifier that falls within the scope of another quantifier.
+
+<ExampleBlock title="Additive Inverse">
+The statement "every real number has an additive inverse" involves two variables: the number itself and its inverse. With $U = \mathbb{R}$, the formalisation is:
+$$
+\forall x\, \exists y\,(x + y = 0)
+$$
+
+The outer quantifier $\forall x$ asserts that the claim holds for every $x$. The inner quantifier $\exists y$ asserts that, for each such $x$, a suitable $y$ exists. The two quantifiers are nested: $\exists y$ lies within the scope of $\forall x$.
+
+We can verify this computationally over a finite domain. Each nested quantifier corresponds to a nested loop: the outer `for` loop iterates over $x$, and the inner `for` loop searches for a witness $y$:
+
+```python
+# Check: ∀x ∃y (x + y == 0) over {-3, -2, ..., 3}
+domain = range(-3, 4)
+result = True
+
+for x in domain:
+    found_inverse = False
+    for y in domain:
+        if x + y == 0:
+            found_inverse = True
+            break
+    if not found_inverse:
+        result = False
+        break
+
+print(result)   # True
+```
+</ExampleBlock>
+
+A nested quantified statement can be decomposed by treating each inner quantification as a propositional function. For instance, $\forall x\, \exists y\,(x + y = 0)$ can be read as $\forall x\, Q(x)$, where $Q(x) := \exists y\, P(x, y)$ and $P(x, y) := (x + y = 0)$. Note that $Q(x)$ is itself a predicate: the existential quantifier binds $y$, but $x$ remains free until the outer $\forall x$ binds it.
+
+#### Order of Quantifiers
+
+The order in which quantifiers appear is critical. Consider the same predicate $P(x, y) := (x + y = 0)$ over $U = \mathbb{R}$.
+
+$\forall x\, \exists y\, P(x, y)$ asserts: "for every $x$, there exists a $y$ such that $x + y = 0$." This is $\top$: for any given $x$, the witness $y = -x$ works. Crucially, the witness may differ for each $x$.
+
+$\exists y\, \forall x\, P(x, y)$ asserts: "there exists a single $y$ such that $x + y = 0$ for every $x$." This is $\bot$: no single number is the additive inverse of every real number.
+
+The computational difference is visible in the loop structure:
+
+```python
+# ∃y ∀x (x + y == 0): does a single y work for all x?
+domain = range(-3, 4)
+result = False
+
+for y in domain:
+    works_for_all = True
+    for x in domain:
+        if x + y != 0:
+            works_for_all = False
+            break
+    if works_for_all:
+        result = True
+        break
+
+print(result)   # False
+```
+
+In the first programme ($\forall x\, \exists y$), the outer loop iterates over $x$ and the inner loop searches for a fresh $y$ at each step. In the second ($\exists y\, \forall x$), the outer loop searches for a single $y$ and the inner loop tests whether it works for every $x$. The quantifier order dictates which variable the outer loop controls.
+
+However, quantifiers of the same type may be freely reordered:
+$$
+\forall x\, \forall y\, P(x, y) \equiv \forall y\, \forall x\, P(x, y)
+$$
+$$
+\exists x\, \exists y\, P(x, y) \equiv \exists y\, \exists x\, P(x, y)
+$$
+
+Both nested universal quantifiers demand that $P$ hold for every pair, and both nested existential quantifiers demand that at least one pair satisfies $P$. In neither case does the order in which pairs are examined affect the outcome.
+
+<ExampleBlock title="Translating from Mathematics">
+The statement "the sum of two positive integers is always positive" contains implicit quantifiers and a hidden domain. Making these explicit step by step:
+
+1. Rewrite with explicit quantifiers: "for every two integers, if both are positive, then their sum is positive."
+2. Introduce variables: "for all integers $x$ and $y$, if $x > 0$ and $y > 0$, then $x + y > 0$."
+3. Formalise with $U = \mathbb{Z}$:
+
+$$
+\forall x\, \forall y\,(x > 0 \land y > 0 \to x + y > 0)
+$$
+
+Note the use of $\to$ rather than $\land$: the universal quantifier ranges over all integers, and the implication restricts attention to those that are positive (Type A categorical form, as in the table above).
+</ExampleBlock>
+
+<ExampleBlock title="Translating Natural Language">
+Let $L(x, y)$ denote "$x$ loves $y$", with $U$ being all people.
+
+$$
+\begin{array}{ll}
+\text{Everybody loves somebody.} & \forall x\, \exists y\, L(x, y) \\[4pt]
+\text{There is someone who is loved by everyone.} & \exists x\, \forall y\, L(y, x) \\[4pt]
+\text{There is someone who loves someone.} & \exists x\, \exists y\, L(x, y) \\[4pt]
+\text{Everyone loves themselves.} & \forall x\, L(x, x)
+\end{array}
+$$
+
+Observe how the English phrasing obscures the quantifier order. "Everybody loves somebody" places the universal quantifier first ($\forall x\, \exists y$): each person has their own someone. "There is someone who is loved by everyone" places the existential first ($\exists x\, \forall y$): a single person is loved by all. Despite their superficial similarity, the two statements are logically independent.
+</ExampleBlock>
+
+<ProblemBlock>
+Let $F(x, y)$ denote "$x$ and $y$ are friends" with the domain being all students in a class. Formalise the following in predicate logic:
+
+**(a)** Everyone has a friend.
+
+**(b)** There is someone who is friends with everyone.
+
+**(c)** No one is friends with everyone.
+
+**(d)** There exists a pair of students who are not friends with each other.
+</ProblemBlock>
+
+<ExampleBlock title="Truth Values of Nested Statements">
+Determine the truth value of each statement, where $U = \mathbb{R}$:
+
+**(a)** $\forall x\, \exists y\,(x^2 = y)$ is $\top$: for any $x$, choose $y = x^2$.
+
+**(b)** $\forall x\, \exists y\,(x = y^2)$ is $\bot$: taking $x = -1$, there is no real $y$ with $y^2 = -1$.
+
+**(c)** $\exists x\, \forall y\,(xy = 0)$ is $\top$: choose $x = 0$.
+
+**(d)** $\exists x\, \exists y\,(x + y \neq y + x)$ is $\bot$: addition over $\mathbb{R}$ is commutative, so $x + y = y + x$ for all $x, y$. This is the negation of $\forall x\, \forall y\,(x + y = y + x)$, which is $\top$.
+</ExampleBlock>
+
+<ProblemBlock>
+Determine the truth value of each statement, where $U = \mathbb{Z}$. Justify your answer.
+
+**(a)** $\forall x\, \exists y\,(x \cdot y = 1)$
+
+**(b)** $\exists x\, \forall y\,(x + y = y)$
+
+**(c)** $\forall x\, \forall y\, \exists z\,(x + z = y)$
+</ProblemBlock>
+
+#### Negating Nested Quantifiers
+
+The quantifier negation theorem (Theorem 11) extends to nested quantifiers by repeated application. Each quantifier flips ($\forall \leftrightarrow \exists$) and the negation pushes inward:
+$$
+\neg(\forall x\, \exists y\, P(x, y)) \equiv \exists x\, \neg(\exists y\, P(x, y)) \equiv \exists x\, \forall y\, \neg P(x, y)
+$$
+
+At each step, one quantifier is negated. The process terminates when the negation reaches the predicate.
+
+<ExampleBlock>
+Negate the statement $\forall x\, \exists y\,(x + y = 0)$ ("every real number has an additive inverse").
+
+Applying the negation rules from outside in:
+$$
+\neg(\forall x\, \exists y\,(x + y = 0)) \equiv \exists x\, \forall y\,(x + y \neq 0)
+$$
+
+In English: "there exists a real number with no additive inverse." Over $\mathbb{R}$ this is $\bot$, confirming the original statement is $\top$.
+</ExampleBlock>
+
+<ProblemBlock>
+Negate each of the following statements and simplify. State whether the original or its negation is true.
+
+**(a)** $\forall x\, \forall y\,(x + y = y + x)$, where $U = \mathbb{R}$
+
+**(b)** $\exists x\, \forall y\,(xy = 0)$, where $U = \mathbb{R}$
+
+**(c)** $\forall x\, \exists y\, \exists z\,(y^2 + z^2 = x)$, where $U = \mathbb{R}$
+</ProblemBlock>
+
+<RemarkBlock title="Prenex Normal Form">
+A formula is in **Prenex Normal Form** (PNF) if all quantifiers appear at the front, followed by a quantifier-free predicate:
+$$
+Q_1 x_1\, Q_2 x_2\, \cdots\, Q_k x_k\, \psi(x_1, x_2, \ldots, x_k)
+$$
+where each $Q_i$ is either $\forall$ or $\exists$, and $\psi$ contains no quantifiers. For example, the statement $\exists x\, P(x) \to \exists x\, Q(x)$ is not in PNF because quantifiers appear on both sides of $\to$. Rewriting using the conditional equivalence (Lesson 1) and renaming variables for clarity:
+$$
+\neg(\exists x\, P(x)) \lor \exists y\, Q(y) \equiv \forall x\, \neg P(x) \lor \exists y\, Q(y) \equiv \forall x\, \exists y\,(\neg P(x) \lor Q(y))
+$$
+The last expression is in PNF. Every statement in predicate logic can be converted to PNF using quantifier negation, variable renaming, and the distribution rules established earlier.
+</RemarkBlock>
+
+<ProblemBlock>
+Convert the following to Prenex Normal Form:
+
+**(a)** $\forall x\, P(x) \to \exists x\, Q(x)$
+
+**(b)** $\neg(\forall x\, \exists y\, P(x, y)) \lor \forall z\, Q(z)$
+</ProblemBlock>

@@ -1,0 +1,413 @@
+---
+/**
+ * One answer box, checked in the browser.
+ *
+ * Three kinds, according to what the question asks for:
+ *
+ *   formula      a propositional formula, judged by what it means and by the
+ *                shape it is written in — never against a stored answer
+ *   assignment   a truth value for each variable, judged by evaluating a
+ *                formula there
+ *   choice       one of a few given answers, judged against a folded token
+ *
+ * Everything the criterion needs travels in data attributes, and the judging is
+ * the same code that runs here at build time, so an exercise that could not be
+ * satisfied breaks the build rather than the reader.
+ */
+import katex from "katex";
+import { katexMacros } from "../../config/katex-macros";
+import { evaluate, parseFormula, rows } from "../../lib/logic/formula";
+import { validateFormulaSpec } from "../../lib/logic/judge";
+import { fold } from "../../lib/logic/token";
+import { uid } from "../../utils/uid";
+import "../../styles/answer.css";
+
+interface Props {
+  kind?: "formula" | "assignment" | "choice";
+  /** The variables of the exercise, in the order its truth table runs. */
+  vars?: string;
+
+  /** formula: the answer must agree with this under every assignment … */
+  equivalentTo?: string;
+  /** … or with this column of the truth table, ⊤ first. */
+  truth?: string;
+  /** formula: the shape it has to be written in. */
+  form?: "dnf" | "cnf";
+  /** formula: the only connectives allowed, e.g. "¬ ∧ ∨". */
+  connectives?: string;
+  /** formula: what counts as simplified. */
+  maxLiterals?: number;
+  maxParts?: number;
+
+  /** assignment: evaluated where the reader puts them. */
+  formula?: string;
+  /** assignment: whether the formula is to come out true there. */
+  holds?: boolean;
+
+  /** choice: what may be picked, and which of them is right. */
+  options?: string[];
+  answer?: string;
+}
+
+const {
+  kind = "formula",
+  vars = "",
+  equivalentTo,
+  truth,
+  form,
+  connectives,
+  maxLiterals,
+  maxParts,
+  formula,
+  holds = true,
+  options,
+  answer,
+}: Props = Astro.props;
+
+const variables = vars.split(/\s+/).filter(Boolean);
+
+function renderLatex(text: string): string {
+  return text.replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex.renderToString(tex, { throwOnError: false, macros: katexMacros }),
+  );
+}
+
+// --- the exercise is checked before the reader ever sees it -----------------
+
+if (kind === "formula") {
+  validateFormulaSpec({ vars: variables, equivalentTo, truth, form, maxLiterals, maxParts });
+} else if (kind === "assignment") {
+  if (!formula) throw new Error("an assignment answer needs the formula it is judged by");
+  const parsed = parseFormula(formula, variables);
+  if (!rows(variables).some((env) => evaluate(parsed, env) === holds)) {
+    throw new Error(`no assignment makes ${formula} come out ${holds ? "true" : "false"}`);
+  }
+} else {
+  if (!options || options.length < 2) throw new Error("a choice needs something to choose between");
+  if (!answer || !options.includes(answer)) {
+    throw new Error(`the answer to a choice has to be one of its options; “${answer}” is not`);
+  }
+}
+
+const CAPTION: Record<string, string> = {
+  formula: "formula",
+  assignment: "assignment",
+  choice: "one of these",
+};
+
+// Radio groups need a name apiece, and nothing on the page provides one.
+const group = `answer-${uid(Astro.url.pathname)}`;
+---
+
+<div
+  class="answer-part"
+  data-answer
+  data-kind={kind}
+  data-state="idle"
+  data-vars={vars || undefined}
+  data-equivalent-to={equivalentTo}
+  data-truth={truth}
+  data-form={form}
+  data-connectives={connectives}
+  data-max-literals={maxLiterals === undefined ? undefined : String(maxLiterals)}
+  data-max-parts={maxParts === undefined ? undefined : String(maxParts)}
+  data-formula={formula}
+  data-holds={kind === "assignment" ? String(holds) : undefined}
+  data-answer-token={kind === "choice" && answer ? fold(answer) : undefined}
+>
+  <div class="answer-prompt"><slot /></div>
+
+  <div class="answer-widget not-prose">
+    <div class="answer-caption">
+      <span class="answer-caption-name">answer</span>
+      <span class="answer-caption-kind">{CAPTION[kind]}</span>
+    </div>
+
+    {
+      kind === "formula" && (
+        <div class="answer-field">
+          <input
+            class="answer-input"
+            data-input
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            aria-label="Your answer"
+          />
+        </div>
+      )
+    }
+
+    {
+      kind === "assignment" && (
+        <div class="answer-field answer-toggles">
+          {variables.map((name) => (
+            <span class="answer-toggle">
+              <span class="answer-toggle-name">{name}</span>
+              {[true, false].map((value) => (
+                <label class="answer-toggle-option">
+                  <input
+                    type="radio"
+                    name={`${group}-${name}`}
+                    value={value ? "1" : "0"}
+                    data-variable={name}
+                    checked={!value}
+                  />
+                  <span class="answer-mark">{value ? "⊤" : "⊥"}</span>
+                </label>
+              ))}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      kind === "choice" && (
+        <div class="answer-field answer-choices" role="radiogroup" aria-label="Your answer">
+          {(options ?? []).map((option) => (
+            <label class="answer-choice">
+              <input type="radio" name={group} value={option} data-choice />
+              <span set:html={renderLatex(option)} />
+            </label>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="answer-bar">
+      <button type="button" class="answer-button" data-check>check</button>
+      <button type="button" class="answer-button" data-clear>clear</button>
+      <span class="answer-status" data-status aria-live="polite"></span>
+    </div>
+
+    <div class="answer-info" data-info></div>
+  </div>
+</div>
+
+<script>
+  import { FormulaError, parseFormula, pretty } from "../../lib/logic/formula";
+  import { judgeAssignment, judgeFormula, type Verdict } from "../../lib/logic/judge";
+  import { fold } from "../../lib/logic/token";
+  import { expansionAt } from "../../lib/lean/abbrev";
+
+  const STATUS: Record<Verdict["status"], string> = {
+    idle: "",
+    correct: "correct",
+    close: "not quite",
+    wrong: "not right",
+  };
+
+  function setup(part: HTMLElement, key: string) {
+    const status = part.querySelector<HTMLElement>("[data-status]");
+    const info = part.querySelector<HTMLElement>("[data-info]");
+    if (!status || !info) return;
+
+    const kind = part.dataset.kind ?? "formula";
+    const variables = (part.dataset.vars ?? "").split(/\s+/).filter(Boolean);
+    const input = part.querySelector<HTMLInputElement>("[data-input]");
+    const radios = [...part.querySelectorAll<HTMLInputElement>("input[type=radio]")];
+
+    const read = () => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    };
+
+    const save = (value: string) => {
+      try {
+        if (value) localStorage.setItem(key, value);
+        else localStorage.removeItem(key);
+      } catch {
+        /* private browsing: the answer simply is not kept */
+      }
+    };
+
+    /** What the reader has put in, as one string, for storage and for judging. */
+    const current = (): string => {
+      if (kind === "formula") return input?.value ?? "";
+      if (kind === "choice") return radios.find((r) => r.checked)?.value ?? "";
+      return variables
+        .map((name) => {
+          const chosen = radios.find((r) => r.dataset.variable === name && r.checked);
+          return `${name}=${chosen?.value ?? "0"}`;
+        })
+        .join(" ");
+    };
+
+    const restore = (value: string) => {
+      if (kind === "formula") {
+        if (input) input.value = value;
+        return;
+      }
+      if (kind === "choice") {
+        radios.forEach((r) => (r.checked = r.value === value));
+        return;
+      }
+      const wanted = new Map(value.split(/\s+/).map((pair) => pair.split("=") as [string, string]));
+      radios.forEach((r) => {
+        const want = wanted.get(r.dataset.variable ?? "");
+        if (want !== undefined) r.checked = r.value === want;
+      });
+    };
+
+    const show = (verdict: Verdict) => {
+      part.dataset.state = verdict.status;
+      status.textContent = STATUS[verdict.status];
+      info.textContent = "";
+      if (verdict.reading) {
+        const line = document.createElement("span");
+        line.className = "answer-reading";
+        line.textContent = `reads   ${verdict.reading}`;
+        info.append(line);
+      }
+      if (verdict.message && verdict.status !== "correct") {
+        const line = document.createElement("span");
+        line.className = "answer-message";
+        line.textContent = verdict.message;
+        info.append(line);
+      }
+      part.dispatchEvent(new CustomEvent("answer:checked", { bubbles: true }));
+    };
+
+    /** While typing: read the formula back, but hold off on judging it. */
+    const preview = () => {
+      part.dataset.state = "idle";
+      status.textContent = "";
+      info.textContent = "";
+      if (kind !== "formula" || !input) return;
+      let reading = "";
+      try {
+        reading = pretty(parseFormula(input.value, variables));
+      } catch {
+        return;
+      }
+      const line = document.createElement("span");
+      line.className = "answer-reading";
+      line.textContent = `reads   ${reading}`;
+      info.append(line);
+      part.dispatchEvent(new CustomEvent("answer:checked", { bubbles: true }));
+    };
+
+    const judge = (): Verdict => {
+      const value = current();
+      if (!value.trim()) return { status: "idle", message: "" };
+
+      if (kind === "formula") {
+        return judgeFormula(value, {
+          vars: variables,
+          equivalentTo: part.dataset.equivalentTo,
+          truth: part.dataset.truth,
+          form: part.dataset.form as "dnf" | "cnf" | undefined,
+          connectives: part.dataset.connectives
+            ? part.dataset.connectives.split(/\s+/).filter(Boolean)
+            : undefined,
+          maxLiterals: part.dataset.maxLiterals ? Number(part.dataset.maxLiterals) : undefined,
+          maxParts: part.dataset.maxParts ? Number(part.dataset.maxParts) : undefined,
+        });
+      }
+
+      if (kind === "choice") {
+        const right = fold(value) === part.dataset.answerToken;
+        return right
+          ? { status: "correct", message: "correct" }
+          : { status: "wrong", message: "that is not it" };
+      }
+
+      const values: Record<string, boolean> = {};
+      variables.forEach((name) => {
+        const chosen = radios.find((r) => r.dataset.variable === name && r.checked);
+        values[name] = chosen?.value === "1";
+      });
+      try {
+        return judgeAssignment(values, {
+          vars: variables,
+          formula: part.dataset.formula ?? "",
+          wanted: part.dataset.holds !== "false",
+        });
+      } catch (error) {
+        return {
+          status: "wrong",
+          message: error instanceof FormulaError ? error.message : String(error),
+        };
+      }
+    };
+
+    const run = () => {
+      show(judge());
+    };
+
+    // --- wiring ------------------------------------------------------------
+
+    input?.addEventListener("input", () => {
+      // The `\to` abbreviations of the Lean box work here too.
+      const before = input.value.slice(0, input.selectionStart ?? 0);
+      const expansion = expansionAt(before, false);
+      if (expansion) {
+        const caret = input.selectionStart ?? 0;
+        input.setRangeText(expansion.text, caret - expansion.replace, caret, "end");
+      }
+      save(input.value);
+      preview();
+    });
+
+    input?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        run();
+      } else if (event.key === " ") {
+        const before = input.value.slice(0, input.selectionStart ?? 0);
+        const expansion = expansionAt(before, true);
+        if (expansion) {
+          event.preventDefault();
+          const caret = input.selectionStart ?? 0;
+          input.setRangeText(expansion.text, caret - expansion.replace, caret, "end");
+          save(input.value);
+          preview();
+        }
+      }
+    });
+
+    radios.forEach((radio) =>
+      radio.addEventListener("change", () => {
+        save(current());
+        part.dataset.state = "idle";
+        status.textContent = "";
+        info.textContent = "";
+      }),
+    );
+
+    part.querySelector("[data-check]")?.addEventListener("click", () => run());
+
+    part.querySelector("[data-clear]")?.addEventListener("click", () => {
+      if (input) input.value = "";
+      if (kind === "choice") radios.forEach((r) => (r.checked = false));
+      if (kind === "assignment") radios.forEach((r) => (r.checked = r.value === "0"));
+      save("");
+      part.dataset.state = "idle";
+      status.textContent = "";
+      info.textContent = "";
+      part.dispatchEvent(new CustomEvent("answer:checked", { bubbles: true }));
+      input?.focus();
+    });
+
+    const stored = read();
+    if (stored) {
+      restore(stored);
+      run();
+    }
+  }
+
+  // Keyed by the exercise and the part's place in it, so a reader's answers
+  // survive a reload but do not follow the box around if the sheet is edited.
+  document.querySelectorAll<HTMLElement>("[data-answer]").forEach((part) => {
+    const exercise = part.closest<HTMLElement>("[data-answer-exercise]");
+    const name = exercise?.id || exercise?.dataset.number || "loose";
+    const siblings = [...(exercise ?? document).querySelectorAll<HTMLElement>("[data-answer]")];
+    setup(part, `answer:${location.pathname}:${name}:${siblings.indexOf(part)}`);
+  });
+</script>

@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
-
-type Section = "blogs" | "notes" | "projects";
+import type { Section } from "../utils/sections";
+import { getLastTouched, wasRevised } from "../utils/content";
+import { formatDate, formatMachineDate, formatShortDate } from "../utils/dates";
 
 interface Props {
   post: CollectionEntry<Section>;
@@ -10,46 +11,25 @@ interface Props {
 
 const { post, type } = Astro.props;
 
-// Get year-based color for notes
-function getYearColor(tags: string[], section: Section): string {
-  const yearTag = tags.find(tag => /^Y\d[AB]$/i.test(tag));
-  if (yearTag) {
-    const normalized = yearTag.toLowerCase();
-    return `hover:text-${normalized}`;
-  }
-  return `hover:text-${section}`;
-}
-
-const color =
-  type === "blogs"
-    ? "hover:text-blogs"
-    : (type === "notes" || type === "projects")
-      ? getYearColor(post.data.tags, type)
-      : "hover:text-projects";
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
-
-function formatMachineDate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
+// Every listing lights the same way. The year of a page is in its tag, not in a
+// colour of its own: eight hues for eight half-years was decoration.
+const color = "hover:text-accent";
 
 const frontMatter = post.data;
-let tags = frontMatter.tags;
-let tagsArr = tags.join(" ");
+const tagsArr = frontMatter.tags.join(" ");
+const revised = wasRevised(post);
 ---
 
 <div class=`${tagsArr} entry text-sm md:text-base`>
-  <a href={post.id} class=`${color}`>
+  <a href={`/${type}/${post.id}`} class={`${color} flex flex-wrap items-baseline gap-x-2`}>
     <time datetime={formatMachineDate(frontMatter.date)}>
-      {dateFormat.format(frontMatter.date)}</time
-    >
-    {frontMatter.title}</a
-  >
+      {formatDate(frontMatter.date)}
+    </time>
+    <span>{frontMatter.title}</span>
+    {revised && (
+      <span class="text-xs text-white/35">
+        {`revised ${formatShortDate(getLastTouched(post))}`}
+      </span>
+    )}
+  </a>
 </div>

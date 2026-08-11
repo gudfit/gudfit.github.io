@@ -1,0 +1,307 @@
+/*
+ * The answer box.
+ *
+ * Same furniture as the Lean widget beside it: a flush-left panel on a raised
+ * ground, a hairline down its left edge, a small caption above and a line of
+ * plain text below. No cards, no shadows, no rounded corners; the state of the
+ * answer is carried by the colour of that one hairline.
+ */
+
+.answer-part {
+  margin: 1.1rem 0 0;
+}
+
+.answer-part + .answer-part {
+  margin-top: 1.5rem;
+}
+
+/*
+ * Parts letter themselves, as the parts of an exercise are lettered in print —
+ * but only where there is more than one of them to tell apart.
+ */
+.answer-exercise {
+  counter-reset: answer-part;
+}
+
+.answer-part {
+  counter-increment: answer-part;
+}
+
+.answer-exercise:has(.answer-part ~ .answer-part) .answer-prompt::before {
+  content: "(" counter(answer-part, lower-alpha) ")\00a0\00a0";
+  color: rgb(var(--muted));
+}
+
+.answer-prompt > *:first-child {
+  display: inline;
+}
+
+/* A part that asks nothing of its own: the exercise above it did the asking. */
+.answer-prompt:empty {
+  display: none;
+}
+
+.answer-widget {
+  --answer-pad: 0.75rem;
+  margin-top: 0.6rem;
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  text-align: left;
+  hyphens: none;
+}
+
+.answer-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.3rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(var(--fg) / 0.28);
+  user-select: none;
+}
+
+.answer-caption-kind {
+  color: rgb(var(--fg) / 0.22);
+}
+
+.answer-field {
+  background: rgb(var(--raised));
+  border-left: 2px solid rgb(var(--fg) / 0.14);
+  transition: border-color 0.25s ease;
+}
+
+.answer-part[data-state="correct"] .answer-field {
+  border-left-color: rgb(var(--worked));
+}
+
+.answer-part[data-state="close"] .answer-field {
+  border-left-color: rgb(var(--flag));
+}
+
+.answer-part[data-state="wrong"] .answer-field {
+  border-left-color: rgb(var(--error));
+}
+
+.answer-widget:focus-within .answer-field {
+  border-left-color: rgb(var(--fg) / 0.3);
+}
+
+.answer-part[data-state="correct"] .answer-widget:focus-within .answer-field {
+  border-left-color: rgb(var(--worked));
+}
+
+/* --- a formula ------------------------------------------------------------ */
+
+.answer-input {
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+  color: rgb(var(--ink));
+  caret-color: rgb(var(--worked));
+}
+
+.answer-input::selection {
+  background: rgb(var(--worked) / 0.22);
+}
+
+/* --- an assignment -------------------------------------------------------- */
+
+.answer-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.9rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.answer-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.7rem;
+}
+
+.answer-toggle-name {
+  font-family: "KaTeX_Math", "Latin Modern Roman", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05em;
+  color: rgb(var(--ink));
+}
+
+/*
+ * ⊤ and ⊥ in the code face are a capital T and an upside-down one; set in the
+ * face the rest of the mathematics is set in, they are the symbols the lecture
+ * uses.
+ */
+.answer-mark {
+  font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  font-size: 1.1em;
+}
+
+.answer-toggle-option,
+.answer-choice {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  color: rgb(var(--muted));
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.answer-toggle-option:hover,
+.answer-choice:hover {
+  color: rgb(var(--ink));
+}
+
+/*
+ * The native control is kept — it is what the keyboard and the screen reader
+ * work with — but drawn down to a mark rather than a widget.
+ */
+.answer-toggle-option input,
+.answer-choice input {
+  appearance: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0;
+  border: 1px solid rgb(var(--fg) / 0.28);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.answer-toggle-option input:checked,
+.answer-choice input:checked {
+  background: rgb(var(--worked));
+  border-color: rgb(var(--worked));
+}
+
+.answer-toggle-option input:focus-visible,
+.answer-choice input:focus-visible {
+  outline: 1px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* --- a choice ------------------------------------------------------------- */
+
+.answer-choices {
+  padding: 0.5rem 0.9rem;
+}
+
+.answer-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.answer-choice + .answer-choice {
+  margin-top: 0.3rem;
+}
+
+/* A choice is prose, and reads in the book's face rather than the code face. */
+.answer-choice > span {
+  font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  font-size: 1.05em;
+  line-height: 1.45;
+}
+
+/* --- the bar of actions --------------------------------------------------- */
+
+.answer-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding-top: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.answer-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: rgb(var(--fg) / 0.4);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.answer-button:hover {
+  color: rgb(var(--worked));
+}
+
+.answer-status {
+  margin-left: auto;
+  color: rgb(var(--fg) / 0.32);
+  text-align: right;
+}
+
+.answer-part[data-state="correct"] .answer-status {
+  color: rgb(var(--worked));
+}
+
+.answer-part[data-state="close"] .answer-status {
+  color: rgb(var(--flag));
+}
+
+.answer-part[data-state="wrong"] .answer-status {
+  color: rgb(var(--error));
+}
+
+/* --- what came back ------------------------------------------------------- */
+
+.answer-info {
+  margin-top: 0.55rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 2px solid rgb(var(--fg) / 0.07);
+  color: rgb(var(--muted));
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.answer-info:empty {
+  display: none;
+}
+
+.answer-reading,
+.answer-message {
+  display: block;
+}
+
+.answer-reading {
+  color: rgb(var(--fg) / 0.4);
+  white-space: pre-wrap;
+}
+
+.answer-part[data-state="close"] .answer-message {
+  color: rgb(var(--flag));
+}
+
+.answer-part[data-state="wrong"] .answer-message {
+  color: rgb(var(--error));
+}
+
+/* --- the exercise heading ------------------------------------------------- */
+
+.answer-exercise-heading {
+  color: rgb(var(--worked));
+}
+
+.answer-exercise-heading .mdx-block-anchor {
+  color: inherit;
+}
+
+/* Done, and marked in the margin like a proof's tombstone. */
+.answer-exercise[data-solved="true"] > .answer-exercise-heading::before {
+  content: "∎ ";
+  color: rgb(var(--worked));
+}
+
+@media (max-width: 640px) {
+  .answer-widget {
+    font-size: 0.78rem;
+  }
+}

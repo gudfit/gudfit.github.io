@@ -2,61 +2,52 @@
 import { getCollection } from "astro:content";
 import { getSectionLabel, type Section } from "../utils/sections";
 import { isPrimarySectionEntry, isPublishedEntry, sortByNewest } from "../utils/content";
+import { formatDate, formatMachineDate } from "../utils/dates";
 
 interface Props {
   type: Section;
+  hideWhenEmpty?: boolean;
 }
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
 
-function formatMachineDate(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-const { type } = Astro.props;
+// The heading and its rule are furniture, so they sit in the grey scale; the
+// accent is spent on the row the reader is actually pointing at.
+const RULE = "text-faint";
+const HOVER = "hover:text-accent";
+
+const { type, hideWhenEmpty = false } = Astro.props;
 const label = getSectionLabel(type);
-const color =
-  type === "blogs"
-    ? "text-blogs"
-    : type == "notes"
-      ? "text-notes"
-      : "text-projects";
+const rule = RULE;
+const hover = HOVER;
 const now = new Date();
 const entries = (await getCollection(type)).filter((e) => {
   if (!isPublishedEntry(e, now)) return false;
   return isPrimarySectionEntry(e, type);
 });
 const sortedEntries = [...entries].sort(sortByNewest);
-const latestCount = type === "projects" ? 6 : 5;
+const latestCount = type === "courses" ? 6 : 5;
 const latestEntries = sortedEntries.slice(0, latestCount);
+const hidden = hideWhenEmpty && latestEntries.length === 0;
 ---
 
-<div class="flex-col text-white">
-  <div class={"flex justify-between text-sm" + " " + color}>
+<div class:list={["flex-col text-white", hidden && "hidden"]}>
+  <div class:list={["flex justify-between text-sm", rule]}>
     <h4>{`// ${label}`}</h4>
-    <a href={type}>view all</a>
+    <a href={`/${type}`}>view all</a>
   </div>
-  <hr class={color} />
+  <hr class={rule} />
   <nav>
     <ol class="max-w-full my-2 space-y-1">
       {latestEntries.length > 0 ? (
-        latestEntries.map((entry) => {
-          return (
-            <li class="text-md ">
-              <a class="space-x-2 flex w-fit" href={`${type}/${entry.id}`}>
-                <time datetime={formatMachineDate(entry.data.date)}>
-                  {dateFormat.format(entry.data.date)}
-                </time>
-                <p>{entry.data.title}</p>
-              </a>
-            </li>
-          );
-        })
+        latestEntries.map((entry) => (
+          <li class="text-md">
+            <a class:list={["space-x-2 flex w-fit", hover]} href={`/${type}/${entry.id}`}>
+              <time datetime={formatMachineDate(entry.data.date)}>
+                {formatDate(entry.data.date)}
+              </time>
+              <p>{entry.data.title}</p>
+            </a>
+          </li>
+        ))
       ) : (
         <li class="text-sm text-white/50">Nothing published yet.</li>
       )}

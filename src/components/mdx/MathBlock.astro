@@ -3,15 +3,38 @@ import { increment } from "../../utils/counterStore";
 import katex from "katex";
 import { katexMacros } from "../../config/katex-macros";
 
+/**
+ * A numbered theorem environment, set as `amsthm` sets one.
+ *
+ * `style` picks the LaTeX theorem style, which fixes the shape of the head and
+ * of the body:
+ *
+ *   plain       bold head, italic body   — theorem, lemma, corollary, proposition
+ *   definition  bold head, roman body    — definition, example, exercise, problem
+ *   remark      italic head, roman body  — remark, note
+ */
 interface Props {
   kind: string;
   title?: string;
   label?: string;
   number?: number | string;
   accent?: string;
+  style?: "plain" | "definition" | "remark";
+  /** Deprecated: `style="plain"` says the same thing. */
+  italic?: boolean;
 }
 
-const { kind, title, label, number, accent = "#7F5BF2" }: Props = Astro.props;
+const {
+  kind,
+  title,
+  label,
+  number,
+  accent = "rgb(var(--accent))",
+  style,
+  italic = false,
+}: Props = Astro.props;
+
+const theoremStyle = style ?? (italic ? "plain" : "definition");
 const id = label ? String(label) : undefined;
 const displayNumber = number ?? increment(Astro.url.pathname, kind);
 
@@ -21,19 +44,28 @@ function renderLatex(text: string): string {
   );
 }
 
-const prefix = `${kind} ${displayNumber}`;
-const heading = title ? `${prefix} (${renderLatex(title)})` : prefix;
+// amsthm's head: the name, the number, an optional parenthetical, then headpunct.
+const heading = `${kind} ${displayNumber}${title ? ` (${renderLatex(title)})` : ""}.`;
 ---
 
 <section
   id={id}
-  class="not-prose my-5 rounded-sm border-l-2 bg-white/[0.02] py-2.5 pl-4 pr-3"
-  style={`border-color: ${accent}`}
+  class:list={["mdx-block not-prose", `thm-${theoremStyle}`]}
+  data-block
+  data-kind={kind}
+  data-number={String(displayNumber)}
+  data-title={title}
 >
-  <div class="text-xs font-semibold uppercase tracking-[0.18em]" style={`color: ${accent}`}>
-    <Fragment set:html={heading} />
-  </div>
-  <div class="mdx-block-body mt-1.5 text-[0.94rem] leading-[1.6] text-zinc-300">
+  <p class="mdx-block-heading" style={`color: ${accent}`}>
+    {id ? (
+      <a href={`#${id}`} class="mdx-block-anchor" style={`color: ${accent}`}>
+        <Fragment set:html={heading} />
+      </a>
+    ) : (
+      <Fragment set:html={heading} />
+    )}
+  </p>
+  <div class="mdx-block-body">
     <slot />
   </div>
 </section>

@@ -1,0 +1,75 @@
+---
+import { getCourseName, getCourses } from "../utils/courses";
+import { formatShortDate, formatMachineDate } from "../utils/dates";
+
+const courses = await getCourses();
+const started = courses.filter((course) => course.latestLesson !== null).length;
+---
+
+<div class="course-list my-6">
+  {courses.length > 0 ? (
+    <ol class="m-0 list-none p-0">
+      {courses.map((course) => {
+        const { hub, lessons, latestLesson } = course;
+
+        return (
+          <li class={`${hub.data.tags.join(" ")} entry course-row`}>
+            <a
+              href={`/courses/${hub.id}`}
+              class="group flex flex-col gap-0.5 py-2.5 no-underline md:flex-row md:items-baseline md:gap-3"
+            >
+              <span class="flex min-w-0 items-baseline gap-4">
+                <span class="w-16 shrink-0 text-[0.78rem] tracking-[0.12em] text-white/40">
+                  {hub.data.courseCode ?? "--"}
+                </span>
+                <span class="min-w-0 text-[1.02rem] leading-snug text-white/90 transition group-hover:text-projects">
+                  {getCourseName(hub.data.title)}
+                </span>
+              </span>
+
+              <span class="course-leader hidden flex-1 md:block"></span>
+
+              <span class="flex shrink-0 items-baseline gap-3 pl-20 text-[0.76rem] text-white/35 md:pl-0">
+                {latestLesson ? (
+                  <>
+                    <span>{`${lessons.length} ${lessons.length === 1 ? "lecture" : "lectures"}`}</span>
+                    <time datetime={formatMachineDate(latestLesson.data.date)}>
+                      {formatShortDate(latestLesson.data.date)}
+                    </time>
+                  </>
+                ) : (
+                  <span class="italic">not started</span>
+                )}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <p class="text-sm italic text-white/50">No courses published yet.</p>
+  )}
+
+  {courses.length > 0 && (
+    <p class="mt-5 text-[0.72rem] text-white/25">
+      {`${courses.length} ${courses.length === 1 ? "course" : "courses"} · ${started} under way`}
+    </p>
+  )}
+</div>
+
+<style>
+  /* Set like the contents page of a book, so the shelf matches the books on it. */
+  .course-list {
+    font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  }
+
+  .course-row + .course-row {
+    border-top: 1px solid rgb(var(--fg) / 0.07);
+  }
+
+  .course-leader {
+    align-self: center;
+    border-bottom: 1px dotted rgb(var(--fg) / 0.16);
+    margin: 0 0.25rem;
+  }
+</style>

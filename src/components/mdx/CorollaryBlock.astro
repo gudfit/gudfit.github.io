@@ -15,7 +15,8 @@ const { title, label, number }: Props = Astro.props;
   title={title}
   label={label}
   number={number}
-  accent="#B85456"
+  accent="rgb(var(--accent))"
+  style="plain"
 >
   <slot />
 </MathBlock>

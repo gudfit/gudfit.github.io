@@ -1,0 +1,169 @@
+---
+/**
+ * Closes a chapter. Put the exercises for the lecture inside it:
+ *
+ *   <Exercises kind="answers" lesson={1}>
+ *     <AnswerExercise> … </AnswerExercise>
+ *   </Exercises>
+ *
+ *   <Exercises kind="lean" lesson={1}>
+ *     <LeanExercise statement={`…`}>…</LeanExercise>
+ *   </Exercises>
+ *
+ * Either kind keeps a tally of what has been settled. `lean` also carries the
+ * reference for what the checker understands, scoped to the lesson so that
+ * nothing the class has not reached yet appears in it.
+ */
+import { entriesUpTo, tacticsUpTo, type LibraryEntry } from "../../lib/lean/library";
+import { highlight } from "../../lib/lean/highlight";
+import "../../styles/lean.css";
+
+interface Props {
+  title?: string;
+  /** A line of guidance under the heading, e.g. which are worth doing first. */
+  note?: string;
+  /**
+   * `answers` for the boxes that check themselves, `lean` for the proofs the
+   * checker verifies. Both keep a tally; only `lean` carries the reference.
+   */
+  kind?: "plain" | "answers" | "lean";
+  /** Scopes the reference to what the course has established by this lesson. */
+  lesson?: number;
+}
+
+const { title = "Exercises", note, kind = "plain", lesson }: Props = Astro.props;
+
+const lean = kind === "lean";
+const tallied = kind !== "plain";
+
+const available: LibraryEntry[] = lean ? entriesUpTo(lesson) : [];
+const cited = available.filter((entry) => entry.origin !== "core");
+const core = available.filter((entry) => entry.origin === "core");
+const tactics = lean ? tacticsUpTo(lesson) : [];
+---
+
+<section class="not-prose mt-12 border-t border-white/12 pt-6" data-exercise-section>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 class="m-0 text-xl font-bold tracking-tight text-white">{title}</h2>
+    {
+      tallied && (
+        <span class="lean-tally text-xs text-white/35" data-tally aria-live="polite">
+          &nbsp;
+        </span>
+      )
+    }
+  </div>
+
+  {note && <p class="m-0 mt-1 text-sm italic leading-snug text-white/45">{note}</p>}
+
+  {
+    kind === "answers" && (
+      <p class="m-0 mt-2 text-xs leading-relaxed text-white/35">
+        Answers are checked in your browser, as often as you like. Nothing is sent anywhere and
+        nothing is kept but your own work. A formula may be written with the symbols themselves or
+        with <code class="text-white/55">~ &amp; | -&gt; &lt;-&gt; ^</code>, and{" "}
+        <code class="text-white/55">\and</code>, <code class="text-white/55">\or</code>,{" "}
+        <code class="text-white/55">\to</code> expand as you type.
+      </p>
+    )
+  }
+
+  {
+    lean && (
+      <p class="m-0 mt-2 text-xs leading-relaxed text-white/35">
+        The proofs below are checked in your browser. Nothing is sent anywhere, and nothing is
+        stored but your own work. Type <code class="text-white/55">\to</code> for →,
+        <code class="text-white/55">\and</code> for ∧, <code class="text-white/55">\&lt;</code> and
+        <code class="text-white/55">\&gt;</code> for ⟨ ⟩.
+      </p>
+    )
+  }
+
+  <div class="exercise-sheet mt-4">
+    <slot />
+  </div>
+
+  {
+    lean && (
+      <details class="lean-reference not-prose mt-8 border-t border-white/8 pt-4 text-xs text-white/45">
+        <summary class="lean-reference-title">What the checker understands</summary>
+
+        <div class="mt-4">
+          <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">Tactics</p>
+          <table>
+            <tbody>
+              {tactics.map((tactic) => (
+                <tr>
+                  <td set:html={highlight(tactic.usage)} />
+                  <td class="text-white/40">{tactic.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {cited.length > 0 && (
+          <div class="mt-5">
+            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">
+              Results you may cite
+            </p>
+            <table>
+              <tbody>
+                {cited.map((entry) => (
+                  <tr>
+                    <td set:html={highlight(entry.name)} />
+                    <td class="text-white/40">
+                      <span class="lean-statement" set:html={highlight(entry.statement)} />
+                      {entry.note && <span class="text-white/25"> — {entry.note}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {core.length > 0 && (
+          <div class="mt-5">
+            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">
+              From the logical core
+            </p>
+            <table>
+              <tbody>
+                {core.map((entry) => (
+                  <tr>
+                    <td set:html={highlight(entry.name)} />
+                    <td class="lean-statement text-white/40" set:html={highlight(entry.statement)} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </details>
+    )
+  }
+</section>
+
+<script>
+  /**
+   * Keeps the tally in step with the exercises below it. Each announces itself
+   * when its verdict changes, so nothing has to be polled.
+   */
+  document.querySelectorAll<HTMLElement>("[data-exercise-section]").forEach((section) => {
+    const tally = section.querySelector<HTMLElement>("[data-tally]");
+    if (!tally) return;
+
+    const exercises = section.querySelectorAll<HTMLElement>("[data-solvable]");
+    if (exercises.length === 0) return;
+
+    const update = () => {
+      const solved = [...exercises].filter((e) => e.dataset.solved === "true").length;
+      tally.textContent = `${solved} of ${exercises.length} done`;
+      tally.dataset.complete = solved === exercises.length ? "true" : "false";
+    };
+
+    section.addEventListener("exercise:solved", update);
+    update();
+  });
+</script>

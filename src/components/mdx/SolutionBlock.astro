@@ -1,0 +1,21 @@
+---
+/*
+ * A solution runs on from its heading, the way a proof does. It used to hide
+ * behind a summary; if the answer should not be read yet, it belongs further
+ * down the page rather than behind a click.
+ */
+interface Props {
+  title?: string;
+  label?: string;
+}
+
+const { title = "Solution", label }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+---
+
+<section id={id} class="mdx-block thm-proof">
+  <p class="mdx-block-heading solution-heading">{`${title}.`}</p>
+  <div class="mdx-block-body solution-body">
+    <slot />
+  </div>
+</section>

@@ -34,10 +34,14 @@ const tags = uniqueTags.sort((a, b) => {
 // Separate year tags from topic tags
 const yearTags = tags.filter(t => /^Y\d[AB]$/i.test(t));
 const topicTags = tags.filter(t => !/^Y\d[AB]$/i.test(t));
+
+// A filter bar over a handful of entries is decoration. It only earns its place
+// once the list is long enough that narrowing it saves the reader something.
+const worthFiltering = entries.length >= 4 && tags.length >= 2;
 ---
 
-<div class:list={["my-4", tags.length === 0 && "hidden"]}>
-  {(type === "notes" || type === "projects") && yearTags.length > 0 && (
+<div class:list={["my-4", !worthFiltering && "hidden"]}>
+  {(type === "notes" || type === "courses") && yearTags.length > 0 && (
     <div class="mb-3 flex items-center">
       <span class="text-xs text-white/50 uppercase tracking-wider w-12">Year</span>
       <div class="flex flex-wrap gap-2">

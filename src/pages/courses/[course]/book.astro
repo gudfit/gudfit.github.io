@@ -1,0 +1,218 @@
+---
+/**
+ * The whole course as one document: every lesson, in order, on a single page.
+ *
+ * Numbering needs nothing special here. Each lesson is numbered against its own
+ * `lesson` key when its MDX is parsed, so a block carries the same number in the
+ * book as it does on its own page, and a cross-reference resolves either way.
+ * On this page it resolves further: a reference from Lesson 3 back to Lesson 1
+ * finds its target, because both are present.
+ */
+import { render } from "astro:content";
+import Layout from "../../../layouts/Layout.astro";
+import Prose from "../../../components/Prose.astro";
+import ArticleNavbar from "../../../components/ArticleNavbar.astro";
+import { getCourseName, getCourses } from "../../../utils/courses";
+import { formatShortDate, formatMachineDate } from "../../../utils/dates";
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  return courses.map((course) => ({
+    params: { course: course.hub.id },
+    props: { course },
+  }));
+}
+
+const { course } = Astro.props;
+const { hub, lessons } = course;
+
+// Supplements belong to the lesson they extend, so they follow it in the book
+// rather than being collected at the end.
+function supplementsFor(lessonId: string) {
+  return course.supplements.filter((entry) => {
+    const stem = lessonId.split("/").pop();
+    return entry.id.split("/").pop() === stem;
+  });
+}
+
+async function chapterFor(entry: (typeof lessons)[number], sub: boolean) {
+  const { Content, headings } = await render(entry);
+  return {
+    entry,
+    Content,
+    sub,
+    // The contents lists sections, not every subsection: the top heading of the
+    // lesson and the sections under it, and no deeper.
+    // The slugs already carry the chapter prefix: the rehype plugin sets the
+    // heading ids and Astro collects those, so nothing needs adjusting here.
+    headings: headings.filter((heading) => heading.depth <= 2),
+  };
+}
+
+const chapters = [];
+for (const lesson of lessons) {
+  chapters.push(await chapterFor(lesson, false));
+  for (const supplement of supplementsFor(lesson.id)) {
+    chapters.push(await chapterFor(supplement, true));
+  }
+}
+
+/** A slug the chapter head can be anchored to, so the contents can jump to it. */
+function anchor(id: string): string {
+  return `ch-${id.split("/").pop()}`;
+}
+
+function locator(entry: (typeof chapters)[number]["entry"], sub: boolean): string {
+  if (sub) return "Supplement";
+  return entry.data.lesson === undefined ? "Lecture" : `Lesson ${entry.data.lesson}`;
+}
+
+const title = `${hub.data.title} — the whole course`;
+---
+
+<Layout title={title}>
+  <ArticleNavbar type="courses" />
+  <Prose type="courses">
+    <header class="not-prose mb-14 border-b border-white/12 pb-10 text-center">
+      {hub.data.courseCode && (
+        <p class="m-0 text-xs uppercase tracking-[0.4em] text-white/40">{hub.data.courseCode}</p>
+      )}
+      <h1 class="m-0 mt-5 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
+        {getCourseName(hub.data.title)}
+      </h1>
+      <p class="m-0 mt-5 text-sm text-white/45">
+        {`Every lesson so far, in one document · ${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"}`}
+      </p>
+      <p class="m-0 mt-2 text-xs text-white/30">
+        <a class="underline decoration-white/20 underline-offset-4 hover:text-accent" href={`/courses/${hub.id}`}>
+          back to the contents
+        </a>
+      </p>
+    </header>
+
+    {chapters.length > 0 && (
+      <nav class="not-prose mb-16">
+        <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-white/50">
+          Contents
+        </h2>
+        <ol class="m-0 mt-4 list-none p-0">
+          {chapters.map(({ entry, sub, headings }) => (
+            <li class="toc-chapter">
+              <a href={`#${anchor(entry.id)}`} class="group flex items-baseline gap-3 py-1 no-underline">
+                <span
+                  class:list={[
+                    "w-20 shrink-0 text-[0.72rem] uppercase tracking-[0.14em]",
+                    sub ? "text-white/25" : "text-white/45",
+                  ]}
+                >
+                  {locator(entry, sub)}
+                </span>
+                <span
+                  class:list={[
+                    "min-w-0 leading-snug transition group-hover:text-accent",
+                    sub ? "text-[0.9rem] text-white/60" : "text-[1rem] font-bold text-white/90",
+                  ]}
+                >
+                  {entry.data.title}
+                </span>
+                <span class="contents-leader hidden flex-1 md:block" />
+                <time
+                  class="shrink-0 text-[0.72rem] tabular-nums text-white/30"
+                  datetime={formatMachineDate(entry.data.date)}
+                >
+                  {formatShortDate(entry.data.date)}
+                </time>
+              </a>
+
+              {headings.length > 0 && (
+                <ol class="m-0 mb-2 list-none p-0">
+                  {headings.map((heading) => (
+                    <li>
+                      <a
+                        href={`#${heading.slug}`}
+                        class:list={[
+                          "block py-[0.1rem] leading-snug no-underline transition hover:text-accent",
+                          heading.depth === 1
+                            ? "pl-[5.75rem] text-[0.9rem] text-white/65"
+                            : "pl-[7.25rem] text-[0.85rem] text-white/45",
+                        ]}
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+
+    {
+      chapters.length > 0 ? (
+        chapters.map(({ entry, Content, sub }) => (
+          <section class="book-chapter" id={anchor(entry.id)}>
+            <header class="not-prose mb-8">
+              <p class="m-0 text-xs uppercase tracking-[0.3em] text-white/40">
+                {locator(entry, sub)}
+              </p>
+              <h1 class="m-0 mt-2 text-2xl font-bold leading-tight tracking-tight text-white">
+                {entry.data.title}
+              </h1>
+              <p class="m-0 mt-3 text-xs text-white/30">
+                <span>Taught </span>
+                <time datetime={formatMachineDate(entry.data.date)}>
+                  {formatShortDate(entry.data.date)}
+                </time>
+              </p>
+            </header>
+            <Content />
+          </section>
+        ))
+      ) : (
+        <p class="italic text-white/45">
+          Nothing has been taught yet. The book fills up as the lectures go online.
+        </p>
+      )
+    }
+  </Prose>
+</Layout>
+
+<style>
+  /* Dotted leaders, the way a printed table of contents runs the eye to the date. */
+  .contents-leader {
+    align-self: center;
+    border-bottom: 1px dotted rgb(var(--fg) / 0.18);
+    margin: 0 0.25rem;
+  }
+
+  .toc-chapter + .toc-chapter {
+    border-top: 1px solid rgb(var(--fg) / 0.055);
+  }
+
+  .book-chapter {
+    scroll-margin-top: 2rem;
+  }
+
+  /* Each chapter opens on its own rule, the way a printed book breaks a page. */
+  .book-chapter + .book-chapter {
+    margin-top: 4.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgb(var(--fg) / 0.14);
+  }
+
+  /* The lesson's own opening heading is the chapter head above it. */
+  .book-chapter :global(h1:first-of-type) {
+    margin-top: 0;
+  }
+
+  @media print {
+    .book-chapter + .book-chapter {
+      break-before: page;
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>

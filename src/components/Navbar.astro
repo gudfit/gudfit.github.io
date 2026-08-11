@@ -1,50 +1,58 @@
 ---
 import { Image } from "astro:assets";
 import blogsImage from "../assets/blogs.webp";
-import notesImage from "../assets/notes.webp";
-import projectsImage from "../assets/projects.webp";
-import { getSectionTitle } from "../utils/sections";
+import coursesImage from "../assets/projects.webp";
+import projectsImage from "../assets/notes.webp";
+
+/*
+ * Courses, projects, writing. Notes lost its tile: lecture material lives in a
+ * course now, so the section only duplicated it. The route stays for the
+ * standalone write-ups that outlive a class.
+ *
+ * The sigils sit on the page's own ground rather than on a coloured square, so
+ * the line art reads as line art and the accent is kept for the hover.
+ */
 ---
 
 <nav class="flex-1 lg:basis-72 overflow-hidden lg:max-w-xs flex-shrink-0">
   <ol
     class="flex flex-col space-y-2 font-bold tracking-wider text-white lg:mt-6"
   >
-    <li class="">
-      <a href="/blogs">
-        <div class="flex border-2">
+    <li>
+      <a href="/courses" class="group block">
+        <div class="flex border-2 border-white/20 transition-all duration-200 group-hover:border-accent group-hover:bg-white/[0.02]">
+          <Image
+            src={coursesImage}
+            alt={"Course sigil."}
+            class={"sigil border-r-2 border-white/20 group-hover:border-accent w-12 lg:w-[78px] transition-colors"}
+          />
+          <h3 class="text-4xl px-2 self-center transition-colors group-hover:text-accent">COURSES</h3>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a href="/projects" class="group block">
+        <div class="flex border-2 border-white/20 transition-all duration-200 group-hover:border-accent group-hover:bg-white/[0.02]">
+          <Image
+            src={projectsImage}
+            alt={"Project sigil."}
+            class={"sigil border-r-2 border-white/20 group-hover:border-accent w-12 lg:w-[78px] transition-colors"}
+          />
+          <h3 class="text-4xl px-2 self-center transition-colors group-hover:text-accent">PROJECTS</h3>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a href="/blogs" class="group block">
+        <div class="flex border-2 border-white/20 transition-all duration-200 group-hover:border-accent group-hover:bg-white/[0.02]">
           <Image
             src={blogsImage}
             alt={"Blog Sigil."}
-            class={"border-r-2 w-12 lg:w-[78px] bg-blogs"}
+            class={"sigil border-r-2 border-white/20 group-hover:border-accent w-12 lg:w-[78px] transition-colors"}
           />
-          <h3 class="text-4xl px-2 self-center">BLOGS</h3>
+          <h3 class="text-4xl px-2 self-center transition-colors group-hover:text-accent">BLOGS</h3>
         </div>
       </a>
-      <li>
-        <a href="/notes">
-          <div class="flex border-2">
-            <Image
-              src={notesImage}
-              alt={"Note Sigil."}
-              class={"border-r-2 w-12 lg:w-[78px] bg-notes"}
-            />
-            <h3 class="text-4xl px-2 self-center">NOTES</h3>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="/projects">
-          <div class="flex border-2">
-            <Image
-            src={projectsImage}
-            alt={"Tutorial Sigil."}
-            class={"border-r-2 w-12 lg:w-[78px] bg-projects"}
-          />
-            <h3 class="text-4xl px-2 self-center">{getSectionTitle("projects").toUpperCase()}</h3>
-          </div>
-        </a>
-      </li>
     </li>
   </ol>
 </nav>

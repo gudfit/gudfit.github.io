@@ -1,0 +1,390 @@
+---
+title: "Lesson 1PM: Symbols, Computation, and Data Objects"
+date: 2026-03-03
+description: "The building blocks of any mathematical or computational system: symbols, variables, primitive operations, and the connection between mathematics and programming."
+tags: ["EECS", "Python", "Intro"]
+kind: "lesson"
+tutorial: "analysis-I"
+lesson: 1b
+video:
+  title: "CS50P Lecture 0: Functions, Variables"
+  url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
+  embed: "https://www.youtube.com/embed/JP7ITIXGpHk"
+  description: ""
+  alternateTitle: "Alternate video: freeCodeCamp Python basics"
+  alternateUrl: "https://www.youtube.com/watch?v=rfscVS0vtbw"
+  alternateDescription: "A longer outside walkthrough if you want the same foundations taught with a different pacing and style."
+resources:
+  - kind: "recitation"
+    label: "Recitation 1 PDF"
+    url: "/pdfs/Informal_Logic_Notes.pdf"
+    description: "Example of how your own recitation sheet or guided walkthrough can hang directly off the lesson."
+  - kind: "lab"
+    label: "Lab 1 PDF"
+    url: "/pdfs/AINotes.pdf"
+    description: "Swap this for your own coding lab sheet, notebook export, or starter exercises."
+  - kind: "hw"
+    label: "Homework 1 PDF"
+    url: "/pdfs/Analysis1b.pdf"
+    description: "Sample local PDF slot for the first homework set."
+---
+
+# Symbols, Computation, and Data Objects
+
+The building blocks of any mathematical or computational system begin with a small set of symbols. When these symbols are combined together, they can represent much more complex ideas.
+
+There are three main kinds of symbols.
+
+
+### 1. Logical Operators
+
+Logical operators are symbols that combine or modify other symbols.
+
+Examples include symbols such as:
+
+$$
+\square \quad \tau \quad \lor \quad \lnot
+$$
+
+Different areas of mathematics use different logical symbols, but they always represent simple logical relationships. For now we treat them simply as symbols that interact with other symbols. Later we will explain exactly what they mean.
+
+
+### 2. Variables
+
+Variables are simply letters used as symbols. Typical variables include letters such as:
+
+$$
+A, B, C, D, x, y, z
+$$
+
+Mathematicians often create new variables by adding marks or accents. For example:
+
+$$
+A, \quad A', \quad A'', \quad A'''
+$$
+
+Each of these is considered a distinct variable. New variables can be introduced whenever they are needed in a discussion, except when doing so would conflict with variables already introduced earlier in the same argument or text.
+
+
+### 3. Field-Specific Symbols (Constants and Operators)
+
+The final type of symbols are special signs that depend on the particular field of mathematics being studied. For example, in set theory we use symbols such as:
+
+$$
+= \quad \in \quad \supset
+$$
+
+These represent relationships or operations that are meaningful within that subject.
+
+
+## Mathematical Objects
+
+A mathematical object (sometimes called an assembly) is simply a sequence of symbols written next to each other. A sequence of variables and operators written side by side forms a mathematical expression.
+
+Sometimes symbols may be visually connected by lines or other notation that indicate how they are related. These connections are sometimes called links.
+
+Even very complicated mathematical expressions are ultimately built from simple sequences of symbols.
+
+
+## Connection to Computation
+
+This idea is closely related to how computers operate.
+
+All knowledge can be thought of as either declarative or imperative. Declarative knowledge is composed of statements of fact. For example, "the square root of $x$ is a number $y$ such that $y \times y = x$." This tells us what a square root is, but not how to find one.
+
+Imperative knowledge is "how to" knowledge. Heron of Alexandria was the first to document a way to compute the square root of a number. His method for finding the square root of $x$ can be summarised as:
+
+1. Start with a guess, $g$.
+2. If $g \times g$ is close enough to $x$, stop and say that $g$ is the answer.
+3. Otherwise create a new guess by averaging $g$ and $x/g$, that is, $(g + x/g)/2$.
+4. Using this new guess, repeat the process until $g \times g$ is close enough to $x$.
+
+This is a sequence of simple steps together with a flow of control that specifies when to execute each step. Such a description is called an algorithm. More formally, an algorithm is a finite list of instructions that when executed on a set of inputs will proceed through a sequence of well-defined states and eventually produce an output.
+
+A computer is a machine that executes algorithms. Historically there were two general kinds:
+
+- **Fixed-programme computers** (before the 1940s) were built to perform a specific set of algorithms. They could not easily be changed to do something different.
+
+- **Stored-programme computers** store instructions and execute them step by step. Both the programme and the data it manipulates reside in memory. A programme counter points to a particular location in memory, and computation starts by executing the instruction at that point. Most often, the machine simply goes to the next instruction in the sequence, but sometimes it performs a test and on the basis of that test jumps to another point. This is called flow of control.
+
+Programmes are no different from other kinds of data — they are just sequences of symbols that the machine reads and follows.
+
+
+## Primitive Operations
+
+Using variables, logical operators, and a small number of basic operations, Alan Turing showed that it is possible to construct machines capable of performing any computation that can be described algorithmically.
+
+In fact, Turing showed that computation can be built from only six primitive operations acting on a sequence of symbols:
+
+- **Left** — move one position to the left
+- **Right** — move one position to the right
+- **Print** — write a symbol
+- **Scan** — read the symbol at the current position
+- **Erase** — remove the symbol at the current position
+- **No operation (No-op)** — do nothing and continue
+
+These primitives operate on a sequence of symbols, one step at a time. Even though each of these operations is extremely simple, Turing showed that any computable procedure can be constructed from combinations of these six actions.
+
+The Church-Turing thesis states that if a problem is computable, a Turing Machine can be programmed to compute it. A programming language that can simulate a universal Turing Machine is called Turing complete. All modern programming languages are Turing complete, which means anything that can be programmed in one language can be programmed in any other.
+
+Not all problems have computational solutions. Turing showed that it is impossible to write a programme that takes an arbitrary programme as input and determines whether it will run forever. This is known as the halting problem.
+
+
+## What Computers Actually Do
+
+Despite their complexity, computers fundamentally do only two kinds of things:
+
+
+- **Perform simple operations.** Computers execute very simple operations extremely quickly, often hundreds of billions of times per second. Some operations are built into the machine (for example: $+$). Other operations are ones that you define as the programmer.
+
+- **Remember results.** Computers can store the results of operations so they can be used later. These stored pieces of information are called data objects. A variable is simply a name used to refer to a data object. This is no different from the mathematical idea of a variable, it is a symbol that stands for something.
+
+
+## The Central Principle
+
+One extremely important idea follows from everything above:
+
+> *A computer will only do what you tell it to do.*
+
+Nothing more, and nothing less. A computer does exactly what it is instructed to do. Every action it performs must ultimately be described using the basic operations available to it.
+
+
+## The Difficulty of Primitive Notation
+
+The main issue we run into with these primitives — as well as with raw mathematical sequences of basic symbols — is that they are extremely difficult to read and write.
+
+Long sequences of primitive symbols are difficult to read, difficult to write, and difficult to reason about.
+
+Both mathematics and computer science address this problem in the same way: by introducing definitions.
+
+A definition creates a new symbol or phrase that represents a longer sequence of symbols. These shorthand expressions are not strictly necessary for mathematics or computation to function, but they make complex ideas much easier for humans to understand and work with.
+
+
+## Examples of Shorthand
+
+Shorthand can represent many different levels of complexity:
+
+- **Simple objects:** $\emptyset$, $\mathbb{N}$, $\mathbb{Z}$ — these symbols represent entire mathematical objects.
+- **Phrases:** "the real line" — this phrase refers to a specific mathematical structure.
+- **Operations or equations:** $f \circ g$ or $\pi = \sqrt{2} + \sqrt{3}$ — these represent operations or relationships between objects.
+- **Full statements:** "Every finite division ring is a field." — sometimes shorthand represents entire logical statements.
+
+
+## Hidden Variables in Notation
+
+Usually, shorthand notation includes the variables that appear in the underlying expression. However, sometimes variables are hidden inside the notation.
+
+For example, in the notation for an integral, the symbols $x$ and $dx$ appear in the shorthand but may not function as independent variables in the larger context of the problem. This means that shorthand notation can sometimes hide additional structure beneath the surface.
+
+
+## Bringing It All Together
+
+We can now see the common structure shared by mathematics and programming. Both begin with the same building blocks: symbols, variables, and simple operations. These pieces are combined to form objects and expressions.
+
+In mathematics, we manipulate mathematical objects. In programming, we manipulate data objects. In both cases, the activity is essentially the same:
+
+> *Mathematics and programming are both the systematic manipulation of objects according to rules.*
+
+The difference is mostly in notation and purpose, not in the underlying structure. Mathematics focuses on reasoning about objects and relationships. Programming focuses on giving precise instructions for how objects should be manipulated.
+
+Modern languages — both mathematical languages and programming languages — are built in layers. At the bottom level are simple symbols and primitive operations. Above that we build definitions, notation, and abstractions. These layers allow us to work with complex ideas without constantly writing out the underlying primitive sequences.
+
+Understanding this structure is one of the central goals of this course.
+
+
+## Defining a Mathematical Theory
+
+We established that both mathematics and programming begin with a small set of symbols, and that complex ideas are built by combining these symbols into sequences. But not every sequence of symbols is meaningful. Writing random symbols next to each other does not automatically produce something useful.
+
+A mathematical theory is a set of rules that tells us which sequences of symbols are meaningful and how they may be manipulated. These rules are usually described using ordinary language, which explains how variables and symbols may be combined.
+
+Specifically, the rules of a theory allow us to determine three things about any sequence of symbols:
+
+
+### Term (Object)
+
+Whether the sequence represents a specific object. An object is something we can point to, name, or work with. For example, the number $3$, the set $\{1, 2\}$, or a variable $x$ are all objects.
+
+In programming, objects include things like numbers, text, and lists. For example:
+
+```python
+3          # a number object
+"hello"    # a text object (string)
+[1, 2]     # a list object
+```
+
+Each of these is a valid object in the language. Writing something like `3 3 hello` is not a valid object. The rules of Python do not recognise it as meaningful, just as random symbol sequences in mathematics are not automatically meaningful.
+
+
+### Relation (Statement)
+
+Whether the sequence represents a statement about objects. A statement is a claim that can be either true or false. For example, "$3 < 5$" is a statement (it happens to be true), and "$7 = 2$" is also a statement (it happens to be false). The key thing is that it makes a claim.
+
+Programming languages also distinguish between objects and statements about objects:
+
+```python
+3 < 5      # a statement (evaluates to True)
+7 == 2     # a statement (evaluates to False)
+```
+
+Notice that `3` by itself is an object, but `3 < 5` is a statement. The rules of the language determine which is which.
+
+
+### Theorem (Proven Fact)
+
+Whether the sequence represents a statement that can be proved using the rules of the system. Not every true statement is a theorem. A theorem is a statement for which we have a proof, meaning a chain of reasoning that follows the rules of the theory from start to finish.
+
+In programming, this is like the difference between writing a claim and actually running the code to verify it. A programme that executes successfully and produces a correct result is like a "proof" that the computation works. If you write code that does not run or produces an error, you have not yet "proved" anything.
+
+In this way, a mathematical theory tells us which sequences of symbols are meaningful and how they may be manipulated. Programming languages work in a very similar way. They also define rules that determine which sequences of symbols form valid programmes and what those sequences mean.
+
+
+## Combining and Modifying Objects
+
+Now that we know what a theory is, we can look at the basic operations we use to build more complex structures from simpler ones. These operations take existing sequences of symbols and produce new sequences.
+
+
+### Concatenation
+
+Concatenation means joining two sequences together by writing one immediately to the right of the other.
+
+If $A$ and $B$ are two sequences, then $AB$ denotes the sequence obtained by writing $B$ immediately to the right of $A$.
+
+Example (mathematics):
+
+$$
+\text{If } A = xyz \text{ and } B = pq, \text{ then } AB = xyzpq
+$$
+
+We may also combine sequences with logical operators, for example $\lor A \lnot B$, which is simply a longer sequence of symbols built from smaller ones.
+
+In programming, the `+` operation does the same thing:
+
+```python
+A = "xyz"
+B = "pq"
+A + B    # produces "xyzpq"
+```
+
+
+### Binding Variables
+
+Sometimes we want to take a variable that appears in a sequence and lock it in place so that it no longer acts as a free, independent symbol. This is called binding the variable.
+
+Let $A$ be a sequence and $x$ a variable. We denote by $\tau_x(A)$ the sequence constructed as follows:
+
+1. Write the symbol $\tau$ to the left of $A$.
+2. Link each occurrence of $x$ in $A$ to this symbol.
+3. Replace every occurrence of $x$ with the symbol $\square$.
+
+The resulting sequence no longer contains $x$ as a free variable. A free variable is one that has not yet been assigned a specific meaning or locked into an expression. After binding, the variable $x$ is bound within the expression. It no longer floats freely.
+
+In programming we also bind symbols to objects. When we write:
+
+```python
+a = 1
+```
+
+we are associating the symbol `a` with the object `1`. Before this line, `a` has no meaning (it is "free"). After this line, `a` is bound to a specific object. We can rebind it later:
+
+```python
+a = "hello"
+```
+
+The symbol stays the same, but the object it refers to changes. This idea of binding a symbol to an object is closely related to how variables behave in mathematics.
+
+
+### Substitution
+
+Substitution means taking a sequence and replacing every occurrence of a particular variable with a different sequence.
+
+Let $A$ and $B$ be sequences and let $x$ be a variable. The notation $(B/x)A$ means: take sequence $A$ and replace every occurrence of the variable $x$ with the sequence $B$. If $x$ does not appear in $A$, the sequence remains unchanged.
+
+Example (mathematics):
+
+If we replace $x$ by $0$ in the sequence $V(x)' = xx$ (that is, $(0/x)(V(x)' = xx)$), we obtain:
+
+$$
+V(0)' = 00
+$$
+
+If we replace $x$ by $0$ in the sequence $V(y)' = yy$ (that is, $(0/x)(V(y)' = yy)$), nothing changes because $x$ does not appear:
+
+$$
+V(y)' = yy
+$$
+
+Substitution happens frequently in programming. Consider:
+
+```python
+a = 1
+b = 2
+a = b    # now a refers to the same object as b
+```
+
+After this operation, the symbol `a` refers to the same object as `b`. The object associated with `a` was replaced by another.
+
+Now consider what happens when the target variable is not involved:
+
+```python
+a = 1
+b = 2
+c = b    # a is unchanged — it was never part of this substitution
+```
+
+Here `a` still refers to `1`. We substituted into `c`, not `a`, so `a` is untouched. This is the same principle: if $x$ does not appear in the sequence, the sequence remains unchanged.
+
+
+### Simultaneous Substitution
+
+Sometimes several variables are replaced at once. If $x$ and $y$ are variables and $B$ and $C$ are sequences, we write $A|B, C|$ to denote the sequence obtained by replacing $x$ with $B$ and $y$ with $C$ everywhere they appear in $A$.
+
+The word "simultaneous" is important here. Both replacements happen at the same time. If we replaced $x$ first and then $y$ second, we might accidentally change something that was just introduced by the first replacement. Simultaneous substitution avoids this problem.
+
+Most languages have a way to perform simultaneous substitution directly. In Python:
+
+```python
+x = 1
+y = 2
+x, y = y, x    # swap both at once
+```
+
+This replaces both values simultaneously. If we had instead written:
+
+```python
+x = y      # x is now 2
+y = x      # y is now also 2 (wrong!)
+```
+
+we would get the wrong result. Both would end up as `2`, because the first replacement destroyed the original value of `x` before the second replacement could use it. This is exactly why simultaneous substitution matters.
+
+
+### Substitution Inside Shorthand Notation
+
+Recall from earlier that we often introduce shorthand symbols to represent longer sequences. When we want to perform a substitution inside a shorthand expression, we follow a standard convention: replace every occurrence of the variable with the new sequence (or the shorthand for that sequence) everywhere it appears.
+
+To avoid confusion when substituting complex objects into shorthand formulae, we use parentheses. Parentheses make clear which symbols belong together as a single unit.
+
+Example (mathematics):
+
+If we have the formula for the intersection of two sets $M \cap N$ and we want to replace the variable $N$ with the object $P \cup Q$, we write $M \cap (P \cup Q)$. The parentheses ensure the structure remains clear. Without them, $M \cap P \cup Q$ could be misread.
+
+Programming languages use parentheses in the same way to control structure:
+
+```python
+a * (b + c)    # b + c is treated as one unit
+a * b + c      # different structure entirely
+```
+
+Without parentheses, the two expressions represent different structures, just as in mathematics.
+
+
+## What This Means Conceptually
+
+Notice what we have been doing. We are taking objects made of symbols and applying operations that transform them into new objects:
+
+1. Combining objects (concatenation)
+2. Binding variables (locking a variable into an expression)
+3. Replacing variables with other objects (substitution)
+
+This process of systematically transforming objects according to rules is exactly how mathematical reasoning proceeds. Programming works in almost exactly the same way. A programme manipulates data objects using well-defined operations.

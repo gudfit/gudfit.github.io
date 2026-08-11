@@ -1,5 +1,5 @@
 ---
-type Section = "blogs" | "notes" | "projects";
+type Section = "blogs" | "notes" | "courses" | "projects";
 
 interface Props {
   type: Section;
@@ -7,32 +7,227 @@ interface Props {
 
 const { type } = Astro.props;
 
+// The chapter title is set by ChapterHead, so headings inside a course page are
+// section divisions and stay in the text colour.
 const color =
-  type === "blogs"
-    ? "prose-h1:text-blogs"
-    : type == "notes"
-      ? "prose-h1:text-notes"
-      : "prose-h1:text-projects";
+  type === "blogs" ? "prose-h1:text-blogs" : type == "notes" ? "prose-h1:text-notes" : "";
 
+// Course pages are read like a book: a fixed measure, with wide tables and
+// display math allowed to break past it on a large screen.
 const wrapper =
-  type === "projects"
-    ? "mx-auto w-full max-w-[92rem] px-4 md:px-6 lg:px-10 xl:px-12"
+  type === "courses"
+    ? "mx-auto w-full max-w-[54rem] px-4 md:px-8"
     : "mx-auto w-full max-w-[70ch] px-4 md:px-0";
 
 const typography =
-  type === "projects"
-    ? "prose-base prose-p:my-2 prose-p:leading-[1.55] prose-li:my-1 prose-li:leading-[1.55] prose-ul:my-2.5 prose-ol:my-2.5 prose-pre:my-3 prose-h1:mb-4 prose-h1:leading-tight prose-h2:mt-6 prose-h2:mb-2 prose-h2:leading-tight prose-h2:italic prose-h3:mt-4 prose-h3:mb-1.5 prose-h3:leading-tight"
+  type === "courses"
+    ? "prose-p:my-3 prose-pre:my-4 prose-h1:mb-4 prose-h1:leading-tight prose-h2:mt-10 prose-h2:mb-3 prose-h2:leading-tight prose-h3:mt-6 prose-h3:mb-2 prose-h3:leading-tight"
     : "prose-lg";
 ---
 
 <div class:list={["flex justify-center h-full mt-28 md:mt-0 w-full min-w-0 font-mono", wrapper]}>
   <article
-    class={"prose justify-center max-w-none prose-invert w-full min-w-0 prose-h1:break-words prose-h1:font-bold prose-h1:text-3xl prose-h2:font-semibold prose-h2:text-xl prose-h3:text-lg prose-h4:text-base prose-p:text-base prose-li:text-base prose-strong:text-white" +
-      " " +
-      typography +
-      " " +
-      color}
+    class:list={[
+      type === "courses" && "prose-book",
+      "prose justify-center max-w-none prose-invert w-full min-w-0 prose-h1:break-words prose-h1:tracking-tight prose-strong:text-white",
+      typography,
+      color,
+    ]}
   >
     <slot />
   </article>
 </div>
+
+<style>
+  /*
+   * Computer Modern, served with KaTeX, so the prose and the mathematics are set
+   * in the same family instead of mono text sitting next to TeX math.
+   */
+  .prose-book {
+    --math-indent: 2.5em;
+    font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+    font-size: 1.0625rem;
+    line-height: 1.58;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Justified with hyphenation, the way TeX sets a paragraph. */
+  .prose-book :global(p),
+  .prose-book :global(li) {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /*
+   * Page furniture (chapter head, contents, pager) is not body copy, so it drops
+   * out of justification. `inherit` rather than `left`, so a title page that asks
+   * to be centred still is.
+   */
+  .prose-book :global(.not-prose p),
+  .prose-book :global(.not-prose li) {
+    text-align: inherit;
+    hyphens: none;
+  }
+
+  .prose-book :global(.mdx-block-body p),
+  .prose-book :global(.mdx-block-body li) {
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .prose-book :global(strong),
+  .prose-book :global(b) {
+    font-weight: 700;
+  }
+
+  /* TeX sets lists tight: items sit close together, markers stay out of the way. */
+  .prose-book :global(ul),
+  .prose-book :global(ol) {
+    margin-block: 0.75em;
+    padding-left: 1.6em;
+  }
+
+  .prose-book :global(li) {
+    margin-block: 0.12em;
+    padding-left: 0.1em;
+  }
+
+  .prose-book :global(li > p) {
+    margin-block: 0.12em;
+  }
+
+  .prose-book :global(li)::marker {
+    color: rgb(var(--fg) / 0.32);
+    font-size: 0.85em;
+  }
+
+  .prose-book :global(li > ul),
+  .prose-book :global(li > ol) {
+    margin-block: 0.15em;
+  }
+
+  .prose-book :global(em),
+  .prose-book :global(i) {
+    font-style: italic;
+  }
+
+  /* Code stays mono; everything else is the book face. */
+  .prose-book :global(code),
+  .prose-book :global(pre),
+  .prose-book :global(kbd),
+  .prose-book :global(samp) {
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+    font-size: 0.86em;
+    text-align: left;
+    hyphens: none;
+  }
+
+  .prose-book :global(h1),
+  .prose-book :global(h2),
+  .prose-book :global(h3),
+  .prose-book :global(h4) {
+    font-family: "KaTeX_Main", "Latin Modern Roman", Georgia, serif;
+    letter-spacing: 0;
+  }
+
+  /*
+   * A rule marks a chapter opening and nothing else. `#` gets one; `##` is a
+   * division inside the chapter, so it is set by size and weight alone.
+   */
+  .prose-book :global(h1) {
+    border-top: 1px solid rgb(var(--fg) / 0.09);
+    padding-top: 1.4rem;
+  }
+
+  /*
+   * Furniture headings ("Contents", "Further reading") are labels rather than
+   * divisions of the text, and sit in flex rows where a rule would run only as
+   * far as the words.
+   */
+  .prose-book :global(.not-prose h1),
+  .prose-book :global(.not-prose h2) {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  /*
+   * The four ranks are told apart the way a printed book tells them apart:
+   * size for the first two, then a change of shape rather than more size.
+   * A title carries the page, so it is set well above the section heads.
+   */
+  .prose-book :global(h1) {
+    margin-top: 3rem;
+    margin-bottom: 1.1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /*
+   * The opening title keeps its rule too. It used to be exempt, from when the
+   * heading repeated the page title; now that the chapter head is separate,
+   * every `#` is a division of the text and every one is marked. It just sits
+   * closer to what precedes it.
+   */
+  .prose-book :global(h1:first-of-type) {
+    margin-top: 1.6rem;
+  }
+
+  .prose-book :global(h2) {
+    margin-top: 2.4rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .prose-book :global(h3) {
+    margin-top: 1.7rem;
+    margin-bottom: 0.4rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .prose-book :global(h4) {
+    margin-top: 1.3rem;
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  /* A heading is a heading, not a sentence: it never justifies or hyphenates. */
+  .prose-book :global(h1),
+  .prose-book :global(h2),
+  .prose-book :global(h3),
+  .prose-book :global(h4) {
+    text-align: left;
+    hyphens: none;
+  }
+
+  .prose-book :global(.katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.4rem;
+  }
+
+  .prose-book :global(table) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.94em;
+  }
+
+  /*
+   * A wide table may run into the right margin, where there is room to spare.
+   * Nothing breaks out to the left: the fixed back-column lives there.
+   */
+  @media (min-width: 1180px) {
+    .prose-book :global(table) {
+      max-width: calc(100% + 8rem);
+    }
+  }
+</style>

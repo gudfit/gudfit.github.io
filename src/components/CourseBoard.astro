@@ -1,0 +1,43 @@
+---
+import { getCourseName, getCourses } from "../utils/courses";
+import { formatDate, formatMachineDate } from "../utils/dates";
+
+const courses = await getCourses();
+---
+
+<div class="flex-col text-white">
+  <div class="flex justify-between text-sm text-faint">
+    <h4>// courses</h4>
+    <a href="/courses">view all</a>
+  </div>
+  <hr class="text-faint" />
+  <nav>
+    <ol class="max-w-full my-2 space-y-1">
+      {courses.length > 0 ? (
+        courses.map((course) => (
+          <li class="text-md">
+            <a class="flex gap-2 hover:text-accent" href={`/courses/${course.hub.id}`}>
+              <span class="shrink-0 text-muted">{course.hub.data.courseCode ?? "--"}</span>
+              <span class="min-w-0 truncate">{getCourseName(course.hub.data.title)}</span>
+              {/* The newest change anywhere in the course, not just how far the
+                  lectures have got: a lecture page that gained exercises this
+                  week is an update even though nothing new was taught. */}
+              {course.latestLesson ? (
+                <time
+                  class="ml-auto shrink-0 text-white/45"
+                  datetime={formatMachineDate(course.lastTouched)}
+                >
+                  {`last update ${formatDate(course.lastTouched)}`}
+                </time>
+              ) : (
+                <span class="ml-auto shrink-0 text-white/45">not started</span>
+              )}
+            </a>
+          </li>
+        ))
+      ) : (
+        <li class="text-sm text-white/50">No courses published yet.</li>
+      )}
+    </ol>
+  </nav>
+</div>
