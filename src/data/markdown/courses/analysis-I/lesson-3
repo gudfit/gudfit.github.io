@@ -1,11 +1,11 @@
 ---
 title: "Lesson 3PM: Sets"
-date: 2026-03-23
+date: 2026-08-12
 description: ""
-tags: ["EECS", "Python", "Intro"]
+tags: ["Logic", "Sets"]
 kind: "lesson"
 tutorial: "analysis-I"
-lesson: 3b
+lesson: 3
 video:
   title: "CS50P Lecture 0: Functions, Variables"
   url: "https://www.youtube.com/watch?v=JP7ITIXGpHk"
@@ -36,12 +36,4 @@ import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
 
 ## Sets 
-
-We have been throwing around numbers and their collections somewhat loosely. In [Lesson 1](/courses/analysis-i/lesson-1#ex-1-1) we asserted "$2 + 3 = 5$" and, in the same example, "For any real number $x$, $x^2 \geq 0$", while the truth tables themselves are indexed by rows we count with integers. Earlier we had hints to specific collections of numbers. It is time to properly introduce them.
-
-Fundamental to mathematics is the notion of a **set**. We will study sets in great detail in later lessons, but from this point onwards you will find them in every chapter of this textbook, so we take some time to think about them now. We will not treat sets formally at this stage; for now, the following definition will suffice.
-
-<DefinitionBlock title="Set (to be revised)">
-A set is a collection of objects. The objects in the set are called elements of the set. If $X$ is a set and $x$ is an object, then we write $x \in X$ to denote the assertion that $x$ is an element of $X$.
-</DefinitionBlock>
 

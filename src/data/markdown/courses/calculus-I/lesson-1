@@ -1,0 +1,1488 @@
+---
+title: "Sets and Functions"
+date: 2026-08-11
+description: ""
+tags: ["Logic"]
+kind: "lesson"
+tutorial: "analysis-I"
+lesson: 1
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+
+
+# Symbols, Logic and Language
+
+Logic is the language of mathematics. It restricts our focus to statements that are definitively true or false, thereby making human language precise. This formalisation resolves inherent ambiguities when interpreting natural expressions such as "if ... then," "or," and "and."
+
+Early Greek philosophers, notably Aristotle and Chrysippus, laid the initial formal foundations but frequently struggled with the precise boundaries of semantics. It was not until the work of modern mathematicians such as Leibniz (1666), Boole (1847) and De Morgan (1847) that propositional logic was formalised.
+
+This development introduced the core architecture of modern mathematics: formal languages, variables, operators, axioms, logical inference and proof. 
+## Syntax and Semantics
+
+Because logic is the formal language of mathematics, it possesses two fundamental aspects. The grammatical rules governing how symbols may be validly composed dictate its **syntax**, while the meaning behind a particular arrangement of those symbols is its **semantics**.
+
+In mathematics, we refer to objects by giving them names. A variable is a symbol that stands in for an object that has not yet been specified. We assign a name to a particular object using the assignment operator $\defeq$. For example, writing $x \defeq 5$ assigns the value $5$ to the variable $x$. We can similarly define the golden ratio as 
+$$
+\phi \defeq \frac{1+\sqrt{5}}{2}.
+$$ 
+The objects and variables within an expression are its terms. For instance, $5$, $x + 2$, and $\sqrt{b^2 - 4ac}$ are all distinct terms.
+
+<RemarkBlock title="On Notation">
+Variables are typically denoted using single Latin or Greek letters. Common choices include:
+* Lowercase: $a, b, c, i, j, k, m, n, p, q, x, y, z$
+* Uppercase: $A, B, C, D, M, N, P, Q, R, X, Y, Z$
+* Greek: $\alpha, \beta, \gamma, \delta, \epsilon, \theta, \lambda, \mu, \pi, \sigma, \tau, \phi, \omega$
+</RemarkBlock>
+
+## Propositions and Truth Values
+
+Mathematics, in its most basic form, is the practice of assigning truth to well-defined statements; it differs from other sciences in that its results are *proven rigorously*, as opposed to being hypothesized and then "confirmed" via experiements. 
+
+For these notes, most of our work amounts to taking a collection of statements which we already know to be true and using them to establish newer, more complex ones, or formulating statements whose truth or falsity we wish to determine. If we were to encounter a falsity, we would have to demonstrate that it is indeed false; so, we begin with the logic that connects what we know to what we wish to know.
+
+The statements mathematicians study are called *logical or mathematical statements* or *propositions*, which we define as follows:
+
+<DefinitionBlock title="Proposition">
+A proposition is a grammatically correct declarative sentence that has a definite truth value.
+</DefinitionBlock>
+
+By "grammatically correct," we just mean that the words and symbols follow the rules of English (or any language you speak), and make sense.
+
+<DefinitionBlock title="Truth Value">
+The truth value of a proposition indicates whether the proposition is true or false. We abstract away the specific content of a statement to focus solely on its logical status, denoting 'true' with the symbol $\top$ (read "top") and 'false' with the symbol $\bot$ (read "bot" or "bottom").
+</DefinitionBlock>
+
+The foundation of classical logic rests on the **principle of bivalence**, which states that every proposition is either true or false, but not both.
+
+<ExampleBlock>
+Some basic examples include:
+
+1. $2 + 3 = 5$. (Truth value: $\top$)
+2. The integer 7 is even. (Truth value: $\bot$)
+3. For any real number $x$, $x^2 \geq 0$. (Truth value: $\top$)
+4. Every even integer greater than 2 can be written as the sum of two prime numbers. (Truth value: unknown)
+5. The Earth is round. (Truth value: $\top$)
+</ExampleBlock>
+
+Example 4 is something to note: by the principle of bivalence, a sentence need not have a known truth value to qualify as a proposition; all that matters is that it makes logical sense to assign one; in fact, although the truth value of many propositions remains unknown, they are still valid propositions.
+
+<RemarkBlock>
+Propositions like Example 4 are called conjectures, with Example 4 being known as the Goldbach Conjecture; in general, a conjecture is a claim believed to be true but which has not yet been proved or disproved.
+</RemarkBlock>
+
+
+By the principle of bivalence, we also see that many mathematical expressions and sentences are not propositions because they lack a definite truth value -- imperative sentences (commands) and interrogative sentences (questions), for example, are naturally excluded. 
+
+<ExampleBlock>
+The following are not propositions:
+
+1. $x^2 - 9$. (This is a term. Its value depends on $x$, but it is not a complete sentence capable of carrying a truth value.)
+2. Solve the equation $x^2 - 9 = 0$. (An imperative command.)
+3. Is $\pi$ a rational number? (An interrogative question.)
+4. $x > 5$. (This is something called an open sentence, but its truth value depends on the unspecified variable $x$. It is a predicate, which will be addressed in later sections.)
+</ExampleBlock>
+
+
+<ProblemBlock>
+Suppose we say "Every even number greater than 2 can be written as the sum of two primes." Is this a proposition?
+</ProblemBlock>
+
+### Semantically Void and Self-Contradictory Sentences
+
+Consider the following sentence: "The theory of relativity eats breakfast loudly." Although it possesses a subject, verb, and adverb, the problem is that a scientific theory is an abstract concept which cannot eat; thus, because it describes a nonsensical scenario, there is no sensible way to assign a truth value to it -- assigning $\top$ is absurd, while assigning $\bot$ would require that "The theory of relativity does not eat breakfast loudly" is a true statement, which is equally bizarre.
+
+A more subtle challenge arises from paradoxes: sentences that are semantically meaningful but inherently are self-contradictory. Consider a page containing only the following sentence:
+> "The only proposition on this page is false."
+
+Attempting to assign a truth value to this sentence, denoted by $P$, yields a contradiction:
+1. If $P$ is $\top$: Then the sentence asserts that $P$ is false; since it is the only proposition present, $P$ must evaluate to $\bot$, contradicting our initial assumption that $P$ is true.
+2. If $P$ is $\bot$: Then the sentence’s assertion that the only proposition on the page is false must itself be false. Since $P$ is the only proposition on the page, $P$ must therefore evaluate to $\top$, contradicting our initial assumption that $P$ is false.
+
+Hence, as the sentence cannot be assigned a truth value, it is not a proposition.
+
+<ProblemBlock>
+What happens if we do allow sentences like this to count as proper mathematical statements? What if we abandon the requirement that every statement we care about must be either true or false -- is something fundamentally wrong, or have we simply entered a different logical universe?
+</ProblemBlock>
+
+In general, self-referential sentences like the one above, are quite bizarre and can produce some paradoxes that we want to disallow. By narrowing our scope strictly to propositions, we guarantee that our logical framework remains consistent, and most importantly suitable for automated reasoning and algorithmic verification (yes this is about [Lean](https://lean-lang.org/)).
+
+<ProblemBlock>
+Construct an example of a true proposition, a false proposition, a proposition whose truth value you do not currently know, a paradox, and a mathematical statement that is not a proposition.
+</ProblemBlock>
+
+## Atomic Statements and the Structure of Mathematical Truth
+
+To analyse complex (or compound) statements, we decompose them into their foundational components.
+
+<DefinitionBlock title="Atomic Statement">
+A statement is called atomic (or an atomic proposition) if it cannot be broken down into simpler constituent propositions.
+</DefinitionBlock>
+
+For example, "5 is a prime number" is an atomic statement. Conversely, "5 is a prime number and 4 is an even number" is a complex statement built from two atomic components. 
+<RemarkBlock>
+We traditionally express these base components using propositional variables, denoted by lowercase letters such as $p, q, r, s$.
+</RemarkBlock>
+
+By combining atomic statements into more complex structures, we can construct rigorous arguments in which certain statements support another, leading to the core mechanism of mathematics: proof.
+
+<DefinitionBlock title="Proof">
+A proof of a proposition is a verified logical argument demonstrating its truth. It must begin from known or assumed truths, proceed via agreed-upon valid logical steps, and be entirely verifiable by a knowledgeable reader.
+</DefinitionBlock>
+
+As we build this mathematical architecture, the results we prove will be categorised by their structural role and intended usage:
+* *Proposition:* In addition to its logical meaning above, "proposition" is also commonly used as a label for a proved result, usually one of lesser or supporting importance than a theorem.
+* *Theorem:* A significant mathematical result.
+* *Corollary:* A result that follows as an immediate logical consequence of a theorem or proposition.
+
+## Logical Connectives
+
+Thus far, we have mostly been working with atomic propositions; the next step is to combine statements into new statements using logical operators or connectives, where the truth value of the combined statement is based solely on the truth values of the original statements and on the type of logical operator facilitating the combination. These rules should make sense to you based on your understanding of the English language as a whole, but we also define them using a truth table (a table whose columns correspond to mathematical statements and their respective truth values), which lists the output truth value for every possible combination of truth values assigned to the input propositional variables.
+
+### Negation
+
+The simplest logical operator is the *negation* operator, which produces the "opposite" of the original statement in the logical sense. It is actually a so-called unary
+operator, i.e., it does not combine statements but is merely applied to one statement. If $p$ is a statement, its negation, written $\neg p$, is the statement with the exact opposite truth value, usually produced by placing a "not" in the grammatically appropriate spot. For example, if $p$ is the statement "Jack is a boy," then $\neg p$ is the statement "Jack is not a boy," or for another example if $p$ is the statement "31 is a prime number" ($\top$), then $\neg p$ is the statement "31 is not a prime number" or, equivalently, "31 is composite" ($\bot$).
+$$
+\begin{array}{c|c}
+p & \neg p \\
+\hline
+\top & \bot \\
+\bot & \top
+\end{array}
+$$
+
+<ProblemBlock>
+ We negated "31 is prime" to "31 is composite." Does swapping "not prime" for "composite" work for every natural number, or did 31 get lucky?
+</ProblemBlock>
+
+### Compound Sentences
+
+Having seen how a unary operator acts on a single statement, we now proceed to binary logical operators, i.e., logical operators combining precisely two statements. Given two statements $p$ and $q$, we can join them with an "and" or an "or" to build a complex statement whose truth value depends, in the way you would expect, on the truth values of $p$ and $q$.
+
+The *conjunction* of $p$ and $q$, read "$p$ and $q$" and written $p \land q$, is true precisely when both pieces are true, and false otherwise.
+
+$$
+\begin{array}{cc|c}
+p & q & p \land q \\
+\hline
+\top & \top & \top\\
+\top & \bot & \bot\\
+\bot & \top & \bot\\
+\bot & \bot & \bot
+\end{array}
+$$
+
+<ExampleBlock>
+Let $p$ be the proposition "2+3=5," $s$ be the proposition "There exists a prime number greater than $10^{100}$," and $q$ the statement "the sky is red." Thus, because both are true, their conjunction $p \land s$ is true. Pairing $p$ with $q$ instead gives "$2 + 3 = 5$ and the sky is red." Here the first piece is true and the second is false, so $p \land q$ is false. 
+</ExampleBlock>
+
+<RemarkBlock>
+In English, conjunctions are frequently expressed using words such as "but," "yet," "while," or "moreover." The statement "A square has four sides, but a triangle has three vertices" serves the exact same logical function as a formal "and" statement.
+</RemarkBlock>
+
+The disjunction of $p$ and $q$, read "$p$ or $q$" and written $p \lor q$, is true if at least one of the component propositions is true, and evaluates to false only when both $p$ and $q$ are false.
+
+$$
+\begin{array}{c|c|c}
+p & q & p \lor q\\\hline
+\top & \top & \top\\
+\top & \bot & \top\\
+\bot & \top & \top\\
+\bot & \bot & \bot
+\end{array}
+$$
+
+Since both may hold at once, our "or" is what computer scientists call an *inclusive or*. 
+The exclusive or, also known as XOR, on the other hand, denoted $p \oplus q$, evaluates to $\top$ if *exactly one* of $p$ or $q$ is $\top$.
+
+$$
+\begin{array}{c|c|c}
+p & q & p \oplus q\\\hline
+\top & \top & \bot\\
+\top & \bot & \top\\
+\bot & \top & \top\\
+\bot & \bot & \bot
+\end{array}
+$$
+
+<ExampleBlock>
+Reusing our definitions of $p, q, s$ in the example block above, $p \lor q$ is true, $p\lor s$ is true, but $p \oplus s$ is false.
+</ExampleBlock>
+
+<RemarkBlock title="On Ambiguity">
+In everyday English, "or" is heavily context-dependent. The statement "Candidates must have a degree in mathematics or computer science" implies an inclusive or, as possessing both degrees is entirely acceptable. However, being offered "soup or a salad" with a meal implies an exclusive or, where choosing both is not an option. In mathematics, "or" strictly denotes the inclusive disjunction $\lor$ unless specified otherwise.
+</RemarkBlock>
+
+<ProblemBlock>
+Suppose $p \lor q$ is $\top$ while $p \land q$ is $\bot$. What do you know about $p$ and $q$?
+</ProblemBlock>
+
+As you will have noted in the stated examples, logical operators can combine statements even when their meanings do not seem directly connected. While this might seem strange, adding restrictions based on content is neither needed nor helpful, because statements that appear unrelated can later become relevant within the same context. The same point applies to implications and equivalences, where the connection may initially seem even less intuitive.
+
+### "If-Then" Statements
+
+
+Most statements we meet in these notes arrive as "If $p$, then $q$." These are the *conditional statements* (or *implications*), written $p \to q$ (or $q \leftarrow p$) and read "$p$ implies $q$"; within one, $p$ is called the *hypothesis* (or premise) and $q$ the *conclusion*.  The logic of the implication is usually a little bit counter-intuitive to beginners so to be extra careful we can think of the statement $p \to q$ to mean the same thing as "whenever $p$ is true, $q$ is also true"; i.e., $p \to q$ evaluates to $\bot$ in only one scenario: when $p$ is $\top$ but $q$ is $\bot$. 
+
+<RemarkBlock>
+The key word here is "whenever": $p\to q$ claims that every situation in which $p$ is true is also one in which $q$ is true, so a situation where $p$ is false cannot violate the implication, regardless of the truth value of $q$.
+</RemarkBlock>
+
+<ExampleBlock>
+Consider the statement: "If the employee finishes the project by Friday ($p$), then they will receive a bonus ($q$)":
+1. If $p$ is $\top$, $q$ is $\top$: The employee finishes on time and gets the bonus.
+2. If $p$ is $\top$, $q$ is $\bot$: The employee finishes on time, but does not receive the bonus. This contradicts the promise, so the statement is $\bot$.
+3. If $p$ is $\bot$, $q$ is $\top$: The employee misses the deadline but receives a bonus anyway (perhaps for previous good work). The original statement only specified what happens *if* the project is finished on time; it did not prohibit a bonus otherwise. The statement remains true.
+4. If $p$ is $\bot$, $q$ is $\bot$: The employee misses the deadline and receives no bonus. The statement remains true.
+</ExampleBlock>
+
+Cases 3 and 4 illustrate what is known as a vacuous truth: whenever the hypothesis is $\bot$, the implication places no restriction on the conclusion and therefore evaluates to $\top$ automatically.
+
+$$
+\begin{array}{cc|c}
+p & q & p \to q \\
+\hline
+\top & \top & \top \\
+\top & \bot & \bot \\
+\bot & \top & \top \\
+\bot & \bot & \top 
+\end{array}
+$$
+
+<ProblemBlock>
+"If $2 + 2 = 5$, then 7 is prime" -- true or false? What about "If $2 + 2 = 5$, then 7 is composite"?
+</ProblemBlock>
+<ProblemBlock>
+I promise: "if it rains, I bring an umbrella." You catch me carrying one under a cloudless sky. May you call me a liar?
+</ProblemBlock>
+<ProblemBlock> Show using a truth table that $\neg p$ and $p \to \bot$ have the same truth values for every possible truth value of $p$. </ProblemBlock>
+
+Another bit of confusion with these kind of statements comes from the word "implies," as some use the word to convey some kind of causality. Take, for example the statement "$1+1=2$ implies $1+2=3$," which is a true statement; many implications seem to follow this pattern, where the truth of the hypothesis seems to lead us to the truth on the conclusion, but this isnt the case in general! 
+
+Another example, "the sky being blue implies $2+2=4$," is a true statement, despite the color of the sky having nothing to do with $2+2$ equaling 4; thus, the truth of $p\to q$, depends only on the truth values of $p$ and $q$, regardless of if we can deduce the conclusion directly from the hypothesis (or if any meaningful connection between either even exist).
+
+Granted, the implication $p\to q$ is not really useful in situations, where the truth values of both $p$ and $q$ are already known; that is in a typical application, one tries to establish the truth of $p$ to prove the truth of $q$ (a strategy that will fail if $p$ happens to be false); it is important to keep in mind, that this is a consequence of the strategy not an undelying part of how conditional statements are defined.
+
+<ExampleBlock> Suppose we know that a particular bottle is stored in a wine rack. Let $p$ be the statement "The bottle contains red wine," and let $q$ be the statement "There is at least one bottle of red wine in the rack." A priori, we might not know whether the bottle contains red or white wine, but if we establish $p$, then we can also establish $q$. If instead we discover that the bottle contains white wine, then $p$ is false and the implication $p\to q$ tells us nothing about whether $q$ is true or false, since there may still be some other bottle of red wine in the rack. </ExampleBlock>
+
+Finally, like conjuction, there are a plethora of ways to express implication in english; consider the implication $p \to q$, where $p$ is "It is raining" and $q$ is "The ground is wet," assuming the implication evaluates to $\top$, one may also say:
+
+* If it rains, *then* the ground is wet.
+* The ground being wet is a *consequence* of it raining.
+* From "it is raining," one *may infer* "the ground is wet."
+* It raining is *sufficient* for the ground to be wet. 
+* The ground being wet is *necessary* for it to rain. 
+* It rains *only if* the ground is wet.
+
+<ProblemBlock>
+The connectives introduced above are the standard primitives of propositional logic, but classical logic requires even fewer primitives than just these; in fact, every logical connective can be expressed using only negation and disjunction. Using this fact, express $p\land q$, and $p\to q$, only with $\neg$ and $\lor$, and verify each expression using a truth table. Can you find more than one expression for any of them?
+</ProblemBlock>
+
+## Operator Precedence
+
+Finally, before concluding this section,  to preserve clarity and avoid an unreadable accumulation of parentheses in complex expressions, logical connectives adhere to a strict order of precedence. Operations are evaluated in the following hierarchy:
+
+1. Negation,
+2. Conjunction,
+3. Disjunction,
+4. Implication,
+
+Under these rules, compound propositions are implicitly bracketed. For example, logical equivalence allows us to interpret expressions unambiguously without superfluous parentheses; $\neg p \lor q$ is the same as $(\neg p) \lor q$; likewise, $p \to q \lor \neg r$ means $p \to (q \lor (\neg r))$.
+
+<RemarkBlock>
+The exclusive or lacks a universally standardised precedence level within this hierarchy; consequently, parentheses must always be explicitly written when incorporating it into compound statements.
+</RemarkBlock>
+
+<ProblemBlock>
+Consider the unparenthesised propositional formula $\neg p \lor q \to r \land p$. First, rewrite this formula with all implicit parentheses explicitly shown, adhering strictly to the operator precedence hierarchy. Second, determine the final truth value of the formula given the assignment where $p$ is $\top$, $q$ is $\bot$, and $r$ is $\bot$.
+</ProblemBlock>
+<ProblemBlock>
+While multiplication distributes over addition ($a \times (b + c) = a \times b + a \times c$), addition does not distribute over multiplication in real numbers. Provide an explicit counterexample showing that $a + (b \times c) \neq (a + b) \times (a + c)$.
+</ProblemBlock>
+
+# The Structure of Proof Systems
+
+Having established a language of propositions, connectives, and truth tables, the natural question is: what can we actually *do* with all of this?
+
+Although truth tables answer individual questions, they have several problems, one being that brute-force enumeration of every possible assignment scales poorly: a formula with $n$ atomic variables needs $2^n$ rows (quite obvious to see). Another, more fundamental, problem is that a truth table tells us *that* something is true without revealing *why* it is true, or how its truth connects to anything else. To patch this, we build what is called a *proof system*. 
+
+Formally, a proof system -- pioneered by Gottlob Frege in 1879 -- is a mechanism that uses axioms (assumed truths) and inference rules to mechanically derive new valid statements from existing ones.
+To achieve this, the system operates on two fundamental objects: statements (finite symbol strings expressing propositions) and proofs (the formal sequences justifying them). The relationship between these objects is governed by two rules:
+
+1. *Semantics (Truth):* A rule determining whether a given statement is true or false (the previous section used truth tables).
+2. *Verification (Syntax):* A procedure that decides if a specific string constitutes a valid proof for a given statement. This verification must be **efficiently** computable; a proof whose validity cannot be checked in reasonable time is useless.
+
+The ultimate goal of a proof system is to align these two sides -- ensuring that syntactic provability mirrors semantic truth. We measure this alignment through two key properties: *Soundness:*  If a statement has a valid proof, it is true (no false statement possesses a valid proof) and *Completeness:*  If a statement is true, a valid proof for it exists.
+
+<RemarkBlock title="On Computational Efficiency">
+In contrast to truth tables, verifying a formal proof requires only line-by-line pattern matching against inference rules, taking time proportional to the length of the proof itself. This fundamental asymmetry (that verifying a proof is computationally cheap even if finding one is hard) is the cornerstone of modern logic and computational complexity theory.
+</RemarkBlock>
+<ExampleBlock title="Primality">
+Consider statements of the form "The integer $n$ is composite."
+
+- *Semantics:* The statement is true if $n$ has a divisor $d$ such that $1 < d < n$.
+- *Proof:* A valid proof could simply be the divisor $d$ itself.
+- *Verification:* Divide $n$ by $d$ and check whether the remainder is zero.
+</ExampleBlock>
+
+The verification step is computationally cheap, even when *finding* the divisor $d$ is extraordinarily difficult. 
+
+## Satisfiability
+
+Before constructing proofs, we must classify propositions by the range of truth values they can assume. Not all compound propositions behave alike: some are always true, some are always false, and some depend on the assignment.
+
+<DefinitionBlock title="Tautology">
+A compound proposition is a **tautology** if it evaluates to $\top$ under every possible assignment of truth values to its atomic variables.
+</DefinitionBlock>
+
+<DefinitionBlock title="Contradiction">
+A compound proposition is a **contradiction** if it evaluates to $\bot$ under every possible assignment of truth values to its atomic variables.
+</DefinitionBlock>
+
+<DefinitionBlock title="Contingency">
+A compound proposition is a **contingency** if it is neither a tautology nor a contradiction; its truth value depends on the specific assignment.
+</DefinitionBlock>
+
+A proposition is **satisfiable** if there exists at least one assignment under which it evaluates to $\top$. Every tautology and every contingency is satisfiable. A contradiction is **unsatisfiable**.
+
+<ExampleBlock>
+The proposition $p \lor \neg p$ is a tautology (by the principle of bivalence, one of $p$ or $\neg p$ must hold). The proposition $p \land \neg p$ is a contradiction. The bare variable $p$ is a contingency.
+</ExampleBlock>
+
+To establish that a proposition is satisfiable, a single witness assignment suffices. To establish that it is unsatisfiable, one must check every assignment, which is precisely the expensive enumeration that motivates the algebraic approach developed below.
+
+<ProblemBlock>
+Determine the satisfiability of $(p \lor q \lor r) \land (\neg p \lor \neg q \lor \neg r)$. If satisfiable, provide a witness assignment. If unsatisfiable, justify your answer.
+</ProblemBlock>
+
+## Logical Equivalence and Nonequivalence
+
+Next, we need a way to decide when two statements are actually “the same,” at least in terms of their truth values. In particular, we may be able to prove that two statements have the same truth value for every possible assignment of the variables they contain.
+
+From the logical operations and negation we can assemble statements of considerable complexity. Consider the formula $\neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r).$
+
+This is a disjunction of three terms; by the associativity of $\lor$ (which we will prove shortly), the parentheses around the disjunction are irrelevant, and thus the formula is true exactly when at least one of the negated conjunctions is true. Now compare it with the much simpler expression $\neg(p \land q \land r)$. Even a quick glance suggests they both express “at least one of $p,q,r$ is false.” Their truth tables confirm this equivalence in a single combined table:
+
+$$
+\begin{array}{c|c|c|c|c}
+p & q & r & \neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r) & \neg(p \land q \land r)\\\hline
+\top & \top & \top & \bot & \bot\\
+\top & \top & \bot & \top & \top\\
+\top & \bot & \top & \top & \top\\
+\top & \bot & \bot & \top & \top\\
+\bot & \top & \top & \top & \top\\
+\bot & \top & \bot & \top & \top\\
+\bot & \bot & \top & \top & \top\\
+\bot & \bot & \bot & \top & \top
+\end{array}
+$$
+
+The two formulas agree on every row. This phenomenon deserves a name.
+
+<DefinitionBlock title="Logical Equivalence">
+Let $p$ and $q$ be statements built from the same simpler statements using $\neg$, $\land$ and $\lor$. They are **logically equivalent**, written $p \equiv q$, if every assignment of truth values to those simpler statements gives $p$ and $q$ the same value.
+</DefinitionBlock>
+
+
+We can express this "same truth value" agreement directly in the language with a single connective.
+### Biconditional
+
+Let $p$ and $q$ be statements, the biconditional, $p \leftrightarrow q$ (read "$p$ if and only if $q$," frequently abbreviated as "iff") describes a relationship where two propositions strictly share the same truth value. For example, "A polygon is a triangle ($p$) if and only if it has exactly three sides ($q$)." If one is true, the other must be true; if one is false, the other must be false. Also note that when dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is said to be "necessary and sufficient" for $q$.
+
+$$
+\begin{array}{cc|c}
+p & q &  p \leftrightarrow q \\
+\hline
+\top & \top & \top \\
+\top & \bot & \bot \\
+\bot & \top & \bot \\
+\bot & \bot & \top 
+\end{array}
+$$
+
+
+Equivalently, $p \leftrightarrow q$ asserts both [$(p \to q) \land (q \to p)$]. If $p$ is true, then $p \to q$ forces $q$ to be true; if $p$ is false, then $q \to p$ forces $q$ to be false. Thus, in either case, $p$ and $q$ have the same truth value.
+
+<ProblemBlock>
+Show using a truth table that $p \leftrightarrow q$ and [$(p \to q) \land (q \to p)$] have the same truth values for every possible truth.
+</ProblemBlock>
+The biconditional gives us a convenient way to characterize logical equivalence. For any particular assignment, $p \leftrightarrow q$ tells us whether $p$ and $q$ agree under that assignment. If they agree under every assignment, then the biconditional is always true.
+<RemarkBlock title="Equivalence via Biconditional">
+Equivalence can also be expressed in terms of a tautology: $p \equiv q \quad\text{if and only if}\quad (p \leftrightarrow q) \text{ is a tautology.}$
+This will be especially useful when we work algebraically, because it allows us to replace
+$p \equiv q$ by the statement that $p \leftrightarrow q$ reduces to $\top$.
+</RemarkBlock>
+
+The opposite situation is equally important.
+
+<DefinitionBlock title="Logical Nonequivalence">
+Two statements $p$ and $q$ are not logically equivalent, written $p \not\equiv q$, if there exists at least one assignment of truth values to their variables for which their resulting truth values differ. Such an assignment is termed a counterexample.
+</DefinitionBlock>
+
+And thus finally, we now have all the tools to build a proof system.
+
+## Equivalence Proofs
+
+We now introduce the axiomatic foundation that allows us to reason about propositional equivalences *without* enumerating truth tables. The axioms of classical propositional logic specify the algebraic behaviour of the connectives $\land$, $\lor$, and $\neg$. Each axiom is a logical equivalence, asserting that two expressions are interchangeable in all contexts. The first five axiom pairs define a structure known as a **Boolean algebra**.
+
+$$
+\begin{array}{lll}
+\textbf{Axiom} & \textbf{Conjunctive Form} & \textbf{Disjunctive Form} \\
+\hline
+\text{Identity} & \top \land p \equiv p & \bot \lor p \equiv p \\
+\text{Complement} & \neg p \land p \equiv \bot & \neg p \lor p \equiv \top \\
+\text{Commutativity} & p \land q \equiv q \land p & p \lor q \equiv q \lor p \\
+\text{Associativity} & p \land (q \land r) \equiv (p \land q) \land r & p \lor (q \lor r) \equiv (p \lor q) \lor r \\
+\text{Distributivity} & p \land (q \lor r) \equiv (p \land q) \lor (p \land r) & p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)
+\end{array}
+$$
+
+The axioms govern only $\neg$, $\land$, and $\lor$. To bring $\to$ and $\leftrightarrow$ within their reach we use the defining equivalences of the two conditional connectives, which rewrite them in terms of the core trio:
+
+$$
+\begin{aligned}
+\textbf{Conditional:} \quad & p \to q \equiv \neg p \lor q \\
+\textbf{Biconditional:} \quad & p \leftrightarrow q \equiv (p \to q) \land (q \to p) \equiv (\neg p \lor q) \land (\neg q \lor p)
+\end{aligned}
+$$
+
+<ProblemBlock>
+Feel free to pick any three axioms and prove them using a truth table.
+</ProblemBlock>
+
+From these axioms, we derive theorems. Recall **<Ref to="def-1-4" />:** a proof begins from known truths and proceeds via valid logical steps. An **equivalence proof** is a chain of equivalences, each justified by an axiom, a definition, or a previously established theorem:
+
+$$
+p \equiv p_1, \quad p_1 \equiv p_2, \quad \ldots, \quad p_n \equiv q \quad \to \quad p \equiv q.
+$$
+
+The astute might ask: what logically permits us to stitch individual equivalences together into a single chain? Well this method relies on the principle of *transitivity*; 
+we first show by truth table the closely related transitivity of implication, and then verify the transitivity of equivalence.
+
+Let $p, q,$ and $r$ be any propositions. We show that the transitivity of implication, $\bigl((p \to q) \land (q \to r)\bigr) \to (p \to r)$, is a tautology.
+
+$$\begin{array}{ccc|cc|c|c|c} p & q & r & p \to q & q \to r & (p \to q) \land (q \to r) & p \to r & \bigl((p \to q) \land (q \to r)\bigr) \to (p \to r) \\ \hline \top & \top & \top & \top & \top & \top & \top & \top \\ \top & \top & \bot & \top & \bot & \bot & \bot & \top \\ \top & \bot & \top & \bot & \top & \bot & \top & \top \\ \top & \bot & \bot & \bot & \top & \bot & \bot & \top \\ \bot & \top & \top & \top & \top & \top & \top & \top \\ \bot & \top & \bot & \top & \bot & \bot & \top & \top \\ \bot & \bot & \top & \top & \top & \top & \top & \top \\ \bot & \bot & \bot & \top & \top & \top & \top & \top \end{array}$$
+
+The final column is $\top$ in every row, so the formula is a tautology. Similarly, for any propositions $p, q,$ and $r$, we show that the transitivity of equivalence, $\bigl((p \leftrightarrow q) \land (q \leftrightarrow r)\bigr) \to (p \leftrightarrow r)$, is also a tautology.
+
+$$\begin{array}{ccc|cc|c|c|c} p & q & r & p \leftrightarrow q & q \leftrightarrow r & (p \leftrightarrow q) \land (q \leftrightarrow r) & p \leftrightarrow r & \bigl((p \leftrightarrow q) \land (q \leftrightarrow r)\bigr) \to (p \leftrightarrow r) \\ \hline \top & \top & \top & \top & \top & \top & \top & \top \\ \top & \top & \bot & \top & \bot & \bot & \bot & \top \\ \top & \bot & \top & \bot & \bot & \bot & \top & \top \\ \top & \bot & \bot & \bot & \top & \bot & \bot & \top \\ \bot & \top & \top & \bot & \top & \bot & \bot & \top \\ \bot & \top & \bot & \bot & \bot & \bot & \top & \top \\ \bot & \bot & \top & \top & \bot & \bot & \bot & \top \\ \bot & \bot & \bot & \top & \top & \top & \top & \top \end{array}$$
+
+By the truth table, the transitivity of equivalence is likewise a tautology, fully justifying the chain-of-equivalences method. This method is vastly more efficient than truth tables for complex formulas (as we see below), though it requires algebraic ingenuity rather than mechanical enumeration.
+
+### Fundamental Theorems
+
+<TheoremBlock title="Uniqueness of Complements">
+For any propositions $p$ and $q$, if $p \land q \equiv \bot$ and $p \lor q \equiv \top$, then $\neg p \equiv q$.
+</TheoremBlock>
+
+<ProofBlock>
+
+Let $p$ and $q$ be arbitrary propositions satisfying $p \land q \equiv \bot$ and $p \lor q \equiv \top$. We show that both $\neg p$ and $q$ reduce to the same expression. First:
+
+$$
+\begin{aligned}
+\neg p &\equiv \top \land \neg p && \text{by Identity} \\
+       &\equiv (\neg p) \land \top && \text{by Commutativity} \\
+       &\equiv (\neg p) \land (p \lor q) && \text{by assumption, } p \lor q \equiv \top \\
+       &\equiv (\neg p \land p) \lor (\neg p \land q) && \text{by Distributivity} \\
+       &\equiv \bot \lor (\neg p \land q) && \text{by Complement} \\
+       &\equiv \neg p \land q && \text{by Identity}
+\end{aligned}
+$$
+
+Similarly:
+
+$$
+\begin{aligned}
+q &\equiv \top \land q && \text{by Identity} \\
+  &\equiv q \land \top && \text{by Commutativity} \\
+  &\equiv q \land (p \lor \neg p) && \text{by Complement} \\
+  &\equiv (q \land p) \lor (q \land \neg p) && \text{by Distributivity} \\
+  &\equiv (p \land q) \lor (\neg p \land q) && \text{by Commutativity} \\
+  &\equiv \bot \lor (\neg p \land q) && \text{by assumption, } p \land q \equiv \bot \\
+  &\equiv \neg p \land q && \text{by Identity}
+\end{aligned}
+$$
+
+Both $\neg p$ and $q$ equal $\neg p \land q$, hence $\neg p \equiv q$.
+
+</ProofBlock>
+
+<RemarkBlock>
+The symbol $\blacksquare$ at the end of a proof is a modern substitute for the traditional Q.E.D., an initialism for the Latin phrase *quod erat demonstrandum*, meaning "what was to be shown."
+</RemarkBlock>
+
+This theorem is the engine behind nearly every derivation that follows. It tells us that if something behaves like a complement (annihilates under $\land$, completes under $\lor$), then it *is* the complement. We now put it to work.
+
+<CorollaryBlock>
+$\top \equiv \neg \bot$ and $\bot \equiv \neg \top$.
+</CorollaryBlock>
+
+<ProofBlock>
+
+By Identity, $\bot \land \top \equiv \bot$. By Commutativity and Identity, $\bot \lor \top \equiv \top$. The premises of <Ref to="thm-1-1" /> are satisfied with $p \defeq \bot$ and $q \defeq \top$, yielding $\top \equiv \neg \bot$. The second statement follows identically with $p \defeq \top$, $q \defeq \bot$.
+
+</ProofBlock>
+
+<CorollaryBlock title="Negative Equivalence">
+For any propositions $p$ and $q$, if $p \equiv q$, then $\neg p \equiv \neg q$.
+</CorollaryBlock>
+
+<ProofBlock>
+Let $p \equiv q$. Then:
+$q \land \neg p \equiv p \land \neg p \equiv \bot \quad \text{(by assumption, then Complement),}$
+and $q \lor \neg p \equiv p \lor \neg p \equiv \top \quad \text{(by assumption, then Complement).}$
+
+By <Ref to="thm-1-1" /> (with $q$ playing the role of $p$ and $\neg p$ playing the role of $q$), we conclude $\neg q \equiv \neg p$.
+</ProofBlock>
+
+<CorollaryBlock>
+For any propositions $p, q, r, s$ such that $p \equiv q$ and $r \equiv s$:
+
+1. $p \land r \equiv q \land s$
+2. $p \lor r \equiv q \lor s$
+3. $p \to r \equiv q \to s$
+4. $p \leftrightarrow r \equiv q \leftrightarrow s$
+</CorollaryBlock>
+
+<ProblemBlock>
+The proofs are straightforward applications of substitution and are left for the reader.
+</ProblemBlock>
+
+With <Ref to="thm-1-1" /> and its corollaries established, we can now derive the classical theorems of propositional logic.
+
+<TheoremBlock title="Double Negation">
+For any proposition $p$, $p \equiv \neg \neg p$.
+</TheoremBlock>
+
+<ProofBlock>
+By Complement (and Commutativity): $\neg p \land p \equiv p \land \neg p \equiv \bot$ and $\neg p \lor p \equiv p \lor \neg p \equiv \top$. The premises of <Ref to="thm-1-1" /> are met with $\neg p$ in the role of $p$ and $p$ in the role of $q$. Therefore $p \equiv \neg(\neg p)$.
+</ProofBlock>
+
+<TheoremBlock title="Idempotence">
+For any proposition $p$, $p \land p \equiv p$ and $p \lor p \equiv p$.
+</TheoremBlock>
+
+<ProofBlock>
+
+For the conjunctive case:
+
+$$
+\begin{aligned}
+p \land p &\equiv (p \land p) \lor \bot && \text{by Identity} \\
+          &\equiv (p \land p) \lor (p \land \neg p) && \text{by Complement} \\
+          &\equiv p \land (p \lor \neg p) && \text{by Distributivity} \\
+          &\equiv p \land \top && \text{by Complement} \\
+          &\equiv p && \text{by Identity}
+\end{aligned}
+$$
+
+The disjunctive case follows analogously:
+
+$$
+\begin{aligned}
+p \lor p &\equiv (p \lor p) \land \top && \text{by Identity} \\
+         &\equiv (p \lor p) \land (p \lor \neg p) && \text{by Complement} \\
+         &\equiv p \lor (p \land \neg p) && \text{by Distributivity} \\
+         &\equiv p \lor \bot && \text{by Complement} \\
+         &\equiv p && \text{by Identity}
+\end{aligned}
+$$
+
+</ProofBlock>
+
+<TheoremBlock title="Domination">
+For any proposition $p$, $\top \lor p \equiv \top$ and $\bot \land p \equiv \bot$.
+</TheoremBlock>
+
+<ProofBlock>
+
+For the disjunctive fragment:
+
+$$
+\begin{aligned}
+\top \lor p &\equiv (\neg p \lor p) \lor p && \text{by Complement} \\
+            &\equiv \neg p \lor (p \lor p) && \text{by Associativity} \\
+            &\equiv \neg p \lor p && \text{by Idempotence (Theorem 3)} \\
+            &\equiv \top && \text{by Complement}
+\end{aligned}
+$$
+
+The conjunctive fragment:
+
+$$
+\begin{aligned}
+\bot \land p &\equiv (\neg p \land p) \land p && \text{by Complement} \\
+             &\equiv \neg p \land (p \land p) && \text{by Associativity} \\
+             &\equiv \neg p \land p && \text{by Idempotence (Theorem 3)} \\
+             &\equiv \bot && \text{by Complement}
+\end{aligned}
+$$
+
+</ProofBlock>
+
+<TheoremBlock title="Absorption">
+For any propositions $p$ and $q$, $p \lor (p \land q) \equiv p$ and $p \land (p \lor q) \equiv p$.
+</TheoremBlock>
+
+<ProofBlock>
+
+For the disjunctive case:
+
+$$
+\begin{aligned}
+p \lor (p \land q) &\equiv (p \land \top) \lor (p \land q) && \text{by Identity} \\
+                   &\equiv p \land (\top \lor q) && \text{by Distributivity} \\
+                   &\equiv p \land \top && \text{by Domination (Theorem 4)} \\
+                   &\equiv p && \text{by Identity}
+\end{aligned}
+$$
+
+The conjunctive case:
+
+$$
+\begin{aligned}
+p \land (p \lor q) &\equiv (p \lor \bot) \land (p \lor q) && \text{by Identity} \\
+                   &\equiv p \lor (\bot \land q) && \text{by Distributivity} \\
+                   &\equiv p \lor \bot && \text{by Domination (Theorem 4)} \\
+                   &\equiv p && \text{by Identity}
+\end{aligned}
+$$
+
+</ProofBlock>
+
+<TheoremBlock title="De Morgan's Laws">
+For any propositions $p$ and $q$, $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
+</TheoremBlock>
+
+<ProofBlock>
+
+We prove $\neg(p \land q) \equiv \neg p \lor \neg q$ by applying <Ref to="thm-1-1" />. We must show $(p \land q) \land (\neg p \lor \neg q) \equiv \bot$ and $(p \land q) \lor (\neg p \lor \neg q) \equiv \top$.
+
+The conjunctive branch:
+
+$$
+\begin{aligned}
+(p \land q) \land (\neg p \lor \neg q) &\equiv p \land (q \land (\neg p \lor \neg q)) && \text{by Associativity} \\
+&\equiv p \land ((q \land \neg p) \lor (q \land \neg q)) && \text{by Distributivity} \\
+&\equiv p \land ((q \land \neg p) \lor \bot) && \text{by Complement} \\
+&\equiv p \land (q \land \neg p) && \text{by Identity} \\
+&\equiv p \land (\neg p \land q) && \text{by Commutativity} \\
+&\equiv (p \land \neg p) \land q && \text{by Associativity} \\
+&\equiv \bot \land q && \text{by Complement} \\
+&\equiv \bot && \text{by Domination (Theorem 4)}
+\end{aligned}
+$$
+
+By <Ref to="thm-1-1" />, $\neg(p \land q) \equiv \neg p \lor \neg q$. The proof of $\neg(p \lor q) \equiv \neg p \land \neg q$ is analogous.
+
+</ProofBlock>
+
+<ProblemBlock>
+Prove by equivalence proof that $\neg(p \lor q) \equiv \neg p \land \neg q$ (the second De Morgan's Law). 
+</ProblemBlock>
+
+Of course De Morgan's Laws are not isolated identities; they are the first manifestation of a much broader symmetry between conjunction and disjunction. This relationship is captured by the notion of logical duality.
+
+<DefinitionBlock title="Logical Duality">
+Two binary logical connectives are *dual* when negating a compound expression built from one connective yields a formula that is logically equivalent to the compound expression built from the other connective, but with the inputs themselves negated.
+</DefinitionBlock>
+
+<RemarkBlock title="Principle of Duality">
+More generally, for any equivalence involving only $\land$, $\lor$, and $\neg$, swapping every $\land$ with $\lor$ (and every $\top$ with $\bot$) produces another valid equivalence. This is the *Principle of Duality* for Boolean algebra.
+</RemarkBlock>
+
+Conjunction and disjunction are the fundamental dual pair of classical logic. The two De Morgan's Laws $
+\neg(p \land q) \equiv \neg p \lor \neg q, \neg(p \lor q) \equiv \neg p \land \neg q$
+show exactly that $\land$ and $\lor$ are dual to each other: negating an AND gives an OR of the negated parts, and negating an OR gives an AND of the negated parts.
+
+Using this we extend the De Morgan's Laws extend naturally to any finite number of propositions.
+
+<CorollaryBlock>
+For any propositions $p_1,p_2,\ldots,p_n$, 
+$
+\neg(p_1 \land p_2 \land \cdots \land p_n)
+\equiv
+\neg p_1 \lor \neg p_2 \lor \cdots \lor \neg p_n,
+$
+and
+$
+\neg(p_1 \lor p_2 \lor \cdots \lor p_n)
+\equiv
+\neg p_1 \land \neg p_2 \land \cdots \land \neg p_n.
+$
+</CorollaryBlock>
+
+<ProofBlock> 
+Since $\land$ and $\lor$ are dual, negating a conjunction exchanges $\land$ for $\lor$ while negating each of its components; hence $
+\neg(p_1 \land \cdots \land p_n)
+\equiv
+\neg p_1 \lor \cdots \lor \neg p_n.
+$
+By the same duality, negating a disjunction exchanges $\lor$ for $\land$, giving
+$
+\neg(p_1 \lor \cdots \lor p_n)
+\equiv
+\neg p_1 \land \cdots \land \neg p_n.
+$
+</ProofBlock>
+
+<ProblemBlock>
+Show that $p \land (p \to q)$ is a tautology, without using a truth table.
+</ProblemBlock>
+
+## Equivalences Involving Conditionals
+
+The defining equivalences of $\to$ and $\leftrightarrow$ allow us to derive every conditional equivalence by reducing implications to $\neg, \land, \lor$ and applying the theorems above:
+
+$$
+\begin{aligned}
+p \to q &\equiv \neg p \lor q \\
+p \to q &\equiv \neg q \to \neg p \quad \text{(Contrapositive)} \\
+p \lor q &\equiv \neg p \to q \\
+p \land q &\equiv \neg(p \to \neg q) \\
+\neg(p \to q) &\equiv p \land \neg q
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+(p \to q) \land (p \to r) &\equiv p \to (q \land r) \\
+(p \to r) \land (q \to r) &\equiv (p \lor q) \to r \\
+(p \to q) \lor (p \to r) &\equiv p \to (q \lor r) \\
+(p \to r) \lor (q \to r) &\equiv (p \land q) \to r
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+p \leftrightarrow q &\equiv (p \to q) \land (q \to p) \\
+p \leftrightarrow q &\equiv \neg p \leftrightarrow \neg q \\
+p \leftrightarrow q &\equiv (p \land q) \lor (\neg p \land \neg q) \\
+\neg(p \leftrightarrow q) &\equiv p \leftrightarrow \neg q
+\end{aligned}
+$$
+
+Notice the pattern in the implication equivalences: when implications share the *same premise*, the conclusions combine with the *same connective* ($\land$ or $\lor$). When they share the *same conclusion*, the premises combine with the *opposite connective*. This "flip" from $\land$ to $\lor$ (and vice versa) is a direct consequence of the hidden negation in the definition of $\to$: the antecedent of an implication sits behind a $\neg$, so De Morgan's Laws invert the connective when premises are merged.
+
+### Contrapositive, Converse, and Inverse
+
+Let $p$ and $q$ be mathematical statements. From an implication $p \to q$, three related conditionals arise:
+
+- The **contrapositive** $\neg q \to \neg p$.
+- The **converse** $q \to p$.
+- The **inverse** $\neg p \to \neg q$.
+
+Something hinted at so far is that the direction of an implication matters: in general, reversing an implication does not preserve its truth. That is, even if $p \to q$ is true, its converse $q \to p$ need not be true.
+
+<ProblemBlock> 
+Using an equivalence proof, show that $(p \to q) \equiv (\neg q \to \neg p)$ and $(q \to p) \equiv (\neg p \to \neg q).$
+</ProblemBlock>
+
+The first equivalence is particularly important. Since $p \to q \equiv \neg q \to \neg p,$ if we wish to prove $p \to q$, we may instead show $\neg q \to \neg p;$ and this technique is one of the most useful methods of proof in mathematics (we see more of it later). However, because the converse is not determined by the truth value of the original implication whenever a mathematician proves a statement of the form $p \to q$, a natural follow-up question is whether the converse also happens to hold.
+This distinction is also the source of a common logical fallacy: Suppose we have established that $p \to q$; someone might object that $q$ does not necessarily imply $p$, and therefore claim that the original argument is wrong, however, this objection confuses an implication with its converse. 
+
+### Negating Conditional Statements
+
+For the end of this specific section we ask: what does it mean for an implication itself to be false?
+
+Recall that $p \to q$ fails in exactly one situation: when $p$ is true and $q$ is false; expressing this algebraically using the conditional equivalence:
+
+<TheoremBlock title="Negation of a Conditional"> 
+For any propositions $p$ and $q$, $\neg(p \to q) \equiv p \land \neg q.$
+</TheoremBlock>
+
+<ProofBlock>
+
+$$
+\begin{aligned}
+\neg(p \to q)
+&\equiv \neg(\neg p \lor q)
+&& \text{by Conditional} \\
+&\equiv \neg\neg p \land \neg q
+&& \text{by De Morgan's} \\
+&\equiv p \land \neg q
+&& \text{by Double Negation}.
+\end{aligned}
+$$
+
+</ProofBlock>
+
+This has a useful interpretation: to show that an implication $p \to q$ is false, one must exhibit a case in which the hypothesis $p$ holds but the conclusion $q$ fails. In other words, a counterexample to an implication is precisely a witness to $p \land \neg q$.
+It is worth distinguishing this from several superficially similar statements: neither $\neg p \to q$ nor $p\to \neg q$ is the negation of $p \to q$. Anyway, we can negatate the biconditional similarly.
+
+<TheoremBlock title="Negation of a Biconditional"> 
+For any propositions $p$ and $q$, $\neg(p \leftrightarrow q)\equiv(p \land \neg q) \lor (q \land \neg p).$
+</TheoremBlock>
+
+<ProblemBlock>
+Prove the above theorem.
+</ProblemBlock>
+Thus, a biconditional is false exactly when $p$ and $q$ have different truth values; this is precisely the exclusive-or, relationship.
+## Equivalence Proofs in Practice
+
+We now work through several examples that demonstrate the method and, simultaneously, show how Python can serve as a rapid sanity check.
+
+<ExampleBlock>
+Show that $\neg(p \lor (\neg p \land q)) \equiv \neg p \land \neg q$.
+
+$$
+\begin{aligned}
+\neg(p \lor (\neg p \land q)) &\equiv \neg p \land \neg(\neg p \land q) && \text{by De Morgan} \\
+&\equiv \neg p \land (p \lor \neg q) && \text{by De Morgan \& Double Negation} \\
+&\equiv (\neg p \land p) \lor (\neg p \land \neg q) && \text{by Distributivity} \\
+&\equiv \bot \lor (\neg p \land \neg q) && \text{by Complement} \\
+&\equiv \neg p \land \neg q && \text{by Identity}
+\end{aligned}
+$$
+</ExampleBlock>
+
+<ExampleBlock>
+Show that $(p \land q) \to (p \lor q)$ is a tautology.
+
+$$
+\begin{aligned}
+(p \land q) \to (p \lor q) &\equiv \neg(p \land q) \lor (p \lor q) && \text{by definition of $\to$} \\
+&\equiv (\neg p \lor \neg q) \lor (p \lor q) && \text{by De Morgan (Theorem 6)} \\
+&\equiv (\neg p \lor p) \lor (\neg q \lor q) && \text{by Associativity and Commutativity} \\
+&\equiv \top \lor \top && \text{by Complement} \\
+&\equiv \top && \text{by Domination (Theorem 4)}
+\end{aligned}
+$$
+</ExampleBlock>
+
+The formula reduces to $\top$ with no surviving variables, confirming it is a tautology regardless of assignment.
+
+
+<ExampleBlock>
+Show that $(p \to r) \land (q \to r) \equiv (p \lor q) \to r$.
+</ExampleBlock>
+<ProblemBlock>
+Prove the above result.
+</ProblemBlock>
+
+This result captures a natural proof strategy: to show that a disjunction implies something, it suffices to show that each disjunct separately implies it.
+
+<ExampleBlock title="Negation of an Implication">
+The negation of "If I think, then I am" ($p \to q$) is: $\neg(p \to q) \equiv \neg(\neg p \lor q) \equiv p \land \neg q$
+by the definition of $\to$ and De Morgan (<Ref to="thm-1-6" />). So the negation is "I think and I am not." 
+</ExampleBlock>
+
+<ExampleBlock title="XOR Distributivity">
+Is $\oplus$ distributive over $\land$ and $\lor$?
+
+The claim $p \land (q \oplus r) \equiv (p \land q) \oplus (p \land r)$ holds. Expanding both sides via the definition $a \oplus b \equiv (a \land \neg b) \lor (\neg a \land b)$:
+
+Left side:
+
+$$
+p \land (q \oplus r) \equiv p \land ((q \land \neg r) \lor (\neg q \land r)) \equiv (p \land q \land \neg r) \lor (p \land \neg q \land r)
+$$
+
+Right side:
+
+$$
+\begin{aligned}
+(p \land q) \oplus (p \land r) &\equiv ((p \land q) \land \neg(p \land r)) \lor (\neg(p \land q) \land (p \land r)) \\
+&\equiv ((p \land q) \land (\neg p \lor \neg r)) \lor ((\neg p \lor \neg q) \land (p \land r)) \\
+&\equiv (p \land q \land \neg p) \lor (p \land q \land \neg r) \lor (\neg p \land p \land r) \lor (\neg q \land p \land r) \\
+&\equiv \bot \lor (p \land q \land \neg r) \lor \bot \lor (p \land \neg q \land r) \\
+&\equiv (p \land q \land \neg r) \lor (p \land \neg q \land r)
+\end{aligned}
+$$
+
+Both sides reduce to the same expression.
+However, $p \lor (q \oplus r) \equiv (p \lor q) \oplus (p \lor r)$ fails.
+
+A single counterexample suffices: set $p \equiv \top$, $q \equiv \top$, $r \equiv \top$.
+
+$$
+\top \lor (\top \oplus \top) \equiv \top \lor \bot \equiv \top
+$$
+
+$$
+(\top \lor \top) \oplus (\top \lor \top) \equiv \top \oplus \top \equiv \bot
+$$
+</ExampleBlock>
+
+<ProblemBlock>
+Using equivalence proofs (not truth tables), show that $p \to q \equiv \neg q \to \neg p$. This establishes the contrapositive equivalence from first principles.
+</ProblemBlock>
+
+<ProblemBlock>
+Show, using an equivalence proof, that $(p \to q) \lor (p \to r) \equiv p \to (q \lor r)$. Identify precisely where the "flip" from $\lor$ to the structure of the result occurs, and which axiom is responsible.
+</ProblemBlock>
+
+<ProblemBlock>
+The negation of "Candidates must have a degree in mathematics or computer science" is *not* "Candidates must have a degree in mathematics and computer science." Using the propositions $p$ = "The candidate has a degree in mathematics" and $q$ = "The candidate has a degree in computer science," express the original statement formally as an implication and compute its negation. Identify the De Morgan's Law involved.
+</ProblemBlock>
+
+## Normal Forms
+
+We Finish off this chapter with Normal forms. 
+
+The equivalence proofs developed demonstrate that any compound proposition can be transformed into an equivalent expression using only the core connectives $\neg$, $\land$, and $\lor$. But this raises a question: given two arbitrary propositions, how do we determine whether they are equivalent *without* the algebraic ingenuity required for an equivalence proof? (excluding truth tables of course).
+
+A *normal form* solves this by being a fixed structural template for propositional formulas: If two propositions are equivalent, their normal forms will be identical (after simplification). This converts the semantic question "do these formulas always agree?" into the syntactic question "do these strings match?" But before defining the two principal normal forms, we need some terminology.
+
+<DefinitionBlock title="Literal">
+A **literal** is a propositional variable or its negation. If $p$ is a propositional variable, then both $p$ and $\neg p$ are literals.
+</DefinitionBlock>
+
+<DefinitionBlock title="Clause">
+A **clause** is a disjunction or conjunction of literals. A **disjunctive clause** (or simply a **clause** in the context of CNF) is a disjunction of literals. A **conjunctive clause** (or **term**) is a conjunction of literals.
+</DefinitionBlock>
+
+### Disjunctive Normal Form
+
+<DefinitionBlock title="Disjunctive Normal Form">
+A propositional formula is in **Disjunctive Normal Form (DNF)** if it consists of a disjunction of one or more terms, where each term is a conjunction of literals. That is, DNF has the shape:
+$$
+(l_{1,1} \land l_{1,2} \land \cdots) \lor (l_{2,1} \land l_{2,2} \land \cdots) \lor \cdots
+$$
+where each $l_{i,j}$ is a literal.
+</DefinitionBlock>
+
+The structure is: **OR of ANDs**. Each conjunctive term describes one specific scenario under which the formula holds; the overall disjunction asserts that at least one of these scenarios is realised.
+
+<ExampleBlock>
+The following formulas are in DNF:
+
+1. $(p \land \neg q) \lor (\neg p \land q)$. Two terms, each a conjunction of two literals.
+2. $p \lor (\neg p \land q)$. A single literal is a degenerate term (a conjunction of one literal).
+3. $(p \land \neg q \land \neg r) \lor (\neg p \land q \land r)$.
+
+The following formulas are **not** in DNF:
+
+1. $(p \land \neg q) \lor \neg(\neg p \land q)$. The negation $\neg(\neg p \land q)$ is not a literal.
+2. $(p \lor q) \land (\neg p \land q)$. 
+3. $\neg(\neg p \lor q)$. 
+</ExampleBlock>
+
+### Constructing DNF from Truth Tables
+
+Every compound proposition can be mechanically converted to DNF via its truth table via the procedure:
+
+1. Construct the truth table for the proposition.
+2. Identify every row where the proposition evaluates to $\top$.
+3. For each such row, form a conjunctive term: include the variable $p$ if it is assigned $\top$ in that row, or $\neg p$ if it is assigned $\bot$.
+4. Take the disjunction of all such terms.
+
+Each term encodes exactly one satisfying assignment, and the disjunction collects them all.
+
+<ExampleBlock>
+Find the DNF of $(p \lor q) \to \neg r$.
+
+We construct the truth table:
+
+$$
+\begin{array}{ccc|c}
+p & q & r & (p \lor q) \to \neg r \\
+\hline
+\top & \top & \top & \bot \\
+\top & \top & \bot & \top \\
+\top & \bot & \top & \bot \\
+\top & \bot & \bot & \top \\
+\bot & \top & \top & \bot \\
+\bot & \top & \bot & \top \\
+\bot & \bot & \top & \top \\
+\bot & \bot & \bot & \top
+\end{array}
+$$
+
+Rows 2, 4, 6, 7, 8 evaluate to $\top$. Reading off each row:
+
+$$
+(p \land q \land \neg r) \lor (p \land \neg q \land \neg r) \lor (\neg p \land q \land \neg r) \lor (\neg p \land \neg q \land r) \lor (\neg p \land \neg q \land \neg r)
+$$
+
+This is the full DNF. It can be simplified using the equivalence $(p \land q) \lor (p \land \neg q) \equiv p$ (which follows from Distributivity and Complement). Group the first two terms:
+
+$$
+(p \land q \land \neg r) \lor (p \land \neg q \land \neg r) \equiv p \land \neg r
+$$
+
+For the last three terms, observe that we may use Idempotence (<Ref to="thm-1-3" />) to duplicate the fifth term ($\neg p \land \neg q \land \neg r$) without altering the formula. This allows two independent groupings:
+
+$$
+(\neg p \land q \land \neg r) \lor (\neg p \land \neg q \land \neg r) \equiv \neg p \land \neg r
+$$
+$$
+(\neg p \land \neg q \land r) \lor (\neg p \land \neg q \land \neg r) \equiv \neg p \land \neg q
+$$
+
+Combining:
+
+$$
+(p \land \neg r) \lor (\neg p \land \neg r) \lor (\neg p \land \neg q) \equiv \neg r \lor (\neg p \land \neg q)
+$$
+
+Applying the definition of $\to$ and De Morgan (<Ref to="thm-1-6" />) in reverse: $\neg r \lor (\neg p \land \neg q) \equiv \neg r \lor \neg(p \lor q) \equiv (p \lor q) \to \neg r$. The simplified DNF recovers the original formula, confirming equivalence.
+</ExampleBlock>
+
+### Conjunctive Normal Form
+
+<DefinitionBlock title="Conjunctive Normal Form">
+A propositional formula is in **Conjunctive Normal Form (CNF)** if it consists of a conjunction of one or more clauses, where each clause is a disjunction of literals. That is, CNF has the shape:
+$$
+(l_{1,1} \lor l_{1,2} \lor \cdots) \land (l_{2,1} \lor l_{2,2} \lor \cdots) \land \cdots
+$$
+where each $l_{i,j}$ is a literal.
+</DefinitionBlock>
+
+The structure is: **AND of ORs**, the dual of DNF. Each disjunctive clause represents a constraint that must be satisfied; the conjunction demands that *every* constraint holds simultaneously.
+
+<ExampleBlock>
+The following formulas are in CNF:
+
+1. $(p \lor q) \land (\neg p \lor q)$.
+2. $(p \lor q \lor \neg r) \land (\neg p \lor \neg q \lor \neg r)$.
+
+The following formulas are **not** in CNF:
+
+1. $(p \land \neg q) \lor (\neg p \land q)$. 
+2. $\neg(\neg p \lor q)$. 
+</ExampleBlock>
+
+### Constructing CNF
+
+There are two systematic methods for obtaining CNF.
+
+**Method 1: Algebraic manipulation.** Eliminate all implications using the defining equivalences of $\to$ and $\leftrightarrow$. Push negations inward using De Morgan's Laws (<Ref to="thm-1-6" />) and Double Negation (<Ref to="thm-1-2" />). Then distribute $\lor$ over $\land$ using the equivalence $p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$ (the disjunctive form of Distributivity) until every clause is a disjunction of literals.
+
+**Method 2: Truth table (via negation of DNF).** Observe that by Double Negation (<Ref to="thm-1-2" />), any proposition $\phi$ satisfies $\phi \equiv \neg(\neg \phi)$. Construct the DNF of $\neg \phi$ by reading off the rows where $\phi$ evaluates to $\bot$ (equivalently, where $\neg \phi$ evaluates to $\top$). Then negate the resulting DNF. By De Morgan's Laws (<Ref to="thm-1-6" />), negating a disjunction of conjunctions produces a conjunction of disjunctions: precisely CNF.
+
+<ExampleBlock>
+Find the CNF of $\neg(p \to q) \lor (r \to p)$.
+
+**Method 1 (Algebraic):**
+
+$$
+\begin{aligned}
+\neg(p \to q) \lor (r \to p) &\equiv \neg(\neg p \lor q) \lor (\neg r \lor p) && \text{by definition of $\to$} \\
+&\equiv (p \land \neg q) \lor (\neg r \lor p) && \text{by De Morgan and Double Negation} \\
+&\equiv (p \lor \neg r \lor p) \land (\neg q \lor \neg r \lor p) && \text{by Distributivity} \\
+&\equiv (p \lor \neg r) \land (p \lor \neg q \lor \neg r) && \text{by Idempotence}
+\end{aligned}
+$$
+
+**Method 2 (Truth table):**
+
+$$
+\begin{array}{ccc|c}
+p & q & r & \neg(p \to q) \lor (r \to p) \\
+\hline
+\top & \top & \top & \top \\
+\top & \top & \bot & \top \\
+\top & \bot & \top & \top \\
+\top & \bot & \bot & \top \\
+\bot & \top & \top & \bot \\
+\bot & \top & \bot & \top \\
+\bot & \bot & \top & \bot \\
+\bot & \bot & \bot & \top
+\end{array}
+$$
+
+The formula evaluates to $\bot$ in rows 5 and 7. Form the DNF of the negation by reading these rows:
+$(\neg p \land q \land r) \lor (\neg p \land \neg q \land r), $
+and simplify, thus giving $(\neg p \land q \land r) \lor (\neg p \land \neg q \land r) \equiv \neg p \land r$. Now negate: $\neg(\neg p \land r) \equiv p \lor \neg r$
+by De Morgan (<Ref to="thm-1-6" />) and Double Negation (<Ref to="thm-1-2" />). This is already in CNF.
+</ExampleBlock>
+
+<RemarkBlock>
+Method 2 produced $(p \lor \neg r)$, while Method 1 produced $(p \lor \neg r) \land (p \lor \neg q \lor \neg r)$. These are equivalent: the second clause in Method 1's result is absorbed by the first via Absorption (<Ref to="thm-1-5" />), since any assignment satisfying $(p \lor \neg r)$ automatically satisfies $(p \lor \neg q \lor \neg r)$.
+</RemarkBlock>
+
+### The Cost of Canonicality
+
+Normal forms guarantee a canonical structure, but this guarantee comes at a price. Converting between normal forms can cause an exponential blowup in the number of clauses.
+
+Consider a formula already in DNF with $n$ terms:
+
+$$
+(p_1 \land q_1) \lor (p_2 \land q_2) \lor \cdots \lor (p_n \land q_n)
+$$
+
+To convert this to CNF, we must distribute $\lor$ over $\land$ repeatedly. Each application of Distributivity doubles the number of clauses. Starting with $(p_1 \land q_1) \lor (p_2 \land q_2)$:
+
+$$
+(p_1 \land q_1) \lor (p_2 \land q_2) \equiv (p_1 \lor p_2) \land (p_1 \lor q_2) \land (q_1 \lor p_2) \land (q_1 \lor q_2)
+$$
+
+Two terms in DNF produce four clauses in CNF. Adjoining a third term $(p_3 \land q_3)$ via disjunction and distributing again doubles to eight clauses. After $n$ terms, the CNF may contain up to $2^n$ clauses. The symmetric explosion occurs when converting CNF to DNF.
+
+This exponential blowup is an intrinsic property of the normal forms themselves. It is also the reason why the satisfiability of CNF formulas (the SAT problem) occupies a central position in complexity theory: determining whether a CNF formula has a satisfying assignment is the canonical NP-complete problem, meaning that no known algorithm solves it efficiently in all cases.
+
+<ProblemBlock>
+Find the DNF of $p \to (q \land r)$ using the truth table method. Simplify the result.
+</ProblemBlock>
+
+<ProblemBlock>
+Convert $(p \lor q) \land (\neg p \lor r)$ into DNF using algebraic manipulation (Distributivity, not truth tables). Verify your result computationally.
+</ProblemBlock>
+
+<ProblemBlock>
+Find the CNF of $(p \land q) \lor (\neg p \land r)$ using both methods (algebraic and truth table). Confirm that both methods yield equivalent results.
+</ProblemBlock>
+
+### Application: Knights and Knaves
+
+Normal forms and propositional reasoning converge naturally in logic puzzles, where the challenge is to deduce facts from constrained declarations. Consider the following scenario.
+
+On an island, every inhabitant is either a **knight** (who always tells the truth) or a **knave** (who always lies). You encounter two inhabitants, $A$ and $B$.
+
+- $A$ says: "B is a knight."
+- $B$ says: "The two of us are of opposite types."
+
+Let $p$ denote "$A$ is a knight" and $q$ denote "$B$ is a knight." We translate the scenario into propositional logic.
+
+- If $A$ is a knight ($p$ is $\top$): then $A$'s statement is true, so $q$ is $\top$. If $A$ is a knave ($p$ is $\bot$), then $A$'s statement is false, so $q$ is $\bot$. In both cases, $A$'s declaration encodes $p \leftrightarrow q$.
+- $B$'s statement asserts that $A$ and $B$ are of opposite types, which means exactly one of $p, q$ is $\top$: this is $p \oplus q$. If $B$ is a knight ($q$ is $\top$), then $p \oplus q$ must be $\top$. If $B$ is a knave ($q$ is $\bot$), then $p \oplus q$ must be $\bot$. So $B$'s declaration encodes $q \leftrightarrow (p \oplus q)$.
+
+The full constraint is thus $(p \leftrightarrow q) \land (q \leftrightarrow (p \oplus q)).$
+
+* **Case 1: Assume $p$ is $\top$.** From $p \leftrightarrow q$, we get $q$ is $\top$. Then $p \oplus q \equiv \top \oplus \top \equiv \bot$. But $q \leftrightarrow (p \oplus q) \equiv \top \leftrightarrow \bot \equiv \bot$. The conjunction evaluates to $\bot$. Contradiction.
+
+* **Case 2: Assume $p$ is $\bot$.** From $p \leftrightarrow q$, we get $q$ is $\bot$. Then $p \oplus q \equiv \bot \oplus \bot \equiv \bot$. And $q \leftrightarrow (p \oplus q) \equiv \bot \leftrightarrow \bot \equiv \top$. The conjunction evaluates to $\top$.
+
+Therefore both $A$ and $B$ are knaves.
+
+<ProblemBlock>
+On the same island, you meet three inhabitants $A$, $B$, and $C$. $A$ says: "All of us are knaves." $B$ says: "Exactly one of us is a knight." Using propositional variables $p$, $q$, $r$ for $A$, $B$, $C$ respectively, determine the types of all three inhabitants. Verify your solution computationally.
+</ProblemBlock>
+
+<Exercises kind="answers" lesson={1}>
+
+<AnswerExercise>
+For each implication below, which of the four statements is its converse?
+
+<Answer
+  kind="choice"
+  options={[
+    "If the ground is wet, then it is raining.",
+    "If the ground is not wet, then it is not raining.",
+    "If it is not raining, then the ground is not wet.",
+    "It is raining and the ground is not wet."
+  ]}
+  answer="If the ground is wet, then it is raining."
+>
+If it is raining, then the ground is wet.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "If $n$ is even, then $n$ is divisible by 4.",
+    "If $n$ is odd, then $n$ is not divisible by 4.",
+    "If $n$ is not divisible by 4, then $n$ is odd.",
+    "$n$ is divisible by 4 and $n$ is odd."
+  ]}
+  answer="If $n$ is even, then $n$ is divisible by 4."
+>
+If $n$ is divisible by 4, then $n$ is even.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "If a function is continuous, then it is differentiable.",
+    "If a function is not continuous, then it is not differentiable.",
+    "If a function is not differentiable, then it is not continuous.",
+    "A function is differentiable and not continuous."
+  ]}
+  answer="If a function is continuous, then it is differentiable."
+>
+If a function is differentiable, then it is continuous.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Construct a compound proposition in $p$, $q$ and $u$ that is true exactly when:
+
+<Answer kind="formula" vars="p q u" truth="00010000">
+$p$ is true, $q$ is false and $u$ is false.
+</Answer>
+
+<Answer kind="formula" vars="p q u" truth="00010110">
+exactly one of $p$, $q$, $u$ is true.
+</Answer>
+
+<Answer kind="formula" vars="p q u" truth="11101000">
+at least two of $p$, $q$, $u$ are true.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+The exclusive or does not distribute over conjunction: $p \oplus (q \land u) \not\equiv (p \oplus q) \land (p \oplus u)$. Give an assignment at which the two sides differ.
+
+<Answer
+  kind="assignment"
+  vars="p q u"
+  formula="(p ⊕ (q ∧ u)) ↔ ((p ⊕ q) ∧ (p ⊕ u))"
+  holds={false}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Write each of the following with the connectives named and no others.
+
+<Answer kind="formula" vars="p q" equivalentTo="¬p ↔ q" connectives="⊕">
+$\neg p \leftrightarrow q$, in $\oplus$.
+</Answer>
+
+<Answer kind="formula" vars="p q" equivalentTo="p ↔ ¬q" connectives="⊕">
+$p \leftrightarrow \neg q$, in $\oplus$.
+</Answer>
+
+<Answer kind="formula" vars="p q" equivalentTo="p ↔ q" connectives="⊕ ¬">
+$p \leftrightarrow q$, in $\oplus$ and $\neg$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Find the disjunctive normal form of $(p \to q) \land (q \to r)$, simplified as far as it will go.
+
+<Answer
+  kind="formula"
+  vars="p q r"
+  equivalentTo="(p → q) ∧ (q → r)"
+  form="dnf"
+  maxParts={2}
+  maxLiterals={4}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Find the conjunctive normal form of $p \to (q \oplus r)$, simplified as far as it will go.
+
+<Answer
+  kind="formula"
+  vars="p q r"
+  equivalentTo="p → (q ⊕ r)"
+  form="cnf"
+  maxParts={2}
+  maxLiterals={6}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+The compound proposition $((\neg p \land q) \to (r \oplus q)) \lor (\neg s \leftrightarrow p)$ involves four propositional variables. Settle it without constructing the sixteen-row truth table.
+
+<Answer
+  kind="assignment"
+  vars="p q r s"
+  formula="((¬p ∧ q) → (r ⊕ q)) ∨ (¬s ↔ p)"
+>
+An assignment at which it is true.
+</Answer>
+
+<Answer
+  kind="assignment"
+  vars="p q r s"
+  formula="((¬p ∧ q) → (r ⊕ q)) ∨ (¬s ↔ p)"
+  holds={false}
+>
+An assignment at which it is false.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["A tautology.", "A contingency.", "A contradiction."]}
+  answer="A contingency."
+>
+The proposition is therefore:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+On an island, knights always tell the truth and knaves always lie. Person $A$ says: "If I am a knight, then $B$ is a knight." Determine what $A$ and $B$ are.
+
+<Answer
+  kind="choice"
+  options={[
+    "Both are knights.",
+    "Both are knaves.",
+    "$A$ is a knight and $B$ is a knave.",
+    "$A$ is a knave and $B$ is a knight."
+  ]}
+  answer="Both are knights."
+/>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={1}>
+
+Everything above this point was checked by hand. [Lean](https://lean-lang.org/) is a language in which a statement and its proof are written so that a machine can check them instead, and it is what the rest of these notes will be verified in. This sheet is where we learn to write in it.
+
+Each box below holds one statement. The grey lines are given and cannot be edited; the lines under them are ours to write, one tactic to a line. Underneath the box sits the info view, which shows what is left to prove and follows the cursor: put the caret between two lines of a proof and it reports the state at that point, which is the only way to see what a tactic has actually done.
+
+#### Statements and proofs
+
+`p : Prop` reads "$p$ is a statement", something that is either true or false. `hp : p` reads "`hp` is a proof of $p$", and assuming $p$ amounts to the same thing, since a hypothesis is a proof we were handed rather than one we made.
+
+A goal is shown as a list of hypotheses, a turnstile, and then the statement to be proved. What stands above the ⊢ we may use; what stands after it we must reach. A proof is finished when no goals are left.
+
+### Implication
+
+Three tactics prove everything in this part.
+
+#### `intro`
+
+To prove $p \to q$ we may assume $p$ and prove $q$ from it. So if the goal is `⊢ p → q`, then `intro hp` takes that assumption, names it `hp`, and leaves the goal `⊢ q`. Several may be taken at once: `intro hp hq`.
+
+#### `exact`
+
+If a hypothesis is exactly the statement we are trying to prove, `exact hp` closes the goal. Note that `exact p` does not: `p` is the statement and `hp` is a proof of it, and it is proofs that close goals.
+
+<LeanExample
+  lesson={1}
+  statement={`example (p q r : Prop) (hp : p) (hq : q) (hr : r) : p := by`}
+  template={`  exact hp`}
+>
+Three assumptions, one of which is what we want.
+</LeanExample>
+
+#### `apply`
+
+`apply` argues backwards. If the goal is $q$ and we hold `h : p → q`, then it is enough to prove $p$, so `apply h` replaces the goal `⊢ q` with `⊢ p`. It works only when the conclusion of `h` is the goal.
+
+Implications also apply forwards, and read left to right: with `h : p → q` and `hp : p`, the term `h hp` is a proof of $q$. So `exact h hp` closes in one line what `apply h` and then `exact hp` closes in two.
+
+<LeanExample
+  lesson={1}
+  statement={`example (p q : Prop) (hq : q) : p → q := by`}
+  template={`  intro hp\n  exact hq`}
+>
+The goal is an arrow, so we may assume its left side. What we assume is never used again.
+</LeanExample>
+
+<LeanExample
+  lesson={1}
+  statement={`example (p q : Prop) (h : p → q) (hp : p) : q := by`}
+  template={`  apply h\n  exact hp`}
+>
+Backwards, in two steps. Putting `exact h hp` in place of both lines does the same work forwards.
+</LeanExample>
+
+An arrow chain groups to the right: `p → q → r` is `p → (q → r)`, so to reach $r$ we must supply both a $p$ and a $q$. If `h : p → q → r` and the goal is `⊢ r`, then `apply h` leaves two goals rather than one, and a tactic acts only on the first of them.
+
+<LeanExercise lesson={1} statement={`example (p : Prop) : p → p := by`}>
+Every statement implies itself.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q : Prop) : p → q → p := by`}>
+A statement that holds goes on holding under a further assumption.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q : Prop) : p → (p → q) → q := by`}>
+From $p$, together with $p \to q$, reach $q$.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q r : Prop) : (p → q) → (q → r) → (p → r) := by`}>
+Implication is transitive.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q r : Prop) : (p → q → r) → (p → q) → (p → r) := by`}>
+If $r$ follows from $p$ and $q$ together, and $q$ follows from $p$, then $r$ follows from $p$ alone.
+</LeanExercise>
+
+### True and False
+
+`True` is Lean's $\top$ and `False` is its $\bot$. Each is a statement like any other, and each has a tactic of its own.
+
+#### `trivial`
+
+`trivial` closes the goal `⊢ True`, which asks for nothing.
+
+<LeanExample
+  lesson={1}
+  statement={`example (p : Prop) (hp : p) : True := by`}
+  template={`  trivial`}
+>
+The hypothesis plays no part. Nothing is needed to prove $\top$.
+</LeanExample>
+
+#### `exfalso`
+
+Since $\bot$ implies everything, a proof of $\bot$ is a proof of anything, and `exfalso` replaces the goal, whatever it was, with `⊢ False`. It is the move to make when the hypotheses already contradict each other, because the contradiction is then the whole of what remains.
+
+<LeanExample
+  lesson={1}
+  statement={`example (q : Prop) (h : False) : q := by`}
+  template={`  exfalso\n  exact h`}
+>
+Nothing is known about $q$, and nothing needs to be.
+</LeanExample>
+
+<LeanExercise lesson={1} statement={`example : True := by`}>
+The true statement holds.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example : False → True := by`}>
+Anything at all implies the true statement.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example : (True → False) → False := by`}>
+The true statement does not imply the false one.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p : Prop) : (True → False) → p := by`}>
+And anything follows from the claim that it does.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q : Prop) : (p → False) → p → q := by`}>
+From $p$ and a refutation of $p$, any $q$ follows.
+</LeanExercise>
+
+### Negation
+
+In Lean `¬p` is not a connective of its own. It is *defined* to be `p → False`, so the two are one statement and either may be given where the other is asked for. A proof of `¬p` is therefore a thing that turns a proof of $p$ into a contradiction: `intro` opens a goal `⊢ ¬p` exactly as it opens an arrow, and if `hnp : ¬p` and `hp : p` then `hnp hp` is a proof of `False`.
+
+<LeanExample
+  lesson={1}
+  statement={`example (p : Prop) (hp : p) (hnp : ¬p) : False := by`}
+  template={`  exact hnp hp`}
+>
+The negation is applied to the proof it refutes.
+</LeanExample>
+
+#### `by_contra`
+
+To prove $p$ by contradiction we assume $\neg p$ and derive $\bot$. Where the goal is `⊢ p`, `by_contra hp` adds `hp : ¬p` and changes the goal to `⊢ False`. This is the one classical step available here: it is the law of excluded middle in the form of a tactic, and the exercises that need it are the ones that cannot be done without it.
+
+<LeanExercise lesson={1} statement={`example (p : Prop) : ¬p → (p → False) := by`}>
+The two readings of $\neg p$ are one statement.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example : ¬False := by`}>
+The false statement can be refuted.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p : Prop) : p → ¬¬p := by`}>
+A statement implies its double negation.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q : Prop) : (p → q) → (¬q → ¬p) := by`}>
+An implication yields its contrapositive.
+</LeanExercise>
+
+<LeanExercise lesson={1} statement={`example (p q : Prop) : (¬q → ¬p) → (p → q) := by`}>
+And the contrapositive yields the implication back.
+</LeanExercise>
+
+</Exercises>
+

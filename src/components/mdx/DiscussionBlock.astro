@@ -1,0 +1,26 @@
+---
+/**
+ * The planning that comes before a proof: how we found the argument, which
+ * tool we reach for, why the direct route was refused.
+ *
+ * It shares the proof's italic head and muted body, but it carries no
+ * tombstone. Nothing has been established when a discussion ends.
+ */
+interface Props {
+  title?: string;
+  label?: string;
+  /** Name what is being planned, e.g. of={"Proposition 2.1"}. */
+  of?: string;
+}
+
+const { title = "Discussion", label, of }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+const heading = `${title}${of ? ` of ${of}` : ""}.`;
+---
+
+<section id={id} class="mdx-block thm-discussion">
+  <p class="mdx-block-heading proof-heading">{heading}</p>
+  <div class="mdx-block-body text-muted">
+    <slot />
+  </div>
+</section>

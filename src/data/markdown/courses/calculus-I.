@@ -1,0 +1,16 @@
+---
+title: "MA02: Introduction to University Mathematics (Calculus)"
+date: 2026-08-05
+description: "."
+tags: ["Y1A","Math"]
+courseCode: "MA0 2"
+term: "Spring 2026"
+meetingPattern: "Mon / Wed Lecture + Fri Recitation"
+overview:
+  title: "Course overview"
+  text: "An revisitation of the materials normally found in a applied freshman-level introductory calculus course."
+resources:
+  - kind: "Main Reference"
+    label: "Tao's Analysis, Volume I"
+    url: "https://www.math.unm.edu/~crisp/courses/math401/tao.pdf"
+---

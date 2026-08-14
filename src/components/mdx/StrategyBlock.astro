@@ -1,0 +1,32 @@
+---
+import katex from "katex";
+import { katexMacros } from "../../config/katex-macros";
+
+/**
+ * A recipe rather than a result: the shape of a claim, and the steps that
+ * discharge it. Unnumbered, since nothing here is ever cross-referenced as a
+ * fact; set off by a rule the way a printed text sets off a boxed strategy.
+ */
+interface Props {
+  title?: string;
+  label?: string;
+}
+
+const { title, label }: Props = Astro.props;
+const id = label ? String(label) : undefined;
+
+function renderLatex(text: string): string {
+  return text.replace(/\$([^$]+)\$/g, (_, tex) =>
+    katex.renderToString(tex, { throwOnError: false, macros: katexMacros })
+  );
+}
+
+const heading = `Strategy${title ? ` (${renderLatex(title)})` : ""}.`;
+---
+
+<section id={id} class="mdx-block thm-strategy">
+  <p class="mdx-block-heading"><Fragment set:html={heading} /></p>
+  <div class="mdx-block-body">
+    <slot />
+  </div>
+</section>
