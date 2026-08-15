@@ -41,6 +41,7 @@
  * which reads as though the problem were part of the argument.
  */
 const NUMBERED = {
+  AxiomBlock: { abbr: "ax", counter: "statement" },
   DefinitionBlock: { abbr: "def", counter: "statement" },
   TheoremBlock: { abbr: "thm", counter: "statement" },
   LemmaBlock: { abbr: "lem", counter: "statement" },
@@ -66,6 +67,7 @@ function setAttr(node, name, value) {
 
 /** `<Ref>` needs the kind spelled out, not the abbreviation used in the id. */
 const KIND_OF = {
+  AxiomBlock: "Axiom",
   DefinitionBlock: "Definition",
   TheoremBlock: "Theorem",
   LemmaBlock: "Lemma",

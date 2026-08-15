@@ -113,6 +113,7 @@ export const TYPE_NAMES = new Set([
   "Bool",
   "ℕ",
   "Set",
+  "Obj",
   "true",
   "false",
 ]);
@@ -149,8 +150,12 @@ const SYMBOLS = [
   "∈",
   "∉",
   "⊆",
+  "⊂",
   "∪",
   "∩",
+  "∅",
+  "𝒫",
+  "\\",
   "×",
   "(",
   ")",
@@ -440,6 +445,9 @@ class Parser {
     if (this.eat(">")) return app(Const("Nat.lt"), this.additive(), left);
     if (this.eat("≥")) return app(Const("Nat.le"), this.additive(), left);
     if (this.eat("∈")) return app(Const("Mem"), left, this.additive());
+    if (this.eat("∉")) return Not(app(Const("Mem"), left, this.additive()));
+    // The lecture writes ⊆ as ⊂; both are read as inclusion, proper or not.
+    if (this.eat("⊆") || this.eat("⊂")) return app(Const("Subset"), left, this.additive());
     return left;
   }
 
@@ -448,6 +456,7 @@ class Parser {
     for (;;) {
       if (this.eat("+")) left = app(Const("Nat.add"), left, this.multiplicative());
       else if (this.eat("-")) left = app(Const("Nat.sub"), left, this.multiplicative());
+      else if (this.eat("∪")) left = app(Const("Union"), left, this.multiplicative());
       else return left;
     }
   }
@@ -458,6 +467,8 @@ class Parser {
       if (this.eat("*")) left = app(Const("Nat.mul"), left, this.power());
       else if (this.eat("/")) left = app(Const("Nat.div"), left, this.power());
       else if (this.eat("%")) left = app(Const("Nat.mod"), left, this.power());
+      else if (this.eat("∩")) left = app(Const("Inter"), left, this.power());
+      else if (this.eat("\\")) left = app(Const("Sdiff"), left, this.power());
       else return left;
     }
   }
@@ -472,9 +483,27 @@ class Parser {
     // Boolean `!` binds as tightly as application, so `!b = true` compares the
     // negated value rather than negating the comparison.
     if (this.eat("!")) return app(Const("not"), this.application());
-    let head = this.atom();
-    while (this.startsAtom()) head = app(head, this.atom());
+    let head = this.fields(this.atom());
+    while (this.startsAtom()) head = app(head, this.fields(this.atom()));
     return head;
+  }
+
+  /**
+   * `(h hx).left`: dot notation on a term. A field written after a name is part
+   * of that name to the tokeniser, so what is left to handle here is the field
+   * taken from a bracketed term.
+   */
+  private fields(head: Expr): Expr {
+    let current = head;
+    while (this.text() === ".") {
+      const field = this.peek(1);
+      // `left` and `right` name tactics as well as fields.
+      if (!field || !["ident", "number", "tactic"].includes(field.kind)) return current;
+      this.next();
+      this.next();
+      current = app(Const("_field"), current, Const(field.text));
+    }
+    return current;
   }
 
   private startsAtom(): boolean {
@@ -483,7 +512,7 @@ class Parser {
     if (token.kind === "ident" || token.kind === "number" || token.kind === "sorry") return true;
     if (token.kind === "keyword") return token.text === "fun";
     if (token.kind === "tactic") return true; // `left`/`right` also name lemmas
-    return ["(", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@"].includes(this.text());
+    return ["(", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫"].includes(this.text());
   }
 
   private atom(): Expr {
@@ -532,6 +561,9 @@ class Parser {
     }
 
     if (this.eat("¬")) return Not(this.negation());
+
+    if (this.eat("∅")) return Const("Empty");
+    if (this.eat("𝒫")) return app(Const("Powerset"), this.atom());
 
     if (this.at("_") || this.at("?_")) {
       this.next();
@@ -827,6 +859,10 @@ const BINOP: Record<string, { symbol: string; prec: number }> = {
   "Nat.lt": { symbol: "<", prec: PREC.rel },
   "Nat.le": { symbol: "≤", prec: PREC.rel },
   Mem: { symbol: "∈", prec: PREC.rel },
+  Subset: { symbol: "⊆", prec: PREC.rel },
+  Union: { symbol: "∪", prec: PREC.add },
+  Inter: { symbol: "∩", prec: PREC.mul },
+  Sdiff: { symbol: "\\", prec: PREC.mul },
   and: { symbol: "&&", prec: PREC.and },
   or: { symbol: "||", prec: PREC.or },
   xor: { symbol: "^^", prec: PREC.or },
@@ -871,6 +907,9 @@ export function pretty(e: Expr, prec = 0): string {
   }
 
   const { head, args } = unfoldApp(e);
+  if (head.k === "const" && head.name === "Powerset" && args.length === 1) {
+    return wrap(`𝒫 ${pretty(args[0], PREC.app + 1)}`, PREC.app);
+  }
   if (head.k === "const" && args.length === 2) {
     const binop = BINOP[head.name];
     if (binop) {
@@ -885,7 +924,8 @@ export function pretty(e: Expr, prec = 0): string {
     case "var":
       return e.name;
     case "const":
-      return e.name === "Nat" ? "ℕ" : e.name;
+      if (e.name === "Nat") return "ℕ";
+      return e.name === "Empty" ? "∅" : e.name;
     case "mvar":
       return `?m${e.id}`;
     case "lit":

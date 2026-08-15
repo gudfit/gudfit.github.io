@@ -51,6 +51,9 @@ export const Eq = (l: Expr, r: Expr) => app(Const("Eq"), l, r);
 export const Exists = (x: string, dom: Expr, body: Expr) =>
   app(Const("Exists"), dom, Lam(x, dom, body));
 
+export const Mem = (x: Expr, s: Expr) => app(Const("Mem"), x, s);
+export const Subset = (a: Expr, b: Expr) => app(Const("Subset"), a, b);
+
 export const False_ = Const("False");
 export const True_ = Const("True");
 export const NatT = Const("Nat");
@@ -270,6 +273,35 @@ function asBool(e: Expr): boolean | null {
 }
 
 /**
+ * What it means for an object to belong to a set built by one of the
+ * operations: the criterion each was defined by. Unfolding these is what lets
+ * the tactics of the last chapter work on sets, since `x ∈ A ∩ B` is not
+ * merely equivalent to a conjunction but is one.
+ */
+function memberOf(x: Expr, set: Expr): Expr | null {
+  const union = asConst(set, "Union", 2);
+  if (union) return Or(Mem(x, union[0]), Mem(x, union[1]));
+
+  const intersection = asConst(set, "Inter", 2);
+  if (intersection) return And(Mem(x, intersection[0]), Mem(x, intersection[1]));
+
+  const difference = asConst(set, "Sdiff", 2);
+  if (difference) return And(Mem(x, difference[0]), Not(Mem(x, difference[1])));
+
+  const power = asConst(set, "Powerset", 1);
+  if (power) return Subset(x, power[0]);
+
+  if (set.k === "const" && set.name === "Empty") return False_;
+  return null;
+}
+
+/** `A ⊆ B` is `∀ x, x ∈ A → x ∈ B`, so `intro` opens an inclusion. */
+function subsetPi(a: Expr, b: Expr): Expr {
+  const x = freshName("x", freeVars(b, freeVars(a)));
+  return Pi(x, Const("Obj"), Arrow(Mem(Var(x), a), Mem(Var(x), b)));
+}
+
+/**
  * One step of head reduction: beta, arithmetic on literals, and unfolding of
  * the definitions Lean also treats as transparent (`¬a` is `a → False`).
  */
@@ -285,6 +317,12 @@ function whnfStep(e: Expr): Expr | null {
     if (head.k === "const") {
       if (head.name === "Not" && args.length === 1) return Arrow(args[0], False_);
       if (head.name === "Ne" && args.length === 2) return Not(Eq(args[0], args[1]));
+
+      if (head.name === "Mem" && args.length === 2) {
+        const criterion = memberOf(args[0], whnf(args[1]));
+        if (criterion) return criterion;
+      }
+      if (head.name === "Subset" && args.length === 2) return subsetPi(args[0], args[1]);
 
       const arith = ARITH[head.name];
       if (arith && args.length === 2) {

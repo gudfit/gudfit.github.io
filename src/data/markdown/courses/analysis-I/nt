@@ -1,0 +1,106 @@
+claude --resume e47f0092-de4c-4e49-8d18-89c964836493
+Since $A = B$ is the statement $\forall x\,((x \in A) \iff (x \in B))$, we prove it just as [proving universal claims](/courses/analysis-i/lesson-2#2-proving-universal-claims) taught us to prove any universally quantified biconditional: take an arbitrary $x$, and show that $x \in A$ and $x \in B$ stand or fall together. There are two natural styles for writing such a proof: the first chases the element through in prose, spelling out what each membership means as it goes, while the second works directly on the predicates, transforming "$x \in A$" into "$x \in B$" by the [laws tabulated](/courses/analysis-i/lesson-1#1-equivalence-proofs) in the first chapter. Both are correct, and tastes differ; I prefer the logical style, but I will give both throughout for completeness, and you should be able to read each.
+
+
+## Lesson 3 exercises left out, and when to set them
+
+### Waiting on material the course has not reached
+
+**Cartesian products.** Three of the exercises are about $\times$, which Lesson 3
+never defines:
+
+- List the elements of $S \times T$ and $T \times S$ for $S = \{0,1\}$,
+  $T = \{1,2\}$; exhibit an element of one that is not in the other; list
+  $(S \cap T) \times (S \cup T)$.
+- $A \subset B$ and $C \subset D$ imply $A \times C \subset B \times D$;
+  $A \times (B \cap C) = (A \times B) \cap (A \times C)$;
+  $A \times (B \cup C) = (A \times B) \cup (A \times C)$.
+- $(A \cup B) \times (C \cup D) \neq (A \times C) \cup (B \times D)$ in general:
+  exhibit four sets that witness it, prove the inclusion that never fails, and
+  then prove
+  $(A \cup B) \times (C \cup D) = (A \times C) \cup (A \times D) \cup (B \times C) \cup (B \times D)$.
+  The two stray products are $A \times D$ and $B \times C$, and they are the
+  mixed pairs: first coordinate from $A$ and second from $D$, or first from $B$
+  and second from $C$. Writing $(A \times C) \cup (B \times D)$ assumes the two
+  coordinates are drawn from matching halves, and those two products are exactly
+  what that assumption throws away, which is why the first part of the exercise
+  can find a counterexample at all.
+
+Set all three as soon as ordered pairs and $A \times B$ are defined, which is
+the natural next section: they need nothing else from later chapters.
+
+**$\{x \in \mathbb{R} \mid x^2 < x\} = (0,1)$.** Needs $\mathbb{R}$ and interval
+notation, and MA01 does not have them until the reals are constructed. Set it in
+the chapter that introduces intervals, not before; the set-builder half of it is
+already covered by the sheet's second exercise.
+
+**Every pairwise disjoint family $\{B_1, B_2, B_3\}$ is disjoint.** Lesson 3
+defines *disjoint* for two sets only, so both terms in the statement are
+undefined: a family is disjoint when the intersection of all of its members is
+empty, and pairwise disjoint when each pair is. Set it once indexed families and
+$\bigcap$ over a family are defined, where it belongs anyway.
+
+### Already settled in the lecture, so not set again
+
+- *There is exactly one set $E$ with $A \cup E = A$ for every $A$*, and
+  *$A + X = A$ for every $A$ iff $X = \emptyset$*: both are the fourth statement
+  of the theorem characterising the empty set, plus the uniqueness of $\emptyset$.
+- *Find all $B$ with $A \cup B = A$, and all $B$ with $A \cap B = A$*: this is
+  part five of the algebra of intersection, read in each direction.
+- *Verify $A + B = B + A$, $AB = BA$, $A(B+C) = AB+AC$, $A + BC = (A+B)(A+C)$*:
+  commutativity of $\cup$ is in the basic properties of unions, commutativity of
+  $\cap$ and both distributive laws are theorems of the chapter. Setting them
+  again would be asking for a proof the reader has just read. The $A+B$ / $AB$
+  notation dies with it, which is why the exercises that used it are rewritten
+  in $\cup$ and $\cap$ below.
+
+### Written, then deleted on a second pass for colliding with something already asked
+
+Each of these was on the sheet and came off it. They are recorded because the
+collision, not the exercise, is the reason: if the thing they collide with ever
+moves, they can go back.
+
+- $A \cap (B \setminus A) = \emptyset$. The lecture's own problem *prove that
+  $A \cap \overline{A} = \emptyset$* is this with $B$ taken to be the ambient
+  set, and the proof does not change. Set it only if that problem goes.
+- $A \setminus (A \setminus B) = A \cap B$. The general form of the problem
+  asking what $\overline{\overline{A}}$ is: with $B$ inside $A$ it is the same
+  double-complement move under another name.
+- *$A \oplus B = A$ holds exactly when $B = \emptyset$.* The Lean sheet proves
+  $A \oplus \emptyset = A$, which hands over the answer; as multiple choice
+  there is nothing left to do. It would work as a written exercise, where the
+  content is the converse.
+- *Which axiom turns $\{2,4\}$ into $\{\{2\},\{4\}\}$?* Replacement, but the
+  replacement exercise later on the same sheet already runs $y = \{x\}$ over
+  $\{1,2,3\}$; naming the axiom for the same construction twice is filler.
+- *Why does Russell's argument not go through against $\{x \in A \mid x \notin
+  x\}$?* The right answer is a sentence of the lecture, so the reader recognises
+  rather than reasons. Replaced by the deduction that $R \notin A$, which is the
+  same argument doing some work.
+
+### Left out for length, and ready to set whenever the sheet has room
+
+This needs nothing new; it was cut to keep the sheet from sprawling.
+
+- $A \cap X = A$ for every $A$ if and only if $X = S$, the ambient set. The dual
+  of the empty-set characterisation, and not proved anywhere in the lecture.
+
+### Cannot be set as a checked box, only as written work
+
+- **Associativity of $\oplus$.** In Lean it is a case bash over eight rows with
+  the symmetric difference written out twice on each side, which is unreadable
+  rather than hard. Its content is on the answers sheet instead, as the question
+  of what $(A \oplus B) \oplus C$ means (an odd number of $A$, $B$, $C$) and the
+  formula that says it; the box takes $(a \oplus b) \oplus c$ and
+  $a \oplus (b \oplus c)$ alike, and takes the four cases spelled out in
+  $\land$, $\lor$, $\neg$ too, so a reader who tries both bracketings is shown
+  the associativity rather than told it. Set the proof itself as written work, or in Lean
+  after adding $\oplus$ to `src/lib/lean` as a set operation with the criterion
+  $x \in A \oplus B \equiv (x \in A) \oplus (x \in B)$.
+- **"Prove it once elementwise and once logically"** (the $A \cup B \subset C$
+  exercise), **"explain why in a sentence"** (the smallest/largest remark after
+  the $C \subset A \cap B$ exercise), and **"find a second proof that deduces
+  De Morgan's other law from the one already proven"**. A box checks one proof
+  and cannot tell two styles apart, nor mark a sentence of English. The
+  statements are all set in the Lean sheet; the second half of each is written
+  work if it is wanted.

@@ -1,0 +1,1389 @@
+---
+title: "Naive Sets"
+date: 2026-08-13
+description: ""
+tags: ["Logic", "Sets"]
+kind: "lesson"
+tutorial: "analysis-I"
+lesson: 3
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import PropositionBlock from "../../../../components/mdx/PropositionBlock.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
+import AxiomBlock from "../../../../components/mdx/AxiomBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+
+# Sets 
+
+In the last chapter, we introduced predicates, quantifiers, and (most importantly) sets, attempting to characterise our mathematical discourse around them as well-defined; although we now possess the necessary tools to work with them directly, we will still set out a formal framework: a system of axioms for sets, just as we established for logic in Chapter 1. The result will be a somewhat overcomplete collection of axioms (a style not typically used when teaching set theory); some of these axioms can be used to deduce others.
+
+## Axioms
+
+The previous definition of the set as nothing more than a collection of objects, although circular as collection is merely a set under a different name, is useful and intuitive enough that to form a collection of object is to abstract from the intrinsic nature of the items themselves. 
+
+The logicians have in any case turned this into a method by asking where an object sits rather than what it is. A set, in this picture, is a "primary" box holding other "secondary" boxes, its elements, which may contain further boxes in their turn, and so on as far down as one cares to follow; the composition of the box never matters, only the arrangement of which box lies within which, so that two boxes with the same contents are the same box. The picture asks two things of us: 
+
+<AxiomBlock title="Existence">
+There exists a set with no elements, $\exists X\,\forall x\,(x \notin X)$: called the *empty* or *null* set, written as $\{\}$ or $\emptyset$.
+</AxiomBlock>
+
+
+<AxiomBlock title="Sets are objects">
+If $A$ is a set, then $A$ is also an object. In particular, a box $A$ is itself an object and an object may go inside a box $B$, and therefore it is meaningful to ask whether $A$ is also an element of $B$.
+</AxiomBlock>
+
+<RemarkBlock>
+Georg Cantor built set theory on that move somewhere between 1870 and 1890, taking the totality of objects sharing a given property to be one new object. The subject so founded divides into two: a first-order study of the sets themselves, and a higher-order study that turns upon the first to ask how far such knowledge can reach, where it shades into metamathematics, (we wont study this far). The creation itself irritated his contemporaries, for such an object might be infinite, and to enclose an infinity within a single box was more than most would grant.
+</RemarkBlock>
+
+
+Using our picture, we summarise the two relations used to build up set theory. The first, [introduced last chapter](/courses/analysis-i/lesson-2#2-introduction-to-sets), is the membership relation $x \in X$: if $x$ is an object and $X$ is a set, then $x \in X$ is either true or false (it is well defined, which we come to in a second); note that if $X$ is not a set then $x \in X$ does not make sense, like saying $\pi \in 3$. The second is the equality relation $x = y$: $x$ and $y$ name the same object, and its negation is written $\lnot(x=y)$ or $x \neq y$. The equality relation obeys the three laws one expects: reflexivity, $x = x$; symmetry, if $x = y$ then $y = x$; and transitivity, if $x = y$ and $y = z$ then $x = z$. The two relations, $\in$ and $=$, obey axioms we will state as we need them; when the objects named are sets, the axiom of extension below tells us how to recognise that sameness.
+
+<RemarkBlock title="Substitution">
+Given any two objects $x$ and $y$ with $x = y$, the statements $P(x)$ and $P(y)$ are equivalent for every property $P$ depending on $x$. This is customarily taken as the *axiom of substitution*, but we are not assuming anything new: a [predicate](/courses/analysis-i/lesson-2#def-2-1) had its truth value fixed by the objects assigned to its variables rather than by the terms naming them, and $x = y$ says those two terms name one object, so $P(x)$ and $P(y)$ are the same assignment twice over. 
+</RemarkBlock>
+
+<AxiomBlock title="Extensionality">
+If two sets $A$ and $B$, have the exact same elements then they are equal, $\forall A\forall B(\forall x(x \in A \iff x \in B) \implies A=B).$
+</AxiomBlock>
+
+From the axiom we know that sets are unordered, as the biconditional shows, and that repetition does not count, as the box picture makes plain. There is no point in dropping two secondary boxes $A$ and $B$ into $X$ when, opened all the way down, they hold the same contents; they are not distinct objects, however distinct they may look.
+
+<ExampleBlock>
+The sets $\{2, 2, 3, 4, \pi, \emptyset\}$ and $\{4, \pi, \emptyset, 2, 3\}$ are equal.
+</ExampleBlock>
+
+From these axioms we prove that the equality extensionality gives us for sets obeys them too.
+
+<TheoremBlock title="Equality of sets is an equivalence relation">
+Let $A$, $B$ and $C$ be sets. Then $A = A$; if $A = B$ then $B = A$; and if $A = B$ and $B = C$ then $A = C$.
+</TheoremBlock>
+
+Since $A = B$ is the statement $\forall x\,((x \in A) \iff (x \in B))$, we prove it just as [proving universal claims](/courses/analysis-i/lesson-2#2-proving-universal-claims) taught us to prove any universally quantified biconditional: take an arbitrary $x$, and show that $x \in A$ and $x \in B$ stand or fall together.
+
+<DiscussionBlock>
+Every one of the three claims has the same form once extensionality is applied: We first note that the biconditional splits into its two constituents, $(x \in A \implies x \in B) \land (x \in B \implies x \in A)$, so each law fixes an arbitrary object $x$, proves two implications about its membership. For reflexivity, $A = A$, or $(x \in A \implies x \in A) \land (x \in A \implies x \in A)$; there is no hypothesis to argue from, so we read the implication through the [defining equivalence of the conditional](/courses/analysis-i/lesson-1#1-equivalence-proofs) as $\neg(x \in A) \lor (x \in A)$, which Complement makes $\top$, and a conjunction of two such is $\top$ again. For symmetry we assume $A = B$, or, $(x \in A \implies x \in B) \land (x \in B \implies x \in A)$; by Commutativity of $\land$, gives us $(x \in B \implies x \in A) \land (x \in A \implies x \in B)$ which is $B=A$. For transitivity we assume $A = B$ and $B = C$, which give four implications between three memberships: $x \in A \implies x \in C$ is the chain of $x \in A \implies x \in B$ with $x \in B \implies x \in C$ by [hypothetical syllogism](/courses/analysis-i/lesson-2#thm-2-3), and $x \in C \implies x \in A$ is the chain of the other two the same way.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x$ be an object.
+
+For reflexivity, we must show that $x$ lies in $A$ exactly when it lies in $A$. If $x \in A$ then $x \in A$, and if $x \notin A$ then $x \notin A$, so the two memberships stand or fall together whichever way $x$ falls. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $A = A$.
+
+For symmetry, suppose $A = B$. Then $x \in A \iff x \in B$ by substitution. If $x \in B$ then that biconditional puts $x$ in $A$, and if $x \in A$ it puts $x$ in $B$, so $x \in B \iff x \in A$. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $B = A$.
+
+For transitivity, suppose $A = B$ and $B = C$. Then $x \in A \iff x \in B$ and $x \in B \iff x \in C$ by substitution. If $x \in A$, the first carries it into $B$ and the second into $C$; if $x \in C$, the second carries it back into $B$ and the first into $A$. So $x \in A \iff x \in C$, and as $x$ was arbitrary, <Ref to="ax-3-3" /> gives $A = C$.
+</ProofBlock>
+
+The axiom of extensionality also tells us that the empty set is unique.
+
+<PropositionBlock title="Uniqueness of the empty set">
+There is exactly one set with no elements.
+</PropositionBlock>
+
+<DiscussionBlock>
+By <Ref to="ax-3-1" />, we know there is at least one set with no elements, so uniqueness is the claim that any two such sets are equal. Suppose $\emptyset'$ is a different set that doesnt have any elements. By definition $\emptyset$ must equal $\emptyset'$, which by <Ref to="ax-3-3" />, $\emptyset = \emptyset'$ is the statement $\forall x\,(x \in \emptyset \iff x \in \emptyset')$, for an arbitrary object $x$. Neither set $\emptyset$, and $\emptyset'$ has elements, so both of its sides are $\bot$, and $\bot \iff \bot$ is $\top$ by [biconditional](/courses/analysis-i/lesson-1#1-biconditional).
+</DiscussionBlock>
+
+<ProofBlock>
+Let $\emptyset$ and $\emptyset'$ both be sets with no elements, and let $x$ be an object. Since $\emptyset$ has no elements, $x \notin \emptyset$, and since $\emptyset'$ has no elements, $x \notin \emptyset'$; both $x \in \emptyset$ and $x \in \emptyset'$ are therefore $\bot$. By the [biconditional](/courses/analysis-i/lesson-1#1-biconditional), $\bot \iff \bot$ is $\top$, so $x \in \emptyset \iff x \in \emptyset'$. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $\emptyset = \emptyset'$. Any two sets with no elements are equal, so there is only one, and we are entitled to speak of *the* empty set.
+</ProofBlock>
+
+If a set is not equal to the empty set we call it *non-empty*. The following is a small statement, but one we will lean on often.
+
+<PropositionBlock title="Single choice">
+Let $A$ be a non-empty set. Then there exists an object $x$ such that $x \in A$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The statement is existential, and [proving existential claims](/courses/analysis-i/lesson-2#2-proving-existential-claims) asks for a witness, which the hypothesis $A \neq \emptyset$ does not name. We prove it by contradiction: denying the conclusion makes $x \in A$ false for every object $x$, and $x \in \emptyset$ is false by <Ref to="ax-3-1" />, so $x \in A \iff x \in \emptyset$ is $\top$ by the [biconditional](/courses/analysis-i/lesson-1#1-biconditional) and <Ref to="ax-3-3" /> gives $A = \emptyset$, against the hypothesis.
+</DiscussionBlock>
+
+<ProofBlock>
+Suppose, for contradiction, that no object $x$ satisfies $x \in A$. Let $x$ be an object. Then $x \notin A$, and by the axiom of existence $x \notin \emptyset$. Both memberships are false, and as $x$ was arbitrary, $\emptyset = A$ (by <Ref to="ax-3-3" /> as $x \in A \iff x \in \emptyset$ is true), contradicting $A$ being non-empty, so some object $x$ satisfies $x \in A$.
+</ProofBlock>
+
+<RemarkBlock>
+Firstly The emptyset is not the same thing as the number 0. One is a set; and the other a number. Secondly <Ref to="prop-3-2" /> is what licenses the word "choose": given a non-empty $A$ we may pick out an element of it and give that element a name, and it is the hypothesis $A \neq \emptyset$ that earns us the right to do so. Taking one element from each of finitely many non-empty sets $A_1, \ldots, A_n$ at once is a further step, and we will take it when we need it. Taking one from each of infinitely many is a different matter again: nothing we have assumed so far reaches that far, and it takes an axiom of its own, the axiom of choice, which we will keep running into.
+</RemarkBlock>
+
+<ProblemBlock>
+Let $A$ and $B$ be sets. Show that $A \neq B$ if and only if there is an object belonging to one of them and not to the other.
+</ProblemBlock>
+
+## Set-Builder Notation
+
+We go back to last chapter, where we combined sets with predicates. To describe a set by a defining characteristic, or by carving a condition into a larger set, we use *set-builder notation*; a set so described takes the form
+
+$$
+S = \{x \mid P(x)\}
+$$
+
+read "$S$ is the set of all $x$ such that $P(x)$ is true", with "$\mid$" meaning such that (note that some people use "$:$" over "|") and $P(x)$ a [predicate](/courses/analysis-i/lesson-2#def-2-1).
+
+This right now sounds like the well-defined set we spoke of earlier, but it isnt. As written the notation is unrestricted, and Russell's paradox is what that costs us. Define
+
+$$
+R = \{x \mid x \notin x\}
+$$
+
+We can ask a few questions, like what the elements of $R$ are. Any of the sets we have discussed so far would be one: the empty set contains no elements, so it certainly does not have itself as an element, and $\emptyset \in R$. But what about $R$ itself?
+
+1. Suppose $R \in R$. The defining property of $R$ tells us that each of its elements is a set which does not have itself as an element, so $R \notin R$.
+2. Suppose $R \notin R$. Then $R$ is a set which does not have itself as an element, and that is the defining property, so $R \in R$.
+
+Each assumption gives us its own negation, so $R \in R \iff R \notin R$. Nothing behaves this way, and the fault is not with $R$ but with the notation that produced it: we let the predicate range over everything at once.
+
+<ProblemBlock>
+Is $\{x \mid x \neq x\}$ a paradoxical set? Say why or why not; (b) does it have any elements?
+</ProblemBlock>
+
+So currently written our set-builder notation isnt safe. The axiom below is what makes it safe, and it carves into a set we already have.
+
+<AxiomBlock title="Comprehension">
+For every set $A$ and every predicate $P(x)$ there exists a set whose elements are exactly the elements of $A$ for which $P(x)$ holds, $\forall A\,\exists B\,\forall x\,(x \in B \iff x \in A \land P(x))$.
+</AxiomBlock>
+
+The predicate no longer ranges over everything; it ranges over the elements of a set we are holding already, so Russell's $R$ is never formed. What we may write down instead is $\{x \in A \mid x \notin x\}$, which is a perfectly ordinary set, and asking whether it belongs to itself gets an ordinary answer.
+
+<PropositionBlock title="The carved set is unique">
+Let $A$ be a set and $P(x)$ a predicate. There is exactly one set $B$ such that $x \in B$ if and only if $x \in A$ and $P(x)$.
+</PropositionBlock>
+
+<DiscussionBlock>
+<Ref to="ax-3-4" /> supplies at least one such $B$, so uniqueness is the claim that any two are equal. We prove this directly: We assume there is a second set $B'$ satisfying the same membership condition. By <Ref to="ax-3-3" />, $B = B'$ is the statement $\forall x\,(x \in B \iff x \in B')$, and the work is that one biconditional at an arbitrary object $x$. Both sets carry the same membership criterion, so each side of it is equivalent to $x \in A \land P(x)$, and the two sides are joined through that.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $B$ and $B'$ both satisfy the criterion, and let $x$ be an object. Then $x \in B' \iff x \in A \land P(x)$ and $x \in A \land P(x) \iff x \in B$, so $x \in B' \iff x \in B$ by the [transitivity of equivalence](/courses/analysis-i/lesson-1#1-equivalence-proofs). As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $B = B'$.
+</ProofBlock>
+
+Since there is only one such set, we may name it.
+
+<DefinitionBlock title="Set-builder notation">
+Let $A$ be a set and $P(x)$ a predicate. The unique set $B$ such that $x \in B$ if and only if $x \in A$ and $P(x)$ is written $\{x \in A \mid P(x)\}$.
+</DefinitionBlock>
+
+The criterion settles membership one object at a time: given any object $x$, whether $x \in \{x \in A \mid P(x)\}$ holds is decided by whether $x \in A$ and $P(x)$ do, and both of those have a truth value already.
+
+<DefinitionBlock title="Well-defined set">
+A set $X$ is **well defined** when $x \in X$ has a truth value for every object $x$.
+</DefinitionBlock>
+
+We note that every set <Ref to="ax-3-4" /> builds is well defined, since $P$ is a predicate and a predicate has a truth value once its variable is assigned.
+
+<ProblemBlock>
+Let $A$ and $B$ be sets. Show that the set of objects lying in $A$ and not in $B$ exists.
+</ProblemBlock>
+
+We said at the outset that our collection of axioms would be somewhat overcomplete, and here is one instance of it: <Ref to="ax-3-1" /> asks for a set with no elements, but comprehension will produce one from any set at all.
+
+<PropositionBlock title="Existence from comprehension">
+Suppose some set exists. Then there is a set with no elements.
+</PropositionBlock>
+
+<DiscussionBlock>
+The hypothesis names a set but says nothing about its elements, so we can neither point at an object in it nor rule one out. What <Ref to="ax-3-4" /> lets us do is carve that set by any predicate we please, so we pick one no object can satisfy: $x \neq x$ fails for every object by the reflexivity of equality, and the set it carves out is then empty whatever we started from.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $A$ be a set. By <Ref to="ax-3-4" />, $B = \{x \in A \mid x \neq x\}$ is a set, and $x \in B \iff x \in A \land x \neq x$ for every object $x$. Since $x = x$ for every object, $x \neq x$ is $\bot$, and $x \notin B$. As $x$ was arbitrary, $B$ has no elements.
+</ProofBlock>
+
+The gain from restricting the notation is a set theory that does not fall over. What we give up is the set of everything.
+
+<PropositionBlock title="No set of all sets">
+There is no set $V$ such that every set is an element of $V$, that is, $\neg\exists V\,\forall X\,(X \in V)$, with $X$ ranging over sets.
+</PropositionBlock>
+
+<DiscussionBlock>
+The claim is a negative existence statement, so we prove it by contradiction: we assume such a $V$ exists and use it to build a set that cannot exist. <Ref to="ax-3-4" /> applied to $V$ and the predicate "$x$ is not an element of itself" produces $R = \{x \in V \mid x \notin x\}$, which is where Russell's argument runs again, this time inside the axiom rather than outside it. The question is whether $R \in R$, and the membership criterion is a biconditional, $x \in R \iff x \in V \land x \notin x$, so either answer forces the other.
+</DiscussionBlock>
+
+<ProofBlock>
+Suppose $V$ is a set containing every set. By <Ref to="ax-3-4" />, $R = \{x \in V \mid x \notin x\}$ is a set, and since $V$ contains every set, $R \in V$. If $R \in R$, then by the membership criterion $R$ satisfies the defining predicate, so $R \notin R$; if $R \notin R$, then $R \in V$ and $R \notin R$ both hold, which is the criterion, so $R \in R$. Each alternative gives its own negation, so no such $V$ exists.
+</ProofBlock>
+
+## Pairs
+
+Were these the only axioms we had, set theory would be a paper thin subject: <Ref to="ax-3-1" /> gives us the empty set, and <Ref to="ax-3-4" /> only ever carves into a set we are already holding, so every set we could name would be empty. The axioms below build.
+
+<AxiomBlock title="Pairing">
+For any two objects there is a set containing exactly those two, $\forall x\,\forall y\,\exists z\,\forall w\,(w \in z \iff (w = x \lor w = y))$.
+</AxiomBlock>
+
+<DefinitionBlock title="Pair and singleton">
+Let $x$ and $y$ be objects. The set given by pairing them is written $\{x, y\}$, and we write $\{x\}$ for $\{x, x\}$, the **singleton** of $x$.
+</DefinitionBlock>
+
+<RemarkBlock>
+The axiom asserts that such a set exists; that there is only one comes from <Ref to="ax-3-3" />, by the argument of <Ref to="prop-3-3" />. Two sets answering to the same membership criterion agree on every object, so they are equal; the same holds for every set we name from here on.
+</RemarkBlock>
+
+Since $\{x\}$ is an abbreviation rather than a further axiom, no separate axiom for singletons is needed: pairing an object with itself produces one.
+
+
+<RemarkBlock>
+From here on there are two natural styles for writing such a proof. The first chases the element through in prose, spelling out what each membership means as it goes; the second works directly on the predicates, transforming "$x \in A$" into "$x \in B$" by the [laws tabulated](/courses/analysis-i/lesson-1#1-equivalence-proofs) in the first chapter. Both are correct, and tastes differ; I prefer the logical style, but I will give both throughout for completeness, and you should be able to read each.
+</RemarkBlock>
+
+<PropositionBlock title="Pairs are unordered and absorb repetition">
+Let $x$ and $y$ be objects. Then $\{x, y\} = \{y, x\}$, and $w \in \{x\}$ if and only if $w = x$, for every object $w$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The first claim is an equality of sets, so by <Ref to="ax-3-3" /> it is a biconditional at an arbitrary object $w$, and the membership criterion of <Ref to="ax-3-5" /> rewrites each side as a disjunction: $w = x \lor w = y$ on the one side and $w = y \lor w = x$ on the other, which the [axiom of Commutativity](/courses/analysis-i/lesson-1#1-equivalence-proofs) exchanges. The second claim is not an equality of sets, since $\{x\}$ is by <Ref to="def-3-3" /> another name for $\{x, x\}$; what has to be shown is that the pair criterion collapses, $w = x \lor w = x$ reducing to $w = x$ by [Idempotence](/courses/analysis-i/lesson-1#thm-1-3), so that the singleton holds the one object and nothing else.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $w$ be an object and suppose $w \in \{x, y\}$. By <Ref to="ax-3-5" />, $w = x$ or $w = y$. In the first case $w$ is the second of the two objects paired to form $\{y, x\}$, and in the second case it is the first, so $w \in \{y, x\}$ either way. Interchanging $x$ and $y$ throughout carries an element of $\{y, x\}$ back to $\{x, y\}$. As $w$ was arbitrary, <Ref to="ax-3-3" /> gives $\{x, y\} = \{y, x\}$.
+For the singleton, $\{x\}$ is $\{x, x\}$. If $w \in \{x\}$, then by <Ref to="ax-3-5" /> $w = x$ or $w = x$, and both alternatives say the same thing, so $w = x$. Conversely, if $w = x$ then the first alternative holds, so $w \in \{x, x\}$, which is $w \in \{x\}$.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $w$ be an object.
+
+$$
+\begin{aligned}
+w \in \{x, y\} &\equiv (w = x \lor w = y) && \text{by Pairing} \\
+               &\equiv (w = y \lor w = x) && \text{by Commutativity} \\
+               &\equiv w \in \{y, x\} && \text{by Pairing}
+\end{aligned}
+$$
+
+As $w$ was arbitrary, <Ref to="ax-3-3" /> gives $\{x, y\} = \{y, x\}$. For the singleton:
+
+$$
+\begin{aligned}
+w \in \{x\} &\equiv w \in \{x, x\} && \text{by the singleton notation} \\
+            &\equiv (w = x \lor w = x) && \text{by Pairing} \\
+            &\equiv w = x && \text{by Idempotence}
+\end{aligned}
+$$
+</ProofBlock>
+
+<ExampleBlock>
+The empty set is a set, hence an object by <Ref to="ax-3-2" />, so pairing it with itself gives the singleton $\{\emptyset\}$. That in turn is an object, so we may form $\{\{\emptyset\}\}$, and pairing the first two gives $\{\emptyset, \{\emptyset\}\}$.
+</ExampleBlock>
+
+<ProblemBlock>
+Show that $\emptyset$, $\{\emptyset\}$, $\{\{\emptyset\}\}$ and $\{\emptyset, \{\emptyset\}\}$ are four different sets.
+</ProblemBlock>
+
+Every set we can build so far holds at most two elements; to grow them we take a set whose members are themselves sets and pool everything they contain.
+
+<AxiomBlock title="Union">
+Given any set of sets, there is a set containing precisely those objects which are members of some set in the collection, $\forall x\,\exists y\,\forall z\,(z \in y \iff \exists w\,(z \in w \land w \in x))$.
+</AxiomBlock>
+
+<DefinitionBlock title="Union of a system of sets">
+Let $S$ be a set. The unique set $U$ such that $x \in U$ if and only if $x \in A$ for some $A \in S$ is written $\bigcup S$.
+</DefinitionBlock>
+
+<DefinitionBlock title="Union of two sets">
+Let $A$ and $B$ be sets. Then $A \cup B$ denotes the set $\bigcup \{A, B\}$.
+</DefinitionBlock>
+
+Two axioms are at work in that second definition: pairing gathers $A$ and $B$ into one collection, and union pools what they hold. Membership in the result reads as a disjunction.
+
+<PropositionBlock title="Membership in a union">
+Let $A$ and $B$ be sets. For every object $x$, $x \in A \cup B \iff (x \in A \lor x \in B)$.
+</PropositionBlock>
+
+<DiscussionBlock>
+$A \cup B$ is $\bigcup \{A, B\}$, so <Ref to="ax-3-6" /> reads its membership as $\exists w\,(x \in w \land w \in \{A, B\})$, an existential claim about which member of the collection holds $x$. The collection has only two members, since <Ref to="ax-3-5" /> gives $w \in \{A, B\} \iff (w = A \lor w = B)$, so the witness $w$ can only be $A$ or $B$ and the existential claim collapses into the disjunction of those two cases.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x$ be an object and suppose $x \in A \cup B$, which is to say $x \in \bigcup \{A, B\}$. By <Ref to="ax-3-6" /> some set $w$ has $x \in w$ and $w \in \{A, B\}$, and by <Ref to="ax-3-5" /> that $w$ is either $A$ or $B$. In the first case $x \in A$ and in the second $x \in B$, so $x \in A$ or $x \in B$.
+
+Conversely, suppose $x \in A$ or $x \in B$. If $x \in A$, take $w$ to be $A$: then $x \in w$, and $w \in \{A, B\}$ by <Ref to="ax-3-5" />, so $w$ is a witness and $x \in \bigcup \{A, B\}$. If instead $x \in B$, take $w$ to be $B$ and argue the same way. Either way $x \in A \cup B$.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object.
+
+$$
+\begin{aligned}
+x \in A \cup B &\equiv x \in \textstyle\bigcup \{A, B\} && \text{by the definition of } A \cup B \\
+               &\equiv \exists w\,(x \in w \land w \in \{A, B\}) && \text{by Union} \\
+               &\equiv \exists w\,\bigl(x \in w \land (w = A \lor w = B)\bigr) && \text{by Pairing} \\
+               &\equiv \exists w\,\bigl((x \in w \land w = A) \\
+               &\qquad\qquad {}\lor (x \in w \land w = B)\bigr) && \text{by Distributivity} \\
+               &\equiv \exists w\,(x \in w \land w = A) \\
+               &\qquad {}\lor \exists w\,(x \in w \land w = B) && \text{by }\exists\text{-distribution} \\
+               &\equiv (x \in A \lor x \in B) && \text{by substitution}
+\end{aligned}
+$$
+
+The fifth step is the [distribution of an existential over a disjunction](/courses/analysis-i/lesson-2#2-distribution-of-quantifiers-over-connectives) from the last chapter, and the last discharges each witness by substitution, since a $w$ with $w = A$ may be replaced by $A$ throughout.
+</ProofBlock>
+
+The "or" is the [disjunction of the first chapter](/courses/analysis-i/lesson-1#1-compound-sentences), inclusive as always, so an object lying in both sets lies in the union too.
+
+<PropositionBlock title="Union is well defined">
+Let $A$, $A'$ and $B$ be sets with $A = A'$. Then $A \cup B = A' \cup B$.
+</PropositionBlock>
+
+<DiscussionBlock>
+An operation on sets should not depend on how we happened to name its arguments, and the criterion of <Ref to="prop-3-7" /> is what secures that here: membership in $A \cup B$ is decided by membership in $A$ and in $B$, and $A = A'$ makes membership in $A$ and in $A'$ the same question. So the two unions meet the same criterion at every object, and <Ref to="ax-3-3" /> does the rest.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x$ be an object and suppose $x \in A \cup B$. By <Ref to="prop-3-7" />, $x \in A$ or $x \in B$. If $x \in A$, then $x \in A'$ by substitution, since $A = A'$; if $x \in B$, there is nothing to change. Either way $x \in A'$ or $x \in B$, so $x \in A' \cup B$ by <Ref to="prop-3-7" />.
+
+For the converse, $A' = A$ by the symmetry of equality established in <Ref to="thm-3-1" />, so the same argument run with $A'$ in place of $A$ carries an element of $A' \cup B$ into $A \cup B$. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $A \cup B = A' \cup B$.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object.
+
+$$
+\begin{aligned}
+x \in A \cup B &\equiv (x \in A \lor x \in B) && \text{by membership in a union} \\
+               &\equiv (x \in A' \lor x \in B) && \text{since } A = A' \\
+               &\equiv x \in A' \cup B && \text{by membership in a union}
+\end{aligned}
+$$
+
+As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $A \cup B = A' \cup B$.
+</ProofBlock>
+
+With membership in a union settled, the basic properties of the operation follow from the corresponding properties of $\lor$.
+
+<PropositionBlock title="Basic properties of unions">
+Let $a$ and $b$ be objects and let $A$, $B$ and $C$ be sets. Then
+
+1. $\{a, b\} = \{a\} \cup \{b\}$;
+2. $A \cup B = B \cup A$;
+3. $(A \cup B) \cup C = A \cup (B \cup C)$;
+4. $A \cup A = A \cup \emptyset = \emptyset \cup A = A$.
+</PropositionBlock>
+
+<DiscussionBlock>
+Every claim is an equality of sets, so by <Ref to="ax-3-3" /> each is a biconditional at an arbitrary object $x$, and <Ref to="prop-3-7" /> turns each side into a disjunction of memberships. What is left is a propositional identity in each case: Commutativity of $\lor$ for the second claim, Associativity for the third, and for the fourth, Idempotence for $A \cup A$ together with the [axiom of Identity](/courses/analysis-i/lesson-1#1-equivalence-proofs) for the two involving $\emptyset$, since $x \in \emptyset$ is $\bot$ by <Ref to="ax-3-1" />. The first claim is the one that reaches back further: <Ref to="ax-3-5" /> gives $x = a \lor x = b$ on the left, and <Ref to="prop-3-6" /> reads each singleton on the right as a single equation, so the two sides meet at the same disjunction.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x$ be an object.
+
+For the first claim, suppose $x \in \{a, b\}$. By <Ref to="ax-3-5" />, $x = a$ or $x = b$. In the first case $x \in \{a\}$ by <Ref to="prop-3-6" />, and in the second $x \in \{b\}$, so either way $x \in \{a\} \cup \{b\}$ by <Ref to="prop-3-7" />. Conversely, if $x \in \{a\} \cup \{b\}$ then $x \in \{a\}$ or $x \in \{b\}$, so $x = a$ or $x = b$, and $x \in \{a, b\}$.
+
+For the second, suppose $x \in A \cup B$. Then $x \in A$ or $x \in B$, which is to say $x \in B$ or $x \in A$, so $x \in B \cup A$. The same argument with $A$ and $B$ interchanged gives the reverse.
+
+For the third, suppose $x \in (A \cup B) \cup C$. Then $x \in A \cup B$ or $x \in C$. If $x \in C$, then $x \in B \cup C$, and so $x \in A \cup (B \cup C)$. If instead $x \in A \cup B$, then $x \in A$ or $x \in B$; in the first case $x \in A \cup (B \cup C)$ at once, and in the second $x \in B \cup C$ and hence $x \in A \cup (B \cup C)$. So every element of $(A \cup B) \cup C$ lies in $A \cup (B \cup C)$, and a similar argument gives the reverse.
+
+For the fourth, $x \in A \cup A$ says $x \in A$ or $x \in A$, which says $x \in A$. And $x \in A \cup \emptyset$ says $x \in A$ or $x \in \emptyset$, where the second alternative is impossible by <Ref to="ax-3-1" />, so it says $x \in A$; the same holds for $\emptyset \cup A$.
+
+In each case $x$ was arbitrary, so <Ref to="ax-3-3" /> gives the four equalities.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object, and write $p$, $q$, $r$ for the propositions $x \in A$, $x \in B$, $x \in C$.
+
+$$
+\begin{aligned}
+x \in \{a, b\} &\equiv (x = a \lor x = b) && \text{by Pairing} \\
+               &\equiv (x \in \{a\} \lor x \in \{b\}) && \text{by the singleton criterion} \\
+               &\equiv x \in \{a\} \cup \{b\} && \text{by membership in a union}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+x \in A \cup B &\equiv p \lor q \equiv q \lor p \equiv x \in B \cup A && \text{by Commutativity} \\
+x \in (A \cup B) \cup C &\equiv (p \lor q) \lor r \\
+                        &\equiv p \lor (q \lor r) \equiv x \in A \cup (B \cup C) && \text{by Associativity} \\
+x \in A \cup A &\equiv p \lor p \equiv x \in A && \text{by Idempotence} \\
+x \in A \cup \emptyset &\equiv p \lor \bot \equiv x \in A && \text{by Identity}
+\end{aligned}
+$$
+
+We note that $\emptyset \cup A$ goes the same way after Commutativity. In each case $x$ was arbitrary, so <Ref to="ax-3-3" /> gives the equalities.
+</ProofBlock>
+
+Because of associativity, we do not need to use the brackets: $A \cup B \cup C$ names one set regardless of how we group it ($A \cup (B \cup C)$ or $(A \cup B) \cup C$, both mean the same thing), and likewise for $A \cup B \cup C \cup D$ and longer strings.
+
+<DefinitionBlock title="Triples and longer">
+Let $a$, $b$, $c$ be objects. We write $\{a, b, c\}$ for $\{a\} \cup \{b\} \cup \{c\}$, and $\{a, b, c, d\}$ for $\{a\} \cup \{b\} \cup \{c\} \cup \{d\}$, and so on for any string of objects written out in full.
+</DefinitionBlock>
+
+<ExampleBlock>
+The set $\{1, 2\} \cup \{2, 3\}$ holds those objects lying in $\{1,2\}$, or in $\{2,3\}$, or in both, which are $1$, $2$ and $3$. So $\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}$.
+</ExampleBlock>
+
+The phrase "and so on" is doing work we cannot yet justify. Writing a set of $n$ objects for an unspecified $n$ means iterating the construction $n$ times, and we have not said what iterating a construction a given number of times amounts to; a set of infinitely many objects is further out of reach still. Later axioms will build sets that large.
+
+<ProblemBlock>
+Let $A$ be a set. Show that $\bigcup \{A\} = A$.
+</ProblemBlock>
+
+## Subset
+
+Comparing sets, we can see that some sit inside others, and we say the smaller one is a subset of the bigger. We write $\subset$ for this throughout, whether or not the two sets happen to be equal.
+
+<DefinitionBlock title="Subset">
+Let $A$ and $S$ be sets. We say $A$ is a **subset** of $S$, written $A \subset S$, if every element of $A$ is an element of $S$. If moreover $A \neq S$, we call $A$ a **proper subset** of $S$ and write $A \subsetneq S$.
+</DefinitionBlock>
+
+In logical language this is a universally quantified implication between predicates,
+
+$$
+A \subset S \quad\text{means}\quad \forall x\,\bigl((x \in A) \implies (x \in S)\bigr),
+$$
+
+and this reading will drive every subset proof we write: to prove $A \subset S$ we take an arbitrary $x$, assume $x \in A$, and reach $x \in S$.
+
+<ExampleBlock>
+The empty set is a subset of every set $S$. The implication $(x \in \emptyset) \implies (x \in S)$ has a hypothesis no object can satisfy, and an [implication with a false hypothesis](/courses/analysis-i/lesson-1#1-if-then-statements) holds automatically; a promise never invoked is never broken. So $\emptyset \subset S$, vacuously.
+</ExampleBlock>
+
+The definition uses nothing but $\in$ and $=$, and both obey substitution, so the subset relation does too: if $A \subset B$ and $A = A'$, then $A' \subset B$.
+
+<PropositionBlock title="Subsets are transitive">
+Let $A$, $B$ and $C$ be sets. If $A \subset B$ and $B \subset C$, then $A \subset C$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The conclusion $A \subset C$ is itself a universally quantified implication, so we assume $x \in A$ for an arbitrary object $x$ and must reach $x \in C$. The definition of subset is the only tool needed: $A \subset B$ trades membership in $A$ for membership in $B$, and $B \subset C$ trades membership in $B$ for membership in $C$, so the element walks through $B$.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x \in A$. By the definition of subset, $A \subset B$ gives $x \in B$, and $B \subset C$ gives $x \in C$. As $x$ was arbitrary, $A \subset C$.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+For any object $x$,
+
+$$
+\begin{aligned}
+x \in A &\implies x \in B && \text{since } A \subset B \\
+        &\implies x \in C && \text{since } B \subset C,
+\end{aligned}
+$$
+
+so $(x \in A) \implies (x \in C)$ holds for every $x$, which is $A \subset C$.
+</ProofBlock>
+
+Mutual inclusion is the other way of saying two sets are equal, which is what we should expect: the obvious way to define equality of sets is to say they contain exactly the same elements, and that is two implications rather than one.
+
+<PropositionBlock title="Mutual inclusion is equality">
+Let $A$ and $B$ be sets. If $A \subset B$ and $B \subset A$, then $A = B$.
+</PropositionBlock>
+
+<DiscussionBlock>
+By <Ref to="ax-3-3" /> the conclusion is a biconditional at an arbitrary object $x$, and by the [defining equivalence of the biconditional](/courses/analysis-i/lesson-1#1-equivalence-proofs) that biconditional is the conjunction of two implications. Those two implications are exactly what the two inclusions say, so the hypotheses deliver the conclusion once we have unfolded both sides into their logical form.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $x$ be an object. By the definition of subset, $A \subset B$ gives $x \in A \implies x \in B$, and $B \subset A$ gives $x \in B \implies x \in A$. The two together say that $x$ lies in $A$ exactly when it lies in $B$, so $x \in A \iff x \in B$. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives $A = B$.
+</ProofBlock>
+
+<PropositionBlock title="Proper subsets are transitive">
+Let $A$, $B$ and $C$ be sets. If $A \subsetneq B$ and $B \subsetneq C$, then $A \subsetneq C$.
+</PropositionBlock>
+
+<DiscussionBlock>
+A proper inclusion is two claims, so the conclusion is two claims. The inclusion $A \subset C$ is <Ref to="prop-3-10" /> applied to the two inclusions we are given, which leaves $A \neq C$. For that we need an object separating them, and $B \subsetneq C$ supplies one: were every element of $C$ in $B$ we would have $C \subset B$, and with $B \subset C$ that makes $B = C$ by <Ref to="prop-3-11" />, against $B \neq C$. That object lies in $C$ but not in $B$, so it cannot lie in $A$ either.
+</DiscussionBlock>
+
+<ProofBlock>
+From $A \subset B$ and $B \subset C$ we get $A \subset C$ by <Ref to="prop-3-10" />, so it remains to show $A \neq C$.
+Since $B \neq C$, some object $c$ lies in $C$ but not in $B$: otherwise every element of $C$ would be an element of $B$, giving $C \subset B$, and with $B \subset C$ that would make $B = C$ by <Ref to="prop-3-11" />. Now suppose $A = C$. Then $c \in A$ by substitution, and $A \subset B$ gives $c \in B$, contradicting $c \notin B$. So $A \neq C$, and with $A \subset C$ this is $A \subsetneq C$.
+</ProofBlock>
+
+<ProblemBlock>
+Is $S \subset S$ for every set $S$?
+</ProblemBlock>
+
+<ProblemBlock>
+Let $S = \{1, 2\}$. Which of $1 \in S$, $\{1\} \in S$ and $\{1\} \subset S$ are true?
+</ProblemBlock>
+
+## More Set Operations
+
+Swapping the "or" for an "and" gives the intersection, whose members must belong to both sets at once.
+
+<DefinitionBlock title="Intersection">
+Let $S$ and $T$ be sets. The **intersection** $S \cap T$ is the set $\{x \in S \mid x \in T\}$, so that for every object $x$,
+
+$$
+(x \in S \cap T) \equiv (x \in S) \land (x \in T).
+$$
+</DefinitionBlock>
+
+The intersection needs no new axiom: <Ref to="ax-3-4" /> carves it out of $S$, a set we are already holding. And since it is defined from $\in$ and $\land$ alone, both of which obey substitution, so does the intersection. The same remark applies to the definitions that follow, and we will not mention it again.
+
+<PropositionBlock title="Inclusions for union and intersection">
+Let $S$ and $T$ be sets. Then $S \cap T \subset S$ and $S \cap T \subset T$, while $S \subset S \cup T$ and $T \subset S \cup T$.
+</PropositionBlock>
+
+<DiscussionBlock>
+Each of the four is a universally quantified implication, so each takes an arbitrary $x$, assumes the left membership and reaches the right. The two for the intersection unfold into a conjunction on the left, and [Simplification](/courses/analysis-i/lesson-2#2-further-propositional-inference-rules) extracts either conjunct. The two for the union unfold into a disjunction on the right, and [Addition](/courses/analysis-i/lesson-2#2-further-propositional-inference-rules) weakens a known truth to a disjunction.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $x$ be an object. If $x \in S \cap T$, then $x \in S$ and $x \in T$; Simplification gives $x \in S$ from that conjunction, and equally $x \in T$. As $x$ was arbitrary, $S \cap T \subset S$ and $S \cap T \subset T$.
+
+If instead $x \in S$, then Addition gives $x \in S$ or $x \in T$, which is $x \in S \cup T$ by <Ref to="prop-3-7" />. As $x$ was arbitrary, $S \subset S \cup T$, and the argument for $T$ is the same.
+</ProofBlock>
+
+<DefinitionBlock title="Disjoint">
+Two sets $A$ and $B$ are **disjoint** if $A \cap B = \emptyset$.
+</DefinitionBlock>
+
+<RemarkBlock>
+Being disjoint is not the same as being distinct. The sets $\{1, 2, 3\}$ and $\{2, 3, 4\}$ are distinct, since each holds an element the other does not, but they are not disjoint, since their intersection holds $2$ and $3$. Meanwhile $\emptyset$ and $\emptyset$ are disjoint but not distinct.
+</RemarkBlock>
+
+<ProblemBlock>
+Let $S$ be a set. What is $S \cap \emptyset$?
+</ProblemBlock>
+
+<TheoremBlock title="Characterising the empty set">
+Let $L$ be a set. The following are equivalent.
+
+1. $L \subset M$ for every set $M$;
+2. $M \cap L = L$ for every set $M$;
+3. $L$ has no elements;
+4. $M \cup L = M$ for every set $M$.
+</TheoremBlock>
+
+<DiscussionBlock>
+Four statements would ordinarily need twelve implications, but a loop is enough: we prove the chain $1 \implies 2 \implies 3 \implies 4 \implies 1$, and every statement then reaches every other by going round. Step $1 \implies 2$ is an equality of sets, so it is two inclusions, one of which we already have from <Ref to="prop-3-13" />. Step $2 \implies 3$ has no object to point at, so it goes by contradiction, and the case $M = \emptyset$ is what collapses it. Step $3 \implies 4$ is again two inclusions, and the work is splitting the "or" in $x \in M \cup L$, where the second alternative is ruled out by the hypothesis. Step $4 \implies 1$ is a single inclusion, read off <Ref to="prop-3-13" /> and the hypothesis.
+</DiscussionBlock>
+
+<ProofBlock>
+$1 \implies 2$. Assume $L \subset M$. We have $M \cap L \subset L$ by <Ref to="prop-3-13" />. For the reverse inclusion take $x \in L$; then $x \in M$ since $L \subset M$, so $x \in M$ and $x \in L$, which is $x \in M \cap L$. Hence $L \subset M \cap L$, and <Ref to="prop-3-11" /> gives $M \cap L = L$.
+
+$2 \implies 3$. Suppose, to the contrary, that $L$ has an element $x$. Taking $M = \emptyset$ in the second statement gives $\emptyset \cap L = L$. But nothing belongs to $\emptyset \cap L$, since anything in it would lie in $\emptyset$ and <Ref to="ax-3-1" /> forbids that, so $\emptyset \cap L$ has no elements and $L$ has none either. This contradicts $x \in L$.
+
+$3 \implies 4$. Assume $L$ has no elements. We have $M \subset M \cup L$ by <Ref to="prop-3-13" />. For the reverse inclusion take $x \in M \cup L$; by <Ref to="prop-3-7" /> either $x \in M$ or $x \in L$, and the second is impossible, so $x \in M$. Hence $M \cup L \subset M$, and <Ref to="prop-3-11" /> gives $M \cup L = M$.
+
+$4 \implies 1$. Let $M$ be a set. We have $L \subset M \cup L$ by <Ref to="prop-3-13" />, and $M \cup L = M$ by the fourth statement, so $L \subset M$ by substitution.
+</ProofBlock>
+
+### Complements of Sets
+
+If $A \subset S$, the complement of $A$ in $S$ is the set of all elements of $S$ that are not in $A$.
+
+<DefinitionBlock title="Complement">
+Let $A \subset S$. The **complement** of $A$ in $S$ is the set
+
+$$
+\overline{A} \;\defeq\; \{x \in S \mid x \notin A\},
+$$
+
+so that for $x$ ranging over $S$, $(x \in \overline{A}) \equiv \neg(x \in A)$.
+</DefinitionBlock>
+Other texts write $A^{c}$, but we will stick with $\overline{A}$. Notice that a complement means nothing until the ambient set $S$ is understood.
+
+The complement removes one set from another only when the first lies inside the second. Dropping that assumption gives the difference of two arbitrary sets.
+
+<DefinitionBlock title="Set difference">
+For sets $A$ and $B$, the **difference** $A \setminus B$ is the set of elements of $A$ that are not in $B$,
+
+$$
+A \setminus B \;\defeq\; \{x \in A \mid x \notin B\},
+$$
+
+with membership $(x \in A \setminus B) \equiv (x \in A) \land \neg(x \in B)$. The complement $\overline{A}$ is the difference $S \setminus A$ in the case $A \subset S$.
+</DefinitionBlock>
+
+<ExampleBlock>
+$\{1, 2, 3, 4\} \setminus \{2, 4, 6\} = \{1, 3\}$. The set being removed need not sit inside the set it is removed from; the elements the two do not share are simply ignored.
+</ExampleBlock>
+
+<ProblemBlock>
+With complements taken in $S$, what are $\overline{S}$, $\overline{\emptyset}$ and $\overline{\overline{A}}$? Name the logic law behind the last one.
+</ProblemBlock>
+
+Complements breed negative statements like $x \notin A$, and the standard tool for proving those is [proof by contradiction](/courses/analysis-i/lesson-2#2-indirect-proofs): to show a statement true, assume its negation and derive a contradiction; the contradiction cannot stand, so the assumption was false and the statement we wanted holds.
+
+<PropositionBlock title="Complements reverse inclusion">
+Let $A, B \subset S$. If $A \subset B$, then $\overline{B} \subset \overline{A}$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The conclusion is a universally quantified implication, so we take $x \in \overline{B}$ and must reach $x \in \overline{A}$. Both memberships are negative statements by the definition of the complement, so what has to be shown is $x \notin A$ from $x \notin B$, and that is the [contrapositive](/courses/analysis-i/lesson-1#1-contrapositive-converse-and-inverse) of the implication $A \subset B$ hands us. Elementwise the same step is a contradiction: assume $x \in A$, push it through $A \subset B$ to $x \in B$, and collide with $x \notin B$.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x \in \overline{B}$, so $x \in S$ and $x \notin B$. Suppose $x \in A$. Then $A \subset B$ gives $x \in B$, contradicting $x \notin B$, so $x \notin A$. Since $x \in S$, this is $x \in \overline{A}$. As $x$ was arbitrary, $\overline{B} \subset \overline{A}$.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+For any $x$ in $S$,
+
+$$
+\begin{aligned}
+x \in \overline{B} &\equiv \neg(x \in B) && \text{by the complement} \\
+                   &\implies \neg(x \in A) && \text{by contraposition, since } A \subset B \\
+                   &\equiv x \in \overline{A} && \text{by the complement}
+\end{aligned}
+$$
+
+so $(x \in \overline{B}) \implies (x \in \overline{A})$ for every $x$ in $S$, which is $\overline{B} \subset \overline{A}$.
+</ProofBlock>
+
+<ProblemBlock>
+Let $A \subset S$, with complements taken in $S$. Prove that $A \cap \overline{A} = \emptyset$ and $A \cup \overline{A} = S$.
+</ProblemBlock>
+
+<RemarkBlock title="The dictionary">
+By now a dictionary has emerged: complement is $\neg$, intersection is $\land$, union is $\lor$, subset is $\implies$, and equality is $\iff$. Any equivalence built from $\neg$, $\land$ and $\lor$ alone translates through it into an identity of sets, so the table of laws in the first chapter doubles as a table of set identities.
+</RemarkBlock>
+
+Before taking complements of combinations we should check they may be taken at all. If $S$ and $T$ are subsets of $X$, then so are $S \cup T$ and $S \cap T$: an element of $S \cup T$ lies in $S$ or in $T$ and so in $X$ either way, and $S \cap T \subset S \subset X$ by <Ref to="prop-3-13" /> and <Ref to="prop-3-10" />. Complements of both are therefore defined in $X$.
+
+Feeding [De Morgan's laws](/courses/analysis-i/lesson-1#thm-1-6) through the dictionary produces their set-theoretic form: the complement bar breaks over $\cap$ and $\cup$, swapping one for the other.
+
+<TheoremBlock title="De Morgan's laws for sets">
+Let $S$ and $T$ be subsets of an ambient set. Then
+
+$$
+\overline{S \cup T} = \overline{S} \cap \overline{T}
+\qquad\text{and}\qquad
+\overline{S \cap T} = \overline{S} \cup \overline{T}.
+$$
+</TheoremBlock>
+
+<DiscussionBlock>
+We prove the first; the second is identical work with the roles exchanged. Equality of sets is two inclusions by <Ref to="prop-3-11" />, and both read the same way through the dictionary. For $x$ in the ambient set, membership in $\overline{S \cup T}$ is the negation of the disjunction $(x \in S) \lor (x \in T)$; the disjunctive De Morgan law rewrites that negation as the conjunction $\neg(x \in S) \land \neg(x \in T)$, which by the definitions of complement and intersection is membership in $\overline{S} \cap \overline{T}$. Each inclusion is one half of this biconditional, and the logical proof writes the whole equivalence down at once.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+For the first inclusion, assume $x \in \overline{S \cup T}$, so $x \notin S \cup T$ by the definition of the complement: it is not true that $x \in S$ or $x \in T$. By De Morgan's laws this means $x \notin S$ and $x \notin T$, that is, $x \in \overline{S}$ and $x \in \overline{T}$. Belonging to both, $x$ belongs to their intersection, so $x \in \overline{S} \cap \overline{T}$ and $\overline{S \cup T} \subset \overline{S} \cap \overline{T}$.
+
+For the second inclusion, assume $x \in \overline{S} \cap \overline{T}$, so $x \in \overline{S}$ and $x \in \overline{T}$, meaning $x \notin S$ and $x \notin T$. By De Morgan's laws again, "$x \in S$ or $x \in T$" is false, so $x \notin S \cup T$ by <Ref to="prop-3-7" />, and hence $x \in \overline{S \cup T}$. Thus $\overline{S} \cap \overline{T} \subset \overline{S \cup T}$, and the two inclusions give the equality.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+For any $x$ in the ambient set,
+
+$$
+\begin{aligned}
+x \in \overline{S \cup T} &\equiv \neg(x \in S \cup T) && \text{by the complement} \\
+                          &\equiv \neg\bigl((x \in S) \lor (x \in T)\bigr) && \text{by the union} \\
+                          &\equiv \neg(x \in S) \land \neg(x \in T) && \text{by De Morgan's laws} \\
+                          &\equiv (x \in \overline{S}) \land (x \in \overline{T}) && \text{by the complement} \\
+                          &\equiv x \in \overline{S} \cap \overline{T} && \text{by the intersection}
+\end{aligned}
+$$
+
+The biconditional holds for every $x$, so <Ref to="ax-3-3" /> gives $\overline{S \cup T} = \overline{S} \cap \overline{T}$.
+</ProofBlock>
+
+The set law is the logic law read through the dictionary, and the logical proof is barely more than the act of reading it.
+
+### The Distributive Laws
+
+De Morgan's laws show union and intersection entangled through the complement; they also interact directly, one applied to the output of the other. The pattern is distribution, as with numbers, though sets are more even-handed about it: multiplication distributes over addition but not the other way round, while here each operation distributes over the other.
+
+<TheoremBlock title="Distributive laws for sets">
+Let $S$, $T$ and $R$ be sets. Then
+
+$$
+S \cup (T \cap R) = (S \cup T) \cap (S \cup R)
+\qquad\text{and}\qquad
+S \cap (T \cup R) = (S \cap T) \cup (S \cap R).
+$$
+</TheoremBlock>
+
+<DiscussionBlock>
+We prove the first. It is an equality of sets, so two inclusions. For $S \cup (T \cap R) \subset (S \cup T) \cap (S \cup R)$ we assume $x \in S \cup (T \cap R)$; a union assumption is an "or", so we split into the cases $x \in S$ and $x \in T \cap R$, and in each we must put $x$ in both $S \cup T$ and $S \cup R$. For the reverse inclusion we assume $x \in (S \cup T) \cap (S \cup R)$, which hands us two "or" statements at once; the clean way through is to split on whether $x \in S$, since if not, each "or" is forced to its other option. The logical proof needs only the [axiom of Distributivity](/courses/analysis-i/lesson-1#1-equivalence-proofs) applied to the membership predicates.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+For the first inclusion, assume $x \in S \cup (T \cap R)$, so $x \in S$ or $x \in T \cap R$. If $x \in S$, then $x \in S \cup T$ and $x \in S \cup R$, so $x$ lies in their intersection. If instead $x \in T \cap R$, then $x \in T$ and $x \in R$; the first puts $x$ in $S \cup T$, the second puts $x$ in $S \cup R$, and again $x$ lies in the intersection. Either case gives $x \in (S \cup T) \cap (S \cup R)$, so $S \cup (T \cap R) \subset (S \cup T) \cap (S \cup R)$.
+
+For the second inclusion, assume $x \in (S \cup T) \cap (S \cup R)$, so $x \in S \cup T$ and $x \in S \cup R$; that is, $x \in S$ or $x \in T$, and at the same time $x \in S$ or $x \in R$. If $x \in S$, then $x \in S \cup (T \cap R)$ and we are done. If $x \notin S$, then the first "or" forces $x \in T$ and the second forces $x \in R$, so $x \in T \cap R$ and again $x \in S \cup (T \cap R)$. Either way $(S \cup T) \cap (S \cup R) \subset S \cup (T \cap R)$, and with both inclusions the sets are equal.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object and write $s$, $t$, $r$ for the propositions $x \in S$, $x \in T$, $x \in R$.
+
+$$
+\begin{aligned}
+x \in S \cup (T \cap R) &\equiv s \lor (t \land r) && \text{by the definitions} \\
+                        &\equiv (s \lor t) \land (s \lor r) && \text{by Distributivity} \\
+                        &\equiv (x \in S \cup T) \land (x \in S \cup R) && \text{by the union} \\
+                        &\equiv x \in (S \cup T) \cap (S \cup R) && \text{by the intersection}
+\end{aligned}
+$$
+
+By <Ref to="ax-3-3" /> we have the equality.
+</ProofBlock>
+
+The comparison is a habit by now: the elementwise proof of the second inclusion needed a small idea, splitting on whether $x \in S$, while the logical proof needed no ideas at all, only the table.
+
+<TheoremBlock title="The algebra of intersection">
+Let $A$, $B$ and $C$ be sets. Then
+
+1. $A \cap A = A$;
+2. $A \cap B = B \cap A$;
+3. $(A \cap B) \cap C = A \cap (B \cap C)$;
+4. $A \cap (A \cup B) = A$ and $A \cup (A \cap B) = A$;
+5. $A \subset B$ if and only if $A \cap B = A$ if and only if $A \cup B = B$.
+</TheoremBlock>
+
+<DiscussionBlock>
+The union halves of the first three are <Ref to="prop-3-9" />, and these are the same rows of the table read with $\land$ in place of $\lor$: idempotence, commutativity and associativity are the logic laws of those names, and each is one chain of equivalences. The fourth mixes the two operations, and is absorption. The fifth is different in kind, since it is not an identity but a comparison: the equivalences $x \in A \cap B \iff x \in A$ and $x \in A \cup B \iff x \in B$ each say exactly that $x \in A$ implies $x \in B$, so we check it elementwise, with two inclusions inside each of the two biconditionals.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object and write $a$, $b$, $c$ for the propositions $x \in A$, $x \in B$, $x \in C$.
+
+$$
+\begin{aligned}
+x \in A \cap A &\equiv a \land a \equiv x \in A && \text{by Idempotence} \\
+x \in A \cap B &\equiv a \land b \equiv b \land a \equiv x \in B \cap A && \text{by Commutativity} \\
+x \in (A \cap B) \cap C &\equiv (a \land b) \land c \\
+                        &\equiv a \land (b \land c) \equiv x \in A \cap (B \cap C) && \text{by Associativity} \\
+x \in A \cap (A \cup B) &\equiv a \land (a \lor b) \equiv x \in A && \text{by Absorption} \\
+x \in A \cup (A \cap B) &\equiv a \lor (a \land b) \equiv x \in A && \text{by Absorption}
+\end{aligned}
+$$
+
+Each chain is a biconditional for every $x$, so <Ref to="ax-3-3" /> gives the corresponding equalities.
+</ProofBlock>
+
+<ProofBlock title="Proof (element style)">
+For the fifth part, suppose first that $A \cap B = A$. Since $A \cap B \subset B$ by <Ref to="prop-3-13" />, we get $A \subset B$. Conversely, suppose $A \subset B$. We have $A \cap B \subset A$ by <Ref to="prop-3-13" />, and if $x \in A$ then $x \in B$, so $x \in A \cap B$; hence $A \subset A \cap B$, and <Ref to="prop-3-11" /> gives $A \cap B = A$.
+
+For the other equivalence, suppose $A \cup B = B$. Then $A \subset A \cup B = B$ by <Ref to="prop-3-13" /> and substitution. Conversely, suppose $A \subset B$. We have $B \subset A \cup B$ by <Ref to="prop-3-13" />, and if $x \in A \cup B$ then $x \in A$ or $x \in B$, and in either case $x \in B$; hence $A \cup B \subset B$, and <Ref to="prop-3-11" /> gives $A \cup B = B$. Both equivalences hold, so the three statements are equivalent.
+</ProofBlock>
+
+<RemarkBlock>
+These identities, together with the complement laws, are what it means to say that the subsets of a fixed ambient set form a **boolean algebra**: the same structure the connectives $\neg$, $\land$ and $\lor$ were shown to have in the first chapter, met a second time with sets in place of propositions.
+</RemarkBlock>
+
+### Power Sets
+
+Sets collect objects, and nothing forbids those objects from being sets themselves: here we collect all the subsets of one set into a single set, a construction we will meet far more often than its modest definition suggests.
+
+Collecting the subsets of $A$ is not a case of comprehension, since it does not carve out of a set already in hand: the subsets of $A$ are not among the elements of $A$, and there is no larger set on the table to cut them from. So the set has to be supplied.
+
+<AxiomBlock title="Power set">
+For every set $S$ there exists a set whose elements are exactly the subsets of $S$: for all sets $X$, $\forall S\,\exists P\,\forall X\,(X \in P \iff X \subset S)$.
+</AxiomBlock>
+
+<DefinitionBlock title="Power set">
+Let $A$ be a set. The **power set** of $A$, written $\mathcal{P}(A)$, is the unique set whose elements are exactly the subsets of $A$: for every set $X$, $X \in \mathcal{P}(A) \iff X \subset A$. We also write it $\{X \mid X \subset A\}$.
+</DefinitionBlock>
+
+<RemarkBlock>
+That last notation is the unrestricted form we rejected earlier, and it is safe here only because the axiom has already produced the set. The braces are naming a set we hold; writing $\{X \mid X \subset A\}$ with no axiom behind it would lead us back to Russell.
+</RemarkBlock>
+
+<ExampleBlock>
+Let $A = \{a, b\}$ with $a \neq b$. Then $\mathcal{P}(A) = \bigl\{\emptyset, \{a\}, \{b\}, A\bigr\}$. The elements of $\mathcal{P}(A)$ are sets, so we write $\{a\} \in \mathcal{P}(A)$ because $\{a\} \subset A$, while $a \in \mathcal{P}(A)$ is simply false.
+</ExampleBlock>
+
+<PropositionBlock title="Power set of the empty set">
+$\mathcal{P}(\emptyset) = \{\emptyset\}$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The claim is an equality of sets, so <Ref to="prop-3-11" /> lets us prove the two inclusions. For $\{\emptyset\} \subset \mathcal{P}(\emptyset)$ it is enough to check that $\emptyset$ is a member of the power set, which <Ref to="def-3-12" /> reduces to $\emptyset \subset \emptyset$. For the reverse inclusion we take an arbitrary $X \in \mathcal{P}(\emptyset)$; the same definition converts that membership into $X \subset \emptyset$, and since the empty set is a subset of every set we have $\emptyset \subset X$ as well, so mutual inclusion forces $X = \emptyset$. The logical proof collapses the same chain into biconditionals: membership in the power set is the subset relation, which against $\emptyset$ is equality with $\emptyset$, which is membership in $\{\emptyset\}$.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+($\implies$) Since $\emptyset \subset \emptyset$, <Ref to="def-3-12" /> gives $\emptyset \in \mathcal{P}(\emptyset)$, and hence $\{\emptyset\} \subset \mathcal{P}(\emptyset)$.
+
+($\impliedby$) Conversely, let $X \in \mathcal{P}(\emptyset)$. Then $X \subset \emptyset$, and since $\emptyset \subset X$ as well, <Ref to="prop-3-11" /> gives $X = \emptyset$, so $X \in \{\emptyset\}$. Thus $\mathcal{P}(\emptyset) \subset \{\emptyset\}$, and the two inclusions give the equality.
+</ProofBlock>
+
+<ProofBlock title="Proof (logical style)">
+For every set $X$,
+
+$$
+\begin{aligned}
+X \in \mathcal{P}(\emptyset) &\equiv X \subset \emptyset && \text{by the power set} \\
+                             &\equiv X = \emptyset && \text{since } \emptyset \subset X \\
+                             &\equiv X \in \{\emptyset\} && \text{by the singleton criterion}
+\end{aligned}
+$$
+
+The biconditional holds for every $X$, so <Ref to="ax-3-3" /> gives $\mathcal{P}(\emptyset) = \{\emptyset\}$.
+</ProofBlock>
+
+<TheoremBlock title="Power-set laws">
+Let $A$ and $B$ be sets. Then
+
+1. $\{\emptyset, A\} \subset \mathcal{P}(A)$;
+2. $A \subset B$ if and only if $\mathcal{P}(A) \subset \mathcal{P}(B)$;
+3. $\mathcal{P}(A) \cup \mathcal{P}(B) \subset \mathcal{P}(A \cup B)$;
+4. $\mathcal{P}(A) \cap \mathcal{P}(B) = \mathcal{P}(A \cap B)$.
+</TheoremBlock>
+
+<DiscussionBlock>
+Every claim reduces to <Ref to="def-3-12" />: a set belongs to a power set exactly when it is a subset of the set in question. The first is immediate from $\emptyset \subset A$ and $A \subset A$. The second is a biconditional, so it splits: forwards, an $X \in \mathcal{P}(A)$ has $X \subset A$ and $A \subset B$, and <Ref to="prop-3-10" /> chains them; backwards, the first part puts $A$ itself into $\mathcal{P}(A)$, so an inclusion of power sets hands us $A \in \mathcal{P}(B)$, which is $A \subset B$ read back through the definition. The third is one inclusion only, since a subset of $A$ or of $B$ is a subset of $A \cup B$ either way, and the reverse fails in general, as the example after the proof shows. The fourth is an equality, so both inclusions, and it holds because being a subset of both $A$ and $B$ is the same thing as being a subset of $A \cap B$.
+</DiscussionBlock>
+
+<ProofBlock>
+For the first claim, $\emptyset \subset A$ and $A \subset A$, so $\emptyset \in \mathcal{P}(A)$ and $A \in \mathcal{P}(A)$ by <Ref to="def-3-12" />, and therefore $\{\emptyset, A\} \subset \mathcal{P}(A)$.
+
+For the second, suppose $A \subset B$ and take $X \in \mathcal{P}(A)$. Then $X \subset A$, and with $A \subset B$ this gives $X \subset B$ by <Ref to="prop-3-10" />, so $X \in \mathcal{P}(B)$. Hence $\mathcal{P}(A) \subset \mathcal{P}(B)$. Conversely, suppose $\mathcal{P}(A) \subset \mathcal{P}(B)$. The first claim gives $A \in \mathcal{P}(A)$, so $A \in \mathcal{P}(B)$ and therefore $A \subset B$.
+
+For the third, let $X \in \mathcal{P}(A) \cup \mathcal{P}(B)$, so $X \in \mathcal{P}(A)$ or $X \in \mathcal{P}(B)$ by <Ref to="prop-3-7" />. If $X \in \mathcal{P}(A)$ then $X \subset A$, and every element of $X$ then lies in $A$ and so in $A \cup B$; if $X \in \mathcal{P}(B)$ the same argument runs through $B$. Either case gives $X \subset A \cup B$, that is, $X \in \mathcal{P}(A \cup B)$.
+
+For the fourth, let $X \in \mathcal{P}(A) \cap \mathcal{P}(B)$. Then $X \subset A$ and $X \subset B$, so every element of $X$ lies in $A$ and in $B$, hence in $A \cap B$. Thus $X \subset A \cap B$ and $X \in \mathcal{P}(A \cap B)$. Conversely, let $X \in \mathcal{P}(A \cap B)$. Every element of $X$ lies in $A \cap B$ and so lies in $A$, and equally in $B$, giving $X \subset A$ and $X \subset B$. Hence $X$ belongs to both $\mathcal{P}(A)$ and $\mathcal{P}(B)$, and therefore to their intersection.
+</ProofBlock>
+
+<ExampleBlock>
+The inclusion in the third claim really can be strict. Let $A = \{a\}$ and $B = \{b\}$ with $a \neq b$. Then $\{a, b\} \subset A \cup B$, so $\{a, b\} \in \mathcal{P}(A \cup B)$, but $\{a, b\}$ is a subset of neither $A$ nor $B$ and so lies in neither $\mathcal{P}(A)$ nor $\mathcal{P}(B)$.
+</ExampleBlock>
+
+<ProblemBlock>
+Let $A$ be a set and let $x$ be an object with $x \notin A$. Describe $\mathcal{P}(A \cup \{x\})$ in terms of $\mathcal{P}(A)$.
+</ProblemBlock>
+
+<ProblemBlock>
+Can $\mathcal{P}(A) \setminus \mathcal{P}(B)$ ever be the power set of some set? Prove your answer.
+</ProblemBlock>
+
+<ProblemBlock>
+Find a necessary and sufficient condition on $A$ and $B$ for $\mathcal{P}(A \setminus B) = \mathcal{P}(A)$, and prove that your condition works in both directions.
+</ProblemBlock>
+
+
+
+## Replacement
+
+Everything we have built so far either cuts a set down or pools sets together. Nothing we have assumed lets us take a set and change what is in it. Suppose we hold $\{3, 5, 9\}$ and want the set holding one more than each of those, $\{4, 6, 10\}$: comprehension carves out of a set we are holding, and none of $4$, $6$, $10$ lies in $\{3, 5, 9\}$, so there is nothing to carve them from. The axiom below closes that gap by letting a statement pair each element with its replacement.
+
+<AxiomBlock title="Replacement">
+Let $A$ be a set, and let $P(x, y)$ be a statement about an object $x \in A$ and an object $y$ such that for each $x \in A$ there is at most one $y$ making $P(x, y)$ true. Then there exists a set $B$ whose elements are exactly those partners: for any object $z$,
+
+$$
+z \in B \iff P(x, z) \text{ for some } x \in A.
+$$
+</AxiomBlock>
+
+The condition that each $x$ have at most one partner is what keeps the axiom honest. A statement free to pair one $x$ with many $y$ could sweep in everything in sight, and we would be back with the unrestricted notation and its paradox; tying each element to a single partner means every object in the new set is the partner of something in $A$, so nothing enters that $A$ did not put there.
+
+<ExampleBlock>
+Take $A = \{3, 5, 9\}$ and let $P(x, y)$ be the statement $y = x + 1$. Each $x$ in $A$ has exactly one partner, so the axiom applies, and the set it hands back is $\{4, 6, 10\}$.
+</ExampleBlock>
+
+<ExampleBlock>
+Take $A = \{3, 5, 9\}$ again, and let $P(x, y)$ be the statement $y = 1$. Each $x$ in $A$ still has exactly one partner, but it is the same partner every time, so the set produced is $\{1\}$. The axiom may return something smaller than what we started with, since nothing forces distinct elements to have distinct partners.
+</ExampleBlock>
+
+<Ref to="ax-3-3" /> makes that $B$ unique, so we may name it, and we write it $\{y : P(x, y) \text{ for some } x \in A\}$. As with the power set, those braces carry no carving set and are safe for the same reason: the axiom produced the set before the notation named it. When the partner of $x$ is written $f(x)$ we abbreviate further, to $\{f(x) : x \in A\}$ or $\{f(x) \mid x \in A\}$.
+
+We promised at the outset that our axioms would be overcomplete. 
+
+<PropositionBlock title="Comprehension from replacement">
+Let $A$ be a set and $Q$ a predicate. Then replacement alone produces a set whose elements are exactly the elements of $A$ for which $Q$ holds.
+</PropositionBlock>
+
+<DiscussionBlock>
+Replacement builds a set by transforming elements, while comprehension builds one by selecting them, so the work is to make a transformation do the selecting. We transform each element into itself, and only when $Q$ holds of it: the statement $P(x, y)$ saying "$x = y$ and $Q(x)$" pairs an element satisfying $Q$ with itself and leaves an element failing $Q$ with no partner at all. The at-most-one condition is then met for a reason worth noticing, since some elements have no partner rather than one, and the set of partners is exactly the set of elements we wanted to keep.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $P(x, y)$ be the statement "$x = y$ and $Q(x)$", and let $x \in A$. If $Q(x)$ holds, the only $y$ with $P(x, y)$ is $x$ itself; if $Q(x)$ fails, no $y$ satisfies $P(x, y)$. Either way there is at most one such $y$, so <Ref to="ax-3-8" /> applies and produces a set $B$ with $z \in B$ exactly when $P(x, z)$ holds for some $x \in A$.
+
+Suppose $z \in B$. Then some $x \in A$ has $x = z$ and $Q(x)$, so $z \in A$ by substitution, and $Q(z)$ likewise. Conversely, if $z \in A$ and $Q(z)$, then $x = z$ is itself a witness, so $z \in B$. Hence $z \in B \iff (z \in A \land Q(z))$ for every object $z$, which is the criterion of $\{x \in A \mid Q(x)\}$.
+</ProofBlock>
+
+So <Ref to="ax-3-4" /> could have been left out. We keep it anyway, and that is an editorial choice rather than anything the proposition settles: the discussion of Russell's paradox turned on carving into a set we already hold, and it is the axiom we reach for constantly. The two also combine, so to build $\{f(x) : x \in A,\ P(x)\}$ we first form $\{x \in A \mid P(x)\}$ by comprehension and then apply replacement to it.
+
+<RemarkBlock>
+Replacement is a schema, as comprehension is: one axiom for each statement $P$, not a single statement quantifying over all of them.
+</RemarkBlock>
+
+## Regularity (Optional)
+
+Our set-builder notation was rejected for producing a set that could not exist. The damage runs further than that one set: unrestricted, the notation also hands us the collection of every object at once, and since sets are objects by <Ref to="ax-3-2" />, such a collection would contain itself. A box holding itself is not something the picture we started from can draw.
+
+The intuition that keeps this from happening is that objects come in stages. At the bottom sit the objects that are not sets at all, such as the number $37$. Above them sit the sets built only from those, like $\{3, 4, 7\}$ and $\emptyset$. Above those sit the sets built from everything so far, like $\{3, 4, 7, \{3, 4, 7\}\}$, and so on upward. A box at any stage holds only boxes opened at earlier stages, so no box ever ends up inside itself.
+
+Writing that hierarchy down properly is a good deal of work, and we will not do it. We take instead the one consequence of it we need.
+
+<AxiomBlock title="Regularity">
+If $A$ is a non-empty set, then at least one element of $A$ is either not a set, or is disjoint from $A$.
+</AxiomBlock>
+
+Read against the hierarchy, the axiom says that some element of $A$ sits low enough to hold none of the others. It asks this of one element only, not of all of them.
+
+<ExampleBlock>
+Let $A = \bigl\{\{3, 4\},\ \{3, 4, \{3, 4\}\}\bigr\}$. Its first element $\{3, 4\}$ holds neither of the elements of $A$, since neither $3$ nor $4$ lies in $A$, so it is disjoint from $A$ and the axiom is satisfied. The second element sits a stage higher and does hold an element of $A$, namely $\{3, 4\}$, which the axiom permits.
+</ExampleBlock>
+
+<ProblemBlock>
+Show that the unrestricted notation of the [set-builder section](#3-set-builder-notation), had we assumed it rather than rejected it, would imply <Ref to="ax-3-4" />, <Ref to="ax-3-5" />, <Ref to="ax-3-6" />, <Ref to="ax-3-7" /> and <Ref to="ax-3-8" />, and would therefore have spared us most of this chapter.
+</ProblemBlock>
+
+<ProblemBlock>
+Use regularity, together with <Ref to="ax-3-5" />, to show that $A \notin A$ for every set $A$. Show further that for any two sets $A$ and $B$, either $A \notin B$ or $B \notin A$, or both.
+</ProblemBlock>
+
+<ProblemBlock>
+Show, assuming the other axioms, that the unrestricted notation is equivalent to postulating a set $\Omega$ containing every object: if the notation is permitted then such an $\Omega$ exists, and if such an $\Omega$ exists then the notation is legitimate.
+</ProblemBlock>
+
+The second problem is worth a second look once it is done. It says that for any set $A$ there is always an object outside $A$, namely $A$ itself, so we may always add one more element and form the larger set $A \cup \{A\}$. It also gives a second route to <Ref to="prop-3-5" />, since a set $\Omega$ holding every object would hold itself, which regularity forbids. We proved that proposition from comprehension alone, so the two arguments lean on nothing in common.
+
+<RemarkBlock>
+One may fairly ask whether we need this axiom, since it is less intuitive than the others. For analysis we do not: the sets we meet are all low in the hierarchy, sets of ordinary objects or sets of those, and nothing later in these notes depends on regularity. It matters for set theory pursued for its own sake, and we state it here so the list is complete.
+</RemarkBlock>
+
+<Exercises kind="answers" lesson={3}>
+
+<AnswerExercise>
+Each construction below is licensed by exactly one axiom. Name it.
+
+<Answer
+  kind="choice"
+  options={["Extensionality.", "Pairing.", "Union.", "Comprehension."]}
+  answer="Pairing."
+>
+From two objects $x$ and $y$, the set $\{x, y\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Comprehension.", "Replacement.", "Power set.", "Pairing."]}
+  answer="Comprehension."
+>
+From a set $A$ and a predicate $P$, the set of those elements of $A$ satisfying $P$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Extensionality.", "Pairing.", "Comprehension.", "Union."]}
+  answer="Extensionality."
+>
+That $\{2, 3\}$ and $\{3, 2, 2\}$ are one and the same set.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Extensionality.", "Pairing.", "Union.", "Power set."]}
+  answer="Union."
+>
+From a set $S$ whose elements are sets, the set of every object belonging to one of them.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Set-builder notation, and the restriction that makes it safe.
+
+<Answer
+  kind="choice"
+  options={[
+    "$y \\in A$ and $P(y)$.",
+    "$y \\in A$ or $P(y)$.",
+    "If $y \\in A$ then $P(y)$.",
+    "$P(y)$."
+  ]}
+  answer={"$y \\in A$ and $P(y)$."}
+>
+The statement $y \in \{x \in A \mid P(x)\}$ says exactly:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$A$.", "$\\emptyset$.", "$\\{A\\}$.", "It is not a set."]}
+  answer="$A$."
+>
+The set $\{x \in A \mid x = x\}$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$R \\notin A$.",
+    "$R \\in A$ and $R \\notin R$.",
+    "$R \\in R$.",
+    "Nothing: $R$ is not a set."
+  ]}
+  answer={"$R \\notin A$."}
+>
+Let $A$ be any set and put $R = \{x \in A \mid x \notin x\}$, which comprehension makes a set. Running Russell's argument on $R$ now establishes:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $S = \{1, 2, 3\}$ and $T = \{3, 4\}$, with complements taken in $X = \{1, 2, 3, 4, 5\}$.
+
+<Answer
+  kind="choice"
+  options={["$\\{1, 2\\}$.", "$\\{1, 2, 3\\}$.", "$\\{4\\}$.", "$\\{1, 2, 4\\}$."]}
+  answer={"$\\{1, 2\\}$."}
+>
+$S \setminus T$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$\\{5\\}$.", "$\\emptyset$.", "$\\{1, 2, 5\\}$.", "$\\{4, 5\\}$."]}
+  answer={"$\\{5\\}$."}
+>
+$\overline{S \cup T}$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$\\{1, 2, 3, 4\\}$.", "$\\{3\\}$.", "$\\{S, T\\}$.", "$\\{1, 2, 3, 4, 5\\}$."]}
+  answer={"$\\{1, 2, 3, 4\\}$."}
+>
+$\bigcup \{S, T\}$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Write $s$, $t$ and $r$ for the statements $x \in S$, $x \in T$ and $x \in R$, with $x$ ranging over an ambient set containing all three. Give the membership condition of each set below.
+
+<Answer kind="formula" vars="s t" equivalentTo="¬(s ∧ t)" connectives="¬ ∧ ∨">
+$\overline{S \cap T}$
+</Answer>
+
+<Answer kind="formula" vars="s t r" equivalentTo="s ∧ ¬(t ∨ r)" connectives="¬ ∧ ∨">
+$S \setminus (T \cup R)$
+</Answer>
+
+<Answer kind="formula" vars="s t" equivalentTo="(s ∧ ¬t) ∨ (t ∧ ¬s)" connectives="⊕">
+$(S \setminus T) \cup (T \setminus S)$, written with $\oplus$ and nothing else.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+An identity of sets fails as soon as one object falls on different sides of it, so a counterexample is a choice of which of the sets that object lies in. Write $a$, $b$, $c$ for $x \in A$, $x \in B$, $x \in C$, and place one $x$ in each case.
+
+<Answer
+  kind="assignment"
+  vars="a b c"
+  formula="((a ∧ ¬b) ∧ ¬c) ↔ (a ∧ ¬(b ∧ ¬c))"
+  holds={false}
+>
+$(A \setminus B) \setminus C$ against $A \setminus (B \setminus C)$.
+</Answer>
+
+<Answer
+  kind="assignment"
+  vars="a b c"
+  formula="(a ∨ (b ∧ c)) ↔ ((a ∨ b) ∧ c)"
+  holds={false}
+>
+$A \cup (B \cap C)$ against $(A \cup B) \cap C$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Power sets, counted.
+
+<Answer kind="choice" options={["3.", "6.", "8.", "9."]} answer="8.">
+For distinct $a$, $b$, $c$, the set $\mathcal{P}(\{a, b, c\})$ has how many elements?
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\emptyset$.",
+    "$\\{\\emptyset\\}$.",
+    "$\\bigl\\{\\{\\emptyset\\}\\bigr\\}$.",
+    "$\\bigl\\{\\emptyset, \\{\\emptyset\\}\\bigr\\}$."
+  ]}
+  answer={"$\\bigl\\{\\emptyset, \\{\\emptyset\\}\\bigr\\}$."}
+>
+$\mathcal{P}(\{\emptyset\})$ is:
+</Answer>
+
+<Answer kind="choice" options={["1.", "2.", "4.", "8."]} answer="4.">
+And $\mathcal{P}\bigl(\mathcal{P}(\mathcal{P}(\emptyset))\bigr)$ has how many elements?
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Replacement, and the condition it imposes.
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\bigl\\{\\{1\\}, \\{2\\}, \\{3\\}\\bigr\\}$.",
+    "$\\{1, 2, 3\\}$.",
+    "$\\bigl\\{\\{1, 2, 3\\}\\bigr\\}$.",
+    "$\\emptyset$."
+  ]}
+  answer={"$\\bigl\\{\\{1\\}, \\{2\\}, \\{3\\}\\bigr\\}$."}
+>
+Take $A = \{1, 2, 3\}$ and let $P(x, y)$ be the statement $y = \{x\}$. The set replacement returns is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$y = x$.", "$y \\neq x$.", "$y = \\{x\\}$.", "$y = \\emptyset$."]}
+  answer={"$y \\neq x$."}
+>
+Which of these statements does replacement refuse?
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+For sets $A$ and $B$, the **symmetric difference** is
+$$
+A \oplus B \;\defeq\; (A \setminus B) \cup (B \setminus A),
+$$
+the set of objects belonging to exactly one of the two.
+
+<Answer
+  kind="choice"
+  options={[
+    "An odd number of $A$, $B$, $C$.",
+    "Exactly one of $A$, $B$, $C$.",
+    "At least one of $A$, $B$, $C$.",
+    "Exactly two of $A$, $B$, $C$."
+  ]}
+  answer={"An odd number of $A$, $B$, $C$."}
+>
+An object lies in $(A \oplus B) \oplus C$ exactly when it belongs to:
+</Answer>
+
+<Answer kind="formula" vars="a b c" truth="10010110">
+Write that condition in $a$, $b$, $c$. Spelling the four cases out with $\land$, $\lor$ and $\neg$ counts, and so does the short answer, which uses $\oplus$ and one pair of brackets and nothing else. Then try the other bracketing of that short answer, and say what the two verdicts together tell you about $A \oplus (B \oplus C)$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Each condition below holds for some pairs of sets and not others. Say for which.
+
+<Answer
+  kind="choice"
+  options={[
+    "Both $A$ and $B$ are empty.",
+    "$A = \\emptyset$.",
+    "$A = B$.",
+    "$A$ and $B$ are disjoint."
+  ]}
+  answer="Both $A$ and $B$ are empty."
+>
+$A \cup B = \emptyset$:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$A$ and $B$ are disjoint.",
+    "$B = \\emptyset$.",
+    "$A = B$.",
+    "$B \\subset A$."
+  ]}
+  answer={"$A$ and $B$ are disjoint."}
+>
+$A \setminus B = A$:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$A = B$.", "$A = \\emptyset$.", "$B \\subset A$.", "All $A$ and $B$."]}
+  answer="$A = B$."
+>
+$A \cup B = A \cap B$:
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={3}>
+
+The last two sheets were about statements. This one is about objects, and about the sets that hold them.
+
+The editor has one type, `Obj`, and its terms are the objects of this chapter. Sets are objects too by <Ref to="ax-3-2" />, so a set and its elements are terms of that same type, and `x ∈ A` is a statement about any two of them. Nothing marks off the objects that are sets from those that are not, and every exercise below is about sets.
+
+The notation is typed with the backslash abbreviations: `\in` for ∈, `\nin` for ∉, `\sub` for ⊆, `\cup` for ∪, `\cap` for ∩, `\emptyset` for ∅ and `\powerset` for 𝒫. The difference `A \ B` is a plain backslash.
+
+### Inclusion
+
+An inclusion is not a new kind of statement. `A ⊆ B` is `∀ x, x ∈ A → x ∈ B` written short, so it is proved the way an implication is, by `intro`, and used the way an implication is, by applying it: with `h : A ⊆ B` and `hx : x ∈ A`, the term `h x hx` proves `x ∈ B`. A goal `∀ x, p x` behaves the same way, `intro x` fixing an arbitrary `x` and leaving `p x`.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B : Obj) (h : A ⊆ B) (x : Obj) (hx : x ∈ A) : x ∈ B := by`}
+  template={`  exact h x hx`}
+>
+An inclusion applied to an object and to a proof that the object lies in the smaller set.
+</LeanExample>
+
+The operations are nothing more than their membership criteria. `x ∈ A ∪ B` is the disjunction `x ∈ A ∨ x ∈ B`, not merely equivalent to it, so `left`, `right` and `rcases` work on a membership in a union as they do on any disjunction. `x ∈ A ∩ B` is the conjunction `x ∈ A ∧ x ∈ B`, so `⟨_, _⟩` builds one and `.left` and `.right` take one apart.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B : Obj) : A ⊆ A ∪ B := by`}
+  template={`  intro x hx\n  left\n  exact hx`}
+>
+The first `intro` fixes the object, the second assumes it lies in $A$.
+</LeanExample>
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B : Obj) : A ∩ B ⊆ A := by`}
+  template={`  intro x hx\n  exact hx.left`}
+>
+Half of a conjunction, reached through the criterion for the intersection.
+</LeanExample>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : A ∩ B ⊆ A ∪ B := by`}>
+Both criteria at once: take the conjunction apart, then choose a side of the disjunction.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : A ⊆ B → B ⊆ C → A ⊆ C := by`}>
+Subsets are transitive.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : A ⊆ C → B ⊆ C → A ∪ B ⊆ C := by`}>
+A set containing both $A$ and $B$ contains their union.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : C ⊆ A → C ⊆ B → C ⊆ A ∩ B := by`}>
+And a set contained in both is contained in their intersection.
+</LeanExercise>
+
+### Equality
+
+Two sets are equal when they have the same elements, and `Set.ext` is that axiom: handed `∀ x, x ∈ A ↔ x ∈ B` it returns `A = B`. So `apply Set.ext` turns a goal `A = B` into that biconditional, `intro x` fixes the object, and `constructor` splits the biconditional into its two directions.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A : Obj) : A ∩ A = A := by`}
+  template={`  apply Set.ext\n  intro x\n  constructor\n  · intro h\n    exact h.left\n  · intro h\n    exact ⟨h, h⟩`}
+>
+Idempotence of the intersection, which is idempotence of $\land$ underneath.
+</LeanExample>
+
+Mutual inclusion says the same thing, and `Set.subset_antisymm` is <Ref to="prop-3-11" />. Applying it leaves the two inclusions as separate goals, which is often the shorter road, since neither of them mentions the biconditional.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B : Obj) : A ∪ (A ∩ B) = A := by`}
+  template={`  apply Set.subset_antisymm\n  · intro x hx\n    rcases hx with h | h\n    · exact h\n    · exact h.left\n  · intro x hx\n    left\n    exact hx`}
+>
+Absorption. The harder inclusion splits on the union; the other one is a line.
+</LeanExample>
+
+#### `have`
+
+A proof that needs a step of its own records it with `have`. Writing `have h : p := …` adds `h : p` to the context, and what follows `:=` is either a term or `by` with a block indented under it.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B C : Obj) (h : A ⊆ B ∩ C) (x : Obj) (hx : x ∈ A) : x ∈ C := by`}
+  template={`  have hbc : x ∈ B ∩ C := h x hx\n  exact hbc.right`}
+>
+The intermediate membership is named, and then taken apart.
+</LeanExample>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : A ∪ B = B ∪ A := by`}>
+The order of a union carries no information.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by`}>
+The distributive law left unproved in <Ref to="thm-3-4" />.
+</LeanExercise>
+
+### Difference
+
+`x ∈ A \ B` is `x ∈ A ∧ ¬(x ∈ B)`, a conjunction whose right half is a negation, which is to say a function into `False`.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B x : Obj) (h : x ∈ A \\ B) : x ∉ B := by`}
+  template={`  exact h.right`}
+>
+The negative half, taken out of the conjunction.
+</LeanExample>
+
+And `x ∈ ∅` is `False` itself. There is nothing to do with such a hypothesis but close the branch, which `h.elim` does, proving whatever the goal happens to be.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A x : Obj) (h : x ∈ ∅) : x ∈ A := by`}
+  template={`  exact h.elim`}
+>
+Nothing lies in the empty set, so this branch never arises.
+</LeanExample>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : A ∪ (B \\ A) = A ∪ B := by`}>
+Taking $A$ out of $B$ first costs the union nothing.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : A \\ (B ∩ C) = (A \\ B) ∪ (A \\ C) := by`}>
+De Morgan's second law, with the complement written as a difference.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B C : Obj) : A \\ (B ∪ C) = (A \\ B) ∩ (A \\ C) := by`}>
+Its companion.
+</LeanExercise>
+
+### Symmetric difference
+
+For sets $A$ and $B$, the symmetric difference $A \oplus B$ is $(A \setminus B) \cup (B \setminus A)$, the set of objects belonging to exactly one of the two. The editor has no notation for it, so the statements below carry it written out.
+
+An equation between sets is used with `rw`: from `h : A = B`, `rw [h]` replaces $A$ by $B$ in the goal, and `rw [h] at k` does it inside the hypothesis `k`.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A B x : Obj) (h : A = B) (hx : x ∈ A) : x ∈ B := by`}
+  template={`  rw [h] at hx\n  exact hx`}
+>
+Substitution, which is what an equation is for.
+</LeanExample>
+
+<LeanExercise lesson={3} statement={`example (A : Obj) : (A \\ A) ∪ (A \\ A) = ∅ := by`}>
+$A \oplus A = \emptyset$.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A : Obj) : (A \\ ∅) ∪ (∅ \\ A) = A := by`}>
+$A \oplus \emptyset = A$.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : ((A \\ B) ∪ (B \\ A)) \\ (A \\ B) = B \\ A := by`}>
+$(A \oplus B) \setminus (A \setminus B) = B \setminus A$.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : (A \\ B) ∪ (B \\ A) = ∅ → A = B := by`}>
+If $A \oplus B$ is empty then $A$ and $B$ are the same set.
+</LeanExercise>
+
+### Power sets
+
+`X ∈ 𝒫 A` is `X ⊆ A`, which is a `∀` again, so a membership in a power set opens with `intro` like any other inclusion.
+
+<LeanExample
+  lesson={3}
+  statement={`example (A : Obj) : A ∈ 𝒫 A := by`}
+  template={`  intro x hx\n  exact hx`}
+>
+Every set is a subset of itself, and so an element of its own power set.
+</LeanExample>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : A ⊆ B → 𝒫 A ⊆ 𝒫 B := by`}>
+Half of <Ref to="thm-3-6" />, part two.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : 𝒫 (A ∩ B) = 𝒫 A ∩ 𝒫 B := by`}>
+And part four of it.
+</LeanExercise>
+
+<LeanExercise lesson={3} statement={`example (A B : Obj) : 𝒫 (A \\ B) ⊆ (𝒫 A \\ 𝒫 B) ∪ 𝒫 ∅ := by`}>
+Since $\mathcal{P}(\emptyset)$ is $\{\emptyset\}$, this is the inclusion $\mathcal{P}(A \setminus B) \subset \bigl(\mathcal{P}(A) \setminus \mathcal{P}(B)\bigr) \cup \{\emptyset\}$.
+</LeanExercise>
+
+</Exercises>

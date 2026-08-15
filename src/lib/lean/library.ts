@@ -123,6 +123,36 @@ const COURSE: LibraryEntry[] = [
     lesson: 1,
     origin: "exercise",
   },
+
+  // --- Lesson 3: sets ------------------------------------------------------
+  {
+    name: "Set.ext",
+    statement: "∀ {A B : Obj}, (∀ x : Obj, x ∈ A ↔ x ∈ B) → A = B",
+    lesson: 3,
+    origin: "axiom",
+    note: "extensionality: sets with the same elements are equal",
+  },
+  {
+    name: "Set.ext_iff",
+    statement: "∀ {A B : Obj}, A = B ↔ (∀ x : Obj, x ∈ A ↔ x ∈ B)",
+    lesson: 3,
+    origin: "theorem",
+    note: "extensionality and substitution, in one biconditional",
+  },
+  {
+    name: "Set.subset_antisymm",
+    statement: "∀ {A B : Obj}, A ⊆ B → B ⊆ A → A = B",
+    lesson: 3,
+    origin: "theorem",
+    note: "mutual inclusion is equality",
+  },
+  {
+    name: "Set.empty_subset",
+    statement: "∀ {A : Obj}, ∅ ⊆ A",
+    lesson: 3,
+    origin: "theorem",
+    note: "the empty set is a subset of every set",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -209,6 +239,16 @@ export const BUILTINS: Record<string, string> = {
   Not: "Prop → Prop",
   Eq: "∀ {α : Type}, α → α → Prop",
   Exists: "∀ {α : Type}, (α → Prop) → Prop",
+  // Sets, as the chapter has them: one universe of objects, membership between
+  // any two of them, and the operations built on top.
+  Obj: "Type",
+  Mem: "Obj → Obj → Prop",
+  Subset: "Obj → Obj → Prop",
+  Union: "Obj → Obj → Obj",
+  Inter: "Obj → Obj → Obj",
+  Sdiff: "Obj → Obj → Obj",
+  Powerset: "Obj → Obj",
+  Empty: "Obj",
   "Nat.add": "ℕ → ℕ → ℕ",
   "Nat.sub": "ℕ → ℕ → ℕ",
   "Nat.mul": "ℕ → ℕ → ℕ",

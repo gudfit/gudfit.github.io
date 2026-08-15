@@ -82,11 +82,17 @@ function argTerm(step: TacticStep, tokens: Token[] = step.args): Expr {
   }
 }
 
-function lookup(goal: Goal, name: string, step: TacticStep): Hyp {
+function lookupHyp(goal: Goal, name: string): Hyp | null {
   for (let i = goal.hyps.length - 1; i >= 0; i--) {
     if (goal.hyps[i].name === name) return goal.hyps[i];
   }
-  fail(step, `unknown hypothesis '${name}'`);
+  return null;
+}
+
+function lookup(goal: Goal, name: string, step: TacticStep): Hyp {
+  const found = lookupHyp(goal, name);
+  if (!found) fail(step, `unknown hypothesis '${name}'`);
+  return found;
 }
 
 function withoutHyp(goal: Goal, name: string): Hyp[] {
@@ -155,7 +161,7 @@ function destructure(goal: Goal, hyp: Hyp, pattern: Pattern, step: TacticStep): 
   }
 
   if (pattern.k === "alt") {
-    const disjunction = asOr(hyp.type);
+    const disjunction = asOr(whnf(hyp.type));
     if (!disjunction) {
       fail(
         step,
@@ -177,9 +183,10 @@ function destructure(goal: Goal, hyp: Hyp, pattern: Pattern, step: TacticStep): 
   }
 
   // Tuple: conjunction, equivalence or existential.
-  const conjunction = asAnd(hyp.type);
-  const equivalence = asIff(hyp.type);
-  const existential = asExists(hyp.type);
+  const criterion = whnf(hyp.type);
+  const conjunction = asAnd(criterion);
+  const equivalence = asIff(criterion);
+  const existential = asExists(criterion);
 
   let parts: Expr[];
   let names: string[];
@@ -429,7 +436,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
     }
 
     case "constructor": {
-      const conjunction = asAnd(goal.target);
+      const conjunction = asAnd(whnf(goal.target));
       if (conjunction) {
         replaceGoal(
           state,
@@ -438,7 +445,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
         );
         return;
       }
-      const equivalence = asIff(goal.target);
+      const equivalence = asIff(whnf(goal.target));
       if (equivalence) {
         replaceGoal(
           state,
@@ -456,7 +463,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
 
     case "left":
     case "right": {
-      const disjunction = asOr(goal.target);
+      const disjunction = asOr(whnf(goal.target));
       if (!disjunction) fail(step, `'${name}' needs a goal of the form a ∨ b`);
       replaceGoal(state, withHyps(goal, goal.hyps, disjunction[name === "left" ? 0 : 1], goal.tag));
       return;
@@ -544,7 +551,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
     }
 
     case "use": {
-      const existential = asExists(goal.target);
+      const existential = asExists(whnf(goal.target));
       if (!existential) fail(step, `'use' needs a goal of the form ∃ x, …`);
       const witness = argTerm(step);
       const remaining = subst(existential.body, existential.x, witness);
@@ -573,7 +580,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
       const hypName = step.args[0]?.text;
       if (!hypName) fail(step, "'cases' needs a hypothesis");
       const hyp = lookup(goal, hypName, step);
-      const disjunction = asOr(hyp.type);
+      const disjunction = asOr(whnf(hyp.type));
       const pattern: Pattern = disjunction
         ? { k: "alt", parts: [{ k: "name", name: hypName }, { k: "name", name: hypName }] }
         : { k: "tuple", parts: [{ k: "name", name: `${hypName}.1` }, { k: "name", name: `${hypName}.2` }] };
@@ -665,23 +672,39 @@ function runFocus(state: ProofState, step: TacticStep): void {
 }
 
 function runDestructure(state: ProofState, step: TacticStep, goal: Goal, name: string): void {
-  let hypName: string;
+  let subject: Token[];
   let patternTokens: Token[];
 
   if (name === "rcases") {
-    hypName = step.args[0]?.text ?? "";
     const withIndex = step.args.findIndex((t) => t.text === "with");
     if (withIndex < 0) fail(step, "'rcases h with …' needs a pattern after 'with'");
+    subject = step.args.slice(0, withIndex);
     patternTokens = step.args.slice(withIndex + 1);
   } else {
     const assign = step.args.findIndex((t) => t.text === ":=");
     if (assign < 0) fail(step, "'obtain ⟨…⟩ := h' needs ':=' followed by a hypothesis");
     patternTokens = step.args.slice(0, assign);
-    hypName = step.args[assign + 1]?.text ?? "";
+    subject = step.args.slice(assign + 1);
   }
 
-  if (!hypName) fail(step, `'${name}' needs a hypothesis to take apart`);
-  const hyp = lookup(goal, hypName, step);
+  if (subject.length === 0) fail(step, `'${name}' needs a hypothesis to take apart`);
+
+  // Usually a hypothesis; anything else is elaborated where it stands, so that
+  // `rcases not_or.mp h with ha | hb` reads as it does in Lean.
+  const named = subject.length === 1 ? lookupHyp(goal, subject[0].text) : null;
+  let hyp: Hyp;
+  if (named) {
+    hyp = named;
+  } else {
+    try {
+      const result = elabTerm(goal, argTerm(step, subject), null, state.metas, state.env);
+      hyp = { name: subject.map((t) => t.text).join(""), type: state.metas.resolve(result.type) };
+    } catch (error) {
+      if (error instanceof ElabError) fail(step, error.message);
+      throw error;
+    }
+  }
+
   const pattern = parsePattern(patternTokens, step);
   replaceGoal(state, ...destructure(goal, hyp, pattern, step));
 }

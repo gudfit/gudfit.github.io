@@ -7,7 +7,10 @@ import { showGoal } from "./check";
 import type { Goal } from "./elab";
 import { TYPE_NAMES, tokenize, type Token } from "./syntax";
 
-const CONNECTIVES = new Set(["→", "↔", "∧", "∨", "¬", "∀", "∃", "⊢", "←", "≠", "≤", "≥", "∈"]);
+const CONNECTIVES = new Set([
+  "→", "↔", "∧", "∨", "¬", "∀", "∃", "⊢", "←", "≠", "≤", "≥",
+  "∈", "∉", "⊆", "⊂", "∪", "∩", "\\", "∅", "𝒫",
+]);
 
 export function escapeHtml(text: string): string {
   return text

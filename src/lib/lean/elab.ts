@@ -165,7 +165,9 @@ function projection(
   // A library lemma still carries its implicit binders; open them so that the
   // head of its statement is visible.
   const [base, baseType] = openImplicitsApplied(receiver, receiverType, state);
-  const namespaceName = headConstant(state.metas.resolve(baseType));
+  // `hx : x ∈ A ∩ B` is a conjunction once the criterion is unfolded, so `hx.left`
+  // has to look for the field in `And` rather than in `Mem`.
+  const namespaceName = headConstant(whnf(state.metas.resolve(baseType)));
   if (!namespaceName) return null;
 
   const resolvedField = /^[0-9]+$/.test(field)
@@ -209,27 +211,32 @@ function resolveName(name: string, state: State): [Expr, Expr] {
   const global = state.env.lookup(name);
   if (global) return [Const(name), global];
 
-  // `h.left`, `not_or.mp`: split at the last dot and try dot notation, on a
-  // hypothesis or on a lemma from the library.
-  const dot = name.lastIndexOf(".");
-  if (dot > 0) {
-    const prefix = name.slice(0, dot);
-    const field = name.slice(dot + 1);
+  // `h.left`, `not_or.mp`, `h.right.left`: the longest prefix that names
+  // something is the receiver, and what follows it is a chain of fields. A
+  // library name carries dots of its own, which is why the longest goes first.
+  const parts = name.split(".");
+  for (let cut = parts.length - 1; cut >= 1; cut--) {
+    const prefix = parts.slice(0, cut).join(".");
     const local = lookupLocal(state.hyps, prefix);
-    const receiver: [Expr, Expr] | null = local
-      ? [{ k: "var", name: prefix }, local.type]
-      : (() => {
-          const lemma = state.env.lookup(prefix);
-          return lemma ? [Const(prefix), lemma] : null;
-        })();
+    const lemma = local ? null : state.env.lookup(prefix);
+    if (!local && !lemma) continue;
 
-    if (receiver) {
-      const projected = projection(receiver[0], receiver[1], field, state);
-      if (projected) return projected;
-      throw new ElabError(
-        `'${prefix}' has type ${pretty(state.metas.resolve(receiver[1]))}, which has no field '${field}'`,
-      );
+    let current: [Expr, Expr] = local
+      ? [{ k: "var", name: prefix }, local.type]
+      : [Const(prefix), lemma!];
+
+    let path = prefix;
+    for (const field of parts.slice(cut)) {
+      const projected = projection(current[0], current[1], field, state);
+      if (!projected) {
+        throw new ElabError(
+          `'${path}' has type ${pretty(state.metas.resolve(current[1]))}, which has no field '${field}'`,
+        );
+      }
+      current = projected;
+      path = `${path}.${field}`;
     }
+    return current;
   }
 
   const suggestion = suggest(name, state);
@@ -277,23 +284,25 @@ function elaborate(term: Expr, expected: Expr | null, state: State): { term: Exp
     throw new ElabError("this proof still contains 'sorry'");
   }
 
-  // Anonymous constructor: ⟨_, _⟩ against ∧, ↔ or ∃.
+  // Anonymous constructor: ⟨_, _⟩ against ∧, ↔ or ∃. The shape is looked for
+  // under the criterion, so that ⟨_, _⟩ builds an `x ∈ A ∩ B` as well as a `∧`.
   const anon = asConst(term, "_anon", 2);
   if (anon) {
     if (!target) throw new ElabError("cannot tell what ⟨…⟩ should build here");
-    const conj = asConst(target, "And", 2);
+    const shape = whnf(target);
+    const conj = asConst(shape, "And", 2);
     if (conj) {
       const left = elaborate(anon[0], conj[0], state);
       const right = elaborate(anon[1], conj[1], state);
       return { term: app(Const("And.intro"), left.term, right.term), type: target };
     }
-    const iff = asConst(target, "Iff", 2);
+    const iff = asConst(shape, "Iff", 2);
     if (iff) {
       const forward = elaborate(anon[0], { k: "pi", x: "_", dom: iff[0], body: iff[1], imp: false }, state);
       const backward = elaborate(anon[1], { k: "pi", x: "_", dom: iff[1], body: iff[0], imp: false }, state);
       return { term: app(Const("Iff.intro"), forward.term, backward.term), type: target };
     }
-    const exists = asConst(target, "Exists", 2);
+    const exists = asConst(shape, "Exists", 2);
     if (exists) {
       const witness = elaborate(anon[0], exists[0], state);
       const property = elaborate(anon[1], app(exists[1], witness.term), state);
@@ -309,15 +318,12 @@ function elaborate(term: Expr, expected: Expr | null, state: State): { term: Exp
     let domain = term.dom;
     let codomain: Expr | null = null;
     if (target) {
-      if (target.k !== "pi") {
-        const unfolded = asConst(target, "Not", 1);
-        if (!unfolded) throw new ElabError(`'fun' does not prove ${pretty(target)}`);
-        domain = domain ?? unfolded[0];
-        codomain = Const("False");
-      } else {
-        domain = domain ?? target.dom;
-        codomain = subst(target.body, target.x, { k: "var", name: term.x });
-      }
+      // `¬p` is `p → False`, and `x ∈ A \ B` hides one too, so it is the
+      // criterion rather than the written form that has to be a function type.
+      const shape = whnf(target);
+      if (shape.k !== "pi") throw new ElabError(`'fun' does not prove ${pretty(target)}`);
+      domain = domain ?? shape.dom;
+      codomain = subst(shape.body, shape.x, { k: "var", name: term.x });
     }
     if (!domain) throw new ElabError(`cannot infer the type of '${term.x}'`);
     state.hyps.push({ name: term.x, type: domain });
@@ -340,6 +346,19 @@ function elaborate(term: Expr, expected: Expr | null, state: State): { term: Exp
     return { term: inferred.term, type: target };
   }
   return inferred;
+}
+
+/** The field of a term, as the parser records `(h hx).left`. */
+function fieldOf(receiver: Expr, field: Expr, state: State): { term: Expr; type: Expr } {
+  if (field.k !== "const") throw new ElabError("a field has to be a name");
+  const base = infer(receiver, state);
+  const projected = projection(base.term, base.type, field.name, state);
+  if (!projected) {
+    throw new ElabError(
+      `this term has type ${pretty(state.metas.resolve(base.type))}, which has no field '${field.name}'`,
+    );
+  }
+  return { term: projected[0], type: projected[1] };
 }
 
 function infer(term: Expr, state: State): { term: Expr; type: Expr } {
@@ -365,8 +384,9 @@ function infer(term: Expr, state: State): { term: Expr; type: Expr } {
       throw new ElabError("cannot infer the type of this function; give the goal first");
     case "app": {
       const { head, args } = unfoldApp(term);
-      let current = infer(head, state);
-      for (const arg of args) {
+      const dotted = head.k === "const" && head.name === "_field" && args.length >= 2;
+      let current = dotted ? fieldOf(args[0], args[1], state) : infer(head, state);
+      for (const arg of dotted ? args.slice(2) : args) {
         let type = openImplicits(current.type, state);
         if (type.k !== "pi") {
           throw new ElabError(
