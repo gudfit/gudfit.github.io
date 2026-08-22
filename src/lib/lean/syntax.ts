@@ -16,8 +16,15 @@ import {
   Lam,
   Lit,
   Not,
+  Comp,
+  Iinter,
+  Image,
+  Iunion,
   Or,
+  Pair,
   Pi,
+  Preimage,
+  Prod,
   Sort,
   Var,
   app,
@@ -120,6 +127,8 @@ export const TYPE_NAMES = new Set([
 
 /** Multi-character symbols, longest first so that `:=` never lexes as `:`. */
 const SYMBOLS = [
+  "⁻¹'",
+  "''",
   "<->",
   "?_",
   "<;>",
@@ -155,6 +164,8 @@ const SYMBOLS = [
   "∩",
   "∅",
   "𝒫",
+  "⋃",
+  "⋂",
   "\\",
   "×",
   "(",
@@ -462,13 +473,24 @@ class Parser {
   }
 
   private multiplicative(): Expr {
+    let left = this.setImage();
+    for (;;) {
+      if (this.eat("*")) left = app(Const("Nat.mul"), left, this.setImage());
+      else if (this.eat("/")) left = app(Const("Nat.div"), left, this.setImage());
+      else if (this.eat("%")) left = app(Const("Nat.mod"), left, this.setImage());
+      else if (this.eat("×")) left = Prod(left, this.setImage());
+      else if (this.eat("∩")) left = app(Const("Inter"), left, this.setImage());
+      else if (this.eat("\\")) left = app(Const("Sdiff"), left, this.setImage());
+      else return left;
+    }
+  }
+
+  /** `f '' S` and `f ⁻¹' U`, which bind tighter than the set operations. */
+  private setImage(): Expr {
     let left = this.power();
     for (;;) {
-      if (this.eat("*")) left = app(Const("Nat.mul"), left, this.power());
-      else if (this.eat("/")) left = app(Const("Nat.div"), left, this.power());
-      else if (this.eat("%")) left = app(Const("Nat.mod"), left, this.power());
-      else if (this.eat("∩")) left = app(Const("Inter"), left, this.power());
-      else if (this.eat("\\")) left = app(Const("Sdiff"), left, this.power());
+      if (this.eat("''")) left = Image(left, this.power());
+      else if (this.eat("⁻¹'")) left = Preimage(left, this.power());
       else return left;
     }
   }
@@ -476,6 +498,7 @@ class Parser {
   private power(): Expr {
     const left = this.application();
     if (this.eat("^")) return app(Const("Nat.pow"), left, this.power());
+    if (this.eat("∘")) return Comp(left, this.power());
     return left;
   }
 
@@ -512,7 +535,9 @@ class Parser {
     if (token.kind === "ident" || token.kind === "number" || token.kind === "sorry") return true;
     if (token.kind === "keyword") return token.text === "fun";
     if (token.kind === "tactic") return true; // `left`/`right` also name lemmas
-    return ["(", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫"].includes(this.text());
+    return ["(", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂"].includes(
+      this.text(),
+    );
   }
 
   private atom(): Expr {
@@ -521,6 +546,13 @@ class Parser {
 
     if (this.eat("(")) {
       const inner = this.term();
+      if (this.at(",")) {
+        const parts = [inner];
+        while (this.eat(",")) parts.push(this.term());
+        this.expect(")");
+        // Longer tuples nest to the left, as the chapter defines them.
+        return parts.reduce((acc, part) => Pair(acc, part));
+      }
       this.expect(")");
       return inner;
     }
@@ -561,6 +593,17 @@ class Parser {
     }
 
     if (this.eat("¬")) return Not(this.negation());
+
+    if (this.at("⋃") || this.at("⋂")) {
+      const big = this.next().text;
+      const index = this.next().text;
+      this.expect("∈");
+      const over = this.additive();
+      this.expect(",");
+      const body = this.term();
+      const family = Lam(index, Const("Obj"), body);
+      return big === "⋃" ? Iunion(over, family) : Iinter(over, family);
+    }
 
     if (this.eat("∅")) return Const("Empty");
     if (this.eat("𝒫")) return app(Const("Powerset"), this.atom());
@@ -847,7 +890,7 @@ function topLevelColon(tokens: Token[]): number {
 // Pretty printer
 // ---------------------------------------------------------------------------
 
-const PREC = { iff: 20, arrow: 25, or: 30, and: 35, not: 40, rel: 50, add: 65, mul: 70, app: 1024 };
+const PREC = { iff: 20, arrow: 25, or: 30, and: 35, not: 40, rel: 50, add: 65, mul: 70, img: 80, app: 1024 };
 
 const BINOP: Record<string, { symbol: string; prec: number }> = {
   "Nat.add": { symbol: "+", prec: PREC.add },
@@ -862,6 +905,10 @@ const BINOP: Record<string, { symbol: string; prec: number }> = {
   Subset: { symbol: "⊆", prec: PREC.rel },
   Union: { symbol: "∪", prec: PREC.add },
   Inter: { symbol: "∩", prec: PREC.mul },
+  Prod: { symbol: "×", prec: PREC.mul },
+  Image: { symbol: "''", prec: PREC.img },
+  Preimage: { symbol: "⁻¹'", prec: PREC.img },
+  Comp: { symbol: "∘", prec: PREC.app - 1 },
   Sdiff: { symbol: "\\", prec: PREC.mul },
   and: { symbol: "&&", prec: PREC.and },
   or: { symbol: "||", prec: PREC.or },
@@ -907,6 +954,25 @@ export function pretty(e: Expr, prec = 0): string {
   }
 
   const { head, args } = unfoldApp(e);
+  if (head.k === "const" && head.name === "Pair" && args.length === 2) {
+    return `(${pretty(args[0])}, ${pretty(args[1])})`;
+  }
+  if (head.k === "const" && args.length === 1) {
+    const property = { Injective: "Injective", Surjective: "Surjective", Bijective: "Bijective" }[
+      head.name
+    ];
+    if (property) return wrap(`${property} ${pretty(args[0], PREC.app + 1)}`, PREC.app);
+  }
+  if (head.k === "const" && (head.name === "Iunion" || head.name === "Iinter") && args.length === 2) {
+    const family = args[1];
+    const symbol = head.name === "Iunion" ? "⋃" : "⋂";
+    if (family.k === "lam") {
+      return wrap(
+        `${symbol} ${family.x} ∈ ${pretty(args[0], PREC.add + 1)}, ${pretty(family.body)}`,
+        PREC.iff - 1,
+      );
+    }
+  }
   if (head.k === "const" && head.name === "Powerset" && args.length === 1) {
     return wrap(`𝒫 ${pretty(args[0], PREC.app + 1)}`, PREC.app);
   }

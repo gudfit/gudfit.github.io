@@ -58,7 +58,7 @@ Given any two objects $x$ and $y$ with $x = y$, the statements $P(x)$ and $P(y)$
 </RemarkBlock>
 
 <AxiomBlock title="Extensionality">
-If two sets $A$ and $B$, have the exact same elements then they are equal, $\forall A\forall B(\forall x(x \in A \iff x \in B) \implies A=B).$
+If two sets $A$ and $B$ have the same elements, then they are equal, $\forall A\,\forall B\,\bigl(\forall x\,(x \in A \iff x \in B) \implies A = B\bigr).$
 </AxiomBlock>
 
 From the axiom we know that sets are unordered, as the biconditional shows, and that repetition does not count, as the box picture makes plain. There is no point in dropping two secondary boxes $A$ and $B$ into $X$ when, opened all the way down, they hold the same contents; they are not distinct objects, however distinct they may look.
@@ -68,6 +68,10 @@ The sets $\{2, 2, 3, 4, \pi, \emptyset\}$ and $\{4, \pi, \emptyset, 2, 3\}$ are 
 </ExampleBlock>
 
 From these axioms, we prove that the notion of equality for sets given by extensionality obeys them as well.
+
+<RemarkBlock>
+From here on there are two natural styles for writing such a proof. The first chases the element through in prose, spelling out what each membership means as it goes; the second works directly on the predicates, transforming "$x \in A$" into "$x \in B$" by the [laws tabulated](/courses/analysis-i/lesson-1#1-equivalence-proofs) in the first chapter. Both are correct, and tastes differ; I prefer the logical style, but I will give both throughout for completeness, and you should be able to read each.
+</RemarkBlock>
 
 <TheoremBlock title="Equality of sets is an equivalence relation">
 Let $A$, $B$ and $C$ be sets. Then $A = A$; if $A = B$ then $B = A$; and if $A = B$ and $B = C$ then $A = C$.
@@ -236,10 +240,6 @@ The axiom asserts that such a set exists; that there is only one comes from <Ref
 
 Since $\{x\}$ is an abbreviation rather than a further axiom, no separate axiom for singletons is needed: pairing an object with itself produces one.
 
-
-<RemarkBlock>
-From here on there are two natural styles for writing such a proof. The first chases the element through in prose, spelling out what each membership means as it goes; the second works directly on the predicates, transforming "$x \in A$" into "$x \in B$" by the [laws tabulated](/courses/analysis-i/lesson-1#1-equivalence-proofs) in the first chapter. Both are correct, and tastes differ; I prefer the logical style, but I will give both throughout for completeness, and you should be able to read each.
-</RemarkBlock>
 
 <PropositionBlock title="Pairs are unordered and absorb repetition">
 Let $x$ and $y$ be objects. Then $\{x, y\} = \{y, x\}$, and $w \in \{x\}$ if and only if $w = x$, for every object $w$.
@@ -541,6 +541,68 @@ Let $x$ be an object. If $x \in S \cap T$, then $x \in S$ and $x \in T$; Simplif
 
 If instead $x \in S$, then Addition gives $x \in S$ or $x \in T$, which is $x \in S \cup T$ by <Ref to="prop-3-7" />. As $x$ was arbitrary, $S \subset S \cup T$, and the argument for $T$ is the same.
 </ProofBlock>
+
+Just as $\bigcup S$ pooled a whole collection of sets, we can meet a whole collection; here the union supplies the set to carve from, so no further axiom is needed.
+
+<DefinitionBlock title="Intersection of a system of sets">
+Let $A$ be a set. The **intersection** of the sets in $A$ is
+
+$$
+\bigcap A \;\defeq\; \Bigl\{X \in \textstyle\bigcup A \;\Big|\; \forall C \in A\,(X \in C)\Bigr\},
+$$
+
+the set of those objects lying in every member of $A$.
+</DefinitionBlock>
+
+Carving out of $\bigcup A$ rather than out of nothing is what makes the definition legitimate: an object lying in every member of $A$ lies in some member, so it was in $\bigcup A$ to begin with. It also decides the one case where a naive reading would misbehave. Every object vacuously lies in every member of $\emptyset$, so "the objects lying in every member of $\emptyset$" would be everything there is, which <Ref to="prop-3-5" /> forbids; carving out of $\bigcup \emptyset = \emptyset$ gives $\bigcap \emptyset = \emptyset$ instead.
+
+<ProblemBlock>
+Prove that last sentence.
+</ProblemBlock>
+
+<PropositionBlock title="Meeting a pair">
+Let $S$ and $T$ be sets. Then $\bigcap \{S, T\} = S \cap T$.
+</PropositionBlock>
+
+<DiscussionBlock>
+This is the counterpart of $\bigcup \{S, T\} = S \cup T$: <Ref to="ax-3-3" /> makes it a biconditional at an arbitrary $x$, and <Ref to="ax-3-5" /> says the only members of $\{S, T\}$ are $S$ and $T$. So the bounded universal claim $\forall C \in \{S, T\}\,(x \in C)$ has just two instances, and a universal quantifier over two cases is the conjunction of them, which is the criterion for $S \cap T$. The membership in $\bigcup \{S, T\}$ that the definition also demands comes free, since anything in both sets is in one of them.
+</DiscussionBlock>
+
+<ProofBlock title="Proof (element style)">
+Let $x$ be an object and suppose $x \in \bigcap \{S, T\}$. Then $x \in C$ for every $C \in \{S, T\}$; taking $C$ to be $S$ and then $T$, both of which lie in $\{S, T\}$ by <Ref to="ax-3-5" />, gives $x \in S$ and $x \in T$, so $x \in S \cap T$.
+
+Conversely, suppose $x \in S \cap T$, so $x \in S$ and $x \in T$. Any $C \in \{S, T\}$ is $S$ or $T$ by <Ref to="ax-3-5" />, and $x$ lies in both, so $x \in C$ by substitution. Since $x \in S$ we also have $x \in S \cup T = \bigcup \{S, T\}$ by <Ref to="prop-3-7" />, which is the set being carved, so $x \in \bigcap \{S, T\}$. As $x$ was arbitrary, <Ref to="ax-3-3" /> gives the equality.
+</ProofBlock>
+
+<RemarkBlock>
+Honestly for this proposition, this is one of those ones where the logical explanation makes way more sense.
+</RemarkBlock>
+
+<ProofBlock title="Proof (logical style)">
+Let $x$ be an object. 
+$$
+\begin{aligned}
+x \in \textstyle\bigcap \{S, T\}
+  &\equiv \forall C \in \{S, T\}\,(x \in C) && \text{by the definition} \\
+  &\equiv \forall C\,(C \in \{S, T\} \implies x \in C) && \text{by the bounded quantifier} \\
+  &\equiv \forall C\,\bigl((C = S \lor C = T) \implies x \in C\bigr) && \text{by Pairing} \\
+  &\equiv \forall C\,\bigl(\neg(C = S \lor C = T) \lor x \in C\bigr) && \text{by Def of Implication} \\
+  &\equiv \forall C\,\bigl((\neg(C = S) \land \neg(C = T)) \lor x \in C\bigr) && \text{by De Morgan} \\
+  &\equiv \forall C\,\bigl((\neg(C = S) \lor (x \in C)) \land (\neg(C = T) \lor x \in C\bigr) && \text{by De Morgan} \\
+  &\equiv \forall C\,\bigl((C = S \implies x \in C) \\
+  &\qquad\qquad {}\land (C = T \implies x \in C)\bigr) && \text{by Def of Implication} \\
+  &\equiv \forall C\,(C = S \implies x \in C) \\
+  &\qquad {}\land \forall C\,(C = T \implies x \in C) && \text{by }\forall\text{-distribution} \\
+  &\equiv (x \in S) \land (x \in T) && \text{by substitution} \\
+  &\equiv x \in S \cap T && \text{by the intersection}
+\end{aligned}
+$$
+As $x$ was arbitrary, <Ref to="ax-3-3" /> gives the equality.
+</ProofBlock>
+
+<ProblemBlock>
+Let $A$ be a non-empty set and let $B \in A$. Show that $\bigcap A \subset B \subset \bigcup A$.
+</ProblemBlock>
 
 <DefinitionBlock title="Disjoint">
 Two sets $A$ and $B$ are **disjoint** if $A \cap B = \emptyset$.
@@ -939,7 +1001,15 @@ Use regularity, together with <Ref to="ax-3-5" />, to show that $A \notin A$ for
 Show, assuming the other axioms, that the unrestricted notation is equivalent to postulating a set $\Omega$ containing every object: if the notation is permitted then such an $\Omega$ exists, and if such an $\Omega$ exists then the notation is legitimate.
 </ProblemBlock>
 
-The second problem is worth a second look once it is done. It says that for any set $A$ there is always an object outside $A$, namely $A$ itself, so we may always add one more element and form the larger set $A \cup \{A\}$. It also gives a second route to <Ref to="prop-3-5" />, since a set $\Omega$ holding every object would hold itself, which regularity forbids. We proved that proposition from comprehension alone, so the two arguments lean on nothing in common.
+<Ref to="prob-3-17" /> is worth a second look once it is done. It says that for any set $A$ there is always an object outside $A$, namely $A$ itself, so we may always add one more element and form the larger set $A \cup \{A\}$. It also gives a second route to <Ref to="prop-3-5" />, since a set $\Omega$ holding every object would hold itself, which regularity forbids. We proved that proposition from comprehension alone, so the two arguments lean on nothing in common.
+
+**(REALLY OPTIONAL).** Taking a further look into $A$ to $A \cup \{A\}$: if we start from the empty set and apply it over and over we get
+
+$$
+\emptyset, \quad \{\emptyset\}, \quad \bigl\{\emptyset, \{\emptyset\}\bigr\}, \quad \Bigl\{\emptyset, \{\emptyset\}, \bigl\{\emptyset, \{\emptyset\}\bigr\}\Bigr\}, \quad \ldots
+$$
+
+each set holding exactly those before it, with no two of them equal, since each holds an object the previous ones do not. Of course every one of these is a set our axioms produce (by pairing and union), and a good use for them is to attach a semblance of counting: $\emptyset$ is $0$ because it doesnt contain anything, the next is $1$ because it contains one thing (the empty set), and so on. However, what our axioms do not yet produce is a single set holding all of them at once: the list is generated by a construction repeated an unspecified number of times, and we have already noted, when writing $\{a, b, c\}$ and longer, that we cannot yet say what repeating a construction that way amounts to. This is the same gap seen from the other side, and closing it takes an axiom asserting that some set is closed under the step (we see that soon). 
 
 <RemarkBlock>
 One may fairly ask whether we need this axiom, since it is less intuitive than the others. For analysis we do not: the sets we meet are all low in the hierarchy, sets of ordinary objects or sets of those, and nothing later in these notes depends on regularity. It matters for set theory pursued for its own sake, and we state it here so the list is complete.

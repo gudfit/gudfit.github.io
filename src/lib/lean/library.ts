@@ -153,6 +153,15 @@ const COURSE: LibraryEntry[] = [
     origin: "theorem",
     note: "the empty set is a subset of every set",
   },
+
+  // --- Lesson 4: ordered pairs and products --------------------------------
+  {
+    name: "Set.pair_eq",
+    statement: "∀ {a b c d : Obj}, ((a, b) = (c, d)) ↔ (a = c ∧ b = d)",
+    lesson: 4,
+    origin: "theorem",
+    note: "two ordered pairs are equal exactly when their coordinates are",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -248,6 +257,18 @@ export const BUILTINS: Record<string, string> = {
   Inter: "Obj → Obj → Obj",
   Sdiff: "Obj → Obj → Obj",
   Powerset: "Obj → Obj",
+  Pair: "Obj → Obj → Obj",
+  Prod: "Obj → Obj → Obj",
+  // Functions are maps of objects; a family of sets is a map of the same kind
+  // read on an index set.
+  Image: "(Obj → Obj) → Obj → Obj",
+  Preimage: "(Obj → Obj) → Obj → Obj",
+  Comp: "(Obj → Obj) → (Obj → Obj) → Obj → Obj",
+  Injective: "(Obj → Obj) → Prop",
+  Surjective: "(Obj → Obj) → Prop",
+  Bijective: "(Obj → Obj) → Prop",
+  Iunion: "Obj → (Obj → Obj) → Obj",
+  Iinter: "Obj → (Obj → Obj) → Obj",
   Empty: "Obj",
   "Nat.add": "ℕ → ℕ → ℕ",
   "Nat.sub": "ℕ → ℕ → ℕ",

@@ -1,156 +1,315 @@
 claude --resume e47f0092-de4c-4e49-8d18-89c964836493
-### Implications and Biconditionals
 
-Mathematical theorems fundamentally rely on establishing dependencies between propositions, achieved through conditional statements.
+# Natural Numbers
 
-**Implication ($\to$).** The conditional statement $p \to q$ (read "if $p$, then $q$") establishes $p$ as the antecedent (or premise) and $q$ as the consequent (or conclusion). 
+The Set of Natural NumbersThe starting point of our journey through the world of mathematics shall therefore be this set of natural numbers (as cardinal numbers). We denote it by$$\mathbb{N} = \{1, 2, \dots\}$$Naturally, we are all convinced of the existence of such a set. And yet a little reflection quickly leads to thoughtfulness: Do not some cosmological theories claim that our universe is finite? And if this is so, and every elementary particle occupies a non-vanishing, indivisible volume, must not the number of all elementary particles be finite? Where then is room for this obviously infinite set? Or even much more primitive: How does one name the number$$10^{\left(10^{\left(10^{10}\right)}\right)} \quad ?$$
 
-The logic of the implication is occasionally counter-intuitive to beginners because $p \to q$ evaluates to $\bot$ in exactly one scenario: when $p$ is $\top$ but $q$ is $\bot$. To understand this, it is helpful to view an implication as a contract. Consider the statement: "If the employee finishes the project by Friday ($p$), then they will receive a bonus ($q$)."
-1. **$p$ is $\top$, $q$ is $\top$**: The employee finishes on time and gets the bonus. The contract is upheld ($\top$).
-2. **$p$ is $\top$, $q$ is $\bot$**: The employee finishes on time, but does not receive the bonus. The contract is violated ($\bot$).
-3. **$p$ is $\bot$, $q$ is $\top$**: The employee misses the deadline but receives a bonus anyway (perhaps for previous good work). The original statement only specified what happens *if* the project is finished on time; it did not prohibit a bonus otherwise. The statement remains true ($\top$).
-4. **$p$ is $\bot$, $q$ is $\bot$**: The employee misses the deadline and receives no bonus. The statement remains true ($\top$).
-
-Cases 3 and 4 illustrate a vital mathematical concept known as **vacuous truth**: if the antecedent is $\bot$, the implication makes no assertions about the consequent and is automatically evaluated as $\top$.
-
-**Biconditional ($\leftrightarrow$).** 
-
-When dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is said to be "necessary and sufficient" for $q$.
-
-$$
-\begin{array}{cc|cc}
-p & q & p \to q & p \leftrightarrow q \\
-\hline
-\top & \top & \top & \top \\
-\top & \bot & \bot & \bot \\
-\bot & \top & \top & \bot \\
-\bot & \bot & \top & \top 
-\end{array}
-$$
-
-### The Language of Necessary and Sufficient Conditions
-
-In mathematical prose, standard logical notation is frequently replaced by variations of English phrasing. Understanding these translations is vital for interpreting theorems. Consider the implication $p \to q$, where $p$ is "It is raining" and $q$ is "The ground is wet". Assuming the implication evaluates to $\top$, we may express this dependency in several logically equivalent ways:
-
-* **Standard form:** If it rains, the ground is wet.
-* **Sufficiency:** It raining is *sufficient* for the ground to be wet. (Knowing $p$ is $\top$ guarantees $q$ is $\top$).
-* **Necessity:** The ground being wet is *necessary* for it to rain. (If $q$ is $\bot$, then $p$ cannot possibly be $\top$).
-* **Only if:** It rains *only if* the ground is wet.
-
-When dealing with a biconditional $p \leftrightarrow q$, the proposition $p$ is said to be "necessary and sufficient" for $q$.
+It was PEANO (1891) who (following preliminary work by DEDEKIND) codified our notion of natural numbers in the sense of a successive progression from an origin in an axiom system. We modify the so-called Peano Axiom System according to our notions by calling the original, distinguished element 0.
 
 
+Peano’s Axioms
 
-This concept formally justifies a critical structural rule of mathematics: implication is strictly directional. A pervasive logical fallacy is to assume that an implication $p \to q$ is equivalent to its converse $q \to p$. We may rigorously disprove this by identifying a single counterexample via a truth table.
+In 1889, Giuseppe Peano took a different route from the one above: instead of defining N as a subset of R, he left the first number and the successor rule undefined, then
+asked which axioms would force the resulting system to contain exactly the numbers
+we want. In the modern version beginning at 0, we take X as the proposed set of numbers, require 0 ∈ X, and write s(x) for the successor assigned to x; the first four axioms
+say
+(P1) 0 ∈ X;
+(P2) s(x) ∈ X whenever x ∈ X;
+(P3) if s(x) = s(y), then x = y;
+(P4) s(x) ̸= 0 for every x ∈ X.
+The first two axioms let us start at 0 and keep taking successors, producing
+0, s(0), s(s(0)), . . .. The last two prevent repetitions among the elements produced: if
+two of them were equal, repeated use of (P3) would strip successors from both sides
+until (P4) was contradicted. Thus X contains infinitely many distinct elements; what
+we do not yet know is whether it contains anything else.
+72 principle of induction
+A concrete model of this chain takes 0
+def
+= ∅ and s(x)
+def
+= x ∪ {x}, with X consisting of
+∅ and all sets obtained from it by applying s finitely many times, so that
+0 = ∅
+1 = s(0) = ∅ ∪ {∅} = {∅},
+2 = s(1) = {∅} ∪
+
+{∅}
+	
+=
+
+∅, {∅}
+	
+.
+.
+.,
+with the familiar symbols 0, 1, 2, . . . recording the positions in this successor chain.
+Proposition 2.1.4 3 is a natural number.
+Proof By Axiom 2.1, 0 is a natural number. By Axiom 2.2, 0++ = 1 is a natural
+number. By Axiom 2.2 again, 1++ = 2 is a natural number. By Axiom 2.2 again,
+2++ = 3 is a natural number.
 
-$$
-\begin{array}{cc|cc}
-p & q & p \to q & q \to p \\
-\hline
-\top & \top & \top & \top \\
-\top & \bot & \bot & \top \\
-\bot & \top & \top & \bot \\
-\bot & \bot & \top & \top 
-\end{array}
-$$
-
-Consider the assignment where $p$ is $\top$ and $q$ is $\bot$. Under this assignment, the implication $p \to q$ evaluates to $\bot$, whereas its converse $q \to p$ evaluates to $\top$. Since we have isolated a case where their truth values diverge, this single counterexample is sufficient proof that $p \to q \not\equiv q \to p$. The truth of an implication provides absolutely no guarantees regarding its converse.
-
-
-
-
-
-
-
-
-
-
-
-### Logical Equivalence and Nonequivalence
-
-From these operations and negation we can assemble as elaborate a statement as we have patience for. Take three statements $p$, $q$, $r$ and consider
-$$
-\neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r).
-$$
-Strictly, we never defined the disjunction of three statements, but it should be easy to see that: it is true when at least one of the three disjuncts is true or "at least one $p,q,r$ is false." Suppose $p$ and $q$ are true and $r$ is false. Then $p \land q$ is true, so $\neg(p \land q)$ is false; but $p \land r$ and $q \land r$ are false, so their negations are true, and one true disjunct already makes the whole thing true. Repeating this for all assignments of truth values gives the truth table
-$$
-\begin{array}{c|c|c|c}
-p & q & r & \neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r)\\\hline
-\top & \top & \top & \bot\\
-\top & \top & \bot & \top\\
-\top & \bot & \top & \top\\
-\top & \bot & \bot & \top\\
-\bot & \top & \top & \top\\
-\bot & \top & \bot & \top\\
-\bot & \bot & \top & \top\\
-\bot & \bot & \bot & \top
-\end{array}
-$$
-Now consider $\neg(p \land q \land r)$, where the threefold conjunction is, just as obviously, true only when all three conjuncts are. Even before writing a row we could have seen that it too says "at least one of $p$, $q$, $r$ is false," and indeed its truth table repeats the same eight rows.
-$$
-\begin{array}{c|c|c|c}
-p & q & r & \neg(p \land q \land r)\\\hline
-\top & \top & \top & \bot\\
-\top & \top & \bot & \top\\
-\top & \bot & \top & \top\\
-\top & \bot & \bot & \top\\
-\bot & \top & \top & \top\\
-\bot & \top & \bot & \top\\
-\bot & \bot & \top & \top\\
-\bot & \bot & \bot & \top
-\end{array}
-$$
-This phenomenon happens often enough to deserve a name.
-
-<DefinitionBlock title="Logical Equivalence">
-Let $A$ and $B$ be statements built from the same simpler statements using $\neg$, $\land$ and $\lor$. They are *logically equivalent*, written $A \equiv B$, if every assignment of truth values to those simpler statements gives $A$ and $B$ the same value.
-</DefinitionBlock>
-
-<DefinitionBlock title="Logical Nonequivalence">
-Two statements $A$ and $B$ are not logically equivalent, written $A \not\equiv B$, if there exists at least one assignment of truth values to their variables for which their resulting truth values differ. Such an assignment is termed a counterexample.
-</DefinitionBlock>
-
-Equivalent statements are interchangeable, and we will often, slightly sloppily, call them the same. Establishing an equivalence means checking every row, whereas a single counterexample settles nonequivalence.
-
-Two equivalences worth recording now, each an eight-row check:
-$$
-(p \land q) \land r \equiv p \land (q \land r), \qquad (p \lor q) \lor r \equiv p \lor (q \lor r).
-$$
-These license the missing parentheses from before: whichever pair-by-pair order we take, the conjunction of three statements means "all three hold" and the disjunction means "at least one does." With more work (honestly, a lot more) the same goes for $p_1 \land p_2 \land \cdots \land p_n$ and $p_1 \lor p_2 \lor \cdots \lor p_n$ (the general case), which we take on trust.
-
-
-
-
-
-
-
-
-
-<DefinitionBlock title="Logical Duality">
-Two binary logical connectives $f$ and $g$ are logically dual if the negation of the output of one yields the same truth value as applying the other to the negated inputs. Formally, $f$ and $g$ are duals if $\neg f(p, q)$ always shares the exact truth value of $g(\neg p, \neg q)$.
-</DefinitionBlock>
-
-Conjunction and disjunction form a foundational dual pair within propositional logic. Negating a conjunction is logically equivalent to the disjunction of the negations, a property that forms a cornerstone of Boolean algebra.
-
+Proposition 2.1.6 4 is not equal to 0.
+Don’t laugh! Because of the way we have defined 4—it is the increment of the
+increment of the increment of the increment of 0—it is not necessarily true a priori
+that this number is not the same as zero, even if it is “obvious”
+Proof By definition, 4 = 3++. By Axioms 2.1 and 2.2, 3 is a natural number. Thus
+by Axiom 2.3, 3++ = 0, i.e., 4 = 0.
+Proposition 2.1.8 6 is not equal to 2.
+Proof Suppose for sake of contradiction that 6 = 2. Then 5++ = 1++, so by Axiom
+2.4 we have 5 = 1, so that 4++ = 0++. By Axiom 2.4 again we then have 4 = 0,
+which contradicts our previous proposition.
+There may still be extra elements in X, however. Take X = [0,∞), with the usual
+0 and s(x) = x + 1: conditions (P1)–(P4) all hold, yet 1/2 ∈ X is reached by no finite
+string of successors from 0. Something is still missing, and the last axiom excludes
+exactly this:
+(P5) If Y ⊂ X, 0 ∈ Y, and s(y) ∈ Y whenever y ∈ Y, then Y = X.
+The interval example fails (P5): the subset Y = {0} ∪ N of [0,∞) contains 0, and contains y + 1 whenever it contains y, yet Y ̸= [0, ∞) since 1/2 /∈ Y.
+Note that X = {0} ∪ N is inductive in the sense of Definition 6.1: it contains 1, and
+x + 1 ∈ N whenever x ∈ X. With s(x) = x + 1, it also satisfies the condition (P5).
+Indeed, if Y ⊂ X contains 0, and s(y) ∈ Y whenever y ∈ Y, then 1 = s(0) ∈ Y; hence
+{n ∈ N | n ∈ Y} is inductive, so it equals N by Theorem 6.1, and since 0 ∈ Y as well,
+Y = X.
+In our construction, induction followed as a theorem from the definition of N; in
+Peano’s system, the corresponding statement is the axiom which prevents extra numbers. Induction had been used as a proof method long before Peano, whose role here
+was to place it inside the structure of the natural numbers.
+Note (Induction from Zero). Let P(n) be a predicate on {0} ∪ N. If
+(i) P(0) holds;
+(ii) P(n) =⇒ P(n + 1) for every n ∈ N ∪ {0},
+then P(n) holds throughout {0} ∪ N. The induction step at n = 0 gives P(1), after which
+Theorem 6.2 handles N. This is the predicate form corresponding to (P5).
+[P03]: Let A = {0, 1, 2, 3}, with 0 as its distinguished element, and define the successor rule
+by s(0)
+def
+= 1, s(1)
+def
+= 2, s(2)
+def
+= 3 and s(3)
+def
+= 0. Which of (P1)–(P5) does this
+system satisfy? For each axiom which fails, exhibit the failure.
+Proposition Template 2.1.11 A certain property P(n)is true for every natural number n.
+[P04]: ⋆ We can generalise the remark above. Suppose that N0 is a fixed integer, and let A star marks a
+moderately difficult
+Problem.
+P(n) be a predicate whose domain contains every integer n ⩾ N0. Suppose that
+(i) P(N0) holds;
+(ii) P(n) =⇒ P(n + 1) for every integer n ⩾ N0.
+Prove that P(n) holds for every integer n ⩾ N0. (Hint. Define a predicate Q(n) on
+{0} ∪ N by re-indexing P so that N0 corresponds to 0.)
 
 
+Axiom of infinity:
+DI : H P I ^
+´
+@X : X P I ñ tXu P I
+¯
+(2.21)
+The notation tXu is meaningful by the Pairset Axiom
+ The
+Axiom of Infinity in particular ensures existence of a set that contains
+!
+H, tHu, ttHuu, tttHuuu, . . . )
+(2.27)
+as a subset. This axiom is phrased already with its important applications — namely,
+the construction of the naturals, which will arise from the set in (2.27) — in mind.
+
+We contain the axioms as
+Mathematically slightly more precisely, this means: There exists a (non-empty) set $\mathbb{N}$ with the following properties:In $\mathbb{N}$ there is a distinguished element, which is denoted by $0$ (Zero).To each element $n \in \mathbb{N}$ there is (uniquely) assigned another element in $\mathbb{N}$, which is usually called the "(immediate) successor" of $n$ and denoted by $s(n)$.$0$ is not a successor (so it has "no predecessor").Two different elements in $\mathbb{N}$ (i.e., two different natural numbers) cannot have the same successor. In symbols: $s(m) = s(n) \implies m = n$.(Induction Principle) If $N \subset \mathbb{N}$ is a subset with:a) $0 \in N$,b) $n \in N \implies s(n)\in N$,then $N = \mathbb{N}$.
+
+Set-Theoretic Formulation of the AxiomsWe want to reformulate the Peano axioms even more set-theoretically. Writing $n \in \mathbb{N}$ for the uniquely determined successor $\nu(n) := n^\sharp$, then$$\nu : \begin{cases} \mathbb{N} \to \mathbb{N} \\ n \mapsto \nu(n) \end{cases}$$defines a mapping of $\mathbb{N}$ into itself, and we can state the Peano axioms even more concisely:$\mathbb{N}$ is a set together with a distinguished element $0$ and a mapping $\nu : \mathbb{N} \to \mathbb{N}$, such that the following holds:I) $0 \in \mathbb{N}$.II) $0 \notin \nu(\mathbb{N})$.III) $n_1 \neq n_2 \implies \nu(n_1) \neq \nu(n_2)$, i.e., $\nu$ is injective.1 The Peano Axioms of Natural Numbers (Page 21)IV) If $N \subset \mathbb{N}$ is a subset satisfying the following conditions:a) (Base case) $0 \in N$,
+
+b) (Inductive step) $n \in N \implies \nu(n) \in N$,
+
+then $N = \mathbb{N}$.
+Symbolizing the natural numbers by points in the plane, and indicating by an arrow[ $n \longrightarrow n^\sharp$ ]Figure 1.5that $n^\sharp = \nu(n)$, then according to the first axioms, the following diagrams are forbidden (because in the first case $\nu$ would not be a mapping, and in the second case $\nu$ would not be injective):[ Diagram of two arrows branching out from one point / two arrows pointing into one point ]Image 4 (image_f6113f.jpg)The all-decisive induction axiom, however, precisely forbids such an additional component, because the original component alone already satisfies all the axioms of Peano and must therefore equal $\mathbb{N}$.Example. The sets$$\mathbb{R}_+ = \{x \in \mathbb{R} : x \ge 0\}, \quad \nu(x) := x + 1,$$and$$\frac{1}{2}\mathbb{N} = \{q \in \mathbb{Q} : 2q \in \mathbb{N}\}, \quad \nu(q) := q + 1$$satisfy all axioms of the natural numbers except the "minimality property" IV.Building on this axiomatic concept, one must successively name the successors of $0$. It is simply our cultural tradition to set $0^\sharp = 1$, $1^\sharp = 2$, etc. We will come back to the decimal notation in detail later.
+
+\thm[thm:peano-predecessor]{Predecessors}{In a Peano system, $s(X)=X\setminus\{0\}$; consequently every element other than $0$ is the successor of exactly one element.}
+
+\begin{discussion}
+We prove the equality by two inclusions. Axiom~\hyperref[ax:P4]{(P4)} gives $s(X)\subset X\setminus\{0\}$. For the reverse inclusion, put $Y\defeq\{0\}\cup s(X)$. This set contains $0$, and it is closed under $s$ because $s(y)\in s(X)$ for every $y\in X$; Axiom~\hyperref[ax:P5]{(P5)} therefore gives $Y=X$. Thus every non-zero element belongs to $s(X)$. Finally, Axiom~\hyperref[ax:P3]{(P3)} gives the uniqueness of its predecessor.
+\end{discussion}
+
+\begin{proof}
+Let $Y\defeq\{0\}\cup s(X)$. Then $0\in Y$, and if $y\in Y$, then $s(y)\in s(X)\subset Y$; hence $Y=X$ by \hyperref[ax:P5]{(P5)}. Thus every $x\neq 0$ lies in $s(X)$, while $0$ does not by \hyperref[ax:P4]{(P4)}, and so $s(X)=X\setminus\{0\}$. If $s(m)=x=s(n)$, then $m=n$ by \hyperref[ax:P3]{(P3)}, so the element producing $x$ is unique.
+\end{proof}
+
+The pairs of $s$ can therefore be read backwards: regarded as a map onto its range, $s\colon X\to X\setminus\{0\}$ is surjective by Theorem~\ref{thm:peano-predecessor} and of course injective by \hyperref[ax:P3]{(P3)}, thus $s$ is bijective; since $s$ is bijective Theorem~\ref{thm:invertible-iff-bijective} supplies an inverse $s^{-1}\colon X\setminus\{0\}\to X$, known as the \textit{predecessor map}, and being an inverse it satisfies
+\[
+s^{-1}\circ s=\operatorname{id}_{X}\colon X\to X
+\qquad\text{and}\qquad
+s\circ s^{-1}=\operatorname{id}_{X\setminus\{0\}}\colon X\setminus\{0\}\to X\setminus\{0\}.
+\]
+This observation shortens the axiom list: in place of \hyperref[ax:P2]{(P2)}, \hyperref[ax:P3]{(P3)} and \hyperref[ax:P4]{(P4)} we may simply demand that $s\colon X\to X\setminus\{0\}$ be a bijection.
+
+\corr[cor:not-own-successor]{No Element Is Its Own Successor}{In a Peano system, $s(x)\neq x$ for every $x\in X$.}
+
+\begin{proof}
+Let $Y\defeq\{x\in X\mid s(x)\neq x\}$. By \hyperref[ax:P4]{(P4)}, $s(0)\neq 0$, so $0\in Y$. Suppose $x\in Y$. If $s(s(x))=s(x)$, then $s(x)=x$ by \hyperref[ax:P3]{(P3)}, contradicting $x\in Y$; hence $s(x)\in Y$. By \hyperref[ax:P5]{(P5)}, $Y=X$.
+\end{proof}
+
+The induction axiom can be brought into a significantly different form. In $\mathbb{N}$ we (should) expect every non-empty subset to have a least element, but \textit{least} is an order notion and so far the Peano system owns no order. However, this property can also be formulated in an already simplified way: a non-empty subset $M$ ought to contain an element that $M$ cannot reach by a successor step, an element where $M$ starts.
+
+\thm[thm:induction-without-order]{Induction Without Order}{Let $X$ be a set with an element $0$ and let $s\colon X\to X\setminus\{0\}$ be a bijection. Then the following are equivalent:
+\begin{enumerate}[nolistsep, label=(\roman*)]
+\item the only subset of $X$ containing $0$ and closed under $s$ is $X$ itself;
+\item every non-empty subset $M\subset X$ contains an element $m$ with $m\notin s(M)$.
+\end{enumerate}}
+
+\begin{discussion}
+We prove both implications by contradiction. Suppose first that \textup{(i)} holds and that \textup{(ii)} fails. Then some non-empty $M\subset X$ satisfies $M\subset s(M)$; for $Y\defeq X\setminus M$, the fact that $0\notin s(X)$ gives $0\in Y$, while injectivity of $s$ shows that $Y$ is closed under $s$. Condition~\textup{(i)} would give $Y=X$, contradicting the non-emptiness of $M$. Conversely, suppose \textup{(ii)} holds and let $Y\subsetneq X$ contain $0$ and be closed under $s$. The complement $M\defeq X\setminus Y$ is non-empty, so \textup{(ii)} gives $m\in M$ with $m\notin s(M)$. Since $m\neq0$, surjectivity gives $m=s(n)$ for some $n\in X$. If $n\in M$, then $m\in s(M)$; if $n\in Y$, closure gives $m\in Y$. Both alternatives contradict the choice of $m$.
+\end{discussion}
+
+\begin{proof}
+(i) $\implies$ (ii). Suppose (ii) fails for the non-empty set $M\subset X$, so that $M\subset s(M)$, and put $Y\defeq X\setminus M$. If $0\in M$, then $0\in s(M)\subset s(X)$, which is impossible since the codomain of $s$ is $X\setminus\{0\}$; hence $0\in Y$. Next let $y\in Y$ and suppose $s(y)\notin Y$. Then $s(y)\in M\subset s(M)$, so $s(y)=s(m)$ for some $m\in M$, and injectivity gives $y=m\in M$, contradicting $y\in Y$. Thus $Y$ contains $0$ and is closed under $s$, so $Y=X$ by (i) and $M=\emptyset$, a contradiction.
+
+(ii) $\implies$ (i). Let $Y\subset X$ contain $0$ and be closed under $s$, and suppose $Y\neq X$. Then $M\defeq X\setminus Y$ is non-empty, and (ii) provides $m\in M$ with $m\notin s(M)$. Since $0\in Y$ we have $m\neq 0$, so surjectivity gives $m=s(n)$ for some $n\in X$. If $n\in M$, then $m\in s(M)$, contrary to the choice of $m$; if $n\in Y$, then $m=s(n)\in Y$ by closure, contrary to $m\in M$. Neither case is possible, so no such $Y$ exists, which is (i).
+\end{proof}
+
+We now turn to a deeper question: in what sense are the natural numbers unique? The elements of two Peano systems may look completely different, yet the axioms pin down everything except the names: any two Peano systems are linked by a unique relabelling that respects the only structure present, the zero and the successor. The idea can be seen in a picture:
+\[
+\begin{tikzcd}[column sep=large]
+0 \arrow[r, maps to] \arrow[d, dashed, maps to] & s(0) \arrow[r, maps to] \arrow[d, dashed, maps to] & s(s(0)) \arrow[r, maps to] \arrow[d, dashed, maps to] & \cdots \\
+0' \arrow[r, maps to] & s'(0') \arrow[r, maps to] & s'(s'(0')) \arrow[r, maps to] & \cdots
+\end{tikzcd}
+\]
+Whatever the relabelling is to be, it must send $0$ to $0'$, hence $s(0)$ to $s'(0')$, and so on. What the picture does not show is that the instruction "start at $0'$ and keep applying $s'$" genuinely defines a map on all of $X$. Turning such an instruction into a function is called \textit{recursion}, sometimes inductive definition.
+
+e will refer to this number system N asthe natural number system.
+One could of course consider the possibility that there is more than one natural number
+system, e.g., we could have the Hindu-Arabic number system {0, 1, 2, 3,...} and
+the Roman number system {O, I, I I, III, I V, V, V I,...} (augmented by adding a
+zero symbol O), a
+One piece of language first: Given maps $\alpha\colon A\to B$, $\beta\colon B\to D$, $\gamma\colon A\to C$ and $\delta\colon C\to D$, we draw
+\[
+\begin{tikzcd}
+A \arrow{r}{\alpha} \arrow{d}[swap]{\gamma} & B \arrow{d}{\beta} \\
+C \arrow{r}[swap]{\delta} & D
+\end{tikzcd}
+\]
+and call the square \textit{commutative} if $\beta\circ\alpha=\delta\circ\gamma$ (the two routes from $A$ to $D$ agree). A larger diagram, like the ladder above, is commutative when every square inside it is.
+
+\thm[thm:recursion-theorem]{Recursion Theorem}{Let $(X,0,s)$ be a Peano system, let $A$ be a set with an element $a\in A$, and let $g\colon A\to A$. Then there is exactly one map $\alpha\colon X\to A$ with $\alpha(0)=a$ and $\alpha\circ s=g\circ\alpha$; that is, exactly one $\alpha$ sending $0$ to $a$ and making the square commute.
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+X \arrow{r}{s} \arrow{d}[swap]{\alpha} \& X \arrow{d}{\alpha} \\
+A \arrow{r}[swap]{g} \& A
+\end{tikzcd}
+\]
+}
+
+\begin{discussion}
+Pointwise, the commuting square says $\alpha(s(n))=g(\alpha(n))$. We must prove both uniqueness and existence. For uniqueness, let $Y\defeq\{n\in X\mid\alpha(n)=\beta(n)\}$ for two candidate maps. Their common value at $0$ gives $0\in Y$, and the commuting equation shows that $Y$ is closed under $s$; Axiom~\hyperref[ax:P5]{(P5)} gives $Y=X$. For existence, call a subset $I\subset X\times A$ admissible when it contains $(0,a)$ and sends each $(n,c)\in I$ to $(s(n),g(c))\in I$. The intersection $\Gamma$ of all admissible subsets is again admissible and lies in every admissible subset. By Definition~\ref{def:function}, it remains to show that every $n\in X$ occurs in exactly one pair of $\Gamma$. Apply Axiom~\hyperref[ax:P5]{(P5)} first to the set of $n$ that occur in some pair of $\Gamma$, then to the set of $n$ that occur in exactly one pair. At $0$, and then at $s(n)$, an additional pair can be deleted without destroying admissibility, contradicting the fact that $\Gamma$ lies in every admissible subset; Axioms~\hyperref[ax:P4]{(P4)} and~\hyperref[ax:P3]{(P3)} justify those two deletion arguments.
+\end{discussion}
+
+\begin{proof}
+For uniqueness, let $\alpha$ and $\beta$ both satisfy the two conditions and put $Y\defeq\{n\in X\mid \alpha(n)=\beta(n)\}$. Since $\alpha(0)=a=\beta(0)$, we have $0\in Y$, and if $n\in Y$, then $\alpha(s(n))=g(\alpha(n))=g(\beta(n))=\beta(s(n))$, so $s(n)\in Y$. By \hyperref[ax:P5]{(P5)}, $Y=X$, that is, $\alpha=\beta$.
+
+For existence, call a subset $I\subset X\times A$ \textit{admissible} if $(0,a)\in I$ and $(s(n),g(c))\in I$ whenever $(n,c)\in I$. The whole of $X\times A$ is admissible, so admissible sets exist, and their intersection $\Gamma$ is again admissible and lies inside every admissible set. We claim that each $n\in X$ appears in exactly one pair of $\Gamma$; by Definition~\ref{def:function}, the claim makes $\Gamma$ itself a function $\alpha\colon X\to A$, and admissibility of $\Gamma$ then reads as $\alpha(0)=a$ and $\alpha(s(n))=g(\alpha(n))$, as required.
+
+That each $n$ appears in some pair is an induction through \hyperref[ax:P5]{(P5)} on $Y\defeq\{n\in X\mid (n,c)\in\Gamma\ \text{for some}\ c\in A\}$: admissibility of $\Gamma$ puts $(0,a)\in\Gamma$, so $0\in Y$, and if $(n,c)\in\Gamma$, then $(s(n),g(c))\in\Gamma$, so $Y$ is closed under $s$.
+
+That no $n$ appears twice is an induction on $Z\defeq\{n\in X\mid n\ \text{appears in exactly one pair of}\ \Gamma\}$: Note, a pair not forced by the closure rule can be deleted from $\Gamma$, therefore what remains is admissible yet strictly smaller than the smallest admissible set, which is a contradiction. 
+For the base step, suppose $(0,c)\in\Gamma$ with $c\neq a$ and delete it. The set $\Gamma\setminus\{(0,c)\}$ still contains $(0,a)$, and it is still closed, since every pair the rule produces has first coordinate $s(n)$, which is never $0$ by \hyperref[ax:P4]{(P4)}; hence no such $c$ exists and $0\in Z$. 
+
+For the inductive step, let $n$ appear only in the pair $(n,c)$, suppose $(s(n),d)\in\Gamma$ with $d\neq g(c)$, and delete it. Again $(0,a)$ survives by \hyperref[ax:P4]{(P4)}. For closure, take a surviving pair $(p,e)$; the rule demands $(s(p),g(e))$, and this pair survived too: if $s(p)\neq s(n)$ it is not the deleted pair, while if $s(p)=s(n)$, then $p=n$ by \hyperref[ax:P3]{(P3)}, so $e=c$ by the choice of $n$ and $g(e)=g(c)\neq d$. The same contradiction forbids $d$, so $s(n)$ appears only in $(s(n),g(c))$ and $s(n)\in Z$. Finally by \hyperref[ax:P5]{(P5)}, $Z=X$.
+\end{proof}
+
+\thm[thm:peano-uniqueness]{Uniqueness of Peano Systems}{Let $(X,0,s)$ and $(X',0',s')$ be Peano systems. Then there is exactly one bijection $\alpha\colon X\to X'$ with $\alpha(0)=0'$ making the square commute.
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+X \arrow{r}{s} \arrow{d}[swap]{\alpha} \& X \arrow{d}{\alpha} \\
+X' \arrow{r}[swap]{s'} \& X'
+\end{tikzcd}
+\]}
+
+\begin{discussion}
+Apply Theorem~\ref{thm:recursion-theorem} with $A=X'$, $a=0'$ and $g=s'$. It gives a unique map $\alpha\colon X\to X'$ with $\alpha(0)=0'$ and $\alpha\circ s=s'\circ\alpha$; any required bijection must be this map. Apply the theorem again with the two Peano systems exchanged to obtain $\alpha'\colon X'\to X$. We show that $\alpha'$ is an inverse of $\alpha$. The composite $\alpha'\circ\alpha$ sends $0$ to $0$ and commutes with $s$, so the uniqueness clause of Theorem~\ref{thm:recursion-theorem}, applied on $X$ with $a=0$ and $g=s$, identifies it with $\operatorname{id}_X$. Repeating the argument on $X'$ gives $\alpha\circ\alpha'=\operatorname{id}_{X'}$. Definition~\ref{def:inverse-function} and Theorem~\ref{thm:invertible-iff-bijective} then give the required bijection.
+\end{discussion}
+
+\begin{proof}
+Theorem~\ref{thm:recursion-theorem} with $A=X'$, $a=0'$ and $g=s'$ gives exactly one map $\alpha\colon X\to X'$ with $\alpha(0)=0'$ and $\alpha\circ s=s'\circ\alpha$; it remains to prove that $\alpha$ is bijective. Exchanging the two systems gives likewise a unique $\alpha'\colon X'\to X$ with $\alpha'(0')=0$ and $\alpha'\circ s'=s\circ\alpha'$. Put $\iota\defeq\alpha'\circ\alpha\colon X\to X$. Then $\iota(0)=\alpha'(0')=0$, and Theorem~\ref{thm:composition-associative} lets us compute without brackets:
+\[
+\iota\circ s=\alpha'\circ\alpha\circ s=\alpha'\circ s'\circ\alpha=s\circ\alpha'\circ\alpha=s\circ\iota.
+\]
+Thus $\iota$ solves the recursion problem on $X$ with $a=0$ and $g=s$; so does $\operatorname{id}_X$; and by the uniqueness in Theorem~\ref{thm:recursion-theorem}, $\iota=\operatorname{id}_X$. The same argument with the systems exchanged gives $\alpha\circ\alpha'=\operatorname{id}_{X'}$. Hence $\alpha'$ is an inverse of $\alpha$ in the sense of Definition~\ref{def:inverse-function}, and $\alpha$ is bijective by Theorem~\ref{thm:invertible-iff-bijective}.
+\end{proof}
+
+The condition $\alpha(0)=0'$ costs nothing, incidentally: any bijection $\beta\colon X\to X'$ with $\beta\circ s=s'\circ\beta$ already sends $0$ to $0'$. Otherwise surjectivity would provide some $n\neq 0$ with $\beta(n)=0'$, Theorem~\ref{thm:peano-predecessor} would write $n=s(m)$, and then $0'=\beta(s(m))=s'(\beta(m))$ would exhibit $0'$ as a successor in $X'$, against \hyperref[ax:P4]{(P4)}.
+
+\section{Arithmetic}
+\label{sec:Arithmetic}
+    
+The recursion theorem lets us define arithmetic in an arbitrary Peano system.
+The problem tho is, by Chapter~\ref{sec:Principle of Induction and Numbers} we know $\mathbb{N} \subset \mathbb{R}$, so $\{0\}\cup\mathbb{N}$ has carried an addition since the field axioms, and building another looks like duplicated effort; thus what this section tries to establish is that $\mathbb{N}$ never needed $\mathbb{R}$ and that Peano Axioms~\hyperref[ax:P1]{(P1)}--\hyperref[ax:P5]{(P5)} fix its arithmetic on their own.
+
+Let $1\defeq s(0)$. Any operation worth calling addition should satisfy $m+1=s(m)$, should be associative (Axiom~\ref{ax:add-assoc}), and should have $0$ as an identity (Axiom~\ref{ax:add-id}). These demands leave no wiggleroom, since by first two demands:
+\[
+m+s(n)=m+(n+1)=(m+n)+1=s(m+n),
+\]
+determines $m+n$ for every $n$ once $m+0=m$ (identity) is given. Now of course whether anything satisfies them is a separate question.
+\dfn[def:peano-addition]{Addition in a Peano System}{Let $(X,0,s)$ be a Peano system. For $m\in X$, Theorem~\ref{thm:recursion-theorem} applied with $A=X$, $a=m$ and $g=s$ yields exactly one map $\sigma_m\colon X\to X$ with $\sigma_m(0)=m$ and $\sigma_m\circ s=s\circ\sigma_m$. We write $m+n\defeq\sigma_m(n)$, so that
+\[
+m+0=m
+\qquad\text{and}\qquad
+m+s(n)=s(m+n).
+\]}
+
+The wish is granted: $m+1=m+s(0)=s(m+0)=s(m)$. Note that the defining clauses absorb a $0$ or an $s$ on the right of a sum; the laws of addition will need the same moves on the left.
+
+\prop[lem:addition-left]{Addition from the Left}{For all $m,n\in X$,
+$0+n=n
+\text{ and }
+s(m)+n=s(m+n).$}
+
+\begin{discussion}
+We use Axiom~\hyperref[ax:P5]{(P5)} twice, inducting on the right-hand variable $n$. For $P(n)$ given by $0+n=n$, the base case is the clause $m+0=m$ of Definition~\ref{def:peano-addition} with $m=0$. Assuming $P(n)$, the other defining clause gives $0+s(n)=s(0+n)=s(n)$, which is $P(s(n))$. For the second identity, fix $m$ and let $Q(n)$ be $s(m)+n=s(m+n)$. The base case reduces both sides of $Q(0)$ using $m+0=m$. Assuming $Q(n)$, use the successor clause on the left of $Q(s(n))$, then replace $s(m)+n$ by $s(m+n)$ using $Q(n)$, and use the same clause again to obtain $s(m)+s(n)=s(m+s(n))$. Since $m$ was arbitrary, the result holds for all $m,n\in X$.
+\end{discussion}
+
+\begin{proof}
+Let $Y=\{n\in X\mid 0+n=n\}$. Since $0+0=0$, we have $0\in Y$, and if $n\in Y$, then $0+s(n)=s(0+n)=s(n)$, so $s(n)\in Y$; by \hyperref[ax:P5]{(P5)}, $Y=X$.
+Now fix $m\in X$ and let $Z=\{n\in X\mid s(m)+n=s(m+n)\}$. Since $s(m)+0=s(m)=s(m+0)$, we have $0\in Z$. If $n\in Z$, then $s(m)+s(n)=s\bigl(s(m)+n\bigr)=s\bigl(s(m+n)\bigr)=s\bigl(m+s(n)\bigr),$
+so $s(n)\in Z$; by \hyperref[ax:P5]{(P5)}, $Z=X$, and since $m$ was arbitrary the identity holds throughout.
+\end{proof}
+
+\thm[thm:peano-addition-laws]{Laws of Addition}{For all $m,n,p\in X$,
+$
+(m+n)+p=m+(n+p)
+\text{ and }
+m+n=n+m.$}
 
 
+\begin{discussion}
+Use Axiom~\hyperref[ax:P5]{(P5)} in both parts, always inducting on the variable in the right-hand position of a sum, where Definition~\ref{def:peano-addition} applies. For associativity, fix $m,n$ and let $P(p)$ be $(m+n)+p=m+(n+p)$. The base case reduces both sides using $r+0=r$. Given $P(p)$, rewrite the left side of $P(s(p))$ as $s((m+n)+p)$, apply the inductive hypothesis, and use the successor clause twice to obtain $m+(n+s(p))$. For commutativity, fix $m$ and let $Q(n)$ be $m+n=n+m$. The base case uses $m+0=m$ and the first identity of Proposition~\ref{lem:addition-left}. Given $Q(n)$, Definition~\ref{def:peano-addition} changes $m+s(n)$ to $s(m+n)$; the inductive hypothesis and the second identity of Proposition~\ref{lem:addition-left} then give $s(n)+m$.
+\end{discussion}
 
+\begin{proof}
+Fix $m,n\in X$ and let $Y=\{p\in X\mid (m+n)+p=m+(n+p)\}$. Both $(m+n)+0$ and $m+(n+0)$ equal $m+n$, so $0\in Y$. If $p\in Y$, then
+\[
+(m+n)+s(p)=s\bigl((m+n)+p\bigr)=s\bigl(m+(n+p)\bigr)=m+s(n+p)=m+\bigl(n+s(p)\bigr),
+\]
+so $s(p)\in Y$, and $Y=X$ by \hyperref[ax:P5]{(P5)}.
+Next fix $m\in X$ and let $Z=\{n\in X\mid m+n=n+m\}$. Proposition~\ref{lem:addition-left} gives $0+m=m=m+0$, so $0\in Z$. If $n\in Z$, then $m+s(n)=s(m+n)=s(n+m)=s(n)+m,$
+using  Proposition~\ref{lem:addition-left} again at the last step, so $s(n)\in Z$. By \hyperref[ax:P5]{(P5)}, $Z=X$, and since $m$ was arbitrary, the identity holds throughout
+\end{proof}
 
-Two additional axioms disintegrate the conditional connectives into the core trio $\neg, \land, \lor$:
+\begin{enumerate}[nolistsep, topsep=\baselineskip, label=(\roman*)]
+\ii[\textbf{[P01]}:] Define multiplication in a Peano system by the clauses $m\cdot 0\defeq 0$ and $m\cdot s(n)\defeq m\cdot n+m$. Show that these clauses do define a map $X\times X\to X$.
+\ii[\textbf{[P02]}:] Using \textbf{[P01]}, prove that for all $m,n,p\in X$: (a) $m\cdot(n+p)=m\cdot n+m\cdot p$; (b) $mn=nm$; (c) $1\cdot m =m\cdot 1=m$; (d) $0\cdot m =m\cdot 0 = 0$; (e) $(mn)p = m(np)$.
+\end{enumerate}
 
-$$
-\begin{aligned}
-\textbf{Conditional:} \quad & p \to q \equiv \neg p \lor q \\
-\textbf{Biconditional:} \quad & p \leftrightarrow q \equiv (p \to q) \land (q \to p)
-\end{aligned}
-$$
-
-The Conditional axiom deserves special attention. It asserts that every implication can be rewritten using only negation and disjunction. This means the implication symbol $\to$ is, strictly speaking, syntactic convenience rather than a primitive operation. Its presence in the "antecedent position" introduces a hidden negation, which is the source of much confusion when manipulating implications algebraically.
-
-
-
-<RemarkBlock title="Implication Between Formulas">
-When we later say that a formula $A$ *implies* a formula $B$ in the logical sense (denoted $A \Rightarrow B$), we mean precisely that $A \to B$ is a tautology. This agrees with the truth‑table definition: $A$ implies $B$ if every assignment that makes $A$ true also makes $B$ true.
-</RemarkBlock>
+Definition 2.2.7 (Positive natural numbers). A natural number n is said to be positive
+iff it is not equal to 0. (“iff” is shorthand for “if and only if”; see Sect. A.1.)
+Proposition 2.2.8 If a is a positive natural number, and b is a natural number, then
+a + b is positive (and hence b + a is also, by Proposition 2.2.4).
+Proof We use induction on b. If b = 0, then a + b = a + 0 = a, which is positive,
+so this proves the base case. Now suppose inductively that a + b is positive. Then
+a + (b++) = (a + b)++, which cannot be zero by Axiom 2.3, and is hence positive.
+This closes the induction.
+Corollary 2.2.9 If a and b are natural numbers such that a + b = 0, then a = 0
+and b = 0.
+Proof Suppose for sake of contradiction that a = 0 or b = 0. If a = 0 then a is positive, and hence a + b = 0 is positive by Proposition 2.2.8, a contradiction. Similarly
+if b = 0 then b is positive, and again a + b = 0 is positive by Proposition 2.2.8, a
+contradiction. Thus a and b must both be zero.
+Lemma 2.2.10 Let a be a positive number. Then there exists exactly one natural
+number b such that b++ = a.

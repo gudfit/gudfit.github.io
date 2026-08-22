@@ -92,6 +92,24 @@
   line-height: inherit;
 }
 
+/* A statement is as long as it is: it wraps under the gutter rather than
+   putting the reader on a scrollbar to see the end of what they must prove. */
+.lean-frozen .lean-line {
+  display: flex;
+  align-items: baseline;
+  white-space: normal;
+}
+
+.lean-frozen .lean-line-number {
+  flex: none;
+}
+
+.lean-frozen .lean-line-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
 .lean-frozen .lean-constant,
 .lean-frozen .lean-keyword,
 .lean-frozen .lean-type,

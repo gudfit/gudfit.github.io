@@ -53,6 +53,13 @@ export const Exists = (x: string, dom: Expr, body: Expr) =>
 
 export const Mem = (x: Expr, s: Expr) => app(Const("Mem"), x, s);
 export const Subset = (a: Expr, b: Expr) => app(Const("Subset"), a, b);
+export const Pair = (a: Expr, b: Expr) => app(Const("Pair"), a, b);
+export const Prod = (a: Expr, b: Expr) => app(Const("Prod"), a, b);
+export const Image = (f: Expr, s: Expr) => app(Const("Image"), f, s);
+export const Preimage = (f: Expr, s: Expr) => app(Const("Preimage"), f, s);
+export const Comp = (g: Expr, f: Expr) => app(Const("Comp"), g, f);
+export const Iunion = (i: Expr, f: Expr) => app(Const("Iunion"), i, f);
+export const Iinter = (i: Expr, f: Expr) => app(Const("Iinter"), i, f);
 
 export const False_ = Const("False");
 export const True_ = Const("True");
@@ -291,6 +298,59 @@ function memberOf(x: Expr, set: Expr): Expr | null {
   const power = asConst(set, "Powerset", 1);
   if (power) return Subset(x, power[0]);
 
+  const product = asConst(set, "Prod", 2);
+  if (product) {
+    // The dictionary line of the chapter: a pair belongs to a product exactly
+    // when its coordinates belong to the factors. An arbitrary object belongs
+    // only by being such a pair, which is the definition read in full.
+    const pair = asConst(whnf(x), "Pair", 2);
+    if (pair) return And(Mem(pair[0], product[0]), Mem(pair[1], product[1]));
+
+    const taken = freeVars(product[1], freeVars(product[0], freeVars(x)));
+    const a = freshName("a", taken);
+    const b = freshName("b", new Set([...taken, a]));
+    return Exists(
+      a,
+      Const("Obj"),
+      Exists(
+        b,
+        Const("Obj"),
+        And(
+          Eq(x, Pair(Var(a), Var(b))),
+          And(Mem(Var(a), product[0]), Mem(Var(b), product[1])),
+        ),
+      ),
+    );
+  }
+
+  // The image and the preimage of a set, and the indexed union and
+  // intersection of a family: each is its membership criterion, as the two
+  // binary operations above are.
+  const image = asConst(set, "Image", 2);
+  if (image) {
+    const a = freshName("a", freeVars(image[1], freeVars(image[0], freeVars(x))));
+    return Exists(a, Const("Obj"), And(Mem(Var(a), image[1]), Eq(app(image[0], Var(a)), x)));
+  }
+
+  const preimage = asConst(set, "Preimage", 2);
+  if (preimage) return Mem(app(preimage[0], x), preimage[1]);
+
+  const iunion = asConst(set, "Iunion", 2);
+  if (iunion) {
+    const i = freshName("i", freeVars(iunion[1], freeVars(iunion[0], freeVars(x))));
+    return Exists(i, Const("Obj"), And(Mem(Var(i), iunion[0]), Mem(x, app(iunion[1], Var(i)))));
+  }
+
+  const iinter = asConst(set, "Iinter", 2);
+  if (iinter) {
+    const i = freshName("i", freeVars(iinter[1], freeVars(iinter[0], freeVars(x))));
+    return Pi(
+      i,
+      Const("Obj"),
+      Arrow(Mem(Var(i), iinter[0]), Mem(x, app(iinter[1], Var(i)))),
+    );
+  }
+
   if (set.k === "const" && set.name === "Empty") return False_;
   return null;
 }
@@ -299,6 +359,26 @@ function memberOf(x: Expr, set: Expr): Expr | null {
 function subsetPi(a: Expr, b: Expr): Expr {
   const x = freshName("x", freeVars(b, freeVars(a)));
   return Pi(x, Const("Obj"), Arrow(Mem(Var(x), a), Mem(Var(x), b)));
+}
+
+/** `Injective f` is `∀ x y, f x = f y → x = y`. */
+function injectivePi(f: Expr): Expr {
+  const taken = freeVars(f);
+  const x = freshName("x", taken);
+  const y = freshName("y", new Set([...taken, x]));
+  return Pi(
+    x,
+    Const("Obj"),
+    Pi(y, Const("Obj"), Arrow(Eq(app(f, Var(x)), app(f, Var(y))), Eq(Var(x), Var(y)))),
+  );
+}
+
+/** `Surjective f` is `∀ y, ∃ x, f x = y`. */
+function surjectivePi(f: Expr): Expr {
+  const taken = freeVars(f);
+  const y = freshName("y", taken);
+  const x = freshName("x", new Set([...taken, y]));
+  return Pi(y, Const("Obj"), Exists(x, Const("Obj"), Eq(app(f, Var(x)), Var(y))));
 }
 
 /**
@@ -314,6 +394,17 @@ function whnfStep(e: Expr): Expr | null {
       return args.slice(1).reduce<Expr>((f, a) => app(f, a), reduced);
     }
 
+    // A statement is parsed before it is elaborated, so the three properties of
+    // a map reach here as identifiers rather than as constants; both spellings
+    // stand for the definition the chapter gave.
+    if ((head.k === "const" || head.k === "var") && args.length === 1) {
+      if (head.name === "Injective") return injectivePi(args[0]);
+      if (head.name === "Surjective") return surjectivePi(args[0]);
+      if (head.name === "Bijective") {
+        return And(app(Const("Injective"), args[0]), app(Const("Surjective"), args[0]));
+      }
+    }
+
     if (head.k === "const") {
       if (head.name === "Not" && args.length === 1) return Arrow(args[0], False_);
       if (head.name === "Ne" && args.length === 2) return Not(Eq(args[0], args[1]));
@@ -323,6 +414,13 @@ function whnfStep(e: Expr): Expr | null {
         if (criterion) return criterion;
       }
       if (head.name === "Subset" && args.length === 2) return subsetPi(args[0], args[1]);
+
+      // `(g ∘ f) x` is `g (f x)`, and each of the three properties of a map is
+      // the statement the chapter defined it to be.
+      if (head.name === "Comp" && args.length === 3) {
+        return app(args[0], app(args[1], args[2]));
+      }
+
 
       const arith = ARITH[head.name];
       if (arith && args.length === 2) {

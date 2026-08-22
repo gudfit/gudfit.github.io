@@ -114,6 +114,13 @@ type Pattern =
   | { k: "tuple"; parts: Pattern[] }
   | { k: "alt"; parts: Pattern[] };
 
+/** ⟨a, b, h⟩ is ⟨a, ⟨b, h⟩⟩: hypotheses split two ways at a time. */
+function nest(parts: Pattern[]): Pattern {
+  return parts.length > 2
+    ? { k: "tuple", parts: [parts[0], nest(parts.slice(1))] }
+    : { k: "tuple", parts };
+}
+
 function parsePattern(tokens: Token[], step: TacticStep): Pattern {
   let pos = 0;
 
@@ -138,7 +145,9 @@ function parsePattern(tokens: Token[], step: TacticStep): Pattern {
       }
       if (tokens[pos]?.text !== "⟩") fail(step, "the pattern is missing a closing ⟩");
       pos += 1;
-      return { k: "tuple", parts };
+      // ⟨a, b, h⟩ is ⟨a, ⟨b, h⟩⟩: a run of nested pairs, written flat as Lean
+      // writes it, since every hypothesis splits two ways at a time.
+      return nest(parts);
     }
     pos += 1;
     return { k: "name", name: token.text };

@@ -224,3 +224,58 @@
 .note-body a:hover {
   color: rgb(var(--accent));
 }
+
+/*
+ * Figures.
+ *
+ * A revision chapter argues from pictures — a line with a zero fixed on it, a
+ * square cut into four — so the drawings are written as inline SVG rather than
+ * fetched as images. They take their colour from the page through
+ * `currentColor`, so they follow the theme without a second copy being drawn
+ * for light; they scale with the measure; and they cost no request.
+ *
+ * The lettering is KaTeX's own, which is already on the page for the maths, so
+ * a label in a drawing and the same symbol in a formula are set in one face.
+ * `.v` is the italic variable, matching what `$x$` sets.
+ */
+.fig {
+  margin: 1.6em 0;
+}
+
+.fig svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  color: rgb(var(--muted));
+}
+
+.fig text {
+  font-family: "KaTeX_Main", Georgia, serif;
+  fill: rgb(var(--ink));
+}
+
+.fig .v {
+  font-family: "KaTeX_Math", "KaTeX_Main", Georgia, serif;
+  font-style: italic;
+}
+
+/* Marks the part of a drawing the surrounding paragraph is talking about. */
+.fig .hl {
+  color: rgb(var(--accent));
+}
+
+.fig .hl text,
+.fig text.hl {
+  fill: rgb(var(--accent));
+}
+
+.fig figcaption {
+  margin: 0.7em auto 0;
+  max-width: 34em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  text-align: center;
+  color: rgb(var(--muted));
+}
