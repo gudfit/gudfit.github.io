@@ -99,7 +99,7 @@ A collection of numbers is closed under an operation if carrying out that operat
 
 The real numbers are closed under addition, subtraction, multiplication and division: the sum, difference, product and ratio of any two real numbers is again a real number. Division is the one case needing a footnote, and we come back to it below.
 
-Smaller collections need not behave so well: If $a$ and $b$ are natural numbers then so are $a + b$ and $ab$, and if $a$ and $b$ are integers then so are $a + b$, $a - b$ and $ab$; but by our definition the naturals are not closed under subtraction, since $1 - 2$ is not a natural number, and the integers are not closed under division, since $\tfrac{1}{2}$ is not an integer. Each failure is a reason to enlarge the collection we are working with.
+Smaller collections need not behave so well: If $a$ and $b$ are natural numbers then so are $a + b$ and $ab$, and if $a$ and $b$ are integers then so are $a + b$, $a - b$ and $ab$; but by our definition the naturals are not closed under subtraction, since $1 - 2$ is not a natural number, and the integers are not closed under division, since $1/2$ is not an integer. Each failure is a reason to enlarge the collection we are working with.
 
 <ProblemBlock>
 Which of the four operations is the collection of negative integers closed under?
@@ -130,7 +130,7 @@ The numbers of the form $a/b$ with $a$ an integer are then those reached by star
 Nothing new happens when $b$ is negative, because then $-b$ is positive and $a/b = -a/-b,$ so the picture for a negative denominator is the picture for a positive one.
 
 <RemarkBlock title="Why the denominator cannot be zero">
-In terms of the picture above, $\tfrac{a}{0}$ asks us to break the unit into zero equal parts, which does nothing at all: there is no piece left to step by, so no point on the line gets named. The same objection can be made in one line. Dividing by $b$ is meant to undo multiplying by $b$, so if $\tfrac{a}{0}$ were a number $q$ we would need $a = q \cdot 0 = 0$. If $a \neq 0$ there is then no such $q$ at all, and if $a = 0$ then *every* $q$ qualifies. Either there is no answer or there is no way to choose between the answers, so we leave $\tfrac{a}{0}$ undefined.
+In terms of the picture above, $a/0$ asks us to break the unit into zero equal parts, which does nothing at all: there is no piece left to step by, so no point on the line gets named. The same objection can be made in one line. Dividing by $b$ is meant to undo multiplying by $b$, so if $a/0$ were a number $q$ we would need $a = q \cdot 0 = 0$. If $a \neq 0$ there is then no such $q$ at all, and if $a = 0$ then *every* $q$ qualifies. Either there is no answer or there is no way to choose between the answers, so we leave $a/0$ undefined.
 </RemarkBlock>
 
 ### The Rationals are Closed
@@ -195,7 +195,7 @@ The collections of numbers built up in the first half of this chapter now line u
 $$
 \NN \subsetneq \NN_0 \subsetneq \ZZ \subsetneq \QQ \subsetneq \RR,
 $$
-and every inclusion in it is proper: $0$ lies in $\NN_0$ but not in $\NN$, $-1$ lies in $\ZZ$ but not in $\NN_0$, $\tfrac{1}{2}$ lies in $\QQ$ but not in $\ZZ$, and $\sqrt{2}$ lies in $\RR$ but not in $\QQ$ — the last of these being a claim we do not settle here, though Exercise 1.6 does.
+and every inclusion in it is proper: $0$ lies in $\NN_0$ but not in $\NN$, $-1$ lies in $\ZZ$ but not in $\NN_0$, $1/2$ lies in $\QQ$ but not in $\ZZ$, and $\sqrt{2}$ lies in $\RR$ but not in $\QQ$ — the last of these being a claim we do not settle here, though Exercise 1.6 does.
 
 <RemarkBlock title="Decorating the symbols">
 Three decorations on these symbols come up constantly. A star removes zero, so $\ZZ^{*}$, $\QQ^{*}$ and $\RR^{*}$ are the integers, rationals and reals apart from $0$. A subscript plus keeps the non-negative ones and a subscript minus the non-positive ones, giving $\ZZ_{+}$, $\QQ_{+}$, $\RR_{+}$ and $\ZZ_{-}$, $\QQ_{-}$, $\RR_{-}$. The two can be combined: $\RR_{+}^{*}$ is the set of strictly positive real numbers.
@@ -467,7 +467,7 @@ There are $13$ hearts, making a set $H$, and $16$ face cards — aces, kings, qu
 $$
 N(H \cup F) = 13 + 16 - 4 = 25.
 $$
-So the chance is $\tfrac{25}{52}$, not the $\tfrac{29}{52}$ the intuitive count gives.
+So the chance is $25/52$, not the $29/52$ the intuitive count gives.
 </ExampleBlock>
 
 ### Three Sets
@@ -552,9 +552,9 @@ Let $a, b, c \in \RR$.
 2. **Associativity.** $(a + b) + c = a + (b + c)$ and $(a \cdot b) \cdot c = a \cdot (b \cdot c)$.
 3. **Distributivity.** $(a + b) \cdot c = a \cdot c + b \cdot c$ and $a \cdot (b + c) = a \cdot b + a \cdot c$.
 4. **Neutral elements.** $a + 0 = 0 + a = a$ and $a \cdot 1 = 1 \cdot a = a$.
-5. **Inverses.** There is a number $-a$ with $a + (-a) = 0$, and if $a \neq 0$ there is a number $\tfrac{1}{a}$ with $a \cdot \tfrac{1}{a} = 1$.
+5. **Inverses.** There is a number $-a$ with $a + (-a) = 0$, and if $a \neq 0$ there is a number $1/a$ with $a \cdot 1/a = 1$.
 
-We call $0$ the neutral element with respect to $+$ and $1$ the neutral element with respect to $\cdot$, and we call $-a$ the negative of $a$ and $\tfrac{1}{a}$ the reciprocal of $a$. None of these properties is claimed for subtraction or division, and in general several of them fail there; that is the point of Exercise 1.9.
+We call $0$ the neutral element with respect to $+$ and $1$ the neutral element with respect to $\cdot$, and we call $-a$ the negative of $a$ and $1/a$ the reciprocal of $a$. None of these properties is claimed for subtraction or division, and in general several of them fail there; that is the point of Exercise 1.9.
 
 ### What Follows from the Rules
 
@@ -635,23 +635,23 @@ In dealing with quotients of integers which may be negative, it is useful to obs
 $$
 \frac{-m}{n} = \frac{m}{-n},
 $$
-which cross-multiplying turns into $(-m)(-n) = mn$, something we already know. Both are equal to $-\tfrac{m}{n}$, and for this reason we shall write
+which cross-multiplying turns into $(-m)(-n) = mn$, something we already know. Both are equal to $-m/n$, and for this reason we shall write
 $$
 -\frac{m}{n} = \frac{-m}{n} = \frac{m}{-n}
 $$
 without worrying about which of the three is meant.
 
 <DefinitionBlock title="Lowest Form">
-A fraction $\tfrac{r}{s}$ of positive integers is in lowest form if $r$ and $s$ have no common divisor other than $1$.
+A fraction $r/s$ of positive integers is in lowest form if $r$ and $s$ have no common divisor other than $1$.
 </DefinitionBlock>
 
-Any positive rational number has an expression as a fraction in lowest form. Start from any way of writing it as a quotient of positive integers $\tfrac{m}{n}$. We know $1$ is a common divisor of $m$ and $n$, and any common divisor is at most equal to $m$ or $n$, so among all common divisors there is a greatest one; call it $d$ and write $m = dr$ and $n = ds$ with $r$ and $s$ positive integers. Cancelling $d$,
+Any positive rational number has an expression as a fraction in lowest form. Start from any way of writing it as a quotient of positive integers $m/n$. We know $1$ is a common divisor of $m$ and $n$, and any common divisor is at most equal to $m$ or $n$, so among all common divisors there is a greatest one; call it $d$ and write $m = dr$ and $n = ds$ with $r$ and $s$ positive integers. Cancelling $d$,
 $$
 \frac{m}{n} = \frac{dr}{ds} = \frac{r}{s},
 $$
 and $r$ and $s$ have no common divisor left, since one would have made $d$ larger.
 
-Cancellation also explains addition. Given $\tfrac{m}{n}$ and $\tfrac{r}{s}$ we have seen that
+Cancellation also explains addition. Given $m/n$ and $r/s$ we have seen that
 $$
 \frac{m}{n} = \frac{sm}{sn},
 \qquad
@@ -669,7 +669,7 @@ $$
 These are the formulas the closure argument earlier in the chapter used, and the two of them together are why $\QQ$ is closed under all four operations while $\ZZ$ is not.
 
 <ProblemBlock>
-Put $\tfrac{84}{126}$ in lowest form, and check the answer by cross-multiplying against the original.
+Put $84/126$ in lowest form, and check the answer by cross-multiplying against the original.
 </ProblemBlock>
 
 ## Rearranging a Relation
@@ -681,7 +681,7 @@ $$
 Adding $-b$ to both sides gives $a = c - b$: the $b$ has crossed the equals sign and changed sign. That single move, together with the corresponding one for multiplication, is the whole of elementary equation solving.
 
 <ExampleBlock>
-Solve $3x + 4 = 19$. Adding $-4$ to both sides gives $3x = 15$; multiplying both sides by $\tfrac{1}{3}$ gives $x = 5$.
+Solve $3x + 4 = 19$. Adding $-4$ to both sides gives $3x = 15$; multiplying both sides by $1/3$ gives $x = 5$.
 </ExampleBlock>
 
 Distributivity is what lets a bracket be expanded before the rearranging starts. Used twice,
@@ -899,7 +899,7 @@ How should the square root of a number $a$ be defined? Each of the obvious attem
 
 1. "The number which, raised to the power $2$, gives $a$." But there may be two such numbers, since $(-1)^2 = 1^2 = 1$.
 2. "A number which, raised to the power $2$, gives $a$." Then $-2$ would be a square root of $4$, and $\sqrt{4}$ would not name one number.
-3. "$a^{1/2}$." But we have not yet said what raising to the power $\tfrac{1}{2}$ means.
+3. "$a^{1/2}$." But we have not yet said what raising to the power $1/2$ means.
 
 The way out is to demand a single number by insisting that it be the non-negative one.
 
@@ -918,7 +918,7 @@ Let $n \in \NN$. For $a \geqslant 0$, the $n$-th root of $a$, written $\sqrt[n]{
 With roots in hand, an exponent may be any rational number at all.
 
 <DefinitionBlock title="Powers with Rational Exponents">
-For $a \geqslant 0$ and a rational exponent $r = \tfrac{p}{q}$ with $p \in \ZZ$ and $q \in \NN$, "$a$ raised to the power of $r$" is defined as
+For $a \geqslant 0$ and a rational exponent $r = p/q$ with $p \in \ZZ$ and $q \in \NN$, "$a$ raised to the power of $r$" is defined as
 $$
 a^{r} = \left(a^{p}\right)^{1/q}.
 $$
@@ -1170,7 +1170,7 @@ $$
 </ExerciseBlock>
 
 <ExerciseBlock>
-Let us assume $\sqrt{2}$ is a rational number, that is, that there exist $a, b \in \ZZ$ with $\tfrac{a}{b} = \sqrt{2}$. Suppose this fraction is reduced as much as possible.
+Let us assume $\sqrt{2}$ is a rational number, that is, that there exist $a, b \in \ZZ$ with $a/b = \sqrt{2}$. Suppose this fraction is reduced as much as possible.
 
 1. By squaring the equation, show that $a$ is even.
 2. Is $b$ even or odd?
@@ -1286,7 +1286,7 @@ For real numbers $a$ and $b$ we say $a$ is less than $b$, and write $a < b$, if 
 1. If $a < b$ then $a + c < b + c$, and also $a - c < b - c$.
 2. If $a < b$ and $c < d$ then $a + c < b + d$. Is $a - c < b - d$ also true in this case? Explain.
 3. If $a < b$ and $c$ is positive then $ac < bc$. What happens if the restriction that $c$ be positive is dropped?
-4. If $a < b$ and $a$ and $b$ are either both positive or both negative, which is to say $ab > 0$, then $\tfrac{1}{b} < \tfrac{1}{a}$.
+4. If $a < b$ and $a$ and $b$ are either both positive or both negative, which is to say $ab > 0$, then $1/b < 1/a$.
 </ExerciseBlock>
 
 </Exercises>
