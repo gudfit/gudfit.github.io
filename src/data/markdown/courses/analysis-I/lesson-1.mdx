@@ -19,6 +19,7 @@ import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
 import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
 import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
 import Ref from "../../../../components/mdx/Ref.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
 import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
 import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
@@ -485,6 +486,10 @@ By the truth table, the transitivity of equivalence is likewise a tautology, ful
 For any propositions $p$ and $q$, if $p \land q \equiv \bot$ and $p \lor q \equiv \top$, then $\neg p \equiv q$.
 </TheoremBlock>
 
+<DiscussionBlock>
+The statement is a conditional whose hypothesis is a pair of equivalences and whose conclusion is a third, so we assume both hypotheses and must produce $\neg p \equiv q$. Two expressions are shown equivalent by reducing each to a common third, and the expression to aim at is forced by what the hypotheses can be used on: each is an equivalence with $\top$ or $\bot$ on one side, so each is usable only where a $\top$ or a $\bot$ has first been manufactured. Identity manufactures the $\top$, Complement manufactures the $\bot$, and Distributivity is what brings $p$ and $q$ into contact so that the hypotheses can be applied at all. Both reductions land on $\neg p \land q$, and transitivity of equivalence closes the argument.
+</DiscussionBlock>
+
 <ProofBlock>
 
 Let $p$ and $q$ be arbitrary propositions satisfying $p \land q \equiv \bot$ and $p \lor q \equiv \top$. We show that both $\neg p$ and $q$ reduce to the same expression. First:
@@ -555,15 +560,19 @@ For any propositions $p, q, r, s$ such that $p \equiv q$ and $r \equiv s$:
 4. $p \leftrightarrow r \equiv q \leftrightarrow s$
 </CorollaryBlock>
 
-<ProblemBlock>
-The proofs are straightforward applications of substitution and are left for the reader.
-</ProblemBlock>
+<ProofBlock>
+Two propositions are equivalent exactly when they take the same truth value under every assignment. Fix such an assignment. The hypothesis $p \equiv q$ says $p$ and $q$ take the same value there, and $r \equiv s$ says the same of $r$ and $s$. Each connective is a function of the truth values of its arguments and of nothing else, so $p \land r$ and $q \land s$ are the same function applied to the same pair of values, and therefore agree; likewise for $\lor$, for $\to$ and for $\leftrightarrow$. Since the assignment was arbitrary, the four equivalences hold.
+</ProofBlock>
 
 With <Ref to="thm-1-1" /> and its corollaries established, we can now derive the classical theorems of propositional logic.
 
 <TheoremBlock title="Double Negation">
 For any proposition $p$, $p \equiv \neg \neg p$.
 </TheoremBlock>
+
+<DiscussionBlock>
+The claim is that $p$ is the complement of $\neg p$, and uniqueness of complements is exactly the tool for such a claim: it says that anything behaving like a complement is one. So rather than manipulating $\neg\neg p$ at all, we check the two behavioural conditions for the pair $\neg p$ and $p$ — that they meet in $\bot$ and cover in $\top$ — and let the theorem name the result. Both conditions are the Complement axiom with its two sides commuted.
+</DiscussionBlock>
 
 <ProofBlock>
 By Complement (and Commutativity): $\neg p \land p \equiv p \land \neg p \equiv \bot$ and $\neg p \lor p \equiv p \lor \neg p \equiv \top$. The premises of <Ref to="thm-1-1" /> are met with $\neg p$ in the role of $p$ and $p$ in the role of $q$. Therefore $p \equiv \neg(\neg p)$.
@@ -572,6 +581,10 @@ By Complement (and Commutativity): $\neg p \land p \equiv p \land \neg p \equiv 
 <TheoremBlock title="Idempotence">
 For any proposition $p$, $p \land p \equiv p$ and $p \lor p \equiv p$.
 </TheoremBlock>
+
+<DiscussionBlock>
+Two equivalences of the same shape, each proved by a chain of rewritings from the left side down to $p$. Neither can start by simplifying, since $p \land p$ offers nothing to simplify; so each begins by *complicating*, adjoining a $\bot$ or a $\top$ by Identity, which is the standard opening when the axioms available all describe how $\top$ and $\bot$ behave. Complement then turns that constant into $p \land \neg p$ or $p \lor \neg p$, Distributivity factors the repeated $p$ out, and Complement and Identity clear the debris. The second case is the first with $\land$ and $\lor$ exchanged throughout, which the duality of the axioms permits.
+</DiscussionBlock>
 
 <ProofBlock>
 
@@ -605,6 +618,10 @@ $$
 For any proposition $p$, $\top \lor p \equiv \top$ and $\bot \land p \equiv \bot$.
 </TheoremBlock>
 
+<DiscussionBlock>
+Again two dual equivalences, and again each is a chain. This time the opening move is to replace the constant by something with structure: Complement rewrites $\top$ as $\neg p \lor p$, chosen with the same $p$ that already appears so that Associativity can bring the two copies of $p$ together. Idempotence, just proved, collapses them, and Complement rebuilds the constant. Notice the dependency — this proof uses the previous theorem and could not have been given before it.
+</DiscussionBlock>
+
 <ProofBlock>
 
 For the disjunctive fragment:
@@ -635,6 +652,10 @@ $$
 For any propositions $p$ and $q$, $p \lor (p \land q) \equiv p$ and $p \land (p \lor q) \equiv p$.
 </TheoremBlock>
 
+<DiscussionBlock>
+The content of both statements is that $q$ disappears, so the plan is to isolate $q$ inside a bracket that a previous theorem can annihilate. Identity supplies the missing $\top$ next to the first $p$, Distributivity then factors $p$ out and leaves $\top \lor q$ standing alone, and Domination flattens that to $\top$ — which is where $q$ goes. The conjunctive case is the dual, with $\bot$ in place of $\top$.
+</DiscussionBlock>
+
 <ProofBlock>
 
 For the disjunctive case:
@@ -664,6 +685,10 @@ $$
 <TheoremBlock title="De Morgan's Laws">
 For any propositions $p$ and $q$, $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
 </TheoremBlock>
+
+<DiscussionBlock>
+Each statement asserts that a particular compound is the complement of another, which is once more the shape uniqueness of complements handles: we never touch the outer negation, and instead verify that $p \land q$ and $\neg p \lor \neg q$ meet in $\bot$ and cover in $\top$. The first of those is the branch with work in it, and the work is Distributivity twice over — pushing the disjunction inside so that $q$ meets $\neg q$ and $p$ meets $\neg p$, each pairing collapsing by Complement, with Domination clearing what is left. The second law is the first with the two connectives exchanged, and the second branch is the dual of the first.
+</DiscussionBlock>
 
 <ProofBlock>
 
@@ -802,6 +827,10 @@ Recall that $p \to q$ fails in exactly one situation: when $p$ is true and $q$ i
 For any propositions $p$ and $q$, $\neg(p \to q) \equiv p \land \neg q.$
 </TheoremBlock>
 
+<DiscussionBlock>
+A single equivalence, and unlike the theorems above it needs no cleverness, because every step is already available. The conditional is not an axiom but an abbreviation, so the first move is to expand it into $\neg p \lor q$; the negation then sits outside a disjunction, which is exactly what De Morgan's laws consume; and the double negation left behind on $p$ is removed by the theorem of that name. Three rewritings, each quoting a named result, and no case analysis.
+</DiscussionBlock>
+
 <ProofBlock>
 
 $$
@@ -824,6 +853,10 @@ It is worth distinguishing this from several superficially similar statements: n
 <TheoremBlock title="Negation of a Biconditional"> 
 For any propositions $p$ and $q$, $\neg(p \leftrightarrow q)\equiv(p \land \neg q) \lor (q \land \neg p).$
 </TheoremBlock>
+
+<DiscussionBlock>
+The statement is one equivalence, and its left side is a negation sitting outside an abbreviation, so it will be attacked as the previous theorem was: expand the biconditional into the conjunction of its two conditionals, expand each conditional into a disjunction, and let De Morgan's laws carry the negation inwards. What is then reached is a conjunction of two disjunctions, and Distributivity multiplies it out into four terms, two of which Complement kills. The proof is left as the problem below; the plan above is the whole of it.
+</DiscussionBlock>
 
 <ProblemBlock>
 Prove the above theorem.

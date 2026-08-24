@@ -1,0 +1,22 @@
+---
+title: "MA03: Introduction to Probability"
+date: 2026-08-25
+description: "This course provides an elementary introduction to probability and statistics with applications."
+tags: ["Y1A","Math"]
+courseCode: "MA0 3"
+term: "Spring 2026"
+meetingPattern: "Tue / Thur Lecture + Sat Recitation"
+overview:
+  title: "Course overview"
+  text: "This course provides an elementary introduction to probability and statistics with applications. Topics include basic combinatorics, random variables, probability distributions, Bayesian inference, hypothesis testing, confidence intervals, and linear regression."
+prerequisites:
+  title: "Prerequisites"
+  text: "This course assumes the following background."
+  items:
+    - "Prerequisite: MA0 0"
+    - "Prerequisite: MA0 1"
+resources:
+  - kind: "Main Reference"
+    label: "Blitzstein Hwang Probability"
+    url: "https://drive.google.com/file/d/1VmkAAGOYCTORq1wxSQqy255qLJjTNvBI/edit"
+---

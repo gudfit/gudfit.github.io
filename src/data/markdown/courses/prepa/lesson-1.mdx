@@ -415,13 +415,13 @@ Finally, both of the operations we started with are closed: given two sets, $A \
 
 ## The Inclusion–Exclusion Principle
 
-Write $N(X)$ for the number of elements of a finite set $X$. The question of this section is what $N$ does to a union, and the answer is not the one most people guess.
+Write $\#(X)$ for the number of elements of a finite set $X$. The question of this section is what $N$ does to a union, and the answer is not the one most people guess.
 
 ### Counting a Union
 
 The mistake to get out of the way first is treating $\cup$ as though it were $+$. A union does combine two sets, but it is not numerically additive unless the sets are completely separate.
 
-Suppose $20$ students take Math 209, making up a set $A$, and $30$ students take Bio 232, making up a set $B$. Intuition says $N(A \cup B) = 20 + 30 = 50$, and that is right if and only if no student takes both courses. Suppose $7$ students take both. Those $7$ are among the $20$ and they are also among the $30$, so adding $20 + 30$ counts each of them twice, although each of them is one person. That leaves $13$ taking only Math 209 and $23$ taking only Bio 232.
+Suppose $20$ students take Math 209, making up a set $A$, and $30$ students take Bio 232, making up a set $B$. Intuition says $\#(A \cup B) = 20 + 30 = 50$, and that is right if and only if no student takes both courses. Suppose $7$ students take both. Those $7$ are among the $20$ and they are also among the $30$, so adding $20 + 30$ counts each of them twice, although each of them is one person. That leaves $13$ taking only Math 209 and $23$ taking only Bio 232.
 
 <figure class="fig">
   <svg viewBox="0 0 420 200" width="420" role="img" aria-label="Two overlapping circles labelled A and B, with 13 in A alone, 7 in the overlap, and 23 in B alone."><rect x="10" y="10" width="400" height="180" fill="none" stroke="currentColor" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="165" cy="100" r="68"/><circle cx="255" cy="100" r="68"/></g><text x="26" y="30" font-size="14" class="v">U</text><text x="122" y="62" text-anchor="middle" font-size="15" class="v">A</text><text x="298" y="62" text-anchor="middle" font-size="15" class="v">B</text><g font-size="16"><text x="138" y="112" text-anchor="middle">13</text><text x="298" y="112" text-anchor="middle">23</text></g><text x="210" y="112" text-anchor="middle" font-size="16" class="hl">7</text></svg>
@@ -432,29 +432,29 @@ Counting the diagram region by region gives $13 + 7 + 23 = 43$ distinct students
 
 For finite sets $A$ and $B$,
 $$
-N(A \cup B) = N(A) + N(B) - N(A \cap B),
+\#(A \cup B) = \#(A) + \#(B) - \#(A \cap B),
 $$
 and this is called the inclusion–exclusion principle.
 
 Here $20 + 30 - 7 = 43$, as counting the regions said it should be.
 
-The intersection is the controlling factor. Every element of $A \cap B$ contributes $1$ to $N(A)$ and another $1$ to $N(B)$ although it is only one element, so the sum $N(A) + N(B)$ counts the intersection exactly twice, and subtracting it once puts things right. The wrong answer $50$ minus the correct answer $43$ is $7$, which is the size of the intersection and nothing else.
+The intersection is the controlling factor. Every element of $A \cap B$ contributes $1$ to $\#(A)$ and another $1$ to $\#(B)$ although it is only one element, so the sum $\#(A) + \#(B)$ counts the intersection exactly twice, and subtracting it once puts things right. The wrong answer $50$ minus the correct answer $43$ is $7$, which is the size of the intersection and nothing else.
 
 ### What the Two Sizes Alone Will Tell You
 
-If all we are told is $N(A) = 20$ and $N(B) = 30$, we cannot recover $N(A \cup B)$; we can only bound it, since
+If all we are told is $\#(A) = 20$ and $\#(B) = 30$, we cannot recover $\#(A \cup B)$; we can only bound it, since
 $$
-N(A \cup B) = 50 - N(A \cap B).
+\#(A \cup B) = 50 - \#(A \cap B).
 $$
-At one extreme the sets are disjoint, $N(A \cap B) = 0$ and $N(A \cup B) = 50$. At the other, $A$ sits entirely inside $B$, so $N(A \cap B) = 20$ and $N(A \cup B) = 30$. The union therefore has at least $30$ and at most $50$ elements, and by choosing the intersection we can arrange for any answer between the two.
+At one extreme the sets are disjoint, $\#(A \cap B) = 0$ and $\#(A \cup B) = 50$. At the other, $A$ sits entirely inside $B$, so $\#(A \cap B) = 20$ and $\#(A \cup B) = 30$. The union therefore has at least $30$ and at most $50$ elements, and by choosing the intersection we can arrange for any answer between the two.
 
 ### Adding is Safe on Disjoint Regions
 
 Behind all of this is one rule: numbers may be added when the regions they count are mutually exclusive. The three regions $A \cap B'$, $A \cap B$ and $A' \cap B$ of Figure 1.14 do not overlap, so
 $$
-N(A \cup B) = N(A \cap B') + N(A \cap B) + N(A' \cap B),
+\#(A \cup B) = \#(A \cap B') + \#(A \cap B) + \#(A' \cap B),
 $$
-and this addition needs no correction, because no element has been counted twice. The subtraction in the two-set formula is the price of using $N(A)$ and $N(B)$, which overlap, instead of the disjoint regions.
+and this addition needs no correction, because no element has been counted twice. The subtraction in the two-set formula is the price of using $\#(A)$ and $\#(B)$, which overlap, instead of the disjoint regions.
 
 <RemarkBlock title="Finite sets only">
 From here on every set is finite. The formula becomes troublesome for infinite sets, because we cannot reliably subtract one infinity from another. Take $A = \NN$. If $B$ is the set of even natural numbers then $A - B$ is the odd ones, which is infinite; but if $B$ is instead the set of natural numbers greater than $10$, then $A - B = \{1, 2, \ldots, 10\}$, which has exactly $10$ elements. In both cases $A$ and $B$ are infinite, so no arithmetic on their sizes alone can tell those two answers apart.
@@ -463,9 +463,9 @@ From here on every set is finite. The formula becomes troublesome for infinite s
 <ExampleBlock title="A Hand of Cards">
 What is the chance of drawing a card that is either a heart or a face card from a standard deck of $52$?
 
-There are $13$ hearts, making a set $H$, and $16$ face cards — aces, kings, queens and jacks — making a set $F$. The trap is to answer $13 + 16 = 29$. Four cards, the ace, king, queen and jack of hearts, lie in both sets, so $N(H \cap F) = 4$ and
+There are $13$ hearts, making a set $H$, and $16$ face cards — aces, kings, queens and jacks — making a set $F$. The trap is to answer $13 + 16 = 29$. Four cards, the ace, king, queen and jack of hearts, lie in both sets, so $\#(H \cap F) = 4$ and
 $$
-N(H \cup F) = 13 + 16 - 4 = 25.
+\#(H \cup F) = 13 + 16 - 4 = 25.
 $$
 So the chance is $25/52$, not the $29/52$ the intuitive count gives.
 </ExampleBlock>
@@ -475,27 +475,27 @@ So the chance is $25/52$, not the $29/52$ the intuitive count gives.
 For finite sets $A$, $B$ and $C$ the principle reads
 $$
 \begin{aligned}
-N(A \cup B \cup C) = \;& N(A) + N(B) + N(C) \\
-& - N(A \cap B) - N(A \cap C) - N(B \cap C) \\
-& + N(A \cap B \cap C).
+\#(A \cup B \cup C) = \;& \#(A) + \#(B) + \#(C) \\
+& - \#(A \cap B) - \#(A \cap C) - \#(B \cap C) \\
+& + \#(A \cap B \cap C).
 \end{aligned}
 $$
 
-The name says what is happening: include, then exclude, then include again. Follow an element that lies in all three sets. The first line counts it three times, once in each of $N(A)$, $N(B)$ and $N(C)$. The second line subtracts it three times, once for each pair, which leaves it counted zero times. The third line adds it back once. It ends up counted once, which is correct. An element in exactly two of the sets is counted twice on the first line, subtracted once on the second and untouched by the third, so it too is counted once.
+The name says what is happening: include, then exclude, then include again. Follow an element that lies in all three sets. The first line counts it three times, once in each of $\#(A)$, $\#(B)$ and $\#(C)$. The second line subtracts it three times, once for each pair, which leaves it counted zero times. The third line adds it back once. It ends up counted once, which is correct. An element in exactly two of the sets is counted twice on the first line, subtracted once on the second and untouched by the third, so it too is counted once.
 
 <ExampleBlock title="Language Classes">
 Every student in a graduating class must take at least one of French, German or Spanish, giving sets $F$, $G$ and $S$ with
 $$
 \begin{aligned}
-N(F) &= 90, & N(G) &= 80, & N(S) &= 110, \\
-N(F \cap G) &= 35, & N(F \cap S) &= 40, & N(G \cap S) &= 50,
+\#(F) &= 90, & \#(G) &= 80, & \#(S) &= 110, \\
+\#(F \cap G) &= 35, & \#(F \cap S) &= 40, & \#(G \cap S) &= 50,
 \end{aligned}
 $$
-and $N(F \cap G \cap S) = 20$. How large is the class?
+and $\#(F \cap G \cap S) = 20$. How large is the class?
 
 Straight from the formula,
 $$
-N(F \cup G \cup S) = 90 + 80 + 110 - 35 - 40 - 50 + 20 = 280 - 125 + 20 = 175.
+\#(F \cup G \cup S) = 90 + 80 + 110 - 35 - 40 - 50 + 20 = 280 - 125 + 20 = 175.
 $$
 
 </ExampleBlock>
@@ -1349,17 +1349,17 @@ The chapter gives one of De Morgan's two laws. What is $(A \cap B)'$ equal to, f
 </AnswerExercise>
 
 <AnswerExercise>
-For finite sets, $N(A \cap B')$ is equal to which of these?
+For finite sets, $\#(A \cap B')$ is equal to which of these?
 
 <Answer
   kind="choice"
   options={[
-    "$N(A) - N(A \\cap B)$",
-    "$N(B) - N(A \\cap B)$",
-    "$N(A) + N(A \\cap B)$",
-    "$N(A) - N(B)$"
+    "$\\#(A) - \\#(A \\cap B)$",
+    "$\\#(B) - \\#(A \\cap B)$",
+    "$\\#(A) + \\#(A \\cap B)$",
+    "$\\#(A) - \\#(B)$"
   ]}
-  answer={"$N(A) - N(A \\cap B)$"}
+  answer={"$\\#(A) - \\#(A \\cap B)$"}
 />
 </AnswerExercise>
 
@@ -1447,7 +1447,7 @@ $$
 </AnswerExercise>
 
 <AnswerExercise>
-A set $A$ has $12$ elements and a set $B$ has $18$. Which values can $N(A \cup B)$ take?
+A set $A$ has $12$ elements and a set $B$ has $18$. Which values can $\#(A \cup B)$ take?
 
 <Answer
   kind="choice"

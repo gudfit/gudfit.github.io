@@ -11,7 +11,9 @@ import {
   Arrow,
   Const,
   False_,
+  Lit,
   Metas,
+  Succ,
   True_,
   Var,
   app,
@@ -22,7 +24,11 @@ import {
   asOr,
   defEq,
   freeVars,
+  instantiate,
+  isArrow,
+  metaVars,
   normalize,
+  occurs,
   subst,
   unfoldApp,
   whnf,
@@ -305,6 +311,47 @@ function isTypeLike(type: Expr): boolean {
 // Rewriting
 // ---------------------------------------------------------------------------
 
+/**
+ * First-order matching, so that a rule may be cited without its arguments:
+ * `rw [Nat.add_succ]` finds the first `?m + succ ?n` in the goal and reads the
+ * two off it. Only the placeholders left by the quantifiers are assigned.
+ */
+function matchPattern(
+  pattern: Expr,
+  term: Expr,
+  assign: Map<number, Expr>,
+): Map<number, Expr> | null {
+  const shape = instantiate(pattern, assign);
+  if (shape.k === "mvar") {
+    const next = new Map(assign);
+    next.set(shape.id, term);
+    return next;
+  }
+  if (shape.k === "app" && term.k === "app") {
+    const fn = matchPattern(shape.fn, term.fn, assign);
+    if (!fn) return null;
+    return matchPattern(shape.arg, term.arg, fn);
+  }
+  if (metaVars(shape).size > 0) return null;
+  return defEq(shape, term) ? assign : null;
+}
+
+/** The leftmost, outermost instance of a pattern in a term. */
+function findInstance(target: Expr, pattern: Expr): Map<number, Expr> | null {
+  const here = matchPattern(pattern, target, new Map());
+  if (here) return here;
+  switch (target.k) {
+    case "app":
+      return findInstance(target.fn, pattern) ?? findInstance(target.arg, pattern);
+    case "lam":
+      return findInstance(target.body, pattern);
+    case "pi":
+      return findInstance(target.dom, pattern) ?? findInstance(target.body, pattern);
+    default:
+      return null;
+  }
+}
+
 function rewrite(target: Expr, from: Expr, to: Expr): { result: Expr; changed: boolean } {
   if (defEq(target, from)) return { result: to, changed: true };
   switch (target.k) {
@@ -492,7 +539,7 @@ export function runTactic(state: ProofState, step: TacticStep): void {
     }
 
     case "rfl": {
-      const equation = unfoldApp(goal.target);
+      const equation = unfoldApp(whnf(goal.target));
       if (equation.head.k === "const" && equation.head.name === "Eq" && equation.args.length === 2) {
         if (defEq(equation.args[0], equation.args[1])) {
           state.goals = state.goals.slice(1);
@@ -637,6 +684,11 @@ export function runTactic(state: ProofState, step: TacticStep): void {
       return;
     }
 
+    case "induction": {
+      runInduction(state, step, goal);
+      return;
+    }
+
     case "rw":
     case "rewrite": {
       runRewrite(state, step, goal);
@@ -762,6 +814,48 @@ function runHave(state: ProofState, step: TacticStep, goal: Goal): void {
   replaceGoal(state, continued);
 }
 
+/**
+ * The fifth Peano condition, as a tactic. `induction n with k ih` splits the
+ * goal into the one at `0` and the one at `succ k`, the second carrying the
+ * hypothesis `ih` for `k`; between them they say that the subset of ℕ where the
+ * goal holds contains 0 and is closed under the successor.
+ */
+function runInduction(state: ProofState, step: TacticStep, goal: Goal): void {
+  const subject = step.args[0];
+  if (!subject || subject.kind !== "ident") {
+    fail(step, "'induction' takes a natural number from the context, as in: induction n with k ih");
+  }
+  const name = subject.text;
+  const hyp = lookupHyp(goal, name);
+  if (!hyp) fail(step, `there is no '${name}' in this context`);
+  if (!(hyp.type.k === "const" && hyp.type.name === "Nat")) {
+    fail(step, `'${name}' is not a natural number, so there is nothing to induct on`);
+  }
+
+  const entangled = goal.hyps.find((h) => h.name !== name && occurs(name, h.type));
+  if (entangled) {
+    fail(step, `'${entangled.name}' mentions '${name}'; the induction has to take it along`);
+  }
+
+  const withAt = step.args.findIndex((t) => t.text === "with");
+  const stepName = (withAt >= 0 ? step.args[withAt + 1]?.text : undefined) ?? name;
+  const ihName = (withAt >= 0 ? step.args[withAt + 2]?.text : undefined) ?? "ih";
+
+  const context = withoutHyp(goal, name);
+  const inductive = subst(goal.target, name, Var(stepName));
+
+  replaceGoal(
+    state,
+    withHyps(goal, context, subst(goal.target, name, Lit(0)), "zero"),
+    withHyps(
+      goal,
+      [...context, { name: stepName, type: Const("Nat") }, { name: ihName, type: inductive }],
+      subst(goal.target, name, Succ(Var(stepName))),
+      "succ",
+    ),
+  );
+}
+
 function runRewrite(state: ProofState, step: TacticStep, goal: Goal): void {
   const open = step.args.findIndex((t) => t.text === "[");
   const close = step.args.findIndex((t) => t.text === "]");
@@ -783,17 +877,34 @@ function runRewrite(state: ProofState, step: TacticStep, goal: Goal): void {
 
     let type: Expr;
     try {
-      type = state.metas.resolve(elabTerm(current, term, null, state.metas, state.env).type);
+      type = whnf(state.metas.resolve(elabTerm(current, term, null, state.metas, state.env).type));
     } catch (error) {
       if (error instanceof ElabError) fail(step, error.message);
       throw error;
+    }
+
+    // A rule may be cited bare: its quantifiers become placeholders, and the
+    // first instance in the goal settles them.
+    while (type.k === "pi" && !isArrow(type)) {
+      const pi = type;
+      type = whnf(state.metas.resolve(subst(pi.body, pi.x, state.metas.fresh())));
     }
 
     const equation = unfoldApp(type);
     if (equation.head.k !== "const" || equation.head.name !== "Eq" || equation.args.length !== 2) {
       fail(step, `'rw' needs an equation, but this term proves ${pretty(type)}`);
     }
-    const [lhs, rhs] = reversed ? [equation.args[1], equation.args[0]] : equation.args;
+    let [lhs, rhs] = reversed ? [equation.args[1], equation.args[0]] : equation.args;
+
+    if (metaVars(lhs).size > 0) {
+      const scope = location ? lookup(current, location, step).type : current.target;
+      const assign = findInstance(scope, lhs);
+      if (!assign) {
+        fail(step, `'${pretty(lhs)}' does not occur in ${location ? `'${location}'` : "the goal"}`);
+      }
+      lhs = instantiate(lhs, assign);
+      rhs = instantiate(rhs, assign);
+    }
 
     if (location) {
       const hyp = lookup(current, location, step);

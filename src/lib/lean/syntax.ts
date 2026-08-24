@@ -19,12 +19,14 @@ import {
   Comp,
   Iinter,
   Image,
+  Insert,
   Iunion,
   Or,
   Pair,
   Pi,
   Preimage,
   Prod,
+  Singleton,
   Sort,
   Var,
   app,
@@ -101,6 +103,7 @@ export const TACTICS = new Set([
   "rcases",
   "obtain",
   "cases",
+  "induction",
   "rw",
   "use",
   "by_contra",
@@ -535,7 +538,7 @@ class Parser {
     if (token.kind === "ident" || token.kind === "number" || token.kind === "sorry") return true;
     if (token.kind === "keyword") return token.text === "fun";
     if (token.kind === "tactic") return true; // `left`/`right` also name lemmas
-    return ["(", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂"].includes(
+    return ["(", "{", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂"].includes(
       this.text(),
     );
   }
@@ -555,6 +558,21 @@ class Parser {
       }
       this.expect(")");
       return inner;
+    }
+
+    // `{a}` and `{a, b}`: the sets the pairing axiom builds, listed out.
+    if (this.eat("{")) {
+      const parts: Expr[] = [];
+      if (!this.at("}")) {
+        do {
+          parts.push(this.term());
+        } while (this.eat(","));
+      }
+      this.expect("}");
+      if (parts.length === 0) return Const("Empty");
+      return parts
+        .slice(0, -1)
+        .reduceRight((acc, part) => Insert(part, acc), Singleton(parts[parts.length - 1]));
     }
 
     if (this.eat("⟨")) {
@@ -622,6 +640,7 @@ class Parser {
     if (token.text === "Prop") return Sort("Prop");
     if (token.text === "Type") return Sort("Type");
     if (token.text === "ℕ") return Const("Nat");
+    if (token.text === "succ") return Const("Nat.succ");
     if (TYPE_NAMES.has(token.text)) return Const(token.text);
     if (token.kind === "ident" || token.kind === "tactic") return Var(token.text);
 
@@ -957,6 +976,8 @@ export function pretty(e: Expr, prec = 0): string {
   if (head.k === "const" && head.name === "Pair" && args.length === 2) {
     return `(${pretty(args[0])}, ${pretty(args[1])})`;
   }
+  const listed = asListedSet(e);
+  if (listed) return `{${listed.map((part) => pretty(part)).join(", ")}}`;
   if (head.k === "const" && args.length === 1) {
     const property = { Injective: "Injective", Surjective: "Surjective", Bijective: "Bijective" }[
       head.name
@@ -991,6 +1012,7 @@ export function pretty(e: Expr, prec = 0): string {
       return e.name;
     case "const":
       if (e.name === "Nat") return "ℕ";
+      if (e.name === "Nat.succ") return "succ";
       return e.name === "Empty" ? "∅" : e.name;
     case "mvar":
       return `?m${e.id}`;
@@ -1015,6 +1037,23 @@ export function pretty(e: Expr, prec = 0): string {
       const close = e.imp ? "}" : ")";
       return wrap(`∀ ${open}${e.x} : ${pretty(e.dom)}${close}, ${pretty(e.body)}`, PREC.iff - 1);
     }
+  }
+}
+
+/** `{a}` and `{a, b, c}`, read back off the nested constructors. */
+function asListedSet(e: Expr): Expr[] | null {
+  const parts: Expr[] = [];
+  let current = e;
+  for (;;) {
+    const { head, args } = unfoldApp(current);
+    if (head.k !== "const") return null;
+    if (head.name === "Singleton" && args.length === 1) return [...parts, args[0]];
+    if (head.name === "Insert" && args.length === 2) {
+      parts.push(args[0]);
+      current = args[1];
+      continue;
+    }
+    return null;
   }
 }
 

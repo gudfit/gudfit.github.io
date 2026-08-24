@@ -162,6 +162,109 @@ const COURSE: LibraryEntry[] = [
     origin: "theorem",
     note: "two ordered pairs are equal exactly when their coordinates are",
   },
+
+  // --- Lesson 5: the natural numbers ---------------------------------------
+  // ℕ is read here as the carrier of a Peano system: `0`, `succ`, and the two
+  // recursions built on them. Nothing about the sets 0 = ∅, 1 = {∅}, … is
+  // available, since the third and fourth conditions are all a proof may use.
+  {
+    name: "Nat.succ_inj",
+    statement: "∀ {m n : ℕ}, succ m = succ n → m = n",
+    lesson: 5,
+    origin: "axiom",
+    note: "the third Peano condition: the successor is injective",
+  },
+  {
+    name: "Nat.succ_ne_zero",
+    statement: "∀ (n : ℕ), succ n ≠ 0",
+    lesson: 5,
+    origin: "axiom",
+    note: "the fourth: zero is nobody's successor",
+  },
+  {
+    name: "Nat.pred",
+    statement: "∀ {n : ℕ}, n ≠ 0 → ∃ m : ℕ, n = succ m",
+    lesson: 5,
+    origin: "theorem",
+    note: "predecessors: everything but zero is a successor",
+  },
+  {
+    name: "Nat.add_zero",
+    statement: "∀ (m : ℕ), m + 0 = m",
+    lesson: 5,
+    origin: "definition",
+    note: "the first clause of addition",
+  },
+  {
+    name: "Nat.add_succ",
+    statement: "∀ (m n : ℕ), m + succ n = succ (m + n)",
+    lesson: 5,
+    origin: "definition",
+    note: "the second clause of addition",
+  },
+  {
+    name: "Nat.zero_add",
+    statement: "∀ (n : ℕ), 0 + n = n",
+    lesson: 5,
+    origin: "theorem",
+    note: "addition from the left",
+  },
+  {
+    name: "Nat.succ_add",
+    statement: "∀ (m n : ℕ), succ m + n = succ (m + n)",
+    lesson: 5,
+    origin: "theorem",
+    note: "addition from the left, at a successor",
+  },
+  {
+    name: "Nat.add_assoc",
+    statement: "∀ (m n p : ℕ), (m + n) + p = m + (n + p)",
+    lesson: 5,
+    origin: "theorem",
+    note: "addition is associative",
+  },
+  {
+    name: "Nat.add_comm",
+    statement: "∀ (m n : ℕ), m + n = n + m",
+    lesson: 5,
+    origin: "theorem",
+    note: "addition is commutative",
+  },
+  {
+    name: "Nat.add_ne_zero",
+    statement: "∀ {a : ℕ} (b : ℕ), a ≠ 0 → a + b ≠ 0",
+    lesson: 5,
+    origin: "theorem",
+    note: "positivity is absorbing",
+  },
+  {
+    name: "Nat.mul_zero",
+    statement: "∀ (m : ℕ), m * 0 = 0",
+    lesson: 5,
+    origin: "definition",
+    note: "the first clause of multiplication",
+  },
+  {
+    name: "Nat.mul_succ",
+    statement: "∀ (m n : ℕ), m * succ n = m * n + m",
+    lesson: 5,
+    origin: "definition",
+    note: "the second clause of multiplication",
+  },
+  {
+    name: "Nat.zero_mul",
+    statement: "∀ (m : ℕ), 0 * m = 0",
+    lesson: 5,
+    origin: "exercise",
+    note: "multiplication from the left",
+  },
+  {
+    name: "Nat.succ_mul",
+    statement: "∀ (m n : ℕ), succ m * n = m * n + n",
+    lesson: 5,
+    origin: "exercise",
+    note: "multiplication from the left, at a successor",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -220,6 +323,7 @@ const TACTICS: TacticEntry[] = [
   { name: "rfl", usage: "rfl", note: "both sides compute to the same thing", lesson: 3 },
   { name: "decide", aliases: ["norm_num", "native_decide", "simp_arith"], usage: "decide / norm_num", note: "settle a closed computation", lesson: 3 },
   { name: "tauto", usage: "tauto", note: "close a goal that is true by pure logic", lesson: 4 },
+  { name: "induction", usage: "induction n with k ih", note: "the fifth Peano condition: prove the goal at 0, then at succ k from ih", lesson: 5 },
 ];
 
 /** The tactics the reference sheet shows for a lesson. */
@@ -270,6 +374,12 @@ export const BUILTINS: Record<string, string> = {
   Iunion: "Obj → (Obj → Obj) → Obj",
   Iinter: "Obj → (Obj → Obj) → Obj",
   Empty: "Obj",
+  // The sets the pairing axiom lists out: `{a}` is `Singleton a` and
+  // `{a, b}` is `Insert a (Singleton b)`.
+  Singleton: "Obj → Obj",
+  Insert: "Obj → Obj → Obj",
+  // The successor of a Peano system, on the carrier ℕ.
+  "Nat.succ": "ℕ → ℕ",
   "Nat.add": "ℕ → ℕ → ℕ",
   "Nat.sub": "ℕ → ℕ → ℕ",
   "Nat.mul": "ℕ → ℕ → ℕ",

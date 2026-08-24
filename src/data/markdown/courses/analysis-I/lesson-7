@@ -104,9 +104,35 @@ Finally $\neg(n < n)$, so $n \notin L_n$.
 A set $A$ is **finite** if $A \approx L_n$ for some $n \in \mathbb{N}_0$, and **infinite** otherwise.
 </DefinitionBlock>
 
-So $\emptyset$ is finite, since $L_0 = \emptyset$, and each $L_n$ is finite by way of its identity map. The definition offers *some* $n$, and to speak of *the* number of elements we must know that no two cuts are matched by a bijection. That is the next few results, and it is worth seeing how little is free about it.
+So $\emptyset$ is finite, since $L_0 = \emptyset$, and each $L_n$ is finite by way of its identity map. The definition offers *some* $n$, and to speak of *the* number of elements we must know that no two cuts are matched by a bijection. That is the next few results, and it is worth seeing how little is free about it. Behind them all is the expectation that a finite set may be counted in any order without changing the answer, and the first tool for meeting that expectation is the simplest rearrangement there is: a map exchanging two points and leaving the rest alone.
 
-<PropositionBlock title="Bijections remove points">
+<DefinitionBlock title="Transposition" label="def-7-8">
+Let $S$ be a set and let $a, b \in S$. The **transposition** $\tau_{a,b} : S \to S$ is the function given by
+
+$$
+\tau_{a,b}(a) \defeq b,
+\qquad
+\tau_{a,b}(b) \defeq a,
+\qquad
+\tau_{a,b}(x) \defeq x \ \text{ for every other } x \in S.
+$$
+
+When $a = b$ the three clauses agree and $\tau_{a,b}$ is the identity map on $S$.
+</DefinitionBlock>
+
+<PropositionBlock title="A transposition is its own inverse" label="prop-7-11">
+Let $S$ be a set and let $a, b \in S$. Then $\tau_{a,b} \circ \tau_{a,b} = \mathrm{id}_S$, and $\tau_{a,b}$ is a bijection.
+</PropositionBlock>
+
+<DiscussionBlock>
+Two assertions, the second riding on the first. The first is an equality of functions, so by [equality of functions](/courses/analysis-i/lesson-4#prop-4-4) we compare values at an arbitrary point of $S$, and the definition splits the points into three cases, each settled by reading the definition twice. The second is then the theorem on [invertibility](/courses/analysis-i/lesson-4#thm-4-3), which makes a map with a two-sided inverse a bijection; the first assertion offers $\tau_{a,b}$ itself as that inverse, so nothing further need be built.
+</DiscussionBlock>
+
+<ProofBlock>
+Write $\tau \defeq \tau_{a,b}$ and let $x \in S$. If $x = a$ then $\tau(\tau(a)) = \tau(b) = a$; if $x = b$ then $\tau(\tau(b)) = \tau(a) = b$; and otherwise $\tau(\tau(x)) = \tau(x) = x$. So $\tau \circ \tau = \mathrm{id}_S$, and $\tau$ is invertible, hence a bijection from $S$ to $S$.
+</ProofBlock>
+
+<PropositionBlock title="Bijections remove points" label="prop-7-3">
 Let $f : A \to B$ be a bijection and let $a \in A$. Then $A \setminus \{a\} \approx B \setminus \{f(a)\}$.
 </PropositionBlock>
 
@@ -120,18 +146,18 @@ Let $g$ be the restriction of $f$ to $A \setminus \{a\}$. If $x \neq a$ then $f(
 Let $y \in B \setminus \{f(a)\}$. By surjectivity $y = f(x)$ for some $x \in A$, and $x \neq a$ since $y \neq f(a)$. So $y = g(x)$, and $g$ is a bijection onto $B \setminus \{f(a)\}$.
 </ProofBlock>
 
-<PropositionBlock title="Removing a point from a cut">
+<PropositionBlock title="Removing a point from a cut" label="prop-7-4">
 Let $n \in \mathbb{N}_0$ and let $k \in L_{s(n)}$. Then $L_{s(n)} \setminus \{k\} \approx L_n$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The previous proposition removes whichever point a bijection happens to hit, so the plan is to build a bijection of $L_{s(n)}$ with itself that carries $k$ to $n$ and then remove $n$, where the result is the cut $L_n$ by the proposition on how cuts grow. The map that swaps $k$ and $n$ and fixes everything else does that, and it is a bijection for the cheapest possible reason: performing it twice returns every point to where it started, so it is its own inverse, and a map with an inverse is a bijection. The case $k = n$ needs no swap and is the growth proposition on its own.
+The previous proposition removes whichever point a bijection happens to hit, so the plan is to build a bijection of $L_{s(n)}$ with itself that carries $k$ to $n$ and then remove $n$, where the result is the cut $L_n$ by the proposition on how cuts grow. The transposition of $k$ and $n$ does exactly that, and it is a bijection by the proposition just proved, so nothing needs checking. The case $k = n$ is the growth proposition on its own, the transposition there being the identity.
 </DiscussionBlock>
 
 <ProofBlock>
 If $k = n$ then $L_{s(n)} \setminus \{n\} = L_n$ by the proposition on how cuts grow, and a set is equinumerous with itself.
 
-Suppose $k \neq n$ and define $\tau : L_{s(n)} \to L_{s(n)}$ by $\tau(k) \defeq n$, $\tau(n) \defeq k$ and $\tau(x) \defeq x$ for every other $x$. The three clauses cover each point exactly once, so $\tau$ is a function, and $\tau \circ \tau = \mathrm{id}$, so $\tau$ is a bijection. Since $\tau(k) = n$, the previous proposition gives
+Suppose $k \neq n$ and let $\tau \defeq \tau_{k,n}$ be the transposition of $k$ and $n$ on $L_{s(n)}$, which is a bijection by the proposition above. Since $\tau(k) = n$, the proposition on removing points gives
 
 $$
 L_{s(n)} \setminus \{k\} \approx L_{s(n)} \setminus \{n\} = L_n.
@@ -160,7 +186,7 @@ If $L_m \approx L_n$ then $m = n$.
 Suppose $m < n$. Then $L_m \subset L_n$ by transitivity, and $m \in L_n$, so $L_{s(m)} = L_m \cup \{m\} \subset L_n$. A bijection $L_n \to L_m$ restricted to $L_{s(m)}$ is then an injection $L_{s(m)} \to L_m$, which the theorem forbids. The same argument with $m$ and $n$ exchanged rules out $n < m$, so trichotomy leaves $m = n$.
 </ProofBlock>
 
-<DefinitionBlock title="Cardinality of a finite set">
+<DefinitionBlock title="Cardinality of a finite set" label="def-7-3">
 Let $A$ be finite. The unique $n \in \mathbb{N}_0$ with $A \approx L_n$ is the **cardinality** of $A$, written $\#A$, and we say $A$ **has $n$ elements**.
 </DefinitionBlock>
 
@@ -178,7 +204,7 @@ Write $m \defeq \#A$ and $n \defeq \#B$, so $A \approx L_m$ and $B \approx L_n$.
 $\#\emptyset = 0$ and $\#L_n = n$. A finite set has cardinality $0$ exactly when it is empty, since a bijection onto $L_0 = \emptyset$ from a non-empty set would have to name an element of $\emptyset$. If $a \neq b$ then $\#\{a\} = 1$ and $\#\{a, b\} = 2$, since $L_1 = \{0\}$ and $L_2 = \{0, 1\}$.
 </ExampleBlock>
 
-<PropositionBlock title="Adjoining a point">
+<PropositionBlock title="Adjoining a point" label="prop-7-5">
 Let $A$ be finite and let $b \notin A$. Then $A \cup \{b\}$ is finite and $\#(A \cup \{b\}) = s(\#A)$.
 </PropositionBlock>
 
@@ -230,7 +256,7 @@ Let $A$ be finite and $B \subsetneq A$. Then $A \not\approx B$.
 The theorem gives $\#B < \#A$, so $\#B \neq \#A$ by anti-reflexivity, and finite sets of different cardinality are not equinumerous.
 </ProofBlock>
 
-<PropositionBlock title="Images of a finite set">
+<PropositionBlock title="Images of a finite set" label="prop-7-6">
 Let $A$ be finite and let $f : A \to B$ be a function. Then the [image](/courses/analysis-i/lesson-4#def-4-9) $f(A)$ is finite with $\#f(A) \leqslant \#A$, and $\#f(A) = \#A$ if and only if $f$ is injective.
 </PropositionBlock>
 
@@ -325,7 +351,7 @@ Let $A$ be finite and let $f : A \to A$ satisfy $f \circ f = f$. Show that $f = 
 
 Counting a union means laying one cut after another, so we first say how a cut breaks into an opening piece and a shifted one.
 
-<PropositionBlock title="Splitting a cut">
+<PropositionBlock title="Splitting a cut" label="prop-7-7">
 Let $m, n \in \mathbb{N}_0$ and put $S \defeq \{m + i \mid i \in L_n\}$. Then
 
 $$
@@ -447,7 +473,7 @@ Let $A$ and $B$ be finite. Show that the [Cartesian power](/courses/analysis-i/l
 
 ### Extrema of Finite Sets
 
-<PropositionBlock title="Finite subsets of an ordered set have extrema">
+<PropositionBlock title="Finite subsets of an ordered set have extrema" label="prop-7-8">
 Let $M$ be a [totally ordered](/courses/analysis-i/lesson-6#def-6-9) set and let $S \subset M$ be finite and non-empty. Then $S$ has a [minimum and a maximum](/courses/analysis-i/lesson-6#def-6-11).
 </PropositionBlock>
 
@@ -507,7 +533,7 @@ For the third, let $m < n$. The first part gives an injection $A \to B$, and a b
 
 The three right-hand sides make sense whether or not the sets are finite, so they may be taken as definitions in general. The theorem is the warranty that the new language says the old thing on the finite side.
 
-<DefinitionBlock title="Comparing sizes">
+<DefinitionBlock title="Comparing sizes" label="def-7-4">
 Let $A$ and $B$ be sets, finite or not. We write
 
 1. $\#A \leqslant \#B$ if there is an injection $A \to B$;
@@ -519,7 +545,7 @@ For finite sets these agree with the numerical readings, by the theorem. The sym
 
 Read informally, $\#A < \#B$ says that $B$ is roomy enough to hold an injective copy of $A$ and still has something left over, in the strong sense that *every* injection misses something.
 
-<PropositionBlock title="Reflexivity and transitivity">
+<PropositionBlock title="Reflexivity and transitivity" label="prop-7-9">
 For all sets $A$, $B$, $C$:
 
 1. $\#A \leqslant \#A$;
@@ -704,21 +730,21 @@ A set is infinite when it is not finite, which is a purely negative description:
 
 ## Countable Sets
 
-<DefinitionBlock title="Countable and uncountable">
+<DefinitionBlock title="Countable and uncountable" label="def-7-5">
 A set $A$ is **countably infinite** if $A \approx \mathbb{N}_0$, **countable** if it is finite or countably infinite, and **uncountable** otherwise.
 </DefinitionBlock>
 
 A bijection $f : \mathbb{N}_0 \to A$ is an infinite [sequence](/courses/analysis-i/lesson-6#def-6-16) in $A$, so a countably infinite set is one whose elements can be written as a list
 
 $$
-\langle a_0, a_1, a_2, \ldots \rangle
+(a_0, a_1, a_2, \ldots)
 $$
 
 in which every element appears exactly once. Such an $f$ is an **enumeration** of $A$. The list is not part of the set, and a set usually admits many.
 
 That the two cases of countability are different cases is not free: it is the corollary that $\mathbb{N}_0$ is infinite, since otherwise a finite set could be equinumerous with $\mathbb{N}_0$.
 
-<PropositionBlock title="Dropping zero">
+<PropositionBlock title="Dropping zero" label="prop-7-10">
 $\mathbb{N} \approx \mathbb{N}_0$, so $\mathbb{N}$ is countably infinite.
 </PropositionBlock>
 
@@ -1101,7 +1127,7 @@ Deduce from Cantor's theorem that there is no surjection $M \to \mathcal{P}(M)$,
 
 We have been writing $\#A \leqslant \#B$ for arbitrary sets without saying what $\#A$ names when $A$ is infinite, and nothing so far obliged us to say: the three relations were defined as statements about functions, and the symbol never occurred alone. It can be given a meaning, and the meaning is the one the remark of the first section pointed at.
 
-<DefinitionBlock title="Cardinal number">
+<DefinitionBlock title="Cardinal number" label="def-7-6">
 Fix a set $X$. The **cardinal number** of a subset $A \subset X$ is its [equivalence class](/courses/analysis-i/lesson-6#def-6-13) $\#A \in \mathcal{P}(X)/{\approx}$ under equinumerosity. Two subsets of $X$ have the same cardinal number exactly when they are equinumerous.
 </DefinitionBlock>
 
@@ -1111,7 +1137,7 @@ The restriction to a fixed $X$ is what keeps the definition honest, since the se
 
 The order behaves as the notation promises. Reflexivity and transitivity were proved directly, Schröder–Bernstein gives antisymmetry, since two subsets each injecting into the other are equinumerous and so name one class, and comparability makes any two classes comparable. So on $\mathcal{P}(X)/{\approx}$ the relation $\leqslant$ is a total order, with the strict comparison as its strict part.
 
-<DefinitionBlock title="Arithmetic of cardinal numbers">
+<DefinitionBlock title="Arithmetic of cardinal numbers" label="def-7-7">
 For sets $A$ and $B$ define
 
 $$

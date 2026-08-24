@@ -279,6 +279,10 @@ For any predicate $\varphi(x)$ with universe $U$:
 **(2)** $\neg\bigl(\exists x\,(\varphi(x))\bigr) \equiv \forall x\,(\neg\varphi(x))$
 </TheoremBlock>
 
+<DiscussionBlock>
+Two equivalences, and neither can be attacked directly, because the propositional laws of the last chapter say nothing about quantifiers. The move that makes them applicable is to read each quantifier as what it abbreviates: a universal statement is a conjunction taken over the whole universe, an existential one a disjunction. Once both sides are written that way, each claim is an instance of the generalised De Morgan law — the negation of a long conjunction is the long disjunction of the negations, and conversely — and the last step reads the answer back as a quantifier. So the pattern is expand, apply a propositional law, contract; the second part is the first with the two connectives exchanged.
+</DiscussionBlock>
+
 <ProofBlock>
 The two quantifiers expand into an indexed conjunction and an indexed disjunction over $U$:
 $$
@@ -680,6 +684,10 @@ $$
 $$
 </TheoremBlock>
 
+<DiscussionBlock>
+The claim is that a rule of inference is valid: granted the two premises, the conclusion follows. We already have one such rule, Modus Ponens, so rather than argue from truth values we rewrite the premises until that rule applies. The premise $p \to q$ is equivalent to its contrapositive $\neg q \to \neg p$, and the second premise $\neg q$ is precisely the antecedent of that conditional; Modus Ponens then delivers $\neg p$. The whole content is the contrapositive equivalence, and everything after it is one application of a rule already in hand.
+</DiscussionBlock>
+
 <ProofBlock>
 Assume $p \to q$ and $\neg q$. By the Contrapositive equivalence, $p \to q \equiv \neg q \to \neg p$. Since $\neg q$ is true, Modus Ponens applied to $\neg q \to \neg p$ and $\neg q$ yields $\neg p$.
 </ProofBlock>
@@ -700,6 +708,10 @@ $$
 $$
 </TheoremBlock>
 
+<DiscussionBlock>
+Again a rule of inference, but the conclusion is itself a conditional, and a conditional is established by assuming its antecedent and deriving its consequent. So there are three assumptions in play: the two premises, and $p$ taken on for the sake of the argument. From $p$ and the first premise Modus Ponens gives $q$; from $q$ and the second premise it gives $r$. Having derived $r$ from $p$, we discharge the assumption and conclude $p \to r$. Note that Modus Ponens is used twice and nothing else is used at all.
+</DiscussionBlock>
+
 <ProofBlock>
 Assume $p \to q$ and $q \to r$. We wish to show $p \to r$. Assume $p$. From $p$ and $p \to q$, Modus Ponens gives $q$. From $q$ and $q \to r$, a second application of Modus Ponens gives $r$. Since assuming $p$ led to $r$, we conclude $p \to r$.
 </ProofBlock>
@@ -711,6 +723,10 @@ This inference is also called the *chain rule* or the *transitivity of implicati
 <TheoremBlock title="Implication Elimination">
 For any propositions $p$ and $q$, $(p \to q) \vdash (p \vdash q)$.
 </TheoremBlock>
+
+<DiscussionBlock>
+The statement relates the two arrows: the connective $\to$, which lives inside a proposition, and the turnstile $\vdash$, which lives between propositions and asserts derivability. It says that owning the connective licenses the derivation. So we assume $p \to q$ and must establish the derivability claim $p \vdash q$, which by definition means deriving $q$ from the assumption $p$ — and that assumption together with the hypothesis is exactly what Modus Ponens consumes. The converse direction, that a derivation licenses the connective, is the discharge step used in the previous theorem.
+</DiscussionBlock>
 
 <ProofBlock>
 Assume $p \to q$. We must show $p \vdash q$. Assume $p$. From $p \to q$ and $p$, Modus Ponens yields $q$. Thus $p \vdash q$.
@@ -1463,6 +1479,10 @@ Disprove: there is a real number $x$ with $x^2 + x + 1 = 0$.
 <TheoremBlock title="Law of Excluded Middle">
 For any proposition $p$, $p \lor \neg p$ is a tautology.
 </TheoremBlock>
+
+<DiscussionBlock>
+To call something a tautology is to say it is equivalent to $\top$, so the claim is the single equivalence $p \lor \neg p \equiv \top$. The Complement axiom asserts almost exactly that, but with the disjunction written in the other order, so the only thing standing between the axiom and the statement is Commutativity. That is worth saying plainly rather than passing over: the law has a reputation for depth, and in this system it is an axiom with its arguments swapped.
+</DiscussionBlock>
 
 <ProofBlock>
 By the Complement axiom, $\neg p \lor p \equiv \top$. By the Commutativity axiom, $\neg p \lor p \equiv p \lor \neg p$. Therefore $p \lor \neg p \equiv \top$.

@@ -634,6 +634,14 @@ For the finite function of the previous section, decide whether it is injective 
 Let $A$ be non-empty and let $B$ have exactly two elements. How many functions from $A$ to $B$ are not surjective?
 </ProblemBlock>
 
+<ProblemBlock>
+A function $f : A \to B$ is a set of ordered pairs, so its pairs may be reversed to form the set $\rho(f) \defeq \{(y, x) \in B \times A \mid (x, y) \in f\}$. Call the set of first coordinates of a set of pairs its **domain**.
+
+1. Determine $\rho$ of the set $\{(1, r), (2, s), (3, r)\}$ of <Ref to="prob-4-8" /> and of the function $f$ of <Ref to="prob-4-9" />, and say which of the two is a function.
+2. Prove that if $f$ is not injective, then $\rho(f)$ is not a function.
+3. Prove that if $f$ is injective but not surjective, then $\rho(f)$ is a function whose domain $D$ satisfies $D \subsetneq B$.
+</ProblemBlock>
+
 ### Bijections
 
 <DefinitionBlock title="Bijection">
@@ -678,6 +686,15 @@ Every translation is a bijection, by the example above, and so is the identity m
 
 <ProblemBlock>
 Let $f : A \to B$ be bijective and let $S \subset A$. Prove that the restriction $f|_S : S \to f(S)$ is bijective.
+</ProblemBlock>
+
+<ProblemBlock>
+For each of the following, exhibit sets $A$ and $B$, a subset $C \subset A$ and a function $f : A \to B$ meeting the condition, or show that none exists.
+
+1. $f$ is surjective and $f|_C$ is surjective.
+2. $f$ is surjective and $f|_C$ is not.
+3. $f$ is injective and $f|_C$ is injective.
+4. $f$ is injective and $f|_C$ is not.
 </ProblemBlock>
 
 <ProblemBlock>
@@ -955,6 +972,37 @@ $$
 A^I \defeq \prod_{\alpha \in I} A = \{f \in \mathcal{P}(I \times A) \mid f \text{ is a function with } \operatorname{dom} f = I\}.
 $$
 </DefinitionBlock>
+
+<ProblemBlock>
+Let $A$, $B$ and $C$ be sets, with $B^A$ the Cartesian power of <Ref to="def-4-18" />.
+
+1. Prove that if $A \subset B$, then $A^C \subset B^C$.
+2. Prove that $\emptyset^A = \emptyset$ for every non-empty $A$, and that $B^{\emptyset} = \{\emptyset\}$ for every $B$.
+3. Prove that $A^B \cap A^C = \emptyset$ whenever $B \neq C$, and deduce that $\{1, 2\}^{\{1,2\}}$ and $\{1, 2\}^{\{1,2,3\}}$ are disjoint.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $S$ be a set. For each $A \subset S$, the **characteristic function** of $A$ is the function $\chi_A : S \to \{0, 1\}$ with $\chi_A(x) \defeq 1$ for $x \in A$ and $\chi_A(x) \defeq 0$ for $x \notin A$; so $\chi_A(1) = \chi_A(2) = \chi_A(4) = 1$ and $\chi_A(3) = 0$ when $S = \{1, 2, 3, 4\}$ and $A = \{1, 2, 4\}$.
+
+1. Give the formulas for $\chi_{\emptyset}$ and $\chi_S$.
+2. Express $\chi_{\overline{A}}$ in terms of $\chi_A$, where $\overline{A}$ is the complement of $A$ in $S$.
+3. Prove that $A = B$ if and only if $\chi_A = \chi_B$, for all $A, B \subset S$.
+4. Prove that $\chi_{A \cap B}(x) = \chi_A(x)\,\chi_B(x)$ and $\chi_{A \cup B}(x) = \chi_A(x) + \chi_B(x) - \chi_A(x)\,\chi_B(x)$ for every $x \in S$.
+</ProblemBlock>
+
+<ProblemBlock>
+Keep the characteristic functions of the previous problem.
+
+1. Prove that every function $u : S \to \{0, 1\}$ is $\chi_A$ for exactly one $A \subset S$.
+2. Suppose $S$ has $n$ elements. Determine the number of elements of $\{0, 1\}^S$, and use the first part to count $\mathcal{P}(S)$.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $S$ be a set.
+
+1. Prove that no function $g : S \to \mathcal{P}(S)$ is surjective.
+2. Deduce that there is no bijection from $S$ to $\mathcal{P}(S)$, and decide whether there can be a surjection from $\mathcal{P}(S)$ to $S$.
+</ProblemBlock>
 
 The product of two non-empty sets is non-empty, witnessed by any pair $(x, y)$ with $x \in A$ and $y \in B$, and the same argument covers three sets, four, and any collection we can write out in full. A perplexing issue arises once $I$ is infinite, where the argument fails for the reason we met in the last chapter: we have no way to string an unspecified number of such choices together. Closing that gap takes another axiom.
 
@@ -1419,6 +1467,8 @@ The last sheet gave the checker a universe of objects and the algebra of sets. T
 
 A pair is typed as it is written, `(a, b)`, and longer tuples nest to the left exactly as <Ref to="def-4-2" /> says, so `(a, b, c)` is `((a, b), c)`. The product is `×`, typed `\x`, and it binds like `∩`. A map is written `f : Obj → Obj` and applied by juxtaposition, `f x`; the domain and codomain of <Ref to="def-4-6" /> are carried by the statement being proved rather than by the arrow.
 
+One piece of the last chapter is written out here for the first time as well: a set listed by its members, `{x}` and `{x, y}`. Its membership criterion is the equation the pairing axiom gives, so `y ∈ {x}` **is** `y = x`, and the later exercises use it to name a set with a single point in it.
+
 ### Ordered pairs
 
 The pair itself is opaque: the checker knows nothing about $\bigl\{\{a\}, \{a, b\}\bigr\}$, only what <Ref to="prop-4-1" /> established about it. That proposition is `Set.pair_eq`, a biconditional, so `.mp` reads coordinates off an equality of pairs and `.mpr` builds one.
@@ -1617,6 +1667,44 @@ Images preserve intersections when, and only when, nothing is glued together on 
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) (S : Obj) : Injective f → f ⁻¹' (f '' S) = S := by`}>
 The inclusion two exercises above becomes an equality for an injective map.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) (U : Obj) : Surjective f → f '' (f ⁻¹' U) = U := by`}>
+And the other inclusion becomes an equality for a surjective one.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) (A S : Obj) : f '' A \\ f '' S ⊆ f '' (A \\ S) := by`}>
+An image loses no more than the part removed.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) (A S : Obj) :\n    Injective f → f '' (A \\ S) = f '' A \\ f '' S := by`}>
+Injectivity closes the gap.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) : (∀ S : Obj, f ⁻¹' (f '' S) = S) → Injective f := by`}>
+The converse of the exercise three above: nothing but an injection returns every set unchanged.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) : (∀ U : Obj, f '' (f ⁻¹' U) = U) → Surjective f := by`}>
+And nothing but a surjection.
+</LeanExercise>
+
+A map $f : A \to B$ carries two maps between the power sets with it, $F : \mathcal{P}(A) \to \mathcal{P}(B)$ sending $S$ to $f(S)$ and $G : \mathcal{P}(B) \to \mathcal{P}(A)$ sending $U$ to $f^{-1}(U)$. The checker has no power set to quantify over, so each of the four statements below says what injectivity or surjectivity of $F$ or of $G$ amounts to at the level of the sets themselves.
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) : Injective f ↔ ∀ S T : Obj, f '' S = f '' T → S = T := by`}>
+$f$ is injective exactly when $F$ is.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) : Surjective f ↔ ∀ U : Obj, ∃ S : Obj, f '' S = U := by`}>
+And surjective exactly when $F$ is.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) : Injective f ↔ ∀ S : Obj, ∃ U : Obj, f ⁻¹' U = S := by`}>
+The other pairing: $f$ is injective exactly when $G$ is surjective.
+</LeanExercise>
+
+<LeanExercise lesson={4} statement={`example (f : Obj → Obj) :\n    Surjective f ↔ ∀ U V : Obj, f ⁻¹' U = f ⁻¹' V → U = V := by`}>
+And surjective exactly when $G$ is injective.
 </LeanExercise>
 
 </Exercises>

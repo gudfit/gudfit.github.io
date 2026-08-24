@@ -842,7 +842,7 @@ State and prove the maximum principle for non-empty subsets of $\mathbb{N}$ boun
 A list is a function whose inputs are positions. The cuts defined for the natural numbers give us the positions, so nothing new is needed.
 
 <DefinitionBlock title="Sequence">
-Let $A$ be a set. A **finite sequence** in $A$ of **length** $n$ is a function from $L_n$ to $A$, written $\langle a_i \mid i < n \rangle$ or $\langle a_0, a_1, \ldots \rangle$; the unique sequence of length $0$ is the empty function, written $\langle\,\rangle$. An **infinite sequence** in $A$ is a function from $\mathbb{N}_0$ to $A$. We write
+Let $A$ be a set. A **finite sequence** in $A$ of **length** $n$ is a function from $L_n$ to $A$, written $(a_i)_{i < n}$ or $(a_0, a_1, \ldots)$, in the notation already used for [tuples](/courses/analysis-i/lesson-4#def-4-2); the unique sequence of length $0$ is the empty function, written $(\,)$. An **infinite sequence** in $A$ is a function from $\mathbb{N}_0$ to $A$. We write
 
 $$
 \operatorname{Seq}(A) \defeq \bigcup_{n \in \mathbb{N}_0} A^{L_n}
@@ -857,7 +857,7 @@ That $\operatorname{Seq}(A)$ is a set takes a moment. Each $A^{L_n}$ consists of
 Some texts say instead that a finite sequence is a function whose domain *is* a natural number. That is the same definition read through the construction of the last chapter, where $n$ was built as the set holding exactly its predecessors, so that $n = L_n$. We use the cut, which says the same thing without leaning on which sets the numerals happen to be.
 </RemarkBlock>
 
-Restriction gives the initial pieces of a sequence: for $f$ defined on $\mathbb{N}_0$ and $n \in \mathbb{N}_0$, the restriction $f|_{L_n}$ is the finite sequence $\langle f_0, \ldots \rangle$ of length $n$, recording everything before position $n$ and nothing else.
+Restriction gives the initial pieces of a sequence: for $f$ defined on $\mathbb{N}_0$ and $n \in \mathbb{N}_0$, the restriction $f|_{L_n}$ is the finite sequence $(f_0, \ldots)$ of length $n$, recording everything before position $n$ and nothing else.
 
 ## The General Recursion Theorem
 
@@ -882,11 +882,11 @@ $$
 G(t, n) \defeq
 \begin{cases}
 t \cup \bigl\{(n, g(t))\bigr\} & \text{if } t \text{ has length } n, \\
-\langle\,\rangle & \text{otherwise.}
+(\,) & \text{otherwise.}
 \end{cases}
 $$
 
-By parametrised recursion there is a unique $F : \mathbb{N}_0 \to \operatorname{Seq}(S)$ with $F(0) = \langle\,\rangle$ and $F(s(n)) = G(F(n), n)$.
+By parametrised recursion there is a unique $F : \mathbb{N}_0 \to \operatorname{Seq}(S)$ with $F(0) = (\,)$ and $F(s(n)) = G(F(n), n)$.
 
 We claim $F(n)$ has length $n$. This holds at $0$. If $F(n)$ has length $n$, then $F(s(n)) = F(n) \cup \{(n, g(F(n)))\}$, whose domain is $L_n \cup \{n\}$; and $L_n \cup \{n\} = L_{s(n)}$, since $x < s(n)$ holds exactly when $x < n$ or $x = n$, nothing lying strictly between $n$ and $s(n)$. So $F(s(n))$ has length $s(n)$, and induction gives the claim.
 
@@ -916,53 +916,53 @@ A debt is now payable. Addition was defined for two arguments and proved associa
 Fix a left-associated reading once and for all: for a finite sequence $a$ of length $n$ in a Peano system with addition, define
 
 $$
-\sigma(a) \defeq
+p(a) \defeq
 \begin{cases}
 0 & \text{if } n = 0, \\
-\sigma\bigl(a|_{L_{k}}\bigr) + a_{k} & \text{if } n = s(k).
+p\bigl(a|_{L_{k}}\bigr) + a_{k} & \text{if } n = s(k).
 \end{cases}
 $$
 
-So $\sigma$ of the sequence $\langle a_0, a_1, a_2 \rangle$ is $(0 + a_0 + a_1) + a_2$, brackets to the left. A **full bracketing** of $a_0 + \cdots + a_{n-1}$ is either the single term, when $n = 1$, or a sum $L + R$ in which $L$ is a full bracketing of an initial piece and $R$ is a full bracketing of the rest.
+So $p$ of the sequence $(a_0, a_1, a_2)$ is $(0 + a_0 + a_1) + a_2$, brackets to the left. A **full bracketing** of $a_0 + \cdots + a_{n-1}$ is either the single term, when $n = 1$, or a sum $L + R$ in which $L$ is a full bracketing of an initial piece and $R$ is a full bracketing of the rest.
 
 <TheoremBlock title="General associativity and neighbour swaps">
 Let $a$ be a finite sequence of length $n$ in a Peano system with addition.
 
-1. Every full bracketing of $a_0 + \cdots + a_{n-1}$ equals $\sigma(a)$.
-2. If $b$ is obtained from $a$ by exchanging two neighbouring entries, then $\sigma(b) = \sigma(a)$.
+1. Every full bracketing of $a_0 + \cdots + a_{n-1}$ equals $p(a)$.
+2. If $b$ is obtained from $a$ by exchanging two neighbouring entries, then $p(b) = p(a)$.
 </TheoremBlock>
 
 <DiscussionBlock>
 The first part is an induction on $n$, but a bracketing may split the sum anywhere, so the step needs one auxiliary fact: the left-associated sum of the whole is the left-associated sum of the first $k$ entries added to that of the rest. That splitting identity is itself a short induction on the length of the second block, using nothing but binary associativity, and once it is available the step reads off the two halves of the bracketing and glues them.
 
-Once every bracketing is identified with $\sigma$, the second part may ignore brackets altogether. Exchanging neighbours rearranges a two-term middle and nothing else, so binary commutativity sorts that middle and the splitting identity puts the rest of the list back around it.
+Once every bracketing is identified with $p$, the second part may ignore brackets altogether. Exchanging neighbours rearranges a two-term middle and nothing else, so binary commutativity sorts that middle and the splitting identity puts the rest of the list back around it.
 </DiscussionBlock>
 
 <ProofBlock>
 We first record the **splitting identity**: for $k < n$,
 
 $$
-\sigma(a) = \sigma\bigl(a|_{L_k}\bigr) + \sigma\bigl(\langle a_k, \ldots, a_{n-1}\rangle\bigr).
+p(a) = p\bigl(a|_{L_k}\bigr) + p\bigl((a_k, \ldots, a_{n-1})\bigr).
 $$
 
-Fix $k$ and induct on the length $m$ of the second block. If $m = 1$ this is the defining clause of $\sigma$. If it holds at $m$, then appending one more entry gives
+Fix $k$ and induct on the length $m$ of the second block. If $m = 1$ this is the defining clause of $p$. If it holds at $m$, then appending one more entry gives
 
 $$
-\sigma(a) = \sigma\bigl(a|_{L_{n-1}}\bigr) + a_{n-1}
-= \Bigl(\sigma\bigl(a|_{L_k}\bigr) + \sigma\bigl(\langle a_k, \ldots, a_{n-2}\rangle\bigr)\Bigr) + a_{n-1},
+p(a) = p\bigl(a|_{L_{n-1}}\bigr) + a_{n-1}
+= \Bigl(p\bigl(a|_{L_k}\bigr) + p\bigl((a_k, \ldots, a_{n-2})\bigr)\Bigr) + a_{n-1},
 $$
 
-and associativity of addition regroups this as $\sigma(a|_{L_k}) + \sigma(\langle a_k, \ldots, a_{n-1}\rangle)$, which is the identity at $m + 1$.
+and associativity of addition regroups this as $p(a|_{L_k}) + p((a_k, \ldots, a_{n-1}))$, which is the identity at $m + 1$.
 
-For the first part, induct on $n$. The case $n = 1$ is immediate. Let $P$ be a full bracketing of $a_0 + \cdots + a_{n-1}$, so $P = L + R$ where $L$ brackets the first $k$ entries and $R$ the rest. The inductive hypothesis gives $L = \sigma(a|_{L_k})$ and $R = \sigma(\langle a_k, \ldots, a_{n-1}\rangle)$, so $P = \sigma(a)$ by the splitting identity.
+For the first part, induct on $n$. The case $n = 1$ is immediate. Let $P$ be a full bracketing of $a_0 + \cdots + a_{n-1}$, so $P = L + R$ where $L$ brackets the first $k$ entries and $R$ the rest. The inductive hypothesis gives $L = p(a|_{L_k})$ and $R = p((a_k, \ldots, a_{n-1}))$, so $P = p(a)$ by the splitting identity.
 
-For the second part, let $b$ exchange the entries at positions $k$ and $s(k)$. The two-term identity $a_k + a_{s(k)} = a_{s(k)} + a_k$ is commutativity. If the exchanged pair is the whole sequence we are done; otherwise two applications of the splitting identity write $\sigma(a)$ as a sum in which that pair appears as a single middle block, and the same decomposition of $\sigma(b)$ differs only in that block, which commutativity identifies with it.
+For the second part, let $b$ exchange the entries at positions $k$ and $s(k)$. The two-term identity $a_k + a_{s(k)} = a_{s(k)} + a_k$ is commutativity. If the exchanged pair is the whole sequence we are done; otherwise two applications of the splitting identity write $p(a)$ as a sum in which that pair appears as a single middle block, and the same decomposition of $p(b)$ differs only in that block, which commutativity identifies with it.
 </ProofBlock>
 
 Brackets therefore no longer matter, and neighbouring summands may be exchanged at will. Any rearrangement of a finite list can be reached by a string of neighbour exchanges, moving each entry past its neighbours until it sits where it should, so the value of a finite sum depends on neither the bracketing nor the order of its terms.
 
 <ProblemBlock>
-Carry out the same argument for multiplication: define the left-associated product $\pi$ by the clauses $\pi(\langle\,\rangle) \defeq 1$ and $\pi(a) \defeq \pi(a|_{L_k}) \cdot a_k$ when $a$ has length $s(k)$, and prove both parts of the theorem for it. Which laws replace associativity and commutativity of addition at each step?
+Carry out the same argument for multiplication: define the left-associated product $\pi$ by the clauses $\pi((\,)) \defeq 1$ and $\pi(a) \defeq \pi(a|_{L_k}) \cdot a_k$ when $a$ has length $s(k)$, and prove both parts of the theorem for it. Which laws replace associativity and commutativity of addition at each step?
 </ProblemBlock>
 
 <ProblemBlock>

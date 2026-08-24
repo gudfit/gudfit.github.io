@@ -59,6 +59,9 @@ export const Image = (f: Expr, s: Expr) => app(Const("Image"), f, s);
 export const Preimage = (f: Expr, s: Expr) => app(Const("Preimage"), f, s);
 export const Comp = (g: Expr, f: Expr) => app(Const("Comp"), g, f);
 export const Iunion = (i: Expr, f: Expr) => app(Const("Iunion"), i, f);
+export const Singleton = (a: Expr) => app(Const("Singleton"), a);
+export const Insert = (a: Expr, s: Expr) => app(Const("Insert"), a, s);
+export const Succ = (n: Expr) => app(Const("Nat.succ"), n);
 export const Iinter = (i: Expr, f: Expr) => app(Const("Iinter"), i, f);
 
 export const False_ = Const("False");
@@ -225,6 +228,32 @@ export function subst(e: Expr, name: string, value: Expr): Expr {
   }
 }
 
+/**
+ * Would instantiating `e` put a free `x` under a binder that names `x`? A
+ * solved metavariable carries whatever the unifier gave it, and that value may
+ * mention variables the binder it sits under happens to share a name with:
+ * `Set.ext` applied to a goal about `f '' {x}` would otherwise turn
+ * `∀ x, x ∈ ?A ↔ x ∈ ?B` into a statement about the wrong `x`.
+ */
+function wouldCapture(x: string, e: Expr, sub: Map<number, Expr>): boolean {
+  switch (e.k) {
+    case "mvar": {
+      const value = sub.get(e.id);
+      return value !== undefined && occurs(x, instantiate(value, sub));
+    }
+    case "app":
+      return wouldCapture(x, e.fn, sub) || wouldCapture(x, e.arg, sub);
+    case "lam":
+      return (
+        (e.dom ? wouldCapture(x, e.dom, sub) : false) || wouldCapture(x, e.body, sub)
+      );
+    case "pi":
+      return wouldCapture(x, e.dom, sub) || wouldCapture(x, e.body, sub);
+    default:
+      return false;
+  }
+}
+
 /** Replaces solved metavariables throughout, following chains to a fixed point. */
 export function instantiate(e: Expr, sub: Map<number, Expr>): Expr {
   if (sub.size === 0) return e;
@@ -239,9 +268,20 @@ export function instantiate(e: Expr, sub: Map<number, Expr>): Expr {
       return fn === e.fn && arg === e.arg ? e : { k: "app", fn, arg };
     }
     case "lam":
-      return Lam(e.x, e.dom ? instantiate(e.dom, sub) : null, instantiate(e.body, sub));
-    case "pi":
-      return Pi(e.x, instantiate(e.dom, sub), instantiate(e.body, sub), e.imp);
+    case "pi": {
+      let name = e.x;
+      let body = e.body;
+      if (wouldCapture(e.x, e.body, sub)) {
+        const taken = freeVars(e.body);
+        for (const value of sub.values()) freeVars(value, taken);
+        name = freshName(e.x, taken);
+        body = subst(e.body, e.x, Var(name));
+      }
+      body = instantiate(body, sub);
+      return e.k === "lam"
+        ? Lam(name, e.dom ? instantiate(e.dom, sub) : null, body)
+        : Pi(name, instantiate(e.dom, sub), body, e.imp);
+    }
     default:
       return e;
   }
@@ -350,6 +390,14 @@ function memberOf(x: Expr, set: Expr): Expr | null {
       Arrow(Mem(Var(i), iinter[0]), Mem(x, app(iinter[1], Var(i)))),
     );
   }
+
+  // The pairing axiom, read as a criterion: a listed set holds what is listed
+  // in it and nothing else, so membership is an equation or a run of them.
+  const singleton = asConst(set, "Singleton", 1);
+  if (singleton) return Eq(x, singleton[0]);
+
+  const insert = asConst(set, "Insert", 2);
+  if (insert) return Or(Eq(x, insert[0]), Mem(x, insert[1]));
 
   if (set.k === "const" && set.name === "Empty") return False_;
   return null;
