@@ -1,0 +1,2607 @@
+---
+title: "Recurrences and Sums"
+date: 2026-08-26
+description: "."
+tags: ["Recurrences", "Sums"]
+kind: "lesson"
+tutorial: "algorithms"
+lesson: 2
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import PropositionBlock from "../../../../components/mdx/PropositionBlock.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
+import AxiomBlock from "../../../../components/mdx/AxiomBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+
+# Recurrences
+
+The most famous example of a recurrennt question is the tower of hanoi, Attributed to edourad lucas in 1883, the puzzle is set up simply, three pegs and eight distninct sized disk are stacked up on top of each other with biggest to smallest with smallest being on top; without being able to move a larger disk ontop of a smaller disk the goal is to move the stakc of disk form one disk from the left peg to the right peg.
+
+
+[fig would be nice here could be any google ones]
+The question posed is a simple one, suppose we got n disk what is the minimum number of legal moves to move the stack to the other peg 
+
+Of course starting with one disk, u can just move it so one move, for two, the smallest to the middle peg and the biggest to the right most peg and smallest one on top thats 3 moves, for 3, 
+n1 to right, 
+n2 to middle, 
+n1 to middle,
+n3 to right
+n1 to left
+n2 to right
+n1 to right, or 7 moves, and for 4 disks 15 moves till we get the sequence 
+1, 3, 7, 15, 31, 63, .... The idea as main crux of the game is in order to move the bottom disk (say nth piece) we need to move all the disk above it {1, ... n-1} to another peg, then move the nth piece to the right peg then move the remaining disk on top of it. To move the top n-1 pegs to the choosen pegs we can simply undo the steps we used to move it to the chosen peg where the ”initial peg” is the chosen peg instead of the peg where the tower originally
+was. Hence, letting Tn denote the minimum number of moves required to move a tower with n disks to a
+given peg, we know that
+$$ T_n <= 2T_n-1 +1$$
+because 
+move top n-1 disk to unchosen peg (T_n-1 move),  moving nth piece (1 move) and finally moving top n-1 from unchosen to chosen (another T_n-1 move) thus the he minimum number of moves Tn required to move the n disks to a chosen peg is at most 2Tn−1 + 1 (it may be less).
+
+Claiming however that 2T_n01 +1 moves are lso necessary to move the n disk (ie that Tn>= 2T_n-1 +1 where n>=1) we can argue that in order to move the nth disk we need to get first the n-1 smaller disk onto the other peg (since the nth piece ) cannot be moved onto a non empty peg (Tn-1 move), which when done we move the bottom disk once (1 move) and then we have to move the n-1 disk back in top From this, it follows that we need at least 2Tn−1 +1 moves to transfer
+the stack to the chosen peg, i.e. that 2Tn−1 + 1 moves are necessary to move the stack of n disks. Hence
+from (1) and (2), along with the boundary condition T0 = 0 (0 moves to move 0 disk) T1 = 1
+and  we get the following recurrent solution for the minimum number of moves Tn
+required to move a tower with n disks to another peg:
+
+is it choice i forgot but the 
+Tn = 0 if n=0
+= 1 if n = 1
+= 2Tn-1 +1 if n>1
+
+## closed form solution
+the annoying this is that to calculate Tn we need to calculate the previous {1, ..., n-1} solutions first and if n is really large then it gets super annoying. One way to do this is to get a solution or a formula to guess one such that f(n) = T_n for all n in NN_0.
+
+From the serquence stated above 0, 1,3,7,15,31,63,... one may conjecture that 
+T_n = 2^n - 1 for all n in NN_0 and we prove this fact by induction
+
+Proposition Tn D 2n  1 satisfies the recurrence.
+Discussion.
+Prove. Base let n = 0 then T_0 = 0 also 2^0 - 1 = 0 so it holds for n=0
+Inductive lets suppose it holds for all n<k where k in NN_0 then 
+T_k = 2T_k-1 +1
+= 2(2^{k-1}-1) +1
+= 2^k -1 
+hence by mathematical induction T_n = 2^n -1 holds.
+
+Another way is Plug and Chug method sometimes called the iteration method but we try to spot a pattern in the sequence of expression, by applying the recurrence and simplyfing the result
+
+T_n = 2T_n-1 +1
+ = 2(2T_n-2 +1 )+1
+ = 4T_n-2+2+1
+ = 4(2T_n-3+1)+2+1
+ = 8T_n-3+4+2+1
+ = 8T_n-3+4+2+1
+
+Which looks like we are getting to this formula
+T_n = 2^kT_n-k + 2^{k-1}+2^{k-2}+ .... 2^{2} +2^1 + 2^0
+= 2^kT_n-k +2^k -1
+
+Verifying it one last time gives
+T_n = 2^{k}(2T_{n-(k+1)}+1)+2^k-1
+= 2^{k+1}T_{n-k-1} +2^{k+1} -1 
+
+The final expression on the right is the same as the expression on the first line,
+except that k is replaced by k C 1. Surprisingly, this effectively proves that the
+formula is correct for all k. Here is why: we know the formula holds for k D 1,
+because that’s the original recurrence equation. And we’ve just shown that if the
+formula holds for some k  1, then it also holds for k C 1. So the formula holds
+for all k  1 by induction.
+
+Now we just express our T_n using terms whose values are already known, here let k = n-1
+and we get 2^n - 1
+
+Another way is we
+Consider what happens when we add 1 to Tn:
+Tn + 1 =
+
+
+
+1 , if n = 0;
+2Tn−1 + 2 = 2(Tn−1 + 1) , if n > 0.
+Now, letting Un = Tn + 1, we get the following recurrence:
+Un =
+
+
+
+1 , if n = 0;
+2Un−1 , if n > 0.
+It’s pretty easy (in any case easier than for Tn) to see that the solution to this recurrence is Un = 2
+n
+. Since
+Un = Tn + 1, we get Tn = Un − 1 = 2
+n − 1.
+
+
+## Lines in the Plane 
+
+The second problem we will consider is as follows: what’s the maximum number of regions Ln that can be
+defined in the plane by n lines? For n = 0, it’s easy to see that there’s only one region (L0 = 1), and for
+n = 1 there’re two regions no matter how the line’s oriented (L1 = 2). If n = 2, then the maximum number
+of regions we can define is L2 = 4
+Since we have L0 = 1, L1 = 2, and L2 = 4, one might be led to conjecture that Ln = 2
+n
+. This immediately
+breaks down when we consider n = 3, however; no matter how the third line’s placed, we can only split at
+most three pre-existing regions, i.e. we can add at most three new regions using the third line
+This can be generalized as follows. Suppose that n − 1 lines have already been drawn. First of all, note
+that adding a new line adds k new regions if and only if the new line crosses k of the old regions. Also, the
+new line crosses k of the old regions if and only if it hits the old lines in k − 1 different places1
+. Now, since
+two lines can intersect in at most one point, the new line can hit the n − 1 old lines in at most n − 1 distinct
+points. Combined with the two preceding equivalences, this means that adding a new line can add at most n
+regions, i.e.
+Ln ≤ Ln−1 + n, for n > 0.
+Actually, we also have
+Ln ≥ Ln−1 + n, for n > 0.
+One can argue as follows. First, suppose n = 1. Then the inequality holds (trivially), since L1 = 1 = 0 + 1 =
+L0 + 1. Next, suppose we’ve already drawn n − 1 lines in a way that defines Ln−1 regions. Note that if we
+were to draw the n
+th line such that it’s parallel to one of the old lines, then we’d miss out on intersecting that
+line; hence draw the n
+th line such that it’s not parallel to any of the n − 1 old lines. Also, make sure that the
+new line doesn’t intersect two old lines at the same point, i.e. it doesn’t hit any intersection points between
+the old lines. A new line placed in this way then hits n − 1 old lines in n − 1 distinct points, which means
+that the new line has added n new regions to Ln−1, i.e. Ln ≥ Ln−1 + n.
+Hence we have the following recurrent solution to the problem:
+Ln =
+
+
+
+1 if n = 0;
+Ln−1 + n if n > 0.
+
+Using the plug and chug method 
+
+Ln = Ln-1 + n 
+ = Ln-2+n-1+n
+ = Ln-3+n-2 +n-1+n
+ = Ln-4+n-3+n-2 +n-1+n
+ = L0+1+....+n
+ = 1+n(n+1)/2
+
+
+Which we can verify using induction
+Problem do this
+
+## Linear Recurrence
+ These methods require no flash of insight; you just
+follow the recipe and get the answer.
+
+Climbing Stairs
+How many different ways are there to climb n stairs, if you can either step up one
+stair or hop up two? For example, there are five different ways to climb four stairs:
+1. step, step, step, step
+2. hop, hop
+3. hop, step, step
+4. step, hop step
+5. step, step, hop
+Working through this problem will demonstrate the major features of our first cookbook method for solving recurrences. We’ll fill in the details of the general solution
+afterward.
+
+As special cases, there is 1 way to climb 0 stairs (do nothing) and 1 way to climb
+1 stair (step up). In general, an ascent of n stairs consists of either a step followed
+by an ascent of the remaining n  1 stairs or a hop followed by an ascent of n  2
+stairs. So the total number of ways to climb n stairs is equal to the number of ways
+to climb n  1 plus the number of ways to climb n  2. These observations define
+a recurrence:
+f .0/ D 1
+f .1/ D 1
+f .n/ D f .n  1/ C f .n  2/ for n  2:
+Here, f .n/ denotes the number of ways to climb n stairs. Also, we’ve switched
+from subscript notation to functional notation, from Tn to fn. Here the change is
+cosmetic, but the expressiveness of functions will be useful later.
+
+This is the Fibonacci recurrence, the most famous of all recurrence equations.
+Fibonacci numbers arise in all sorts of applications and in nature. Fibonacci introduced the numbers in 1202 to study rabbit reproduction. Fibonacci numbers also
+appear, oddly enough, in the spiral patterns on the faces of sunflowers. And the
+input numbers that make Euclid’s GCD algorithm require the greatest number of
+steps are consecutive Fibonacci numbers.
+Solving the Recurrence
+The Fibonacci recurrence belongs to the class of linear recurrences, which are essentially all solvable with a technique that you can learn in an hour. This is somewhat amazing, since the Fibonacci recurrence remained unsolved for almost six
+centuries!
+In general, a homogeneous linear recurrence has the form
+f .n/ D a1f .n  1/ C a2f .n  2/ C  C ad f .n  d /
+where a1; a2;:::;ad and d are constants. The order of the recurrence is d. Commonly, the value of the function f is also specified at a few points; these are called
+boundary conditions. For example, the Fibonacci recurrence has order d D 2 with
+coefficients a1 D a2 D 1 and g.n/ D 0. The boundary conditions are f .0/ D 1
+and f .1/ D 1. The word “homogeneous” sounds scary, but effectively means “the
+simpler kind.” We’ll consider linear recurrences with a more complicated form
+later.
+Let’s try to solve the Fibonacci recurrence with the benefit centuries of hindsight.
+In general, linear recurrences tend to have exponential solutions. So let’s guess that
+f .n/ D xn
+where x is a parameter introduced to improve our odds of making a correct guess.
+We’ll figure out the best value for x later. To further improve our odds, let’s neglect
+the boundary conditions, f .0/ D 0 and f .1/ D 1, for now. Plugging this guess
+into the recurrence f .n/ D f .n  1/ C f .n  2/ gives
+xn D xn1 C xn2:
+Dividing both sides by xn2 leaves a quadratic equation:
+x2 D x C 1:
+Solving this equation gives two plausible values for the parameter x:
+1 p
+x
+˙ D 5
+2 
+This suggests that there are at least two different solutions to the recurrence, neglecting the boundary conditions.
+p
+f D
+
+1 .n/ C 5
+2
+!n
+or f .n/ D
+
+1  p5 n
+2
+!
+A charming features of homogeneous linear recurrences is that any linear combination of solutions is another solution.
+Theorem 21.3.1. If f .n/ and g.n/ are both solutions to a homogeneous linear
+recurrence, then h.n/ D sf .n/ C tg.n/ is also a solution for all s;t 2 R.
+Proof.
+h.n/ D sf .n/ C tg.n/
+D s .a1f .n  1/ C  C ad f .n  d // C t .a1g.n  1/ C  C ad g.n  d //
+D a1.sf .n  1/ C tg.n  1// C  C ad .sf .n  d / C tg.n  d //
+D a1h.n  1/ C  C ad h.n  d /
+The first step uses the definition of the function h, and the second uses the fact that
+f and g are solutions to the recurrence. In the last two steps, we rearrange terms
+and use the definition of h again. Since the first expression is equal to the last, h is
+also a solution to the recurrence. ⌅
+The phenomenon described in this theorem—a linear combination of solutions is
+another solution—also holds for many differential equations and physical systems.
+In fact, linear recurrences are so similar to linear differential equations that you can
+safely snooze through that topic in some future math class.
+Returning to the Fibonacci recurrence, this theorem implies that
+f .n/ D s
+
+1 p C 5
+2
+!n
+C t
+
+1  p5 n
+2
+!
+is a solution for all real numbers s and t. The theorem expanded two solutions to
+a whole spectrum of possibilities! Now, given all these options to choose from,
+we can find one solution that satisfies the boundary conditions, f .0/ D 1 and
+f .1/ D 1. Each boundary condition puts some constraints on the parameters s and
+t. In particular, the first boundary condition implies that
+p
+f .0/ s
+1 C D 5
+2
+!0
+C t
+
+1  p5
+2
+!0
+D s C t D 1:
+Similarly, the second boundary
+
+condition
+1 p
+f .1/ D s
+C 5
+2
+!
+implies that
+1
+C t
+
+1 p 5
+2
+!1
+D 1:
+Now we have two linear equations in two unknowns. The system is not degenerate,
+so there is a unique solution:
+1 1 p5
+s
+C 1 1 p
+D p5
+ t  5
+2 D p5
+ : 2
+These values of s and t identify a solution to the Fibonacci recurrence that also
+satisfies the boundary conditions:
+1 p C n
+5
+ n
+1 1 p5 1 1 p5 1 p5 f .n/ C  D p5
+ 2 2 !
+ p 2
+
+
+5
+ 2
+!
+n 1 n
+1
+
+1 p C
+1
+5
+C
+p5
+!
+1 5  5
+
+1 p D p 2
+! C
+: 2
+It is easy to see why no one stumbled across this solution for almost six centuries.
+All Fibonacci numbers are integers, but this expression is full of square roots of
+five! Amazingly, the square roots always cancel out. This expression really does
+give the Fibonacci numbers if we plug in n D 0; 1; 2, etc.
+This closed form for Fibonacci numbers is known as Binet’s formula and has
+some interesting corollaries.
+p
+The first term tends to infinity because the base of
+the exponential, .1 C 5/=2 D 1:618 : : : is greater than one. This value is often
+denoted
+.1 p
+ and called the “golden ratio.” The second term tends to zero, because
+ 5/=2 D 0:618033988 : : : has absolute value less than 1. This implies that
+the nth Fibonacci number is:
+nC1
+f .n/ D p5
+C o.1/:
+Remarkably, this expression involving irrational numbers is actually very close to
+an integer for all large n—namely, a Fibonacci number! For example:
+20
+p5 D 6765:000029 ⇡ f .19/:
+This also implies that the ratio of consecutive Fibonacci numbers rapidly approaches
+the golden ratio. For example:
+f .20/ 10946
+f .19/ D D 1:618033998 : : : 
+
+###  Solving Homogeneous Linear Recurrences
+The method we used to solve the Fibonacci recurrence can be extended to solve
+any homogeneous linear recurrence; that is, a recurrence of the form
+f .n/ D a1f .n  1/ C a2f .n  2/ C  C ad f .n  d /
+where a1; a2;:::;ad and d are constants. Substituting the guess f .n/ D xn, as
+with the Fibonacci recurrence, gives
+xn D a n 1x 1 C a2xn2 C  C ad xnd :
+Dividing by xnd gives
+xd D a1xd1 C a2xd2 C  C ad1x C ad :
+This is called the characteristic equation of the recurrence. The characteristic equation can be read off quickly since the coefficients of the equation are the same as
+the coefficients of the recurrence.
+The solutions to a linear recurrence are defined by the roots of the characteristic
+equation. Neglecting boundary conditions for the moment:
+✏ If r is a nonrepeated root of the characteristic equation, then rn is a solution
+to the recurrence.
+✏ If r is a repeated root with multiplicity k then rn, nrn, n2rn, ..., nk1rn
+are all solutions to the recurrence.
+Theorem 21.3.1 implies that every linear combination of these solutions is also a
+solution.
+For example, suppose that the characteristic equation of a recurrence has roots s,
+t, and u twice. These four roots imply four distinct solutions:
+f .n/ D sn f .n/ D t
+n f .n/ D un f .n/ D nun:
+Furthermore, every linear combination
+f .n/ D a  sn C b  t
+n C c  un C d  nun (21.1)
+is also a solution.
+All that remains is to select a solution consistent with the boundary conditions
+by choosing the constants appropriately. Each boundary condition implies a linear
+equation involving these constants. So we can determine the constants by solving
+a system of linear equations. For example, suppose our boundary conditions were
+“mcs” — 2015/5/18 — 1:43 — page 879 — #887
+21.3. Linear Recurrences 879
+f .0/ D 0, f .1/ D 1, f .2/ D 4, and f .3/ D 9. Then we would obtain four
+equations in four unknowns:
+f .0/ D 0 implies a  s0 C b  t0 C c
+1
+ u0 C d  0u0 D 0
+f .1/ D 1 implies a  s C b  t1 C c  u1 C d
+2
+ 1u1 D 1
+f .2/ D 4 implies a  s C b  t2 C c  u2 C d  2u2 D 4
+f .3/ D 9 implies a  s3 C b  t3 C c  u3 C d  3u3 D 9
+This looks nasty, but remember that s, t, and u are just constants. Solving this system gives values for a, b, c, and d that define a solution to the recurrence consistent
+with the boundary conditions.
+21.3.3 Solving General Linear Recurrences
+We can now solve all linear homogeneous recurrences, which have the form
+f .n/ D a1f .n  1/ C a2f .n  2/ C  C ad f .n  d /:
+Many recurrences that arise in practice do not quite fit this mold. For example, the
+Towers of Hanoi problem led to this recurrence:
+f .1/ D 1
+f .n/ D 2f .n  1/ C 1 (for n  2):
+The problem is the extra C1; that is not allowed in a homogeneous linear recurrence. In general, adding an extra function g.n/ to the right side of a linear recurrence gives an inhomogeneous linear recurrence:
+f .n/ D a1f .n  1/ C a2f .n  2/ C  C ad f .n  d / C g.n/:
+Solving inhomogeneous linear recurrences is neither very different nor very difficult. We can divide the whole job into five steps:
+1. Replace g.n/ by 0, leaving a homogeneous recurrence. As before, find roots
+of the characteristic equation.
+2. Write down the solution to the homogeneous recurrence, but do not yet use
+the boundary conditions to determine coefficients. This is called the homogeneous solution.
+3. Now restore g.n/ and find a single solution to the recurrence, ignoring boundary conditions. This is called a particular solution. We’ll explain how to find
+a particular solution shortly.
+“mcs” — 2015/5/18 — 1:43 — page 880 — #888
+880 Chapter 21 Recurrences
+4. Add the homogeneous and particular solutions together to obtain the general
+solution.
+5. Now use the boundary conditions to determine constants by the usual method
+of generating and solving a system of linear equations.
+As an example, let’s consider a variation of the Towers of Hanoi problem. Suppose that moving a disk takes time proportional to its size. Specifically, moving the
+smallest disk takes 1 second, the next-smallest takes 2 seconds, and moving the nth
+disk then requires n seconds instead of 1. So, in this variation, the time to complete
+the job is given by a recurrence with a Cn term instead of a C1:
+f .1/ D 1
+f .n/ D 2f .n  1/ C n for n  2:
+Clearly, this will take longer, but how much longer? Let’s solve the recurrence with
+the method described above.
+In Steps 1 and 2, dropping the Cn leaves the homogeneous recurrence f .n/ D
+2f .n  1/. The characteristic equation is x D 2. So the homogeneous solution is
+f .n/ D c2n.
+In Step 3, we must find a solution to the full recurrence f .n/ D 2f .n  1/ C n,
+without regard to the boundary condition. Let’s guess that there is a solution of the
+form f .n/ D an C b for some constants a and b. Substituting this guess into the
+recurrence gives
+an C b D 2.a.n  1/ C b/ C n
+0 D .a C 1/n C .b  2a/:
+The second equation is a simplification of the first. The second equation holds for
+all n if both a C 1 D 0 (which implies a D 1) and b  2a D 0 (which implies
+that b D 2). So f .n/ D an C b D n  2 is a particular solution.
+In the Step 4, we add the homogeneous and particular solutions to obtain the
+general solution
+f .n/ D c2n  n  2:
+Finally, in step 5, we use the boundary condition, f .1/ D 1, determine the value
+of the constant c:
+f .1/ D 1 IMPLIES c21  1  2 D 1
+IMPLIES c D 2:
+“mcs” — 2015/5/18 — 1:43 — page 881 — #889
+21.4. Divide-and-Conquer Recurrences 881
+Therefore, the function f .n/ D 2  2n  n  2 solves this variant of the Towers
+of Hanoi recurrence. For comparison, the solution to the original Towers of Hanoi
+problem was 2n  1. So if moving disks takes time proportional to their size, then
+the monks will need about twice as much time to solve the whole puzzle.
+
+Finding a particular solution can be the hardest part of solving inhomogeneous
+recurrences. This involves guessing, and you might guess wrong.1 However, some
+rules of thumb make this job fairly easy most of the time.
+✏ Generally, look for a particular solution with the same form as the inhomogeneous term g.n/.
+✏ If g.n/ is a constant, then guess a particular solution f .n/ D c. If this doesn’t
+work, try polynomials of progressively higher degree: f .n/ D bn C c, then
+f .n/ D an2 C bn C c, etc.
+✏ More generally, if g.n/ is a polynomial, try a polynomial of the same degree,
+then a polynomial of degree one higher, then two higher, etc. For example,
+if g.n/ D 6n C 5, then try f .n/ D bn C c and then f .n/ D an2 C bn C c.
+✏ If g.n/ is an exponential, such as 3n, then first guess that f .n/ n
+D c3n.
+Failing that, try f .n/ D bn3 C c3n and then an23n C bn3n C c3n, etc
+## The Josephus Problem
+
+The Josephus problem is named for the first century historian Flavius Josephus. Josephus was allegedly
+trapped in a cave by Romans, along with 41 other Jewish Rebels, during the Jewish-Roman war. The rebels
+concluded that they preferred suicide to being captured by the Romans, and decided to form a circle and
+have every third person kill himself. Josephus, however, quickly calculated where he and a friend should
+stand in the circle so as to not have to commit suicide, and hence lived to tell the tale.
+The “Josephus problem” considered here is actually a variant of Josephus’s problem; in particular, given
+n people numbered from 1 to n standing in a circle, if we go around the circle eliminating every second
+person until only one person is left, what’s the survivor’s number J(n)?
+3.1 Recurrent Solution
+First, suppose that the number of people n in the circle is even, i.e. n = 2` for some ` ∈ N. Note that all of
+the even-numbered people will be eliminated first:
+1, 2, 3, 4, . . . , 2` − 2, 2` − 1, 2`
+After person 2` is eliminated, we’re left with the ` odd-numbered people 1, 3, . . . , 2` − 3, 2` − 1. The key
+observation here is that the position of the surviving person out of these ` people is given by J(`). Since
+6
+Chapter 1 Lecture Notes CSE 547 / AMS 547
+the number of the k
+th person around the circle with the ` odd-numbered people is 2k − 1, the number of the
+surviving person out of the 2` people is simply 2J(`) − 1.
+Next, suppose that the number of people n in the circle is odd, i.e. n = 2` + 1 for some ` ∈ N. Again, all
+of the even-numbered people will be eliminated first:
+1, 2, 3, 4, . . . , 2` − 2, 2` − 1, 2`, 2` + 1
+However, this time person 1 (instead of person 3) will be the first odd-numbered person eliminated. After
+eliminating person 1, we’re left with the ` people 3, 5, . . . , 2`−1, 2`+1. Again, the position of the surviving
+person out of these ` people is given by J(`), and since the k
+th person’s number in this group of ` people is
+given by 2k + 1, the number of the surviving person out of the 2` + 1 people is simply 2J(`) + 1.
+Letting J(1) = 1, the recurrent solution is therefore
+J(n) =
+
+
+
+1 if n = 1;
+2J(`) − 1 if n = 2`, where ` ∈ N;
+2J(`) + 1 if n = 2` + 1, where ` ∈ N.
+
+Here it’s productive to first list some terms, grouping them as follows:
+n 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+J(n) 1 1 3 1 3 5 7 1 3 5 7 9 11 13 15 1
+This suggests the following guess: if we write n = 2
+m +r, where 2m is the largest power of two not exceeding
+n and r is the remainder, then
+J(n) = J(2m + r) = 2r + 1, where m ≥ 0 and 0 ≤ r < 2
+m
+. (6)
+The restriction on r comes from the fact that, if 2m ≤ n < 2
+m+1
+, then since n = 2
+m + r =⇒ r = n − 2
+m, we
+get 0 ≤ r < 2
+m+1 − 2
+m = 2
+m(2 − 1) = 2
+m.
+Of course, we need to prove that (6) is equivalent to (5):
+Proof. We proceed via induction on m.
+Base. Suppose m = 0. Then r = 0, and 2(0) + 1 = 1 = J(1).
+Inductive Step. Suppose that, for all n such that n = 2
+k + r, where k ∈ {1, 2, . . . , m − 1}, we have
+J(n) = J(2k + r) = 2r + 1. We then have two cases:
+(1) Suppose m > 0 and n = 2
+m + r = 2`, where ` ∈ N (i.e. n is even). Then r = 2` − 2
+m = 2(` − 2
+m−1
+).
+Since ` − 2
+m−1 ∈ Z, this means r is even, and so
+J(2m + r) = J
+
+
+2
+
+2
+m−1 +
+r
+2
+
+| {z }
+`
+
+
+= 2J
+
+2
+m−1 +
+r
+2
+
+− 1 (by (5))
+= 2
+
+2
+
+r
+2
+
++ 1
+
+− 1 (by the inductive hypothesis, since 0 ≤ r/2 < 2
+m−1
+)
+= 2r + 2 − 1
+= 2r + 1.
+7
+Chapter 1 Lecture Notes CSE 547 / AMS 547
+(2) Suppose m > 0 and n = 2
+m+r = 2`+1, where ` ∈ N (i.e. n is odd). Then r = 2`−2
+m+1 = 2(`−2
+m−1
+)+1,
+which means that r is odd. Hence, since
+n = 2
+m + r
+= 2
+
+2
+m−1 +
+r
+2
+
+= 2
+
+2
+m−1 +
+r − 1
+2
+!
++ 1,
+and 2m−1 +
+r−1
+2
+∈ N ∪ {0} (since r is odd), we have
+J(2m + r) = 2J
+
+2
+m−1 +
+r − 1
+2
+!
++ 1 (by (5))
+= 2
+"
+2
+
+r − 1
+2
+!
++ 1
+#
++ 1 (by the inductive hypothesis, since 0 ≤ (r − 1)/2 < r/2 < 2
+m−1
+)
+= 2(r − 1 + 1) + 1
+= 2r + 1.
+Hence by the axiom of mathematical induction, J(n) = 2r+1, where n = 2
+m +r, m ≥ 0, and 0 ≤ r < 2
+m. 
+
+The radix 2 (binary) representation of the number n of people in the circle is
+n = bm2
+m + bm−12
+m−1 + · · · + b12 + b0,
+which we’ll denote by
+n = (bmbm−1 · · · b1b0)2,
+where bi ∈ {0, 1} for i = 0, 1, . . . , m. But since n = 2
+m + r, where 2m is the largest power of 2 not greater
+than n, we have
+n = 2
+m + r = 2
+m + (bm−12
+m−1 + bm−22
+m−2 + · · · + b12 + b0),
+i.e.
+n = (1bm−1bm−2 · · · b1b0)2
+and
+r = (0bm−1bm−2 · · · b1b0)2.
+This implies that
+2r = (bm−1bm−2 · · · b1b00)2,
+and, using the closed-form solution (6) for J(n) that we found in the previous section, that
+J(n) = 2r + 1 = (bm−1bm−2 · · · b1b01)2.
+Finally, since bm = 1, we have
+J(n) = J((bmbm−1 · · · b1b0)2) = ((bm−1bm−2 · · · b1b0bm)2.
+Hence to get the number of the person out of n people that will survive, all we have to do is write n in binary
+and perform a one-bit cyclic shift to the left.
+
+Now let’s consider what happens when we iteratively apply the J function. We might initially expect that
+after m + 1 applications of J, we get n again, since each application of J involves a one-bit cyclic shift to the
+left. This doesn’t work, however; in particular, since by definition J(n) ≤ n, we have J(J(n)) ≤ J(n) ≤ n,
+J(J(J(n))) ≤ J(J(n)) ≤ J(n) ≤ n, etc. This means that if at any point J(k) < k ≤ n, we can never recover n
+by continuing to apply the J function iteratively.
+So, what’s actually happening when we iterate the J function? It turns out that whenever a 0 becomes
+the leading bit, that bit is simply dropped. For example,
+J(11) = 7 =⇒ J((1011)2) = (111)2.
+In particular,
+J(7) = 7 =⇒ J((111)2) = (111)2.
+In general, after a certain number of iterative applications of J, we’ll reach a ”fixed point” where the continued application of J will always return the same value. In particular, this fixed point can be found by simply
+dropping all of the 0’s in the binary representation of n. Doing so gives us the binary number (11 · · · 1)2
+containing v(n) 1’s, whose value is 2v(n) − 1.
+ the first instance of this problem that was examined was when n = 10. Seeing that J(10) = 5, one
+may have been led to conjecture that J(n) =
+n
+2
+if n is even. While this is certainly not true in general (e.g.
+J(8) = 1), we’ll now consider when this is actually true.
+Recalling that n = 2
+m + r and the closed-form solution (6) for J(n), we have
+J(n) =
+n
+2
+⇐⇒ 2r + 1 =
+2
+m + r
+2
+⇐⇒ 4r + 2 = 2
+m + r
+⇐⇒ 3r = 2
+m − 2
+⇐⇒ r =
+2
+m − 2
+3
+.
+Since 2
+m−2
+3
+< 2
+m, this means that if 2
+m−2
+3
+∈ N as well, then n = 2
+m +
+2
+m−2
+3 will be such that J(n) =
+n
+2
+.
+Clearly, 2m − 2 cannot be divisible by 3 if m is even (since this would imply that 2m − 2 is even); one can
+prove (see [CM] Chapter 4) that if m is odd, then 2m − 2 is divisible by 3. Hence whenever m is odd, if we
+let r =
+2
+m−2
+3
+, then we’ll have J(n) =
+n
+2
+. The table below gives n and J(n) for m = 1, 3, 5, 7:
+m r n = 2
+m + r J(n) = 2r + 1 =
+n
+2
+n (binary)
+1 0 2 1 10
+3 2 10 5 1010
+5 10 42 21 101010
+7 42 170 85 10101010
+In particular, note that the n for which J(n) =
+n
+2
+are those for which a one-bit cyclic shift to the left is
+equivalent to halving n (“ordinary-shifting one place right”).
+2Note that x = (11 · · · 1)2 (v(n) 1’s) is equal to 2v(n)−1 + 2
+v(n)−2 + · · · + 2 + 1. This means that 2x = 2
+v(n) + 2
+v(n)−1 + · · · + 2
+2 + 2.
+Hence 2x − x = x = 2
+v(n) − 1.
+
+###  Generalized Josephus Recurrence
+We were able to successfully guess the correct closed-form solution to the recurrence (5). In general, however, it might not be as easy to guess correctly. In this section we’ll illustrate the repertoire method for
+solving recurrences by considering the general recurrence of the form
+f(n) =
+
+
+
+α, if n = 1;
+2 f(`) + β, if n = 2`, where ` ∈ N;
+2 f(`) + γ, if n = 2` + 1, where ` ∈ N.
+(7)
+The values of f(n) for a few n are given in the table below:
+n f(n)
+1 α
+2 2α + β
+3 2α + γ
+4 4α + 3β
+5 4α + 2β + γ
+6 4α + β + 2γ
+7 4α + 3γ
+8 8α + 7β
+9 8α + 6β + γ
+Writing
+f(n) = A(n)α + B(n)β + C(n)γ, (8)
+and writing n = 2
+m + r as before, it seems that
+A(n) = 2
+m
+;
+B(n) = 2
+m − 1 − r;
+C(n) = r.
+Hence we can conjecture that a closed-form solution to (7) is
+f(n) = f(2m + r) = 2
+mα + (2m − 1 − r)β + rγ.
+Of course, we can prove that (9) is in fact a solution to (7) using induction, but since that’ll turn out to be
+messy, we’ll instead proceed by plugging particular constants α, β, and γ, or a particular function f , into
+the original recurrence (7) and finding the corresponding function or constants, respectively, that make the
+plugged-in thing(s) work with (7). After plugging in constants/a particular f(n) three times, we’ll get three
+sets of constants & functions and, using (8), we’ll get three equations in the three unknowns A(n), B(n), and
+C(n). Solving this system will in turn give us a closed-form solution to the original recurrence (7).
+First, let’s plug α = 1 and β = γ = 0 into (7). This gives us the recurrence
+f(n) =
+
+
+
+1, if n = 1;
+2 f(`), if n = 2`, where ` ∈ N;
+2 f(`), if n = 2` + 1, where ` ∈ N.
+
+Using (8), we also have
+f(n) = A(n).
+Hence we can rewrite the above recurrence as
+A(n) =
+
+
+
+1, if n = 1;
+2A(`), if n = 2`, where ` ∈ N;
+2A(`), if n = 2` + 1, where ` ∈ N.
+The first few terms are
+n ` A(n)
+1 0 1
+2 1 2
+3 1 2
+4 2 4
+5 2 4
+6 3 4
+7 3 4
+8 4 8
+9 4 8
+It seem as if
+A(n) = A(2m + r) = 2
+m
+. (10)
+Here’s a proof that this is correct:
+Proof. We proceed by induction on m.
+Base. Suppose m = 0. Then n = 1, and 20 = 1 = A(1).
+Inductive Step. Suppose that for all k ∈ N such that k ≤ m − 1, we have A(2k + r) = 2
+k
+.
+(1) Suppose n = 2
+m + r is even. Then r is even as well, and
+A(2m + r) = A
+
+2
+
+2
+m−1 +
+r
+2
+
+= 2A
+
+2
+m−1 +
+r
+2
+
+= 2 · 2
+m−1
+= 2
+m
+.
+(2) Suppose n = 2
+m + r is odd. Then r is odd as well, and
+A(2m + r) = A
+
+2
+
+2
+m−1 +
+r
+2
+
+= A
+
+2
+
+2
+m−1 +
+r − 1
+2
+!
++ 1
+!
+= 2A
+
+2
+m−1 +
+r − 1
+2
+!
+= 2 · 2
+m−1
+= 2
+m
+.
+Hence by the axiom of mathematical induction, A(n) = A(2m + r) = 2
+m for all n ∈ N.
+Next, let’s plug f(n) = 1 into (7). This gives us
+1 = α;
+1 = 2 · 1 + β;
+1 = 2 · 1 + γ.
+We can see by inspection that this implies α = 1 and β = γ = −1. Hence from (8), we have
+1 = A(n) − B(n) − C(n). (11)
+Finally, plugging f(n) = n into (7), we get
+1 = α;
+2` = 2 · ` + β;
+2` + 1 = 2 · ` + γ.
+This means, again by inspection, that α = 1, β = 0, and γ = 1. By (8), we then have
+n = A(n) + C(n). (12)
+In summary, we’ve obtained the system of equations
+A(n) = 2
+m
+, where n = 2
+m + r and 0 ≤ r < 2
+m
+; (10)
+A(n) − B(n) − C(n) = 1; (11)
+A(n) + C(n) = n. (12)
+Plugging (10) into (12), we get
+C(n) = n − 2
+m
+= 2
+m + r − 2
+m
+= r.
+Finally, plugging C(n) = r and (10) into (11) gives us
+B(n) = 2
+m − 1 − r.
+Hence, as we had conjectured, a general solution to the recurrence (7) is
+f(n) = f(2m + r) = 2
+mα + (2m − 1 − r)β + rγ.
+
+###  Using “Relaxed” Radix 2 Notation
+
+Recall the generalized Josephus Recurrence (7):
+f(n) =
+
+
+
+α, if n = 1;
+2 f(`) + β, if n = 2`, where ` ∈ N;
+2 f(`) + γ, if n = 2` + 1, where ` ∈ N.
+Letting β0 = β and β1 = γ, we can rewrite this more compactly as
+f(n) =
+
+
+
+α, if n = 1;
+2 f(`) + βj
+, where n = 2` + j, j ∈ {0, 1}.
+In particular, j is the value of the rightmost bit in the radix 2 representation of n. Recalling that n = 2
+m + r,
+we have
+n = 2
+m + r
+= 2
+m + bm−12
+m−1 + · · · + 2b1 + b0
+= 2(2m−1 + bm−12
+m−2 + · · · + 2b2 + b1) + b0
+= 2 (1bm−1 . . . b2b1)2 | {z }
+`
++ b0
+|{z}
+j
+.
+Hence
+f(n) = f((1bm−1 . . . b1b0)2)
+= 2 f((1bm−1 . . . b2b1)2) + βb0
+= 2[2 f(1bm−1 . . . b3b2)2 + βb1
+] + βb0
+.
+.
+.
+= 2
+m
+f(1) + 2
+m−1
+βbm−1 + 2
+m−2
+βbm−2 + · · · + 2βb1 + βb0
+= 2
+mα + 2
+m−1
+βbm−1 + 2
+m−2
+βbm−2 + · · · + 2βb1 + βb0
+.
+We can write this result succinctly in “binary” notation as
+f(n) = (αβbm−1
+βbm−2
+. . . βb1
+βb0)2. (13)
+Recall the table of values of the generalized Josephus recurrence that we generated earlier:
+n f(n)
+1 α
+2 2α + β
+3 2α + γ
+4 4α + 3β
+5 4α + 2β + γ
+6 4α + β + 2γ
+7 4α + 3γ
+8 8α + 7β
+9 8α + 6β + γ
+13
+Chapter 1 Lecture Notes CSE 547 / AMS 547
+We can check our new result (13) by using it to recreate this table of values (where β0 = β and β1 = γ:
+n f(n)
+1 = (1)2 2
+0α
+2 = (10)2 2
+1α + 2
+0β
+3 = (11)2 2
+1α + 2
+0γ
+4 = (100)2 2
+2α + 2
+1β + 2
+0β
+5 = (101)2 2
+2α + 2
+1β + 2
+0γ
+6 = (110)2 2
+2α + 2
+1γ + 2
+0β
+7 = (111)2 2
+2α + 2
+1γ + 2
+0γ
+8 = (1000)2 2
+3α + 2
+2β + 2
+1β + 2
+0β
+9 = (1001)2 2
+3α + 2
+2β + 2
+1β + 2
+0γ
+Example 1. Let n = 100 = (1100100)2. Then, letting α = 1, β0 = β = −1, and β1 = γ = 1 (i.e. using the
+original Josephus recurrence), we have
+f(100) = f((1100100)2)
+= 2
+6
+(1) + 2
+5
+(1) + 2
+4
+(−1) + 2
+3
+(−1) + 2
+2
+(1) + 2
+1
+(−1) + 2
+0
+(−1)
+= 64 + 32 − 16 − 8 + 4 − 2 − 1
+= 73
+= J(100),
+as expected. 
+Finally, we note that the cyclic-shift property of the J function noted earlier follows from the substitution
+of α = 1, β0 = −1, and β1 = γ = 1 into (13). First, applying f with these coefficients to n is equivalent to
+taking the radix 2 representation of n and changing every 0 to a −1. Now, it turns out that this is equivalent
+to turning every block of binary digits (10 . . . 0)2 in the radix 2 representation of n into (0 . . . 01)2, which is
+equivalent to performing a one-bit cycle shift left on n. Here’s a proof that (1−1−1 . . . −1)2 = (00 . . . 01)2:
+Proof. Suppose n = (1−1−1 . . . −1)2. Then
+n = 2
+m − 2
+m−1 − 2
+m−2 − · · · − 2 − 1
+= 2
+m−1
+(2 − 1) − 2
+m−2 − · · · − 2 − 1
+= 2
+m−1 − 2
+m−2 − · · · − 2 − 1
+= 2
+m−2
+(2 − 1) − 2
+m−3 − · · · − 2 − 1
+= 2
+m−2 − 2
+m−3 − · · · − 2 − 1
+.
+.
+.
+= 2 − 1
+= 1
+= (00 . . . 01)2.
+
+Example 2. Again letting α = 1, β0 = β = −1, and β1 = γ = 1, we have
+f(100) = f((1100100)2)
+= (11−1−11−1−1)2
+= (1001001)2
+= 73
+= J(100).
+
+### Closed Form for General Relaxed Radix Representation
+Given Recursive Formula RF:
+f(i) = αi
+, i = 1, · · · , d − 1
+f(dn + j) = cf(n) + βj , n ≥ 1, 0 ≤ j < d
+Prove the following closed formula CF:
+f((bm, bm−1, · · · , b1, b0)d) = (αbm, βbm−1
+, · · · , βb1
+, βb0
+)c
+where βbj
+are defined by
+βbj =
+
+β0 bj = 0
+β1 bj = 1 ; j = 0, ..., m − 1,
+Proof: First, we expand (dn + j) on the basis of d, and derive the expansion for n.
+dn + j = d
+mbm + d
+m−1
+bm−1 + · · · + d
+1
+b1 + d
+0
+b0, (0 ≤ j < d)
+For this expansion, we must have d
+0
+b0 = j.
+dn + j = d
+mbm + d
+m−1
+bm−1 + · · · + d
+1
+b1 + j, (0 ≤ j < d)
+Then we have
+dn = d
+mbm + d
+m−1
+bm−1 + · · · + d
+1
+b1
+then n = d
+m−1
+bm + d
+m−2
+bm−1 + · · · + d
+0
+b1
+We evaluate
+f(dn + j) = f((bm, bm−1, · · · , b0)d)
+= c · f((bm, bm−1, · · · , b1)d) + βb0
+= c · (c · f((bm, bm−1, · · · , b2)d) + βb1
+) + βb0
+= c
+2
+· f((bm, bm−1, · · · , b2)d) + c · βb1 + βb0
+= c
+3
+· f((bm, bm−1, · · · , b3)d) + c
+2
+· βb2 + c
+1
+· βb1 + c
+0
+· βb0
+.
+.
+.
+= c
+m · f((bm)d) + c
+m−1
+· βbm−1 + c
+m−2
+· βbm−2 + · · · + c
+1
+· βb1 + c
+0
+· βb0
+= c
+m · αbm + c
+m−1
+· βbm−1 + c
+m−2
+· βbm−2 + · · · + c
+1
+· βb1 + c
+0
+· βb0
+= (αbm, βbm−1
+, · · · , βb1
+, βb0
+)c
+Hence we proved
+f((bm, bm−1, · · · , b1, b0)d) = (αbm, βbm−1
+, · · · , βb1
+, βb0
+)c
+
+For this theorem after it there should be a corollary in the radix form, also the proof is too barebones, the sums are too jumpy took me a while to understand can u make sure its done properly so i dont have to guess 
+Theorem 5.3 Let b, n ∈ N and let b > 1. Then, every number z ∈ N with 0 ⩽ z ⩽
+b
+n − 1 can uniquely be represented as a finite sum
+z =
+Xn−1
+i=0
+zib
+i
+.
+Here, zi ∈ {0, ... , b − 1} for i = 0, ... , n − 1
+The proof is carried out via induction. For the proof we will need the floor and ceiling
+functions (Gaussian brackets) which are defined for x ∈ R as
+⌊x⌋ = max{k ∈ Z: k ⩽ x}
+⌈x⌉ = min{k ∈ Z: k ⩾ x}
+as well as the modulo operation mod defined for x ∈ Z and y ∈ N \ {0} as
+x mod y = x − y ·
+
+x
+y
+
+.
+From the above definitions, it follows that for z ∈ N we have
+z = ⌊z/b⌋ · b + (z mod b) .
+Example 5.4 The operation of the Gaussian brackets and of mod can be easily
+understood by inserting some numbers
+• ⌊13.2⌋ = 13
+• 23 mod 6 = 23 − 6⌊
+23
+6
+⌋ = 23 − 6 · 3 = 5
+• 23 = ⌊23/6⌋ · 6 + (23 mod 6) = 3 · 6 + 5
+Proof We use induction on n. For n = 0 there is nothing to prove (since the only possible
+z is 0), so we may assume the statement holds for n and prove it for n + 1.
+That is, we assume that every number zˆ with 0 ⩽ zˆ < z can be represented as zˆ = Pn−1
+i=0 zˆib
+i with zˆi ∈ Σb for i = 0, 1, ... , n − 1.
+We first note that we have z = ⌊z/b⌋ · b + (z mod b). We now set zˆ = ⌊z/b⌋. Then,
+we have zˆ < z, since b > 1. By the above assumption, zˆ has the representation zˆ =
+45
+Pn−1
+i=0 zˆib
+i with zˆi ∈ Σb for i = 0, 1, ... , n − 1. Due to zˆ · b ⩽ z ⩽ b
+n − 1 we get zˆn−1 = 0.
+This leads to
+z = ˆz · b + (z mod b) = b ·
+Xn−2
+i=0
+zˆib
+i + (z mod b)
+=
+Xn−1
+i=1
+zˆi−1b
+i + (z mod b)
+=
+Xn−1
+i=0
+zib
+i
+,
+with z0 = z mod b and zi = ˆzi−1 for i = 1, 2, ... , n − 1 .
+We now show that this representation is unique. Let us assume that z0 ∈ N has two
+different representations
+z =
+Xn−1
+i=0
+zib
+i =
+Xn−1
+i=0
+zˆib
+i
+.
+Let m = max{i : 0 ⩽ i ⩽ n − 1 with zi ̸= ˆzi}. For 0 ⩽ i ⩽ n − 1 we have zi ⩾ 0 and
+zˆi ⩽ b − 1. This implies zi − zˆi ⩾ 1 − b. Without loss of generality, let zm > zˆm. This
+implies
+0 = z − z =
+Xm
+i=0
+zib
+i −
+Xm
+i=0
+zˆib
+i
+=
+Xm
+i=0
+(zi − zˆi)b
+i
+⩾ b
+m +
+mX−1
+i=0
+(1 − b)b
+i
+= b
+m +
+mX−1
+i=0
+b
+i −
+mX−1
+i=0
+b
+i+1 = b
+m + b
+0 − b
+m
+= 1 .
+Consequently, the representation is unique. 
+
+If a number is given in b-adic notation as .zl1 :::z0/b, one can find its decimal
+representation by using the so-called Horner scheme:
+X
+l1
+iD0
+zi  bi D z0 C b  .z1 C b  .z2 C ::: C b  .zl2 C b  zl1///
+saving several multiplication steps
+
+# Sums
+
+A sequence of elements of a set A is any function f from the
+set of natural numbers N_0 into A
+f : N_0 −→ A
+Any f(n) = an is called n-th term of the sequence f.
+Notations:
+f = {an}n∈N_0
+, {an}n∈N_0
+, {an}
+We define a sequence f of real numbers R as follows
+f : N_0 −→ R
+Given by a formula
+f(n) = n +
+√
+n
+We also use a shorthand notation for the sequence f and
+write
+an = n +
+√
+n
+
+
+We often write f = {an} in an even shorter and more
+informal form as
+a0 = 0, a1 = 1 + 1 = 2, a2 = 2 +
+√
+2
+0, 2, 2 +
+√
+2, 3 +
+√
+3, ...........n +
+√
+n . .
+
+
+ A Sequence is always INFINITE
+(countably infinite) as by definition, the domain of the
+sequence (function f ) is a set of NN_0 starting from 0of natural numbers
+
+#(N_0) = #(N_0-K) also known as cardinality of N_0 for K is any finite subset
+of N, so we can enumerate elements of a sequence by any
+infinite subset of N_0
+
+A set T is called countably infinite iff #T = # N_0  i.e. there is a one to one (1-1) function f that maps N_0
+onto T, 
+We can choose as a SET of INDEXES of a
+sequence any COUNTABLY infinite set T, not only the set N_0 of
+natural numbers
+
+give an example here
+
+definition
+A finite sequence of elements of a set A is any function f
+from a finite set K into A
+In case when K is a non-empty finite subset of natural
+numbers N_0 we write, for simplicity K = {1, 2, ...n} and call n
+the length of the sequence
+We write sequence function f as
+f : {1, 2, ...n} −→ A f(n) = an, f = {ak }k=1....n
+Case n=0: the function f is empty we call it an empty
+sequence and denote by e
+
+Let
+an =
+n
+(n − 2)(n − 5)
+Domain of the sequence f(n) = an is N − {2, 5} and
+f : N − {2, 5} → R
+Example 2 Let T = {−1, −2, 3, 4}
+f(n) = an for n ∈ T is now a finite sequence with the
+domain 
+
+, we consider only finite sums of consecutive
+elements of sequences {an} of rational numbers
+Definition
+Given a sequence f of rational numbers
+f : N
++ −→ R f(n) = an
+We write a finite sum as
+Xn
+k=1
+ak = a1 + a2 + ..... + an
+Weve used the notation earlier, but for the sake of completeness we reintroduce it with some of its uses
+notably the delimited form (sigma-notation)
+Xn
+k=1
+ak
+because it uses the Greek letter P (upper case sigma).
+This notation tells us to include in the sum precisely those terms ak whose
+index k is an integer that lies between the lower and upper limits 1 and n,
+inclusive. In words, we “sum over k, from 1 to n.”
+Each element ak of a sum is called a term. The quantity after P (here
+ak ) is called the summand. The index variable k is said to be bound to
+the P sign.
+
+We also use notations:
+Xn
+k=1
+ak =
+X
+1≤k≤n
+ak =
+X
+k∈{1,...n}
+ak
+Xn
+k=1
+ak =
+X
+K
+ak
+for K = {1, ..n}
+A generalized sigma-notation is even more useful than the delimited
+form. We simply write one or more conditions under the P, to specify
+the set of indicies over which summation should take place. It can be
+written as
+X
+1≤k≤n
+an.
+For example, we can express the sum of the squares of all odd positive
+integers below 100 as follows:
+X
+1≤k<100
+k odd
+k
+2
+But the delimited form of this sum
+X
+49
+k=0
+(2k + 1)2
+
+or Xn
+k=1
+a2k = a2 + a4 + ..... + a2n
+where a2k ←− subsequence property
+is more cumbersome and less clear. Similarly, the sum of reciprocals of all
+prime numbers between 1 and N is
+X
+p≤N
+p prime
+1
+p
+.
+The delimited form would require us to write
+πX
+(N)
+k=1
+1
+pk
+,
+where pk denotes the kth prime and π(N) is the number of primes less
+than or equal to N.
+The biggest advantage of general sigma-notation is that we can manipulate
+it more easily than the delimited form. For example, suppose we want to
+change the index variable k to k + 1. With the general form, we have
+X
+1≤k≤n
+ak =
+X
+1≤k+1≤n
+ak+1
+it is easy to see what is going on, and we can do the substitution almost
+without thinking. But with the delimited form, we have
+Xn
+k=1
+ak =
+Xn−1
+k=0
+ak+1
+it is harder to see what has happened, and we are more likely to make a
+mistake.
+
+remark the delimited form is not completely useless. It is
+nice and tidy, and we can write it quickly because
+Xn
+k=1
+ak
+has seven symbols compared with
+X
+1≤k≤n
+ak
+having eight symbols.
+
+
+Formally, we write
+X
+P(k)
+ak
+as an abbreviation for the sum of all terms ak such that k is an integer
+satisfying a given property P(k). (A “property P(k)” is any statement
+about k that can be either true or false.)
+For the time being, we will assume that only finitely many integers k
+satisfying P(k) have ak 6= 0; otherwise infinitely many nonzero numbers
+are being added together, and things can get a bit tricky.
+At the other extreme, if P(k) is false for all integers k, we have an
+“empty” sum; the value of an empty sum is defined to be zero.
+
+Remark People are often tempted to write
+Xn−1
+k=2
+k(k − 1)(n − k)
+instead of
+Xn
+k=0
+k(k − 1)(n − k)
+because the terms for k = 0, 1, and n in this sum are zero.
+We will find it advantageous to keep upper and lower bounds on an index
+of summation as simple as possible, because sums can be manipulated
+much more easily when the bounds are simple. Indeed, the form Pn−1
+k=2
+can even be dangerously ambiguous, because its meaning is not at all clear
+when n = 0 or n = 1. Zero-valued terms cause no harm, and they often
+save a lot of trouble
+
+We use following notations
+X
+P(k)
+ak =
+X
+k∈K
+ak =
+X
+K
+ak
+for K = {n ∈ N : P(n)}
+and P(n) is a certain formula defining our restriction on n
+We assume the following
+1. The set K is defined; i.e. the statement P(n) = True or
+False is decidable
+2. The set K is finite - we consider only finite sums at this
+moment
+Example 1
+Example 1
+Let P(n) be a property: 1 ≤ n < 100 and n ∈ ODD
+P(n) is a formula defining all ODD numbers between 1 and 99
+(included) and hence
+K = {n ∈ N : P(n)} = {n ∈ ODD : 1 < n ≤ 99} = {1, 3, 5, ....., 99}
+or
+K = {1, 3, .....(2n + 1)} for 0 ≤ n ≤ 49
+Example 1
+We have that K = {1, 3, .....(2n + 1)} for 0 ≤ n ≤ 49 and
+by definition of the sum
+X
+P(n)
+an =
+X
+K
+ak ←− PROPERTY
+=
+X
+49
+n=0
+a(2n+1) = a1 + a3 + ..... + a99 ←− subsequence
+Example 2
+Example 2
+Let P(n) be a property: 1 ≤ n < 100
+P(n) is now a formula defining natural numbers between 1 and
+99 (included), i.e.
+K = {n ∈ N : P(n)} = {n ∈ N : 1 < n ≤ 99} = {1, 2, ....., 99}
+In this case
+X
+P(n)
+an =
+X
+K
+ak =
+X
+99
+k=1
+ak
+= a1 + a2 + a3 + ...... + a99
+Example 3
+Example 3
+Let P(n) be a property: 1 ≤ n < 100 and
+an = (2n + 1)
+2
+Evaluate: X
+P(n)
+an
+K = {P(n) : 1 ≤ n < 100} = {1, 2, .99} and
+X
+P(n)
+(2n + 1)
+2 =
+X
+99
+k=1
+(2n + 1)
+2
+= 3
+2 + 5
+2 + .... + (2 ∗ 99 + 1)
+2
+
+Kenneth E. Iverson introduced a wonderful idea in his programming
+language APL and we will see that it greatly simplifies many things. The
+idea is simply to enclose a true-or-false statement in brackets, and to say
+that the result is 1 if the statement is true, 0 if the statement is false. For
+example,
+[p prime] = (
+1 if p is a prime number
+0 if p is not a prime number.
+Iverson’s convention allows us to express sums with no constraints
+whatever on the index of summation, because we can rewrite
+X
+P(k)
+ak
+in the form
+X
+k
+ak [P(k)].
+P. Sam Johnson Sums and Recurrences 11/32
+If P(k) is false, the term ak [P(k)] is zero, so we can safely include it
+among the terms being summed.
+This makes it easy to manipulate the index of summation, because we
+don’t have to fuss with boundary conditions.
+If we use Iverson’s convention to write the sum of reciprocal primes ≤ N as
+X
+n
+[p prime] [p ≤ N]/p,
+there is no problem of division by zero when p = 0, because our
+convention tells us
+[0 prime] [0 ≤ N]/0 = 0.
+P. Sam Johnson Sums and Recurrences 12/32
+The three-dots form often suggests useful manipulations, particularly the
+combination of adjacent terms, since we might be able to spot a
+simplifying pattern if we let the whole sum hang out before our eyes. But
+too much detail can also be overwhelming.
+Sigma-notation is compact, impressive and often suggestive of
+manipulations that are not obvious in three-dots form. When we work with
+sigma-notation, zero terms are not generally harmful; in fact, zeros often
+make P-manipulation easier.
+P. Sam Johnson Sums and Recurrences 13/32
+Sums and Recurrences
+There is an intimate relation between sums and recurrences. First we shall
+see how sum is reduced to recurrence.
+The sum Sn =
+Pn
+k=0 ak is equivalent to the recurrence S0 = a0
+Sn = Sn−1 + an, for n > 0. Therefore we can evaluate sums in closed
+forms.
+Example
+Consider the following sum-recurrence
+R0 = α
+Rn = Rn−1 + β + γn, for n > 0.
+We find R1 = α + β + γ, R2 = α + 2β + 3γ, and so on. In general, the
+solution can be written in the form Rn = A(n)α + B(n)β + C(n)γ, where
+A(n), B(n) and C(n) are the coefficients of dependence on the general
+parameters α, β and γ.
+P. Sam Johnson Sums and Recurrences 14/32
+Repertoire method
+This method tells us to try plugging in simple funcions on Rn, hoping to
+find constant parameters α, β and γ, where the solution is especially
+simple.
+Rn = 1 α = 1, β = 0 = γ A(n) = 1
+Rn = n α = 0, β = 1, γ = 0 B(n) = n
+Rn = n
+2 α = 0, β = −1, γ = 2 2C(n) − B(n) = n
+2
+hence 2C(n) = n
+2+n
+2
+Thus Rn = α + nβ +
+n
+2+n
+2
+γ.
+Exercise
+1 Evaluate the sum Pn
+k=0(a + bk) by repertorie method.
+Conversely, many recurrences can be reduced to sums.
+P. Sam Johnson Sums and Recurrences 15/32
+Summation Factor
+Consider the tower of Hanoi recurrence
+T0 = 0
+Tn = 2Tn−1 + 1, for n > 0. (1)
+(1) is rewritten as
+T0/2
+0 = 0
+Tn/2
+n = Tn−1/2
+n−1 + 1/2
+n
+, for n > 0.
+Let Sn = Tn/2
+n
+. We get S0 = 0, Sn = Sn−1 + 1/2
+n
+, for n > 0.
+Hence
+Sn =
+Xn
+k=1
+1
+2
+k
+= 1 −
+1
+2
+n
+.
+Thus Tn = 2nSn = 2n − 1.
+P. Sam Johnson Sums and Recurrences 16/32
+Summation Factor : General Technique
+Consider the recurrence of the form anTn = (bnTn−1 + cn).
+We reduce the above recurrence to a sum. The idea is to multiply both
+sides by a summation factor, sn (sn should not be zero).
+Choose sn such that snbn = sn−1an−1.
+We get snanTn = snbnTn−1 + sncn. That is,
+snanTn = sn−1an−1Tn−1 + sncn.
+Let Sn = snanTn. We have a sum-recurrence Sn = Sn−1 + sncn. Hence
+Sn = s0a0T0 +
+Xn
+k=1
+sk ck = s1b1T0 +
+Xn
+k=1
+sk ck .
+Therefore the solution to the original recurrence is
+Tn =
+1
+snan
+
+s1b1T0 +
+Xn
+k=1
+sk ck
+
+.
+P. Sam Johnson Sums and Recurrences 17/32
+How to find the summation factor sn?
+The relation sn = sn−1
+an−1
+bn
+can be unfolded to tell us that the fraction
+sn =
+an−1an−2 · · · a1
+bnbn−1 · · · b2
+or any convenient constant multiple of this value, will be a suitable
+summation factor for the recurrence
+anTn = bnTn−1 + cn.
+Example
+The tower of Hanoi recurrence has an = 1 and bn = 2. Here sn = 2−n
+. sn
+is to be multiplied both sides of Tn = 2Tn−1 + 1 (n ≥ 0) if we want to
+reduce the recurrence to a sum.
+Caution! The summation factor method works whenever all the a’s and
+all the b’s are nonzero.
+P. Sam Johnson Sums and Recurrences 18/32
+A sorting method : Quick-sort
+Quick-sort is one of the most important methods for sorting data inside a
+computer. The average number of comparison steps made by quicksort
+when it is applied to n items in random order satisfies the recurrence
+C0 = 0
+Cn = (n + 1) + 2
+n
+Xn−1
+k=0
+Ck , for n > 0. (2)
+If Cn denotes the average number of moves needed to sort n numbers (in
+random order initially), it can be shown that Cn satisfies the recursion.
+If (2) is rewritten as
+anTn = bnTn−1 + Cn
+then the recurrence can be reduced to a sum.
+P. Sam Johnson Sums and Recurrences 19/32
+If we multiply both sides of (2) by n, we can get rid of the division.
+nCn = n
+2 + n + 2Xn−1
+k=0
+Ck , for n > 0.
+To get rid of the P sign, we have
+(n − 1)Cn−1 = (n − 1)2 + (n − 1) + 2Xn−2
+k=0
+Ck , for n > 1.
+Hence
+nCn − (n − 1)Cn−1 = 2n + 2Cn−1, for n > 1.
+Therefore the original recurrence for Cn reduces to a much simpler one :
+C0 = 0
+nCn = (n + 1)Cn−1 + 2n, for n > 0.
+P. Sam Johnson Sums and Recurrences 20/32
+A summation factor sn with an = n, bn = n + 1 and cn = 2n is
+sn =
+2
+(n+1)n . Thus
+Cn = 2(n + 1)Xn
+k=1
+1
+k + 1
+.
+The sum
+Xn
+k=1
+1
+k + 1
+is very similar to a quantity that arises frequently in applications. We
+denote
+Hn = 1 + 1
+2
++
+1
+3
++ · · · +
+1
+n
+=
+Xn
+k=1
+1
+k
+.
+The letter H stands for “harmonic”; Hn is a harmonic number (because
+the nth harmonic produced by a violin string is the fundamental tone
+produced by a string that is 1/k times as long.)
+P. Sam Johnson Sums and Recurrences 21/32
+Cn in terms of Hn
+We can express Cn in terms of Hn as follows:
+Xn
+k=1
+1
+k + 1
+=
+X
+1≤k≤n
+1
+k + 1
+=
+X
+1≤k−1≤n
+1
+k
+=
+X
+2≤k≤n+1
+1
+k
+=
+X
+1≤k≤n
+1
+k
+− 1 + 1
+n + 1
+= Hn −
+n
+n + 1
+.
+Thus Cn = 2(n + 1)Hn − 2n.
+
+Some Observations
+Observation 1: for any n ∈ N
+nX
++1
+k=1
+ak =
+Xn
+k=1
+ak + an+1, and X
+1
+k=1
+ak = a1
+Consider case n = 0: the sum is undefined and we put
+X
+0
+k=1
+ak = 0
+In general we put
+X
+b
+k=a
+ak = 0 when b < a ← DEFINITION
+Some Observations
+Observation 2: for any n ∈ N
++
+Xn
+k=0
+ak =
+nX−1
+k=0
+ak−1 + an
+Now when n = 0 we get X
+0
+k=0
+ak = a0
+Reminder:
+X−1
+k=0
+ak = 0
+Sum Recurrence
+We know that for any n ∈ N
++
+Xn
+k=0
+ak =
+nX−1
+k=0
+ak−1 + an
+We denote Sn =
+Xn
+k=0
+ak
+Observe that we have defined a function S
+S : N −→ R, S(n) = Sn =
+Xn
+k=0
+ak ← SUM FUNCTION
+Sum Recurrence
+We re-rewrite S(n) = Sn =
+Pn
+k=0
+ak and get a following
+recursive formula for S
+S0 = a0, Sn = Sn−1 + an for n > 0
+↑
+Sum Recurrence Formula
+We will use techniques from Chapter 1 to evaluate (if
+possible) closed formulas for certain SUMS
+Problem
+Given a sequence
+f : N −→ R, defined by a formula
+f(n) = an for an = a + bn
+where a, b ∈ R are constants
+Problem
+Find a closed formula CF for the following sum
+S(n) =
+Xn
+k=0
+ak =
+Xn
+k=0
+(a + bk)
+Sum Recurrence
+The recurrence form of our sum Sn is
+RF: S0 = a
+Sn = Sn−1 + (a + bn)
+| {z }
+an
+We want to find a Closed Formula CF for this recurrence
+formula
+Generalization
+Let’s generalize our formula RF to RS as follows
+RS : R0 = α
+Rn = Rn−1 + β + γn
+The previous RF is a case of RS for
+α = a, β = a, γ = b
+From RS to CF
+RF : R0 = α, Rn = Rn−1 + β + γn
+Step 1: evaluate few terms
+R0 = α
+R1 = α + β + γ
+R2 = α + β + γ + β + 2γ = α + 2β + 3γ
+R3 = α + 2β + 3γ + β + 3γ = α + 3β + 6γ
+From RS to CF
+Step 2: Observation - general formula for CF
+Rn = A(n)α + B(n)β + C(n)γ ← CF
+GOAL: Find A(n), B(n), C(n) and prove that RS = CF for
+RS R0 = α, Rn = Rn−1 + β + γn
+Method: Repertoire Method
+Repertoire Function 1
+RS R0 = α, Rn = Rn−1 + β + γn
+CF Rn = A(n)α + B(n)β + C(n)γ
+We set the first repertoire function as
+Rn = 1 for all n ∈ N
+We set Rn = Rn, for all n ∈ N and
+R0 = α, and R0 = 1 so α = 1
+Repertoire Function 1
+RS: R0 = α, Rn = Rn−1 + β + γn
+Repertoire function is Rn = 1 for all n ∈ N
+We set Rn = Rn, for all n ∈ N and we evaluate
+1 = 1 + β + γn for all n ∈ N
+0 = β + γn for all n ∈ N
+This is possible only when β = γ = 0
+Solution
+α = 1, β = 0, γ = 0
+Equation 1
+CF: Rn = A(n)α + B(n)β + C(n)γ
+We use now the first repertoire function
+Rn = 1 for all n ∈ N
+We set Rn = Rn, for all n ∈ N and use just evaluated
+α = 1, β = 0, γ = 0
+and get our equation 1:
+1 = A(n) , for all n ∈ N
+Fact 1 A(n) = 1, for all n ∈ N
+Repertoire Function 2
+RS: R0 = α, Rn = Rn−1 + β + γn
+We set the second repertoire function as
+Rn = n for all n ∈ N
+We set Rn = Rn, for all n ∈ N and evaluate
+R0 = α, and R0 = 0 by definition, so α = 0
+Repertoire Function 2
+RS R0 = α, Rn = Rn−1 + β + γn
+The second repertoire function is Rn = n for all n ∈ N
+We set Rn = Rn, for all n ∈ N and we evaluate
+n = (n − 1) + β + γn, for all n ∈ N
+0 = β − 1 + γn, for all n ∈ N
+1 = β + γn, for all n ∈ N
+This is possible only when β = 1, γ = 0
+Solution
+α = 0, β = 1, γ = 0
+Equation 2
+CF Rn = A(n)α + B(n)β + C(n)γ
+We use now the second repertoire function
+Rn = n for all n ∈ N
+We set Rn = Rn, for all n ∈ N and use just evaluated
+α = 0, β = 1, γ = 0
+and get our equation 2:
+n = B(n) , for all n ∈ N
+Fact 2 B(n) = n, for all n ∈ N
+Repertoire Function 3
+RS R0 = α, Rn = Rn−1 + β + γn
+We set the third repertoire function as
+Rn = n
+2
+for all n ∈ N
+We set Rn = Rn, for all n ∈ N and evaluate
+R0 = α, and R0 = 0 , so α = 0
+Repertoire Function 3
+RS R0 = α, Rn = Rn−1 + β + γn
+Third repertoire function is
+Rn = n
+2
+for all n ∈ N
+We set Rn = Rn, for all n ∈ N and evaluate
+n
+2 = (n − 1)
+2 + β + γn, for all n ∈ N
+n
+2 = n
+2 − 2n + 1 + β + γn, for all n ∈ N
+0 = −2n + 1 + β + γn , for all n ∈ N
+0 = (1 + β) + n(γ − 2), for all n ∈ N
+This is possible only when β = −1, γ = 2
+Solution α = 0, β = −1, γ = 2
+Equation 3
+CF Rn = A(n)α + B(n)β + C(n)γ
+We use now the third repertoire function
+Rn = n
+2
+for all n ∈ N
+We set Rn = Rn, for all n ∈ N and use just evaluated
+α = 0, β = 1, γ = 0
+and get our equation 3:
+2C(n) − B(n) = n
+2
+, for all n ∈ N
+Fact 3 2C(n) − B(n) = n
+2
+, for all n ∈ N
+Repertoire Method System of Equations
+We obtained the following system of 3 equations on A(n),
+B(n), C(n)
+1. A(n) = 1
+2. B(n) = n
+3. 2C(n) − B(n) = n
+2
+We substitute 1. and 2. in 3. we get
+n
+2 = −n + 2C(n) and C(n) = (n
+2+n)
+2
+Solution
+A(n) = 1, B(n) = n, C(n) = (n
+2 + n)
+2
+CF Solution
+We now put the solution into the general formula
+CF: Rn = A(n)α + B(n)β + C(n)γ
+and get that the closed formula CF equivalent to
+RS : R0 = α, Rn = Rn−1 + β + γn is
+Rn = α + nβ + ( n
+2+n
+2
+)γ
+CF Solution
+Let’s now go back to original sum
+Sn =
+Xn
+k=0
+(a + bk)
+We have that
+Sn = Rn, for α = a, β = a, γ = b so
+Sn = a + na + ( n
+2+n
+2
+)b = (n + 1)a + ( n
+2+n
+2
+)b
+We hence evaluated
+Sn =
+Xn
+k=0
+(a + bk) = (n + 1)a +
+n(n + 1)
+2
+b
+Simple Solution
+Of course we can do it by a MUCH simpler method
+Xn
+k=0
+(a + bk) =
+Xn
+k=0
+a +
+Xn
+k=0
+bk
+= (n + 1)a + b
+Xn
+k=0
+k
+=(n + 1)a +
+n(n+1)
+2
+b
+Observe that for a sequence an = a, for all n we get
+Xn
+k=0
+an =
+Xn
+k=0
+a = a + ..... + a = (n + 1)a
+Summations Laws
+Distributive Law
+X
+k∈K
+cak = c
+X
+k∈K
+ak
+Associative Law
+X
+k∈K
+(ak + bk ) =
+X
+k∈K
+ak +
+X
+k∈K
+bk
+Commutative Law
+X
+k∈K
+ak =
+X
+Q(k)∈K
+aQ(k)
+where Q(k) is any permutation of elements of K
+Observe that the Associative Law holds for sums over
+the same domain K
+Combining Domains
+Formula for COMBINED DOMAINS
+X
+Q(k)
+ak +
+X
+R(k)
+ak =
+X
+Q(k)∩R(k)
+ak +
+X
+Q(k)∪R(k)
+ak
+OR
+X
+k∈K
+ak +
+X
+k∈K0
+ak =
+X
+k∈K∩K0
+ak +
+X
+k∈K∪K0
+ak
+The second formula is listed without the proof on page 31 in our
+BOOK
+Combined Limits
+For any set A, we denote by |A| the cardinality of the set A
+in a case when A is finite it denotes a number of elements of
+the set A. We obviously have the following
+Fact
+For any finite sets A, B
+|A ∪ B| = |A| + |B| − |A ∩ B|
+From the Fact we have that
+|K ∪ K
+0
+| = |K| + |K
+0
+| − |K ∩ K
+0
+| and hence
+|K| + |K
+0
+| = |K ∪ K
+0
+| + |K ∩ K
+0
+|
+It justifies but yet not formally proves that
+X
+k∈K
+ak +
+X
+k∈K0
+ak =
+X
+k∈K∩K0
+ak +
+X
+k∈K∪K0
+ak
+↑ ↑
+COMBINE LIMITS
+Combining Domains
+Let’s put
+K = {k : Q(k)} K
+0 = {k : R(k)}
+The previous formula becomes:
+X
+Q(k)
+ak +
+X
+R(k)
+ak =
+X
+Q(k)∩R(k)
+ak +
+X
+Q(k)∪R(k)
+ak
+↑ ↑
+COMBINE DOMAINS
+Proof is based on the Property given on the next slide as an
+easy exercise to prove
+Combined Domains Property
+Exercise
+Prove using the Truth Tables and definition of the
+characteristic function of a formula that the following holds
+Combined Domains Property
+For any predicates P(k), Q(k)
+[Q(k)] + [R(k)] = [Q(k) ∪ R(k)] + [Q(k) ∩ R(k)]
+Hence we have that for any ak
+ak [Q(k)] + ak [R(k)] = ak [Q(k)∪ R(k)] + ak [Q(k)∩ R(k)]
+Combined Domains Proof
+Proof
+We evaluate from above
+X
+k
+ak [Q(k)] + X
+k
+ak [R(k)]
+=
+X
+k
+ak [Q(k) ∪ R(k)] + X
+k
+ak [Q(k) ∩ R(k)]
+and by we get by definition that
+X
+Q(k)
+ak +
+X
+R(k)
+ak =
+X
+Q(k)∩R(k)
+ak +
+X
+Q(k)∪R(k)
+ak
+Geometric Sum
+Geometric Sequence
+Definition
+A sequence f : N → R, f(n) = an is geometric iff
+an+1
+an
+= q, for all n ∈ N
+We prove a following property of a geometric sequence {an}
+an = a0q
+n
+for all n ∈ N
+Geometric Sum Formula
+Sn =
+Xn
+k=0
+a0q
+k =
+a0(1−q
+n+1
+)
+1−q
+Proof of Geometric Sum Formula
+Sn =
+Xn
+k=0
+a0q
+k
+Sn = a0 + a0q + ...... + a0q
+n
+qSn = a0q + a0q
+2 + ..... + a0q
+n + a0q
+n+1
+———————————————————————————
+Sn(1 − q) = a0 − a0q
+n+1
+Sn =
+Xn
+k=0
+a0q
+n =
+a0(q
+n+1−1)
+q−1 ← Geometric Sum
+Examples
+Example 1
+Sn =
+Xn
+k=0
+2
+−k =
+Xn
+k=0
+(
+1
+2
+)
+k
+We have a0 = 1, q =
+1
+2
+, and
+Sn =
+(
+1
+2
+)
+n+1
+− 1
+−1
+2
+= 2 − (
+1
+2
+)
+n
+Examples
+Example 2
+Sn =
+Xn
+k=1
+2
+−k =
+Xn
+k=1
+(
+1
+2
+)
+k
+We have now a1 =
+1
+2
+, q =
+1
+2
+and hence n := n − 1 and
+Sn−1 =
+1
+2
+(( 1
+2
+n
+) − 1)
+−1
+2
+= 1 − (
+1
+2
+)
+n
+From RF to Sum Sn to CF
+Tower of Hanoi
+RF: T0 = 0, Tn = 2Tn−1 + 1
+Divide RF by 2n
+T0
+2
+0 = 0,
+Tn
+2
+n =
+2Tn−1
+2
+n +
+1
+2
+n
+and we get
+T0
+2
+0 = 0,
+Tn
+2
+n =
+Tn−1
+2
+n−1 +
+1
+2
+n
+Denote Sn =
+Tn
+2
+n , we get a recursive sum formula SR
+RS: S0 = 0, Sn = Sn−1 +
+1
+2
+n
+From RF to Sum Sn to CF
+SR: S0 = 0, Sn = Sn−1 +
+1
+2
+n
+It means that S : N → R and
+Sn =
+Xn
+k=1
+1
+2
+k
+= 1 −
+1
+2
+n
+(as Sn is geometric)
+But we have Sn =
+Tn
+2
+n so we get
+Tn = 2
+nSn
+and we evaluate
+Tn = 2
+n − 1 ← CF for RF
+Tower of Hanoi Revisited
+RF: T0 = 0, Tn = 2Tn−1 + 1
+We have proved in Chapter 1 that
+Tn = 2
+n − 1 ← Closed Formula
+We now reverse the the previous problem:
+we will get a sum Sn and its closed formula from the closed
+formula CF for Tn
+Divide Tn formula by 2
+n
+T0
+2
+0 = 0,
+Tn
+2
+n =
+2Tn−1
+2
+n +
+1
+2
+n
+Put Sn =
+Tn
+2
+n and we get
+SR: S0 = 0, Sn = Sn−1 +
+1
+2
+n
+Now, Sn =
+Tn
+2
+n and using CF for Tn we get Sn =
+2
+n−1
+2
+n
+Thus, Sn =
+Xn
+k=1
+1
+2
+k
+= 1 −
+1
+2
+n ← SUM
+
+
+
+
+
+
+
+
+
+
+
+
+Exercises.
+1) Find the shortest sequence of moves
+that transfers a tower of n disks from
+the left peg A to the right peg B, if direct
+moves between A and B are disallowed.
+(Each move must be to or from the
+middle peg. As usual, a larger disk
+must never appear above a smaller one.)
+
+2) Some of the regions defined by n lines in the
+plane are infinite, while others are
+bounded. What’s the maximum possible
+number of bounded region
+
+3) et H(n) = J(n+1) – J(n). Equation (1.8) tells
+us that H(2n) = 2, and H(2n + 1) = J(2n+2) –
+J(2n + 1) = (2J(n+1) – 1) – (2J(n) + 1) =
+2H(n) – 2, for all n
+≥ 1. Therefore it seems
+possible to prove that H(n) = 2 for all n, by
+induction on n. What’s wrong here
+
+4) Solve the recurrence
+ ; ; ;
+
+ Assume that
+Q ≠ 0 n Q = β 1
+1 n for , /)1( 1 2 += > n n− QQQ n−
+Q ≠ ≥ 0n allfor 0 n
+Q =α
+
+Find the shortest sequence of moves that
+transfers a tower of n disks from the left
+peg A to right peg B, if direct moves
+between A and B are disallowed. Each
+move must be to or from the middle peg.
+As usual a larger disk must never appear
+above a smaller one.
+
+What is the value of
+∑
+k [1
+≤
+
+j
+≤
+
+k
+≤
+
+n], as
+a function of j and n
+?
+
+The general rule (2.56) for summation by parts
+is equivalent to:
+ (𝑎𝑘+1
+0≤𝑘<𝑛
+− 𝑎𝑘
+)𝑏𝑘
+= 𝑎𝑛 𝑏𝑛 − 𝑎0 𝑏0 − 𝑎𝑘+1
+(𝑏𝑘+1
+0≤𝑘<𝑛
+− 𝑏𝑘
+), 𝑓𝑜𝑟 𝑛 ≥ 0
+Prove this formula directly by using the
+distributive, associative and commutative laws
+
+find a closed form
+for:
+n
+∑ (‐1)2 k2
+k = 0
+
+
+Use a summation factor to solve the recurrence
+T0 = 5
+2Tn = nTn−1 + 3 n!, for n > 0
