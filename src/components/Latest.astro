@@ -3,12 +3,23 @@ import { Image } from "astro:assets";
 import CourseBoard from "./CourseBoard.astro";
 import List from "./List.astro";
 import StudyLog from "./StudyLog.astro";
-import magicCircle from "../assets/magic_circle.webp";
+/*
+ * The web copy of the magic circle, not the original.
+ *
+ * The art is 1077px of very fine line work carried almost entirely in an alpha
+ * channel, which is what made it 265 KiB — a quarter of the page's weight, and
+ * the LCP element, for something drawn at a tenth of full opacity. Sharp's
+ * `alphaQuality` is the lever that matters here and Astro's image service does
+ * not expose it, so the derivative is encoded once at 640px with the alpha
+ * quantised (mean error under 2/255, before the 0.1 opacity divides it again)
+ * and committed alongside the original, which stays at full resolution.
+ */
+import magicCircle from "../assets/magic_circle-web.webp";
 ---
 
 <div class="max-h-full lg:overflow-hidden">
   <div class="my-4">
-    <h3 class="text-white text-sm font-semibold tracking-wide">// study stream</h3>
+    <h2 class="text-white text-sm font-semibold tracking-wide">// study stream</h2>
     <hr class="border-white/15 my-1.5" />
   </div>
   <div class="space-y-3">
@@ -19,7 +30,11 @@ import magicCircle from "../assets/magic_circle.webp";
     <List type="notes" hideWhenEmpty />
     <Image
       src={magicCircle}
-      alt={"Magic circle."}
+      alt={""}
+      width={640}
+      quality={45}
+      loading="eager"
+      fetchpriority="high"
       class={"hidden pointer-events-none lg:flex lg:justify-center lg:items-center w-full animate-spin-slow opacity-10 overflow-hidden"}
     />
   </div>

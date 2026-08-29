@@ -39,9 +39,9 @@ const { title } = Astro.props;
   <body>
     <!-- From lg the back-column is taken out of flow, so the page reserves its
          width here. Without this the centred text runs underneath it. -->
-    <div class="h-full w-full md:mt-6 flex flex-col md:flex-row justify-start lg:pl-44">
+    <main class="h-full w-full md:mt-6 flex flex-col md:flex-row justify-start lg:pl-44">
       <slot />
-    </div>
+    </main>
   </body>
 </html>
 

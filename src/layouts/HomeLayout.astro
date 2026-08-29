@@ -1,7 +1,6 @@
 ---
 import "../styles/theme.css";
-import "@fontsource/lekton";
-import "@fontsource-variable/jetbrains-mono";
+import Fonts from "../components/Fonts.astro";
 ---
 
 <!doctype html>
@@ -18,12 +17,13 @@ import "@fontsource-variable/jetbrains-mono";
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <Fonts />
     <title>Gudfit</title>
   </head>
   <body>
-    <div class="h-full font-mono mx-10 flex flex-col text-white">
+    <main class="h-full font-mono mx-10 flex flex-col text-white">
       <slot />
-    </div>
+    </main>
   </body>
 </html>
 

@@ -14,8 +14,8 @@ const activity = await getRecentActivity(limit);
 
 <div class="flex-col text-white">
   <div class="flex justify-between text-sm text-faint">
-    <h4>// latest lecture</h4>
-    <span class="text-white/40">new + revised</span>
+    <h3>// latest lecture</h3>
+    <span class="text-faint">new + revised</span>
   </div>
   <hr class="text-faint" />
   <nav>
@@ -27,7 +27,7 @@ const activity = await getRecentActivity(limit);
               <time class="shrink-0" datetime={formatMachineDate(touched)}>
                 {formatDate(touched)}
               </time>
-              <span class="shrink-0 text-white/45">{course.hub.data.courseCode ?? ""}</span>
+              <span class="shrink-0 text-faint">{course.hub.data.courseCode ?? ""}</span>
               <span class="min-w-0 truncate">{entry.data.title}</span>
               {revised && (
                 <span class="ml-auto shrink-0 text-muted text-sm">revised</span>
@@ -36,7 +36,7 @@ const activity = await getRecentActivity(limit);
           </li>
         ))
       ) : (
-        <li class="text-sm text-white/50">No lectures published yet.</li>
+        <li class="text-sm text-faint">No lectures published yet.</li>
       )}
     </ol>
   </nav>

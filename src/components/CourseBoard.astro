@@ -7,8 +7,8 @@ const courses = await getCourses();
 
 <div class="flex-col text-white">
   <div class="flex justify-between text-sm text-faint">
-    <h4>// courses</h4>
-    <a href="/courses">view all</a>
+    <h3>// courses</h3>
+    <a href="/courses" aria-label="view all courses">view all</a>
   </div>
   <hr class="text-faint" />
   <nav>
@@ -24,19 +24,19 @@ const courses = await getCourses();
                   week is an update even though nothing new was taught. */}
               {course.latestLesson ? (
                 <time
-                  class="ml-auto shrink-0 text-white/45"
+                  class="ml-auto shrink-0 text-faint"
                   datetime={formatMachineDate(course.lastTouched)}
                 >
                   {`last update ${formatDate(course.lastTouched)}`}
                 </time>
               ) : (
-                <span class="ml-auto shrink-0 text-white/45">not started</span>
+                <span class="ml-auto shrink-0 text-faint">not started</span>
               )}
             </a>
           </li>
         ))
       ) : (
-        <li class="text-sm text-white/50">No courses published yet.</li>
+        <li class="text-sm text-faint">No courses published yet.</li>
       )}
     </ol>
   </nav>

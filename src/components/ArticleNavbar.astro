@@ -37,6 +37,8 @@ const { type } = Astro.props;
     <Image
       src={MascotImage}
       alt={"Mascot image."}
+      width={512}
+      loading="eager"
       class="object-cover w-full max-h-80 h-24 md:w-24 border-2 md:h-auto"
     />
   </a>

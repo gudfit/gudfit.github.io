@@ -6,10 +6,12 @@ import { Image } from "astro:assets";
 
 <div class="flex flex-col items-center lg:w-auto lg:items-start">
   <div class="flex justify-between items-end w-36 lg:w-64">
-    <h2 class="text-white text-sm">ラビット</h2>
+    <p class="text-white text-sm">ラビット</p>
     <Image
       src={rabbitImage}
       alt={"Image of a vectorized rabbit."}
+      width={64}
+      loading="eager"
       class="w-6 hover:animate-bounce"
     />
   </div>
@@ -17,6 +19,8 @@ import { Image } from "astro:assets";
     <Image
       src={mascotImage}
       alt={"Gudfit mascot."}
+      width={512}
+      loading="eager"
       class={"border-2 border-white/20 hover:border-white/40 transition-colors object-cover w-36 lg:w-64"}
     />
   </a>

@@ -31,8 +31,8 @@ const hidden = hideWhenEmpty && latestEntries.length === 0;
 
 <div class:list={["flex-col text-white", hidden && "hidden"]}>
   <div class:list={["flex justify-between text-sm", rule]}>
-    <h4>{`// ${label}`}</h4>
-    <a href={`/${type}`}>view all</a>
+    <h3>{`// ${label}`}</h3>
+    <a href={`/${type}`} aria-label={`view all ${label}`}>view all</a>
   </div>
   <hr class={rule} />
   <nav>
@@ -49,7 +49,7 @@ const hidden = hideWhenEmpty && latestEntries.length === 0;
           </li>
         ))
       ) : (
-        <li class="text-sm text-white/50">Nothing published yet.</li>
+        <li class="text-sm text-faint">Nothing published yet.</li>
       )}
     </ol>
   </nav>

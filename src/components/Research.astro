@@ -13,15 +13,17 @@ import { Image } from "astro:assets";
       <Image
         src={researchImage}
         alt={"Image of a white haired character."}
+        width={256}
+        loading="eager"
         class={"object-cover min-h-0 max-w-12 lg:max-w-24"}
       />
     </a>
     <div class="flex flex-col justify-between">
       <div class="border-b-2 border-white/20 p-1.5">
-        <h3 class="font-bold text-[0.7rem] text-zinc-200">
+        <h2 class="font-bold text-[0.7rem] text-zinc-200">
           TORPEDO: Topological ORder book Pattern Evolution Detection through
           Deep learning Optimization
-        </h3>
+        </h2>
       </div>
       <p class="flex-1 p-1.5 overflow-hidden text-xs text-zinc-400">
         In high-frequency trading, assets are typically traded in a limit order
