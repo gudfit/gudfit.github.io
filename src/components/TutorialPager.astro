@@ -16,7 +16,7 @@ const { previousLesson, nextLesson } = Astro.props;
       class="group no-underline"
       aria-label="Previous lesson"
     >
-      <span class="block text-[0.7rem] uppercase tracking-[0.3em] text-white/30">← Previous</span>
+      <span class="block text-[0.7rem] uppercase tracking-[0.3em] text-faint">← Previous</span>
       <span class="mt-1 block text-sm leading-snug text-white/70 transition group-hover:text-projects">
         {previousLesson.data.title}
       </span>
@@ -31,7 +31,7 @@ const { previousLesson, nextLesson } = Astro.props;
       class="group no-underline md:text-right"
       aria-label="Next lesson"
     >
-      <span class="block text-[0.7rem] uppercase tracking-[0.3em] text-white/30">Next →</span>
+      <span class="block text-[0.7rem] uppercase tracking-[0.3em] text-faint">Next →</span>
       <span class="mt-1 block text-sm leading-snug text-white/70 transition group-hover:text-projects">
         {nextLesson.data.title}
       </span>

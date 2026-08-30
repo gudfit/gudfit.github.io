@@ -73,8 +73,16 @@ On $S = \{1, 2, 3, 4\}$ the relation $R = \{(1,2), (2,1), (1,1), (2,2)\}$ is sym
 Transitivity is the condition that most often fails. Let $S$ be the partially exposed stones in a stream you wish to cross, and for $x, y \in S$ let $x \sim y$ mean that you can step directly from $x$ to $y$ without getting wet. This is reflexive, since once on a stone you can hop on the spot, and symmetric, since a step you can take one way you can take back. It is not generally transitive: that you can reach $y$ from $x$ and $z$ from $y$ says nothing about reaching $z$ from $x$ in one step.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-1">
 Check that the relation $R = \{(1,2), (2,1), (1,1), (2,2)\}$ above is symmetric and transitive, working from the definitions rather than from the picture.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-27">
+Let $A$ and $B$ be sets. Many texts call a subset $R \subset A \times B$ a relation *from* $A$ *to* $B$. Show that every such $R$ is a relation on $A \cup B$ in the sense of <Ref to="def-6-1" />.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-28">
+Let $R$ be a symmetric and transitive relation on a set $S$, and put $T \defeq \{x \in S \mid x \mathbin{R} x\}$. Show that $x \mathbin{R} y$ implies $x, y \in T$, and that $R$ is an equivalence relation on $T$.
 </ProblemBlock>
 
 ### Order Relations
@@ -192,11 +200,11 @@ The notation $a < b < c$ abbreviates $(a < b) \land (b < c)$, and similarly for 
 
 By transitivity, $a < b < c$ gives $a < c$.
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-2">
 What is the difference between the trichotomy law and the weak trichotomy law? Which of the two implies the other?
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-3">
 Show that a strict linear order is not symmetric on any set with at least two elements, and decide whether the associated $\leqslant$ can ever be symmetric.
 </ProblemBlock>
 
@@ -267,8 +275,12 @@ Suppose two elements both claim to be a minimum. Each, being a minimum, is below
 Let $m_1$ and $m_2$ both be minima of $S$. Then $m_1 \leqslant m_2$, since $m_1$ is a minimum and $m_2 \in S$; and $m_2 \leqslant m_1$ for the same reason with the roles exchanged. Antisymmetry gives $m_1 = m_2$. The argument for maxima is identical.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-4">
 For $\mathcal{P}(M)$ ordered by inclusion, identify the minimum and the maximum. In $\mathcal{P}(M) \setminus \{\emptyset\}$, show that every singleton is minimal, and decide whether there is a minimum.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-29">
+Let $A$ and $B$ be totally ordered sets and let $f : A \to B$ be a bijection with $f(a) < f(b)$ whenever $a < b$. Show that $a < b$ whenever $f(a) < f(b)$, and deduce that $f^{-1}$ has the same property.
 </ProblemBlock>
 
 ## Partitions
@@ -326,7 +338,7 @@ $$
 This is a partition only if $S$ holds a positive number, a negative number and zero, since blocks are required to be non-empty. Notice how much of the work the requirement does: without it, every set would be partitioned by every family of conditions, and the notion would carry no information.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-5">
 List the six three-block partitions of $\{1,2,3,4\}$.
 </ProblemBlock>
 
@@ -386,12 +398,16 @@ $$
 An equivalence relation therefore breaks $S$ into pairwise disjoint non-empty pieces. Some authors write $S = \bigsqcup_{A \in S/\sim} A$ for a union whose parts are known to be disjoint.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-6">
 Let $\sim$ be an equivalence relation on $S$. Show that $x \in [x]$ for every $x \in S$, and that if $y \in [x]$ then $[y] = [x]$.
 </ProblemBlock>
 
-<ProblemBlock title="Informal">
+<ProblemBlock label="prob-6-7" title="Informal">
 Assuming you know the real numbers and the whole numbers, let $x \sim y$ mean that $x - y$ is a whole number. Check that $\sim$ is an equivalence relation on the real numbers, and describe $[0]$ and $\bigl[\tfrac{1}{2}\bigr]$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-30">
+Let $f : S \to T$ be a map and declare $x \sim y$ on $S$ when $f(x) = f(y)$. Show that $\sim$ is an equivalence relation, and that $S/{\sim}$ is in bijection with the image $f(S)$.
 </ProblemBlock>
 
 ### From Equivalence Relations to Partitions
@@ -432,11 +448,11 @@ For reflexivity, an $x \in S$ lies in some $A_i$ by the cover, so $x \sim x$. Fo
 For the second claim, let $x \in S$ and let $A$ be the block holding $x$, unique because distinct blocks are disjoint. Then $y \in [x]$ if and only if $y \sim x$, which holds if and only if $y \in A$. So $[x] = A$, and the family of classes is exactly $\Pi$.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-8">
 Take the partition $\bigl\{\{1,2\}, \{3\}, \{4\}\bigr\}$ of $\{1,2,3,4\}$ and write down every pair in the equivalence relation it induces. Check that you recover $R_1$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-9">
 How many equivalence relations are there on a set with three elements? Count the partitions, then appeal to the two theorems.
 </ProblemBlock>
 
@@ -564,15 +580,15 @@ $$
 So $x + 0 = x + (c + d)$, and uniqueness of differences gives $c + d = 0$; hence $c = 0$, contradicting $c \in \mathbb{N}$.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-10">
 Show that the only $x \in \mathbb{N}_0$ with $x < 2$ are $x = 0$ and $x = 1$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-11">
 Prove that $m < n$ if and only if $s(m) \leqslant n$, for all $m, n \in \mathbb{N}_0$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-12">
 Let $x, y, z \in \mathbb{N}_0$, with multiplication as in the problems of the last chapter.
 
 1. If $x \leqslant y$ then $x + z \leqslant y + z$, and $x < y$ if and only if $x + z < y + z$.
@@ -581,8 +597,39 @@ Let $x, y, z \in \mathbb{N}_0$, with multiplication as in the problems of the la
 4. If $x \cdot z = y \cdot z$ and $z \neq 0$, then $x = y$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-13">
 Suppose $m_1 < m_2$ and $n_1 < n_2$ in $\mathbb{N}_0$. Show that $m_1 + n_1 < m_2 + n_2$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-31">
+Show that $n - n = 0$ and $n - 0 = n$ for every $n \in \mathbb{N}_0$, and that $n - m = 0$ implies $n = m$ for all $m, n \in \mathbb{N}_0$ with $m \leqslant n$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-32">
+Let $x, y, z, c \in \mathbb{N}_0$.
+
+1. If $y \leqslant x$ and $z \leqslant x$, then $x - y = z$ if and only if $x - z = y$.
+2. If $z \leqslant y$ then $(x + y) - z = x + (y - z)$.
+3. If $y \leqslant x$ then $x - y = (x + c) - (y + c)$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-33">
+State the hypotheses on $a, b, c \in \mathbb{N}_0$ under which each of
+
+$$
+a + (b - a) = b,
+\qquad
+(b - a) + (c - b) = c - a,
+\qquad
+c(b - a) = cb - ca
+$$
+
+is defined, and prove all three.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-34">
+1. Determine all $x, y, z \in \mathbb{N}_0$ for which $(x - y) - z$ and $x - (y - z)$ are both defined, and decide whether the two agree whenever both are.
+2. Decide whether $x - (y + z) = (x - y) - z$ whenever the left-hand side is defined.
 </ProblemBlock>
 
 ## Well-Ordering and Induction Variants
@@ -647,12 +694,23 @@ Let $M \defeq \{n \in \mathbb{N}_0 \mid A(n) \text{ fails}\}$ and suppose $M \ne
 Since $A(0)$ holds, $n_0 \neq 0$, so the theorem on predecessors gives $n_0 = s(p)$ for some $p$. Every $m \leqslant p$ satisfies $m < n_0$, since $p < s(p) = n_0$ and nothing lies strictly between; hence $A(m)$ holds for every such $m$. The hypothesis then gives $A(s(p))$, that is $A(n_0)$, a contradiction. So $M = \emptyset$.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-14">
 Deduce the fifth Peano condition from strong induction, so that the two induction principles are equivalent.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-15">
 Show that strong induction can be proved without well-ordering, by applying ordinary induction to the set $B \defeq \{n \in \mathbb{N}_0 \mid A(m) \text{ holds for every } m \leqslant n\}$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-35">
+Let $f : \mathbb{N}_0 \to \mathbb{N}_0$.
+
+1. Show that $f(s(n)) < f(n)$ cannot hold for every $n \in \mathbb{N}_0$.
+2. Show that if $f(s(n)) \leqslant f(n)$ for every $n \in \mathbb{N}_0$, then there is an $N$ with $f(n) = f(N)$ for every $n \geqslant N$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-36">
+Let $n \in \mathbb{N}_0$. Show that there is exactly one $m \in \mathbb{N}_0$ with $m \cdot m \leqslant n < s(m) \cdot s(m)$.
 </ProblemBlock>
 
 ### Division with Remainder
@@ -689,8 +747,12 @@ The theorem gives exactly one pair $k, r$ with $n = k \cdot m + r$ and $r < m$, 
 
 Taking $m = 2$ splits $\mathbb{N}_0$ into the even numbers, those of the form $2k$, and the odd ones, those of the form $2k + 1$; the corollary says every natural number is one or the other and none is both.
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-16">
 Let $n, m \in \mathbb{N}_0$ with $m$ positive. Show that $m$ divides $n$, in the sense that $n = k \cdot m$ for some $k \in \mathbb{N}_0$, exactly when the remainder of the theorem is $0$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-37">
+Show that divisibility orders $\mathbb{N}$ as a partial order in the sense of <Ref to="def-6-8" />, and find the minimum and the maximum, if they exist, of $\{n \in \mathbb{N} \mid n \text{ divides } 12\}$ in that order.
 </ProblemBlock>
 
 ### Descent in Action
@@ -732,6 +794,10 @@ Let $a \in M$ with partner $d$. Then $d \cdot d$ is even, so $d = 2d'$ by the pr
 
 So every member of $M$ has a smaller member, which infinite descent forbids. Hence no such pair exists.
 </ProofBlock>
+
+<ProblemBlock label="prob-6-38">
+Show that there are no $d, a \in \mathbb{N}$ with $d \cdot d = 3 \cdot (a \cdot a)$, and decide whether the same argument rules out $d \cdot d = 4 \cdot (a \cdot a)$.
+</ProblemBlock>
 
 ### Expansions in a Base
 
@@ -775,11 +841,11 @@ $$
 
 This is Horner's scheme in base-$g$ clothing. It uses one multiplication by $g$ at each stage, $r$ in all, where computing every power first and then forming every term uses up to twice as many.
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-17">
 Write $1000$ in base $7$, and write $(110\,1101)_2$ in base $10$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-18">
 Let $n \in \mathbb{N}$ and let $r$ be as in the theorem. Show that $g^r \leqslant n < g^{s(r)}$.
 </ProblemBlock>
 
@@ -829,12 +895,34 @@ For surjectivity, let $A$ be the range of $f$. Then $m_0 \in A$, and $A$ is clos
 The proof never carries out an induction inside $M$: surjectivity is well-ordering dressed as a least counterexample, and $f$ itself comes from the recursion theorem on $\mathbb{N}_0$. One may therefore take well-ordering, the predecessor property and the absence of a greatest element as axioms in place of Peano's; the theorem says the two systems describe the same ordered set.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-19">
 Let $S \subset \mathbb{N}_0$ be non-empty. Prove that $S$ has a minimum by applying the maximum principle to the set of lower bounds of $S$, rather than by appealing to well-ordering.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-20">
 State and prove the maximum principle for non-empty subsets of $\mathbb{N}$ bounded above in $\mathbb{N}$, starting the induction at $1$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-39">
+Let $M$ be an ordered set in which every two-element subset has a minimum. Show that the order is total, and deduce that every well-ordered set is totally ordered.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-40">
+Let $S \subset \mathbb{N}_0$ be such that for every $c \in \mathbb{N}_0$ there is an $s \in S$ with $s > c$. Prove that there is exactly one bijection $f : \mathbb{N}_0 \to S$ with $f(m) < f(n)$ whenever $m < n$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-41">
+Order $\mathbb{N}_0 \times \mathbb{N}_0$ by declaring $(a, b) < (c, d)$ when $a < c$, or when $a = c$ and $b < d$. Show that this is a strict linear order in which every non-empty subset has a least element.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-42">
+<Ref to="thm-6-11" /> asks three things of $M$. Exhibit a well-ordered set with no greatest element in which some element other than the minimum has no immediate predecessor, and a well-ordered set in which every element other than the minimum has an immediate predecessor but a greatest element exists. For the first, name the element that has no immediate predecessor.
+</ProblemBlock>
+
+<ProblemBlock label="prob-6-43">
+1. Exhibit a totally ordered set $L$ with no greatest element in which every element has an immediate predecessor, and which is not well-ordered.
+2. Show that there is no bijection $f : \mathbb{N}_0 \to L$ with $f(m) < f(n)$ whenever $m < n$, and say where the proof of <Ref to="thm-6-11" /> uses the hypothesis that $L$ fails.
+3. Order $L \times \mathbb{N}_0$ as in <Ref to="prob-6-41" />. Show that the result is totally ordered but not well-ordered.
 </ProblemBlock>
 
 # Sequences
@@ -901,11 +989,11 @@ which is the required identity.
 For uniqueness, let $h$ also satisfy the identity, and suppose $f(m) = h(m)$ for every $m < n$. Then $f|_{L_n} = h|_{L_n}$, so $f(n) = g(f|_{L_n}) = g(h|_{L_n}) = h(n)$. Strong induction gives $f = h$.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-21">
 Show that the recursion theorem of the last chapter is a special case of this one: given $a \in S$ and $\gamma : S \to S$, exhibit a $g : \operatorname{Seq}(S) \to S$ whose solution is the map with $f(0) = a$ and $f(s(n)) = \gamma(f(n))$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-22">
 Let $S$ be a set and $g : \operatorname{Seq}(S) \to S$. Show that the finite sequences $F(n)$ built in the proof satisfy $F(m) \subset F(n)$ whenever $m < n$, and explain where that is used.
 </ProblemBlock>
 
@@ -961,11 +1049,11 @@ For the second part, let $b$ exchange the entries at positions $k$ and $s(k)$. T
 
 Brackets therefore no longer matter, and neighbouring summands may be exchanged at will. Any rearrangement of a finite list can be reached by a string of neighbour exchanges, moving each entry past its neighbours until it sits where it should, so the value of a finite sum depends on neither the bracketing nor the order of its terms.
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-23">
 Carry out the same argument for multiplication: define the left-associated product $\pi$ by the clauses $\pi((\,)) \defeq 1$ and $\pi(a) \defeq \pi(a|_{L_k}) \cdot a_k$ when $a$ has length $s(k)$, and prove both parts of the theorem for it. Which laws replace associativity and commutativity of addition at each step?
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-24">
 Show that any rearrangement of a finite sequence is a string of neighbour exchanges, so that the last sentence above is a theorem rather than an appeal to intuition. (Harder.)
 </ProblemBlock>
 
@@ -1007,10 +1095,637 @@ Assuming you know the real numbers, they are not well-ordered by their usual ord
 That gap between existence and construction is what leads some mathematicians to reject the axiom of choice. Our position is to accept it, and to say plainly when we use it.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-25">
 Show that a maximal element need not be a maximum, by exhibiting a partially ordered set with two maximal elements. Show also that in a total order the two notions coincide.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-6-26">
 Let $M$ be a set and consider $\mathcal{P}(M) \setminus \{M\}$ ordered by inclusion. Show that it is inductively ordered when $M$ is non-empty, and identify its maximal elements.
 </ProblemBlock>
+
+<Exercises kind="answers" lesson={6}>
+
+<AnswerExercise>
+Let $S = \{1, 2, 3\}$. Which of the three properties of <Ref to="def-6-2" /> does each relation on $S$ have?
+
+<Answer
+  kind="choice"
+  options={[
+    "All three.",
+    "Reflexive and symmetric, but not transitive.",
+    "Reflexive only.",
+    "Symmetric and transitive, but not reflexive."
+  ]}
+  answer="All three."
+>
+$R_1 \defeq \{(1,1), (2,2), (3,3)\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["None of the three.", "Transitive only.", "Symmetric only.", "Reflexive only."]}
+  answer="None of the three."
+>
+$R_2 \defeq \{(1,2), (2,3)\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Symmetric only.",
+    "Symmetric and transitive, but not reflexive.",
+    "None of the three.",
+    "Transitive only."
+  ]}
+  answer="Symmetric only."
+>
+$R_3 \defeq \{(1,2), (2,1)\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Symmetric only.",
+    "All three.",
+    "Symmetric and transitive, but not reflexive.",
+    "Reflexive and symmetric, but not transitive."
+  ]}
+  answer="Symmetric only."
+>
+$R_4 \defeq (S \times S) \setminus \{(1,1)\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Symmetric and transitive, but not reflexive.",
+    "All three.",
+    "None of the three.",
+    "Reflexive and transitive, but not symmetric."
+  ]}
+  answer="Symmetric and transitive, but not reflexive."
+>
+$R_5 \defeq \emptyset$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Keep $S = \{1,2,3\}$ and write $R$ for the relation $R_2$ above. In each line, the smallest relation on $S$ containing $R$ and having the stated property is:
+
+<Answer
+  kind="choice"
+  options={[
+    "$R \\cup \\{(1,3)\\}$.",
+    "$R$ itself.",
+    "$R \\cup \\{(1,3), (3,1)\\}$.",
+    "$S \\times S$."
+  ]}
+  answer={"$R \\cup \\{(1,3)\\}$."}
+>
+Transitive.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$R \\cup \\{(2,1), (3,2)\\}$.",
+    "$R \\cup \\{(1,3), (3,1)\\}$.",
+    "$R \\cup \\{(2,1), (3,2), (1,1), (2,2), (3,3)\\}$.",
+    "$S \\times S$."
+  ]}
+  answer={"$R \\cup \\{(2,1), (3,2)\\}$."}
+>
+Symmetric.
+</Answer>
+
+<Answer kind="choice" options={["5.", "3.", "6.", "9."]} answer="5.">
+Reflexive. Its number of pairs is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$S \\times S$.",
+    "$R \\cup \\{(1,1), (2,2), (3,3)\\}$.",
+    "$R \\cup \\{(2,1), (3,2), (1,3), (3,1)\\}$.",
+    "There is none."
+  ]}
+  answer={"$S \\times S$."}
+>
+An equivalence relation.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Each line below is a relation on $\mathbb{N}_0$. Decide which are equivalence relations and which are strict linear orders.
+
+<Answer
+  kind="choice"
+  options={["Neither.", "An equivalence relation.", "A strict linear order.", "Both."]}
+  answer="Neither."
+>
+$m \leqslant n$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["A strict linear order.", "An equivalence relation.", "Both.", "Neither."]}
+  answer="A strict linear order."
+>
+$m < n$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["An equivalence relation.", "A strict linear order.", "Both.", "Neither."]}
+  answer="An equivalence relation."
+>
+$m \cdot m = n \cdot n$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["An equivalence relation.", "A strict linear order.", "Both.", "Neither."]}
+  answer="An equivalence relation."
+>
+$m$ and $n$ leave the same remainder on division by $3$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $\sim$ be an equivalence relation on $\{1, 2, 3\}$.
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\{(1,1), (2,2), (3,3)\\}$.",
+    "$\\{(1,2), (2,1), (3,3)\\}$.",
+    "$\\{(1,1), (1,2), (2,1)\\}$.",
+    "There is more than one such relation."
+  ]}
+  answer={"$\\{(1,1), (2,2), (3,3)\\}$."}
+>
+Suppose $\sim$ has exactly three ordered pairs. Then $\sim$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "No: the pairs outside the diagonal come in twos.",
+    "Yes: adjoin $(1,2)$ to the diagonal.",
+    "Yes, but only on a set with four elements.",
+    "No: an equivalence relation has an odd number of pairs."
+  ]}
+  answer="No: the pairs outside the diagonal come in twos."
+>
+Can $\sim$ have exactly four ordered pairs?
+</Answer>
+
+<Answer kind="choice" options={["9.", "6.", "7.", "3."]} answer="9.">
+The largest number of ordered pairs $\sim$ can have is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\bigl\\{\\{1,2,3\\}\\bigr\\}$.",
+    "$\\bigl\\{\\{1\\}, \\{2\\}, \\{3\\}\\bigr\\}$.",
+    "$\\bigl\\{\\{1,2\\}, \\{3\\}\\bigr\\}$.",
+    "$\\mathcal{P}(\\{1,2,3\\})$."
+  ]}
+  answer={"$\\bigl\\{\\{1,2,3\\}\\bigr\\}$."}
+>
+For that $\sim$, the induced partition is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+On $\{1,2,3,4\}$ take $R \defeq \{(1,1), (2,2), (3,3), (4,4), (1,3), (3,1), (2,4), (4,2)\}$, which is an equivalence relation.
+
+<Answer
+  kind="choice"
+  options={["$\\{1, 3\\}$.", "$\\{1\\}$.", "$\\{1, 2, 3\\}$.", "$\\{1, 3, 4\\}$."]}
+  answer={"$\\{1, 3\\}$."}
+>
+The class $[1]$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\bigl\\{\\{1,3\\}, \\{2,4\\}\\bigr\\}$.",
+    "$\\bigl\\{\\{1,3\\}, \\{2,4\\}, \\{1,2,3,4\\}\\bigr\\}$.",
+    "$\\bigl\\{\\{1\\}, \\{2\\}, \\{3\\}, \\{4\\}\\bigr\\}$.",
+    "$\\bigl\\{\\{1,2\\}, \\{3,4\\}\\bigr\\}$."
+  ]}
+  answer={"$\\bigl\\{\\{1,3\\}, \\{2,4\\}\\bigr\\}$."}
+>
+The quotient $\{1,2,3,4\}/R$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Which of these are equivalence relations?
+
+<Answer
+  kind="choice"
+  options={[
+    "No: transitivity fails.",
+    "Yes.",
+    "No: symmetry fails.",
+    "No: reflexivity fails."
+  ]}
+  answer="No: transitivity fails."
+>
+On the set of human beings, $x \sim y$ when $x$ and $y$ weigh within one pound of each other.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "No: symmetry fails.",
+    "Yes.",
+    "No: transitivity fails.",
+    "No: reflexivity fails."
+  ]}
+  answer="No: symmetry fails."
+>
+On $\mathbb{N}$, $m \sim n$ when $m$ divides $n$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "No: reflexivity and transitivity both fail.",
+    "Yes.",
+    "No: transitivity alone fails.",
+    "No: reflexivity alone fails."
+  ]}
+  answer="No: reflexivity and transitivity both fail."
+>
+On $\mathbb{N}_0$, $m \sim n$ when $m \cdot n$ is even.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The sets $\\mathbb{N}_0 \\times \\{d\\}$, one for each $d \\in \\mathbb{N}_0$.",
+    "The sets $\\{c\\} \\times \\mathbb{N}_0$, one for each $c \\in \\mathbb{N}_0$.",
+    "The singletons.",
+    "One block, the whole of $\\mathbb{N}_0 \\times \\mathbb{N}_0$."
+  ]}
+  answer={"The sets $\\mathbb{N}_0 \\times \\{d\\}$, one for each $d \\in \\mathbb{N}_0$."}
+>
+On $\mathbb{N}_0 \times \mathbb{N}_0$, $(a, b) \sim (c, d)$ when $b = d$. This is an equivalence relation, and its blocks are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "An equivalence relation, whose blocks are the colours.",
+    "An equivalence relation, whose only block is $C$.",
+    "No: transitivity fails.",
+    "No: reflexivity fails."
+  ]}
+  answer="An equivalence relation, whose blocks are the colours."
+>
+On the set $C$ of solid-colour cars, $x \sim y$ when $x$ and $y$ have the same colour. This is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+The order of <Ref to="def-6-14" /> and the cuts of <Ref to="def-6-15" />.
+
+<Answer kind="choice" options={["$\\emptyset$.", "$\\{0\\}$.", "$\\mathbb{N}_0$.", "$\\mathbb{N}$."]} answer={"$\\emptyset$."}>
+The cut $L_0$ is:
+</Answer>
+
+<Answer kind="choice" options={["5.", "4.", "6.", "0."]} answer="5.">
+The number of elements of $L_5$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$\\emptyset$.", "$\\{a\\}$.", "$\\mathbb{N}_0$.", "It depends on $a$."]}
+  answer={"$\\emptyset$."}
+>
+For $a \in \mathbb{N}_0$, the set $L_a \cap R_a$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "It is not defined.",
+    "It is $0$.",
+    "It is $4$.",
+    "It is defined, but not by anything in this chapter."
+  ]}
+  answer="It is not defined."
+>
+The difference $3 - 7$:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+For each subset of $\mathbb{N}_0$ below, the minimum and the maximum, in the sense of <Ref to="def-6-11" />, are:
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $3$, maximum $7$.",
+    "Minimum $3$, no maximum.",
+    "No minimum, maximum $7$.",
+    "Neither."
+  ]}
+  answer="Minimum $3$, maximum $7$."
+>
+$\{3, 5, 7\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $0$, no maximum.",
+    "Minimum $2$, no maximum.",
+    "No minimum, no maximum.",
+    "Minimum $0$, maximum $2$."
+  ]}
+  answer="Minimum $0$, no maximum."
+>
+The set of even numbers.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $1$, no maximum.",
+    "Minimum $0$, no maximum.",
+    "No minimum, no maximum.",
+    "Minimum $1$, maximum $1$."
+  ]}
+  answer="Minimum $1$, no maximum."
+>
+The set of odd numbers.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $17$, no maximum.",
+    "Minimum $0$, no maximum.",
+    "No minimum, no maximum.",
+    "Minimum $17$, maximum $17$."
+  ]}
+  answer="Minimum $17$, no maximum."
+>
+$\{n \in \mathbb{N}_0 \mid n \geqslant 17\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $0$, maximum $100$.",
+    "Minimum $1$, maximum $100$.",
+    "Minimum $0$, no maximum.",
+    "No minimum, maximum $100$."
+  ]}
+  answer="Minimum $0$, maximum $100$."
+>
+$\{n \in \mathbb{N}_0 \mid n \leqslant 100\}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Minimum $0$, no maximum.",
+    "Minimum $5$, no maximum.",
+    "No minimum, no maximum.",
+    "Minimum $0$, maximum $5$."
+  ]}
+  answer="Minimum $0$, no maximum."
+>
+The set of multiples of $5$.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Keep $\{3, 5, 7\}$ and $\{n \in \mathbb{N}_0 \mid n \leqslant 100\}$ from the last exercise, with all bounds taken in $\mathbb{N}_0$.
+
+<Answer
+  kind="choice"
+  options={["$0$, $1$, $2$ and $3$.", "$3$ alone.", "$0$, $1$ and $2$.", "Every $n \\leqslant 7$."]}
+  answer={"$0$, $1$, $2$ and $3$."}
+>
+The lower bounds of $\{3, 5, 7\}$ are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The $n$ with $n \\geqslant 7$.",
+    "The $n$ with $n > 7$.",
+    "$7$ alone.",
+    "There are none."
+  ]}
+  answer={"The $n$ with $n \\geqslant 7$."}
+>
+Its upper bounds are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$0$ alone.", "$0$ and $1$.", "Every $n \\leqslant 100$.", "There are none."]}
+  answer={"$0$ alone."}
+>
+The lower bounds of $\{n \in \mathbb{N}_0 \mid n \leqslant 100\}$ are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The $n$ with $n \\geqslant 100$.",
+    "The $n$ with $n > 100$.",
+    "$100$ alone.",
+    "There are none."
+  ]}
+  answer={"The $n$ with $n \\geqslant 100$."}
+>
+And its upper bounds are:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $A \defeq \{2, 3, 4, 6, 12\}$, ordered by divisibility, so that $a \leqslant b$ means that $a$ divides $b$.
+
+<Answer
+  kind="choice"
+  options={["$2$ and $3$.", "$2$ alone.", "$2$, $3$ and $4$.", "There are none."]}
+  answer="$2$ and $3$."
+>
+The minimal elements of $A$ are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$12$ alone.", "$4$, $6$ and $12$.", "$12$ and $6$.", "There are none."]}
+  answer="$12$ alone."
+>
+The maximal elements are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "There is no minimum; the maximum is $12$.",
+    "The minimum is $2$; the maximum is $12$.",
+    "There is neither.",
+    "The minimum is $2$; there is no maximum."
+  ]}
+  answer="There is no minimum; the maximum is $12$."
+>
+As for a minimum and a maximum:
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={6}>
+
+The last sheet gave the checker a Peano system to compute in. This chapter needs two more things of it, and only one of them is new. A relation is a set of ordered pairs, and pairs, products and sets are all already there; the order on $\mathbb{N}_0$ is not, and arrives as notation below.
+
+### Relations
+
+A relation on $S$ is a subset of $S \times S$, so $x \mathbin{R} y$ is typed as the membership it abbreviates, `(x, y) ∈ R`. The three properties of <Ref to="def-6-2" /> are not names the checker knows; they are written out as the statements they are, so symmetry of $R$ enters a problem as the hypothesis
+
+```
+hs : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R
+```
+
+and is used by applying it to two objects and a membership, left to right: `hs x y h`.
+
+One piece of notation is new. The separation axiom carves a subset out of a set by a criterion, and it is written `{x ∈ A | p x}`, with the membership criterion the axiom gives: `y ∈ {x ∈ A | p x}` **is** `y ∈ A ∧ p y`, in the way that `x ∈ A ∩ B` was a conjunction on an earlier sheet. So `⟨_, _⟩` builds a membership and `.left` and `.right` take one apart. This is what lets an equivalence class be written down: $[a]$ of <Ref to="def-6-13" /> is `{s ∈ S | (s, a) ∈ R}`.
+
+<LeanExample
+  lesson={6}
+  statement={`example (S x : Obj) (h : x ∈ S) : (x, x) ∈ S × S := by`}
+  template={`  exact ⟨h, h⟩`}
+>
+The universal relation on $S$ is reflexive. Membership in a product is a conjunction, and here both halves are the same hypothesis.
+</LeanExample>
+
+<LeanExample
+  lesson={6}
+  statement={`example (S R a : Obj) (hr : ∀ x : Obj, x ∈ S → (x, x) ∈ R) (ha : a ∈ S) :\n    a ∈ {s ∈ S | (s, a) ∈ R} := by`}
+  template={`  exact ⟨ha, hr a ha⟩`}
+>
+Reflexivity puts $a$ in its own class. The two halves of the criterion are the two things the class asks of $a$.
+</LeanExample>
+
+<LeanExercise lesson={6} statement={`example (x y z : Obj) :\n    ((x, y) ∈ ∅ → (y, x) ∈ ∅) ∧ ((x, y) ∈ ∅ → (y, z) ∈ ∅ → (x, z) ∈ ∅) := by`}>
+The empty relation is symmetric and transitive.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (S x y z : Obj) (h1 : (x, y) ∈ S × S) (h2 : (y, z) ∈ S × S) : (x, z) ∈ S × S := by`}>
+And the universal relation is transitive.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (R x y : Obj)\n    (hs : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R)\n    (ht : ∀ a b c : Obj, (a, b) ∈ R → (b, c) ∈ R → (a, c) ∈ R)\n    (h : (x, y) ∈ R) : (x, x) ∈ R ∧ (y, y) ∈ R := by`}>
+Symmetry and transitivity buy reflexivity, but only at the elements the relation already reaches.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (S R x y : Obj)\n    (hs : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R)\n    (ht : ∀ a b c : Obj, (a, b) ∈ R → (b, c) ∈ R → (a, c) ∈ R)\n    (hx : x ∈ S) (h : (x, y) ∈ R) : x ∈ {t ∈ S | (t, t) ∈ R} := by`}>
+The first half of <Ref to="prob-6-28" />, with $T$ written out.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (R Q x y : Obj)\n    (hR : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R)\n    (hQ : ∀ a b : Obj, (a, b) ∈ Q → (b, a) ∈ Q)\n    (h : (x, y) ∈ R ∩ Q) : (y, x) ∈ R ∩ Q := by`}>
+Symmetry survives intersection.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (S L m n : Obj)\n    (hanti : ∀ a b : Obj, (a, b) ∈ L → (b, a) ∈ L → a = b)\n    (hm : m ∈ S ∧ ∀ x : Obj, x ∈ S → (m, x) ∈ L)\n    (hn : n ∈ S ∧ ∀ x : Obj, x ∈ S → (n, x) ∈ L) : m = n := by`}>
+<Ref to="prop-6-6" />, with the order written as a relation $L$ and antisymmetry as a hypothesis.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (S R a b c : Obj)\n    (hs : ∀ x y : Obj, (x, y) ∈ R → (y, x) ∈ R)\n    (ht : ∀ x y z : Obj, (x, y) ∈ R → (y, z) ∈ R → (x, z) ∈ R)\n    (h : c ∈ {s ∈ S | (s, a) ∈ R} ∩ {s ∈ S | (s, b) ∈ R}) : (a, b) ∈ R := by`}>
+The step $2 \implies 1$ of <Ref to="prop-6-7" />: classes that meet come from related elements.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (S R a b : Obj)\n    (hs : ∀ x y : Obj, (x, y) ∈ R → (y, x) ∈ R)\n    (ht : ∀ x y z : Obj, (x, y) ∈ R → (y, z) ∈ R → (x, z) ∈ R)\n    (h : (a, b) ∈ R) : {s ∈ S | (s, a) ∈ R} = {s ∈ S | (s, b) ∈ R} := by`}>
+And the step $1 \implies 3$, which is an equality of sets.
+</LeanExercise>
+
+### The order on the natural numbers
+
+`ℕ` is the carrier of the last sheet, and the order is written `≤` and `<`, typed `\le` and `<`. Neither is a name in the library: they are the definitions of <Ref to="def-6-14" /> and <Ref to="prop-6-9" /> outright, so
+
+```
+m ≤ n   is   ∃ b : ℕ, n = m + b
+m < n   is   ∃ b : ℕ, b ≠ 0 ∧ n = m + b
+```
+
+and every tactic for an existential acts on them unchanged: `use` supplies the difference, `obtain ⟨b, hb, he⟩` takes a strict inequality apart into a positive $b$ and the equation it satisfies, and `obtain ⟨b, he⟩` does the same for a non-strict one. The reverse orders `>` and `≥` are these two read backwards, as <Ref to="def-6-6" /> has them. Numerals are still spelled as the last sheet spelled them, so $1$ is `succ 0`.
+
+<LeanExample
+  lesson={6}
+  statement={`example (n : ℕ) : n ≤ n := by`}
+  template={`  use 0\n  rw [Nat.add_zero]`}
+>
+The difference that makes an element reach itself is $0$, and the first clause of addition checks it.
+</LeanExample>
+
+<LeanExample
+  lesson={6}
+  statement={`example (x y : ℕ) (h : y ≠ 0) : x < x + y := by`}
+  template={`  use y\n  constructor\n  · exact h\n  · rfl`}
+>
+<Ref to="cor-6-2" />. Once the difference is named, one half is the hypothesis and the other holds of itself.
+</LeanExample>
+
+<LeanExercise lesson={6} statement={`example (n : ℕ) : 0 ≤ n := by`}>
+The second half of <Ref to="prop-6-10" />.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (n : ℕ) : n < succ n := by`}>
+Every element is below its successor.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n : ℕ) : m < n → m ≤ n := by`}>
+A positive difference is a difference.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (n : ℕ) : ¬(n < n) := by`}>
+<Ref to="prop-6-1" />, proved here from uniqueness of differences rather than from trichotomy.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n p : ℕ) : m < n → n < p → m < p := by`}>
+Transitivity: two positive differences compose into one.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n : ℕ) : m ≤ n → n ≤ m → m = n := by`}>
+Antisymmetry, which is the second law of <Ref to="prop-6-3" />.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n : ℕ) : m < n → ¬(n < m) := by`}>
+No comparison points both ways.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (x y z : ℕ) : x ≤ y → x + z ≤ y + z := by`}>
+The first part of <Ref to="prob-6-12" />.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (x y z : ℕ) : x ≤ y → z * x ≤ z * y := by`}>
+And the second, with the factor on the left so that distributivity applies as it stands.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n : ℕ) : m < n ↔ succ m ≤ n := by`}>
+<Ref to="prob-6-11" />. Both directions move a successor between the two sides of a sum.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (m n p q : ℕ) : m < n → p < q → m + p < n + q := by`}>
+<Ref to="prob-6-13" />.
+</LeanExercise>
+
+<LeanExercise lesson={6} statement={`example (n x : ℕ) : n < x → ¬(x < succ n) := by`}>
+<Ref to="prop-6-11" />. (Harder.)
+</LeanExercise>
+
+</Exercises>

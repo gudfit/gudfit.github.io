@@ -399,6 +399,11 @@ function memberOf(x: Expr, set: Expr): Expr | null {
   const insert = asConst(set, "Insert", 2);
   if (insert) return Or(Eq(x, insert[0]), Mem(x, insert[1]));
 
+  // Separation: `y ∈ {x ∈ A | p x}` is `y ∈ A ∧ p y`, which is the axiom read
+  // as a criterion.
+  const sep = asConst(set, "Sep", 2);
+  if (sep) return And(Mem(x, sep[0]), app(sep[1], x));
+
   if (set.k === "const" && set.name === "Empty") return False_;
   return null;
 }
@@ -407,6 +412,27 @@ function memberOf(x: Expr, set: Expr): Expr | null {
 function subsetPi(a: Expr, b: Expr): Expr {
   const x = freshName("x", freeVars(b, freeVars(a)));
   return Pi(x, Const("Obj"), Arrow(Mem(Var(x), a), Mem(Var(x), b)));
+}
+
+/**
+ * The order the chapter puts on the carrier, read as the definition gives it:
+ * `m ≤ n` is the existence of a difference, and `m < n` the existence of a
+ * positive one. As with `x ∈ A ∩ B`, these are not merely equivalent to the
+ * existentials, they are them, so `use` supplies a difference and `obtain`
+ * takes one out.
+ */
+function leExists(m: Expr, n: Expr): Expr {
+  const b = freshName("b", freeVars(n, freeVars(m)));
+  return Exists(b, Const("Nat"), Eq(n, app(Const("Nat.add"), m, Var(b))));
+}
+
+function ltExists(m: Expr, n: Expr): Expr {
+  const b = freshName("b", freeVars(n, freeVars(m)));
+  return Exists(
+    b,
+    Const("Nat"),
+    And(Not(Eq(Var(b), Lit(0))), Eq(n, app(Const("Nat.add"), m, Var(b)))),
+  );
 }
 
 /** `Injective f` is `∀ x y, f x = f y → x = y`. */
@@ -481,6 +507,11 @@ function whnfStep(e: Expr): Expr | null {
         const [l, r] = args.map(whnf);
         if (l.k === "lit" && r.k === "lit") return compare(l.n, r.n) ? True_ : False_;
       }
+
+      // Two literals settle themselves above; anything else unfolds to the
+      // difference the definition asks for.
+      if (head.name === "Nat.le" && args.length === 2) return leExists(args[0], args[1]);
+      if (head.name === "Nat.lt" && args.length === 2) return ltExists(args[0], args[1]);
 
       const boolOp = BOOL_OPS[head.name];
       if (boolOp && args.length === 2) {

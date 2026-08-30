@@ -38,18 +38,18 @@ const hasNotes = (await getCollection("notes")).some((entry) => isPublishedEntry
 <!-- Title Format Legend -->
 <div class:list={["mt-4 p-3 border border-white/20 rounded-lg bg-white/5", !hasNotes && "hidden"]}>
   <div class="flex flex-wrap items-center gap-2 text-xs md:text-sm">
-    <span class="text-white/50">Format:</span>
+    <span class="text-muted">Format:</span>
     <code class="px-2 py-0.5 bg-white/10 rounded font-mono text-notes">Y1AAN2</code>
-    <span class="text-white/30">=</span>
+    <span class="text-faint">=</span>
     <span class="text-y1a">Year 1</span>
-    <span class="text-white/30">·</span>
+    <span class="text-faint">·</span>
     <span class="text-white/70">Half A</span>
-    <span class="text-white/30">·</span>
+    <span class="text-faint">·</span>
     <span class="text-white/70">Analysis</span>
-    <span class="text-white/30">·</span>
+    <span class="text-faint">·</span>
     <span class="text-white/70">Note 2</span>
   </div>
-  <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[0.65rem] md:text-xs text-white/40">
+  <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[0.65rem] md:text-xs text-muted">
     <span><span class="text-white/60">LG</span> Logic</span>
     <span><span class="text-white/60">PC</span> PreCalc</span>
     <span><span class="text-white/60">DS</span> Discrete</span>

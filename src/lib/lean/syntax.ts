@@ -560,6 +560,20 @@ class Parser {
       return inner;
     }
 
+    // `{x ∈ A | p x}`: the subset the separation axiom carves out of A. The
+    // `∈` two tokens in is what tells it apart from a listed set and from the
+    // implicit binder group `{x : T}`, which is consumed before we get here.
+    if (this.at("{") && this.peek(1)?.kind === "ident" && this.text(2) === "∈") {
+      this.expect("{");
+      const name = this.next().text;
+      this.expect("∈");
+      const domain = this.term();
+      this.expect("|");
+      const body = this.term();
+      this.expect("}");
+      return app(Const("Sep"), domain, Lam(name, Const("Obj"), body));
+    }
+
     // `{a}` and `{a, b}`: the sets the pairing axiom builds, listed out.
     if (this.eat("{")) {
       const parts: Expr[] = [];
@@ -992,6 +1006,12 @@ export function pretty(e: Expr, prec = 0): string {
         `${symbol} ${family.x} ∈ ${pretty(args[0], PREC.add + 1)}, ${pretty(family.body)}`,
         PREC.iff - 1,
       );
+    }
+  }
+  if (head.k === "const" && head.name === "Sep" && args.length === 2) {
+    const criterion = args[1];
+    if (criterion.k === "lam") {
+      return `{${criterion.x} ∈ ${pretty(args[0], PREC.rel + 1)} | ${pretty(criterion.body)}}`;
     }
   }
   if (head.k === "const" && head.name === "Powerset" && args.length === 1) {

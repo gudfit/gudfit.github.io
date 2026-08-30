@@ -47,34 +47,34 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
     <h2 class="m-0 text-xl font-bold tracking-tight text-white">{title}</h2>
     {
       tallied && (
-        <span class="lean-tally text-xs text-white/35" data-tally aria-live="polite">
+        <span class="lean-tally text-xs text-faint" data-tally aria-live="polite">
           &nbsp;
         </span>
       )
     }
   </div>
 
-  {note && <p class="m-0 mt-1 text-sm italic leading-snug text-white/45">{note}</p>}
+  {note && <p class="m-0 mt-1 text-sm italic leading-snug text-muted">{note}</p>}
 
   {
     kind === "answers" && (
-      <p class="m-0 mt-2 text-xs leading-relaxed text-white/35">
+      <p class="m-0 mt-2 text-xs leading-relaxed text-faint">
         Answers are checked in your browser, as often as you like. Nothing is sent anywhere and
         nothing is kept but your own work. A formula may be written with the symbols themselves or
-        with <code class="text-white/55">~ &amp; | -&gt; &lt;-&gt; ^</code>, and{" "}
-        <code class="text-white/55">\and</code>, <code class="text-white/55">\or</code>,{" "}
-        <code class="text-white/55">\to</code> expand as you type.
+        with <code class="text-muted">~ &amp; | -&gt; &lt;-&gt; ^</code>, and{" "}
+        <code class="text-muted">\and</code>, <code class="text-muted">\or</code>,{" "}
+        <code class="text-muted">\to</code> expand as you type.
       </p>
     )
   }
 
   {
     lean && (
-      <p class="m-0 mt-2 text-xs leading-relaxed text-white/35">
+      <p class="m-0 mt-2 text-xs leading-relaxed text-faint">
         The proofs below are checked in your browser. Nothing is sent anywhere, and nothing is
-        stored but your own work. Type <code class="text-white/55">\to</code> for →,
-        <code class="text-white/55">\and</code> for ∧, <code class="text-white/55">\&lt;</code> and
-        <code class="text-white/55">\&gt;</code> for ⟨ ⟩.
+        stored but your own work. Type <code class="text-muted">\to</code> for →,
+        <code class="text-muted">\and</code> for ∧, <code class="text-muted">\&lt;</code> and
+        <code class="text-muted">\&gt;</code> for ⟨ ⟩.
       </p>
     )
   }
@@ -85,17 +85,17 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
 
   {
     lean && (
-      <details class="lean-reference not-prose mt-8 border-t border-white/8 pt-4 text-xs text-white/45">
+      <details class="lean-reference not-prose mt-8 border-t border-white/8 pt-4 text-xs text-muted">
         <summary class="lean-reference-title">What the checker understands</summary>
 
         <div class="mt-4">
-          <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">Tactics</p>
+          <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-faint">Tactics</p>
           <table>
             <tbody>
               {tactics.map((tactic) => (
                 <tr>
                   <td set:html={highlight(tactic.usage)} />
-                  <td class="text-white/40">{tactic.note}</td>
+                  <td class="text-muted">{tactic.note}</td>
                 </tr>
               ))}
             </tbody>
@@ -104,7 +104,7 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
 
         {cited.length > 0 && (
           <div class="mt-5">
-            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">
+            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-faint">
               Results you may cite
             </p>
             <table>
@@ -112,9 +112,9 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
                 {cited.map((entry) => (
                   <tr>
                     <td set:html={highlight(entry.name)} />
-                    <td class="text-white/40">
+                    <td class="text-muted">
                       <span class="lean-statement" set:html={highlight(entry.statement)} />
-                      {entry.note && <span class="text-white/25"> — {entry.note}</span>}
+                      {entry.note && <span class="text-faint"> — {entry.note}</span>}
                     </td>
                   </tr>
                 ))}
@@ -125,7 +125,7 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
 
         {core.length > 0 && (
           <div class="mt-5">
-            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-white/25">
+            <p class="m-0 mb-2 text-[0.66rem] uppercase tracking-[0.09em] text-faint">
               From the logical core
             </p>
             <table>
@@ -133,7 +133,7 @@ const tactics = lean ? tacticsUpTo(lesson) : [];
                 {core.map((entry) => (
                   <tr>
                     <td set:html={highlight(entry.name)} />
-                    <td class="lean-statement text-white/40" set:html={highlight(entry.statement)} />
+                    <td class="lean-statement text-muted" set:html={highlight(entry.statement)} />
                   </tr>
                 ))}
               </tbody>

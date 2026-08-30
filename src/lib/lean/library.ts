@@ -265,6 +265,54 @@ const COURSE: LibraryEntry[] = [
     origin: "exercise",
     note: "multiplication from the left, at a successor",
   },
+
+  // --- Lesson 6: relations and the order on ℕ ------------------------------
+  // The order is not an entry here: `m ≤ n` and `m < n` *are* the existentials
+  // the chapter defined them to be, the way `x ∈ A ∩ B` is a conjunction. What
+  // is listed is the arithmetic the last sheet finished with, and the two
+  // results the lecture established before the exercises begin.
+  {
+    name: "Nat.add_right_cancel",
+    statement: "∀ {m n k : ℕ}, m + k = n + k → m = n",
+    lesson: 6,
+    origin: "exercise",
+    note: "cancellation, from the last sheet",
+  },
+  {
+    name: "Nat.add_eq_zero",
+    statement: "∀ {m n : ℕ}, m + n = 0 → m = 0 ∧ n = 0",
+    lesson: 6,
+    origin: "exercise",
+    note: "a sum is zero only when both parts are, from the last sheet",
+  },
+  {
+    name: "Nat.mul_comm",
+    statement: "∀ (m n : ℕ), m * n = n * m",
+    lesson: 6,
+    origin: "exercise",
+    note: "multiplication is commutative, from the last sheet",
+  },
+  {
+    name: "Nat.mul_add",
+    statement: "∀ (m n p : ℕ), m * (n + p) = m * n + m * p",
+    lesson: 6,
+    origin: "exercise",
+    note: "multiplication distributes over addition, from the last sheet",
+  },
+  {
+    name: "Nat.add_left_cancel",
+    statement: "∀ {a m n : ℕ}, a + m = a + n → m = n",
+    lesson: 6,
+    origin: "theorem",
+    note: "uniqueness of differences",
+  },
+  {
+    name: "Nat.lt_trichotomy",
+    statement: "∀ (m n : ℕ), m < n ∨ m = n ∨ n < m",
+    lesson: 6,
+    origin: "theorem",
+    note: "trichotomy, from the theorem that ℕ is strictly ordered",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -376,6 +424,8 @@ export const BUILTINS: Record<string, string> = {
   Empty: "Obj",
   // The sets the pairing axiom lists out: `{a}` is `Singleton a` and
   // `{a, b}` is `Insert a (Singleton b)`.
+  // Separation, written `{x ∈ A | p x}`.
+  Sep: "Obj → (Obj → Prop) → Obj",
   Singleton: "Obj → Obj",
   Insert: "Obj → Obj → Obj",
   // The successor of a Peano system, on the carrier ℕ.

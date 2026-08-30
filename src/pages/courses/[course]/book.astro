@@ -75,15 +75,15 @@ const title = `${hub.data.title} — the whole course`;
   <Prose type="courses">
     <header class="not-prose mb-14 border-b border-white/12 pb-10 text-center">
       {hub.data.courseCode && (
-        <p class="m-0 text-xs uppercase tracking-[0.4em] text-white/40">{hub.data.courseCode}</p>
+        <p class="m-0 text-xs uppercase tracking-[0.4em] text-muted">{hub.data.courseCode}</p>
       )}
       <h1 class="m-0 mt-5 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
         {getCourseName(hub.data.title)}
       </h1>
-      <p class="m-0 mt-5 text-sm text-white/45">
+      <p class="m-0 mt-5 text-sm text-muted">
         {`Every lesson so far, in one document · ${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"}`}
       </p>
-      <p class="m-0 mt-2 text-xs text-white/30">
+      <p class="m-0 mt-2 text-xs text-faint">
         <a class="underline decoration-white/20 underline-offset-4 hover:text-accent" href={`/courses/${hub.id}`}>
           back to the contents
         </a>
@@ -92,7 +92,7 @@ const title = `${hub.data.title} — the whole course`;
 
     {chapters.length > 0 && (
       <nav class="not-prose mb-16">
-        <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-white/50">
+        <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-muted">
           Contents
         </h2>
         <ol class="m-0 mt-4 list-none p-0">
@@ -102,7 +102,7 @@ const title = `${hub.data.title} — the whole course`;
                 <span
                   class:list={[
                     "w-20 shrink-0 text-[0.72rem] uppercase tracking-[0.14em]",
-                    sub ? "text-white/25" : "text-white/45",
+                    sub ? "text-faint" : "text-muted",
                   ]}
                 >
                   {locator(entry, sub)}
@@ -117,7 +117,7 @@ const title = `${hub.data.title} — the whole course`;
                 </span>
                 <span class="contents-leader hidden flex-1 md:block" />
                 <time
-                  class="shrink-0 text-[0.72rem] tabular-nums text-white/30"
+                  class="shrink-0 text-[0.72rem] tabular-nums text-faint"
                   datetime={formatMachineDate(entry.data.date)}
                 >
                   {formatShortDate(entry.data.date)}
@@ -134,7 +134,7 @@ const title = `${hub.data.title} — the whole course`;
                           "block py-[0.1rem] leading-snug no-underline transition hover:text-accent",
                           heading.depth === 1
                             ? "pl-[5.75rem] text-[0.9rem] text-white/65"
-                            : "pl-[7.25rem] text-[0.85rem] text-white/45",
+                            : "pl-[7.25rem] text-[0.85rem] text-muted",
                         ]}
                       >
                         {heading.text}
@@ -154,13 +154,13 @@ const title = `${hub.data.title} — the whole course`;
         chapters.map(({ entry, Content, sub }) => (
           <section class="book-chapter" id={anchor(entry.id)}>
             <header class="not-prose mb-8">
-              <p class="m-0 text-xs uppercase tracking-[0.3em] text-white/40">
+              <p class="m-0 text-xs uppercase tracking-[0.3em] text-muted">
                 {locator(entry, sub)}
               </p>
               <h1 class="m-0 mt-2 text-2xl font-bold leading-tight tracking-tight text-white">
                 {entry.data.title}
               </h1>
-              <p class="m-0 mt-3 text-xs text-white/30">
+              <p class="m-0 mt-3 text-xs text-faint">
                 <span>Taught </span>
                 <time datetime={formatMachineDate(entry.data.date)}>
                   {formatShortDate(entry.data.date)}
@@ -171,7 +171,7 @@ const title = `${hub.data.title} — the whole course`;
           </section>
         ))
       ) : (
-        <p class="italic text-white/45">
+        <p class="italic text-muted">
           Nothing has been taught yet. The book fills up as the lectures go online.
         </p>
       )

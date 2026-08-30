@@ -18,12 +18,12 @@ const resources = hub.data.resources ?? [];
 <div class="not-prose mx-auto w-full max-w-[46rem]">
   <header class="border-y border-white/12 py-12 text-center">
     {hub.data.courseCode && (
-      <p class="m-0 text-xs uppercase tracking-[0.4em] text-white/40">{hub.data.courseCode}</p>
+      <p class="m-0 text-xs uppercase tracking-[0.4em] text-muted">{hub.data.courseCode}</p>
     )}
     <h1 class="m-0 mt-5 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
       {hub.data.title}
     </h1>
-    <p class="m-0 mt-5 text-sm text-white/45">
+    <p class="m-0 mt-5 text-sm text-muted">
       {[hub.data.term, hub.data.meetingPattern].filter(Boolean).join(" · ")}
     </p>
   </header>
@@ -31,7 +31,7 @@ const resources = hub.data.resources ?? [];
   <section class="mt-10">
     <p class="m-0 text-[0.98rem] leading-[1.7] text-white/75">{preface}</p>
     {prerequisites.length > 0 && (
-      <p class="m-0 mt-4 text-sm italic leading-[1.6] text-white/45">
+      <p class="m-0 mt-4 text-sm italic leading-[1.6] text-muted">
         {prerequisites.join(" ")}
       </p>
     )}
@@ -39,9 +39,9 @@ const resources = hub.data.resources ?? [];
 
   <section class="mt-12">
     <div class="flex items-baseline gap-4 border-b border-white/12 pb-2">
-      <h2 class="m-0 text-xs uppercase tracking-[0.3em] text-white/50">Contents</h2>
+      <h2 class="m-0 text-xs uppercase tracking-[0.3em] text-muted">Contents</h2>
       {latestLesson && (
-        <p class="m-0 ml-auto text-xs text-white/35">
+        <p class="m-0 ml-auto text-xs text-faint">
           {`taught through ${formatShortDate(latestLesson.data.date)}`}
         </p>
       )}
@@ -65,7 +65,7 @@ const resources = hub.data.resources ?? [];
                 <span
                   class:list={[
                     "w-6 shrink-0 text-left text-[0.78rem] tabular-nums",
-                    row.sub ? "text-white/25" : "text-white/45",
+                    row.sub ? "text-faint" : "text-muted",
                   ]}
                 >
                   {row.label}
@@ -73,15 +73,15 @@ const resources = hub.data.resources ?? [];
                 <span
                   class:list={[
                     "min-w-0 leading-snug transition group-hover:text-projects",
-                    row.sub ? "text-[0.85rem] text-white/50" : "text-[0.94rem] text-white/90",
+                    row.sub ? "text-[0.85rem] text-muted" : "text-[0.94rem] text-white/90",
                   ]}
                 >
                   {row.entry.data.title}
                 </span>
               </span>
               <span class="contents-leader hidden flex-1 md:block"></span>
-              <span class="flex shrink-0 items-baseline gap-2 pl-10 text-[0.72rem] text-white/30 md:pl-0">
-                {row.revised && <span class="italic text-white/40">revised</span>}
+              <span class="flex shrink-0 items-baseline gap-2 pl-10 text-[0.72rem] text-faint md:pl-0">
+                {row.revised && <span class="italic text-muted">revised</span>}
                 <time datetime={formatMachineDate(row.entry.data.date)}>
                   {formatShortDate(row.entry.data.date)}
                 </time>
@@ -91,12 +91,12 @@ const resources = hub.data.resources ?? [];
         ))}
       </ol>
     ) : (
-      <p class="m-0 mt-4 text-sm italic text-white/45">
+      <p class="m-0 mt-4 text-sm italic text-muted">
         Nothing has been taught yet. The first lecture goes up after the first class.
       </p>
     )}
 
-    <p class="m-0 mt-5 text-xs text-white/30">
+    <p class="m-0 mt-5 text-xs text-faint">
       {`${lessons.length} ${lessons.length === 1 ? "lecture" : "lectures"} so far. Pages are added after the class they cover, and earlier ones keep growing.`}
     </p>
 
@@ -111,7 +111,7 @@ const resources = hub.data.resources ?? [];
 
   {resources.length > 0 && (
     <section class="mt-12">
-      <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-white/50">
+      <h2 class="m-0 border-b border-white/12 pb-2 text-xs uppercase tracking-[0.3em] text-muted">
         Further reading
       </h2>
       <ul class="m-0 mt-4 list-none space-y-3 p-0">
@@ -123,7 +123,7 @@ const resources = hub.data.resources ?? [];
             >
               {resource.label}
             </a>
-            <span class="text-xs text-white/35">
+            <span class="text-xs text-faint">
               {resource.kind?.trim() || "reference"}
               {resource.description ? ` · ${resource.description}` : ""}
             </span>

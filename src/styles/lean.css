@@ -31,12 +31,12 @@
   font-size: 0.68rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgb(var(--fg) / 0.28);
+  color: rgb(var(--muted));
   user-select: none;
 }
 
 .lean-caption-kind {
-  color: rgb(var(--fg) / 0.22);
+  color: rgb(var(--faint));
 }
 
 .lean-code {
@@ -87,7 +87,7 @@
   background: transparent;
   border: 0;
   overflow-x: auto;
-  color: rgb(var(--ink) / 0.62);
+  color: rgb(var(--ink) / 0.72);
   font-size: inherit;
   line-height: inherit;
 }
@@ -115,6 +115,22 @@
 .lean-frozen .lean-type,
 .lean-frozen .lean-connective {
   opacity: 0.78;
+}
+
+/*
+ * On paper the same dimming washes the tokens out instead of settling them
+ * back: pale ink fading towards a dark ground keeps most of its contrast, dark
+ * ink fading towards a light one loses it fast, and the constants go under
+ * three to one. So in this light the statement reads back through its plain
+ * text alone, and the coloured tokens stay at full strength.
+ */
+@media (prefers-color-scheme: light) {
+  .lean-frozen .lean-constant,
+  .lean-frozen .lean-keyword,
+  .lean-frozen .lean-type,
+  .lean-frozen .lean-connective {
+    opacity: 1;
+  }
 }
 
 /* The editable region: a highlighted layer with a transparent textarea on top. */
@@ -197,7 +213,7 @@
   background: none;
   border: 0;
   font: inherit;
-  color: rgb(var(--fg) / 0.4);
+  color: rgb(var(--muted));
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: color 0.15s ease;
@@ -213,12 +229,12 @@
 }
 
 .lean-shortcut {
-  color: rgb(var(--fg) / 0.2);
+  color: rgb(var(--faint));
 }
 
 .lean-status {
   margin-left: auto;
-  color: rgb(var(--fg) / 0.32);
+  color: rgb(var(--faint));
   text-align: right;
 }
 
@@ -251,7 +267,7 @@
   font-size: 0.66rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgb(var(--fg) / 0.24);
+  color: rgb(var(--faint));
 }
 
 .lean-info-block + .lean-info-block {
@@ -263,7 +279,7 @@
 }
 
 .lean-case {
-  color: rgb(var(--fg) / 0.35);
+  color: rgb(var(--muted));
   font-style: italic;
 }
 
@@ -451,7 +467,7 @@
   font-weight: 400;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgb(var(--fg) / 0.35);
+  color: rgb(var(--muted));
   cursor: pointer;
   list-style: none;
   user-select: none;

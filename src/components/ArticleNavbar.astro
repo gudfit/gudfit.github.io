@@ -20,18 +20,17 @@ const { type } = Astro.props;
 <div
   class="z-30 flex flex-col bg-paper md:sticky lg:fixed lg:left-0 md:w-auto w-full fixed md:top-6 md:flex-row text-xl font-mono text-white"
 >
-  <div class="flex flex-row md:flex-col">
-    <a
-      href={`/${type}`}
+  <!-- One link, not two. The arrow and the word go to the same place, and as
+       separate anchors they were two targets sharing an edge: the negative
+       margin that tucks the arrow into the word overlapped their hit areas,
+       and a screen reader read the destination out twice. -->
+  <a href={`/${type}`} class="flex flex-row md:flex-col" aria-label={`Back to ${type}`}>
+    <span
       class="sideways rotate-180 font-bold text-2xl md:text-7xl md:mb-[-0.5em] md:tracking-[-0.30em]"
-      >→
-    </a>
-    <a
-      href={`/${type}`}
-      class="sideways font-bold text-2xl md:text-7xl md:tracking-[-0.12em]"
-      >BACK</a
-    >
-  </div>
+      aria-hidden="true">→
+    </span>
+    <span class="sideways font-bold text-2xl md:text-7xl md:tracking-[-0.12em]">BACK</span>
+  </a>
 
   <a href="https://x.com/Guudfit" target="_blank" class="flex">
     <Image

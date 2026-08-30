@@ -21,7 +21,7 @@ const revised = wasRevised(post);
   <p class="m-0 space-x-2">
     <time datetime={formatMachineDate(date)}>{formatDate(date)}</time>
     {revised && (
-      <span class="text-xs text-white/35">
+      <span class="text-xs text-faint">
         {`revised ${formatShortDate(getLastTouched(post))}`}
       </span>
     )}

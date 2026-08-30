@@ -19,7 +19,7 @@ const started = courses.filter((course) => course.latestLesson !== null).length;
               class="group flex flex-col gap-0.5 py-2.5 no-underline md:flex-row md:items-baseline md:gap-3"
             >
               <span class="flex min-w-0 items-baseline gap-4">
-                <span class="w-16 shrink-0 text-[0.78rem] tracking-[0.12em] text-white/40">
+                <span class="w-16 shrink-0 text-[0.78rem] tracking-[0.12em] text-muted">
                   {hub.data.courseCode ?? "--"}
                 </span>
                 <span class="min-w-0 text-[1.02rem] leading-snug text-white/90 transition group-hover:text-projects">
@@ -29,7 +29,7 @@ const started = courses.filter((course) => course.latestLesson !== null).length;
 
               <span class="course-leader hidden flex-1 md:block"></span>
 
-              <span class="flex shrink-0 items-baseline gap-3 pl-20 text-[0.76rem] text-white/35 md:pl-0">
+              <span class="flex shrink-0 items-baseline gap-3 pl-20 text-[0.76rem] text-faint md:pl-0">
                 {latestLesson ? (
                   <>
                     <span>{`${lessons.length} ${lessons.length === 1 ? "lecture" : "lectures"}`}</span>
@@ -47,11 +47,11 @@ const started = courses.filter((course) => course.latestLesson !== null).length;
       })}
     </ol>
   ) : (
-    <p class="text-sm italic text-white/50">No courses published yet.</p>
+    <p class="text-sm italic text-muted">No courses published yet.</p>
   )}
 
   {courses.length > 0 && (
-    <p class="mt-5 text-[0.72rem] text-white/25">
+    <p class="mt-5 text-[0.72rem] text-faint">
       {`${courses.length} ${courses.length === 1 ? "course" : "courses"} · ${started} under way`}
     </p>
   )}

@@ -43,7 +43,7 @@ const worthFiltering = entries.length >= 4 && tags.length >= 2;
 <div class:list={["my-4", !worthFiltering && "hidden"]}>
   {(type === "notes" || type === "courses") && yearTags.length > 0 && (
     <div class="mb-3 flex items-center">
-      <span class="text-xs text-white/50 uppercase tracking-wider w-12">Year</span>
+      <span class="text-xs text-muted uppercase tracking-wider w-12">Year</span>
       <div class="flex flex-wrap gap-2">
         {yearTags.map((tag) => <Filter {tag} {type} />)}
       </div>
@@ -51,7 +51,7 @@ const worthFiltering = entries.length >= 4 && tags.length >= 2;
   )}
   {topicTags.length > 0 && (
     <div class="flex items-center">
-      <span class="text-xs text-white/50 uppercase tracking-wider w-12">Topic</span>
+      <span class="text-xs text-muted uppercase tracking-wider w-12">Topic</span>
       <div class="flex flex-wrap gap-2">
         {topicTags.map((tag) => <Filter {tag} {type} />)}
       </div>
