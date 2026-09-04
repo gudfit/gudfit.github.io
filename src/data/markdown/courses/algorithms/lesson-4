@@ -1,0 +1,180 @@
+---
+title: "Sorting and Data Structures"
+date: 2026-09-04
+description: ""
+tags: ["Python", "Algorithms"]
+kind: "lesson"
+tutorial: "algorithms"
+lesson: 4
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import ExerciseBlock from "../../../../components/mdx/ExerciseBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import PropositionBlock from "../../../../components/mdx/PropositionBlock.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
+import AxiomBlock from "../../../../components/mdx/AxiomBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+
+# Arrays
+
+Every program of the last lesson held a bounded number of values at once: a guess, a counter, a running total, the string being built up. That is enough for a computation that consumes its input as it goes, and not enough for one that must look back at what it has already seen. Sorting a list of numbers, or remembering which candidates have been ruled out, needs somewhere to put many values and a way to reach any one of them.
+
+An **array** is that: a fixed number of storage slots in a row, numbered from $0$, any of which may be read or written in a single elementary operation. The $i$th slot of an array $p$ is written $p[i]$, and the fact that reaching $p[i]$ costs the same whatever $i$ is, and whatever the length of $p$, is what makes an array worth having rather than merely a way of writing several variables at once.
+
+## Listing the Primes
+
+Deciding whether one number is prime was a [decision problem](/courses/algorithms/lesson-3#def-3-3); listing the primes up to a bound is a general discrete computational problem. It is also the first problem we have met whose best algorithm needs an array, and it admits a much better one than repeated primality testing.
+
+```
+List of Prime Numbers
+Input: n ∈ N.
+Task:  compute all prime numbers p with p ⩽ n.
+```
+
+Running the [trial-division test](/courses/algorithms/lesson-3#prop-3-6) on each of $2, \ldots, n$ in turn settles it in $O(n\sqrt{n})$ operations. The **sieve of Eratosthenes** does better by never testing divisibility at all: it writes down every candidate, then crosses out the multiples of each survivor in turn. It uses an array $p$ of length $n$.
+
+<ExampleBlock title="The sieve of Eratosthenes">
+The algorithm marks every index as a candidate and then strikes out the multiples of each index that is still marked.
+
+```
+The Sieve of Eratosthenes
+Input:  n ∈ N.
+Output: all prime numbers less than or equal to n.
+
+    for i ≝ 2 to n do p[i] ≝ "yes"
+    for i ≝ 2 to n do
+        if p[i] = "yes" then
+            output i
+            for j ≝ i to ⌊n / i⌋ do p[i · j] ≝ "no"
+```
+
+The inner loop starts at $j = i$ rather than at $j = 2$: the multiples $i \cdot 2, \ldots, i \cdot (i-1)$ have a factor smaller than $i$ and were struck out already.
+</ExampleBlock>
+
+The running time turns on how much the inner loops do altogether, and that is a sum of [harmonic numbers](/courses/algorithms/lesson-2#def-2-11), which have no closed form. What we need instead is a bound on them.
+
+<PropositionBlock title="A bound on the harmonic numbers">
+For every $n \in \mathbb{N}$,
+
+$$
+H_n \leqslant 1 + \log_2 n .
+$$
+</PropositionBlock>
+
+<DiscussionBlock>
+The terms $1/k$ shrink too slowly for any one of them to control the sum, so they have to be handled in groups, and the groups that work are the blocks between consecutive powers of two. The block running from $k = 2^t$ to $k = 2^{t+1}-1$ has $2^t$ terms, and every one of them is at most $1/2^t$, so the block contributes at most $1$ whatever $t$ is. The number of blocks needed to cover $1, \ldots, n$ is about $\log_2 n$, and the bound follows. The only care needed is at the top, where the last block may be incomplete: enlarging the sum to the end of that block can only increase it, so the estimate survives.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $m = \lfloor \log_2 n \rfloor$, so that $2^m \leqslant n < 2^{m+1}$. Since every term is positive, enlarging the range of summation increases the sum, so
+
+$$
+H_n \leqslant H_{2^{m+1}-1} = \sum_{t=0}^{m} \; \sum_{k=2^{t}}^{2^{t+1}-1} \frac{1}{k} ,
+$$
+
+the outer sum splitting the indices $1, \ldots, 2^{m+1}-1$ into the blocks between consecutive powers of two. The block belonging to $t$ has $2^{t+1} - 2^{t} = 2^{t}$ terms, and each of them has $k \geqslant 2^{t}$ and hence $1/k \leqslant 2^{-t}$. So the block contributes at most $2^{t} \cdot 2^{-t} = 1$, and
+
+$$
+H_n \leqslant \sum_{t=0}^{m} 1 = m + 1 \leqslant \log_2 n + 1 . \qquad
+$$
+</ProofBlock>
+
+<TheoremBlock title="The sieve is correct and runs in $O(n \log n)$">
+The sieve of Eratosthenes outputs exactly the primes less than or equal to $n$, and performs $O(n \log n)$ elementary operations.
+</TheoremBlock>
+
+<DiscussionBlock>
+The two halves are independent.
+
+Correctness has a direction each way. No prime is ever struck out, because an entry is written to only as $p[i \cdot j]$ with both $i$ and $j$ at least $2$, and such an index is composite by definition. In the other direction every composite $k$ must be struck before the outer loop reaches it, and the index that strikes it is its least divisor above $1$: that divisor is itself prime, so it still carries "yes" when the outer loop arrives at it, and its partner $k$ divided by it is large enough to fall in the range the inner loop covers. That the partner is at least the divisor is exactly [Proposition 3.14](/courses/algorithms/lesson-3#prop-3-1), which is why the inner loop may start at $j = i$.
+
+For the running time, the outer loop costs $O(n)$ by itself, and the inner loop belonging to $i$ runs at most $n/i$ times. Summing $n/i$ over $i$ gives $n$ times a harmonic sum, and the bound just proved turns that into $n\log_2 n$.
+</DiscussionBlock>
+
+<ProofBlock>
+**Correctness.** An entry of $p$ is set to "no" only in the inner loop, where the index written to is $i \cdot j$ with $i \geqslant 2$ and $j \geqslant i \geqslant 2$. Such an index is a product of two integers greater than $1$ and so is composite; hence no prime is ever struck out, and every prime $\leqslant n$ still carries "yes" when the outer loop reaches it and is output.
+
+Conversely let $k \leqslant n$ be composite, and let $i$ be its least divisor with $i \geqslant 2$. Then $i$ is prime: a divisor $d$ of $i$ with $1 < d < i$ would divide $k$ as well and contradict minimality. By [Proposition 3.14](/courses/algorithms/lesson-3#prop-3-1), $i \leqslant \sqrt{k}$, so writing $j = k / i$ we have
+
+$$
+j = \frac{k}{i} \;\geqslant\; \frac{k}{\sqrt{k}} = \sqrt{k} \;\geqslant\; i,
+\qquad
+j = \frac{k}{i} \leqslant \frac{n}{i},
+$$
+
+and $j$ is an integer, so $i \leqslant j \leqslant \lfloor n/i \rfloor$. Since $i$ is prime it is not struck out, so when the outer loop reaches $i$ the test succeeds and the inner loop runs, setting $p[i \cdot j] = p[k]$ to "no". Finally $i \leqslant \sqrt{k} < k$, so this happens before the outer loop reaches $k$, and $k$ is not output. The algorithm therefore outputs the primes and nothing else.
+
+**Running time.** The first loop performs $n - 1$ assignments. In the second loop, each of the $n-1$ values of $i$ costs a bounded amount for the test and the output, contributing $O(n)$ in total. The inner loop belonging to $i$ runs only when $p[i]$ is "yes", and then makes $\lfloor n/i \rfloor - i + 1 \leqslant n/i$ passes, each of bounded cost. Summing over $i$,
+
+$$
+\sum_{i=2}^{n} \frac{n}{i} = n\left(H_n - 1\right) \leqslant n \log_2 n
+$$
+
+by the previous proposition. Adding the three contributions, the running time is $O(n) + O(n\log_2 n) = O(n \log n)$.
+</ProofBlock>
+
+Python's counterpart of the array $p$ is a **list**, written in square brackets. The expression `[True] * (n + 1)` builds a list of `n + 1` copies of `True`, `p[i]` reads the entry at position `i`, and `p[i] = False` writes to it; positions are numbered from $0$, as they are for strings.
+
+```python
+n = 50
+p = [True] * (n + 1)
+
+for i in range(2, n + 1):
+    if p[i]:
+        print(i, end=' ')
+        for j in range(i, n // i + 1):
+            p[i * j] = False
+
+# 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+```
+
+<ProblemBlock>
+Count the assignments `p[i * j] = False` performed by the sieve for $n = 50$, and compare the count with the bound $n\log_2 n$ of the theorem. Then count how many of them write "no" to an entry that was already "no", and say which composite numbers are struck more than once.
+</ProblemBlock>
+
+<ProblemBlock>
+Modify the sieve so that the inner loop starts at $j = 2$ rather than $j = i$. Show that the output is unchanged, and say how the count of assignments changes for $n = 50$.
+</ProblemBlock>
+
+<ProblemBlock>
+Show that the sieve may stop its outer loop at $i = \lfloor \sqrt{n} \rfloor$ provided the surviving indices above that point are output afterwards. Which part of the proof of the theorem does this rely on?
+</ProblemBlock>
+
+<Exercises title="Exercises on Arrays">
+
+<ExerciseBlock>
+Implement the sieve of Eratosthenes and use it to list the primes below $1000$. Compare its running time with that of testing each candidate by trial division, first by counting operations and then by timing both.
+</ExerciseBlock>
+
+<ExerciseBlock>
+The sieve stores one entry per index and so uses $n$ units of memory, where trial division uses a bounded amount. Describe an input size at which that difference decides which algorithm can be run at all, and say what the sieve gains in exchange.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises kind="answers" lesson={4} title="Check Yourself" note="Fresh questions on the whole lesson — none of them is worked out above. Work each one out on paper or in your head before opening Python; the box only tells you whether you got there.">
+
+<AnswerExercise>
+What is the running time of the sieve of Eratosthenes on input $n$?
+
+<Answer
+  kind="choice"
+  options={["$O(n \\log n)$", "$O(n)$", "$O(n\\sqrt{n})$", "$O(n^2)$"]}
+  answer={"$O(n \\log n)$"}
+/>
+</AnswerExercise>
+
+</Exercises>

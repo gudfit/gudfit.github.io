@@ -1,0 +1,2178 @@
+---
+title: "Introduction to Python"
+date: 2026-09-02
+description: ""
+tags: ["Python", "Algorithms"]
+kind: "lesson"
+tutorial: "algorithms"
+lesson: 3
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import ExerciseBlock from "../../../../components/mdx/ExerciseBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import PropositionBlock from "../../../../components/mdx/PropositionBlock.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
+import AxiomBlock from "../../../../components/mdx/AxiomBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+
+
+# Imperative Knowledge and Computation
+
+There are two kinds of knowledge a mathematical text can record. **Declarative knowledge** is a statement of fact: the square root of a positive real $x$ is the positive $y$ with $y^2 = x$. **Imperative knowledge** is a recipe: a sequence of instructions which, followed to the letter, produces it. The first says what the answer is, the second says how to get it, and only the second can be handed to a machine.
+
+At its lowest level a computer does two things: it performs arithmetic, and it stores the results. Everything else is arrangement. What makes the arrangement worth studying is speed and memory, which let a recipe be followed a few billion times without anyone watching.
+
+<DefinitionBlock title="Algorithm">
+An **algorithm** is a finite sequence of unambiguous instructions which, given an initial state and a set of inputs, passes through well-defined successive states and after finitely many steps produces an output and stops.
+</DefinitionBlock>
+
+Every word in the definition is doing work. *Finite* rules out an infinite list of instructions. *Unambiguous* rules out a step whose meaning depends on who is reading it. *After finitely many steps* rules out a recipe that never returns an answer, and it is the hardest of the three to check.
+
+Before writing an algorithm down we need notation for the one instruction that has no counterpart in an equation. We write
+
+$$
+g \defeq e
+$$
+
+for the instruction "replace the current value of $g$ by the value of the expression $e$". This is not a claim about $g$; it is an order. The instruction $g \defeq g + 1$ is perfectly sensible, while the equation $g = g + 1$ has no solutions at all.
+
+Here is Heron of Alexandria's method for the square root of a real $x > 0$.
+
+1. Choose any guess $g > 0$.
+2. If $g^2$ is close enough to $x$, stop and return $g$.
+3. Otherwise perform $g \defeq \tfrac{1}{2}\bigl(g + x/g\bigr)$.
+4. Go back to step 2.
+
+<figure class="fig">
+  <svg viewBox="0 0 560 312" width="560" role="img" aria-label="A flowchart for Heron's method: start, set g to one, test whether g squared is close to x, and if not update g and return to the test, otherwise return g and stop."><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="70" y="14" width="140" height="30" rx="15"/><rect x="70" y="64" width="140" height="32"/><polygon points="140,120 218,158 140,196 62,158"/><rect x="70" y="222" width="140" height="32"/><rect x="70" y="272" width="140" height="30" rx="15"/></g><g fill="none" stroke="currentColor" stroke-width="1.3" class="hl"><rect x="300" y="138" width="210" height="40"/></g><g fill="none" stroke="currentColor" stroke-width="1.2"><line x1="140" y1="44" x2="140" y2="60"/><polyline points="135,54 140,63 145,54"/><line x1="140" y1="96" x2="140" y2="116"/><polyline points="135,110 140,119 145,110"/><line x1="140" y1="196" x2="140" y2="218"/><polyline points="135,212 140,221 145,212"/><line x1="140" y1="254" x2="140" y2="268"/><polyline points="135,262 140,271 145,262"/><line x1="218" y1="158" x2="296" y2="158"/><polyline points="290,153 299,158 290,163"/><polyline points="510,158 538,158 538,100 140,100"/><polyline points="145,95 136,100 145,105"/></g><circle cx="140" cy="100" r="2.6" fill="currentColor"/><g font-size="13" text-anchor="middle"><text x="140" y="34">start</text><text x="140" y="85"><tspan class="v">g</tspan> ≝ 1</text><text x="140" y="162">|<tspan class="v">g</tspan>² − <tspan class="v">x</tspan>| &lt; ε</text><text x="140" y="243">return <tspan class="v">g</tspan></text><text x="140" y="292">stop</text><text x="405" y="163" class="hl"><tspan class="v">g</tspan> ≝ (<tspan class="v">g</tspan> + <tspan class="v">x</tspan>/<tspan class="v">g</tspan>)/2</text></g><g font-size="12"><text x="152" y="213">yes</text><text x="255" y="151" text-anchor="middle">no</text></g></svg>
+  <figcaption>Figure 3.1. Heron's method as a flowchart. The test in the diamond decides which arrow is followed, and the arrow from the update box returns to the test, so the accented box may run any number of times.</figcaption>
+</figure>
+
+The procedure has the two ingredients of every algorithm: a list of operations, and **control flow**, the rule deciding which operation comes next. Control flow turns on tests that answer yes or no, and it is what lets a fixed piece of text describe a computation whose length is not fixed.
+
+<ProblemBlock>
+Let $x = 25$ and $g = 1$, and read "close enough" as $|g^2 - x| < 0.01$. Compute the first three values of $g$ produced by Heron's method. Does the method stop within those three steps?
+</ProblemBlock>
+
+## Computability
+
+Early machines were **fixed-program** computers, wired to solve one problem. The **stored-program** computer keeps the instructions and the data they act on in the same memory, so that a single interpreter can execute any legal instruction sequence handed to it. A program counter walks the interpreter through the instructions in order, deviating only where control flow says to jump. Since the output of a computation may itself be a sequence of instructions, a machine of this kind can write its own programs.
+
+<RemarkBlock title="The Church–Turing thesis">
+Turing's 1936 model, the **Universal Turing Machine**, is the standard formalisation of what a stored-program machine can do. The **Church–Turing thesis** asserts that a function is computable by any effective procedure exactly when some Turing machine computes it. It is not a theorem: "effective procedure" is an informal notion, and the thesis says that the formal model captures it.
+
+A language is **Turing complete** if it can simulate a Universal Turing Machine. Python is, and so is every language in ordinary use, which is why any algorithm expressible in one of them is expressible in all of them.
+</RemarkBlock>
+
+Turing completeness has a price. There is no algorithm which, given an arbitrary program and its input, decides in finitely many steps whether that program eventually stops or runs forever. This is the **halting problem**, and its unsolvability is why the "stops after finitely many steps" clause in the definition of an algorithm has to be argued case by case rather than checked mechanically.
+
+## Syntax and Semantics
+
+A program is a piece of text, and like a mathematical formula it must clear three hurdles before it means anything.
+
+1. **Primitives.** The atoms of the language: numeric literals such as `3.2`, strings of text, and operators such as `+` and `*`.
+2. **Syntax.** The rules saying which arrangements of primitives are well formed. `3.2 + 3.2` is well formed; `3.2 3.2` is not. Violations are caught before a single instruction runs.
+3. **Static semantics.** The rules saying which well-formed arrangements have a meaning. Adding a number to a piece of text has the right shape, operand-operator-operand, and still means nothing.
+
+A program that clears all three has a **semantics**: exactly one meaning, fixed by the language and not by the reader. This is the point on which programming languages differ most sharply from English.
+
+An algorithm that misbehaves has therefore not been misunderstood by the machine. The failure is in the logic that was written down, and it shows up in one of three ways: the program stops with an error, it runs forever, or it finishes and returns the wrong answer. The third is the dangerous one, and it is the reason a program needs an argument for its correctness and not merely a run that looked right.
+
+<ProblemBlock>
+Classify each of the following as a syntax error, a static semantic error, or a program that runs to completion and returns the wrong answer. Justify each answer in a sentence.
+
+1. `x = 5 + * 3`
+2. `x = "hello" + 7`
+3. An implementation of Heron's method that stops as soon as $g^2 > x$ rather than when $|g^2 - x|$ is small.
+</ProblemBlock>
+
+## Problems, Words and Languages
+
+Algorithms are written to settle problems, and before two of them can be compared the problem has to be stated in a fixed form. A machine reads and writes finite strings of characters, so that is the form.
+
+<DefinitionBlock title="Alphabet, word and language">
+Let $A$ be a non-empty finite set, called an **alphabet**. For $k \in \mathbb{N}_0$ let $A^k$ denote the set of functions $\{1, \ldots, k\} \to A$. Such a function $f$ is written as the sequence
+
+$$
+f(1)\,f(2)\cdots f(k)
+$$
+
+and is called a **word**, or **string**, of length $k$ over $A$. The set $A^0$ has a single element, the **empty word**, of length $0$. Writing
+
+$$
+A^{*} = \bigcup_{k \in \mathbb{N}_0} A^{k}
+$$
+
+for the set of all words over $A$, a **language** over $A$ is a subset of $A^{*}$.
+</DefinitionBlock>
+
+A set $S$ is **finite** if there is an injection $S \to \{1, \ldots, n\}$ for some $n \in \mathbb{N}$, and infinite otherwise; the number of elements of a finite set is written $|S|$. A set admitting an injection into $\mathbb{N}$ is **countable**, and the infinite ones among them are the [countably infinite](/courses/algorithms/lesson-2#def-2-5) sets of the last lesson.
+
+<DefinitionBlock title="Computational problem">
+A **computational problem** is a relation $P \subseteq D \times E$ such that every $d \in D$ has at least one $e \in E$ with $(d, e) \in P$. The elements of $D$ are the **instances** of $P$, and $e$ is a **correct output** for the instance $d$ whenever $(d, e) \in P$.
+
+The problem is **unique** if $P$ is a function, so that every instance has exactly one correct output. It is **discrete** if $D$ and $E$ are languages over a finite alphabet, and **numerical** if $D \subseteq \mathbb{R}^m$ and $E \subseteq \mathbb{R}^n$ for some $m, n \in \mathbb{N}$. A unique problem $P : D \to E$ with $|E| = 2$ is a **decision problem**.
+</DefinitionBlock>
+
+A decision problem is one whose answer is yes or no, and we state such a problem by naming its instances and asking the question.
+
+<ExampleBlock title="Primality as a decision problem">
+Taking $\mathbb{N}$ as a language over the alphabet $\{0, 1, \ldots, 9\}$, the relation
+
+$$
+\bigl\{\, (n, e) \in \mathbb{N} \times \{0, 1\} \;\bigm|\; e = 1 \text{ exactly when } n \text{ is prime} \,\bigr\}
+$$
+
+is a decision problem, which we write as
+
+```
+Primality
+Input:    n ∈ N.
+Question: is n prime?
+```
+</ExampleBlock>
+
+Only discrete problems are within a machine's reach as they stand. A numerical problem must have its instances and its answers written as finite strings before it can be handed over, and no finite string names an arbitrary real; the gap between the real number and the string that stands in for it is where rounding error comes from.
+
+## Pseudocode
+
+An algorithm is an object in its own right rather than a piece of Python, and it is usually written in **pseudocode**: the control flow and the assignments spelled out, everything a particular language would demand on top of that left off. An algorithm in pseudocode names its input and its output, and uses $\defeq$ for assignment and `output` for the result.
+
+<ExampleBlock title="The square of an integer">
+Squaring a natural number takes a single instruction, and the algorithm written out in full reads
+
+```
+The Square of an Integer
+Input:  x ∈ N.
+Output: the square of x.
+
+    result ≝ x · x
+    output result
+```
+
+The variables here are the input `x` and the working variable `result`; the assignment puts the value of $x \cdot x$ into `result`, and `output` yields what `result` holds.
+</ExampleBlock>
+
+Pseudocode is what we shall use whenever the point at issue is the algorithm, and Python whenever the point is running it.
+
+## Objects and Types
+
+A Python program is a sequence of definitions and commands, evaluated in order by an interpreter. A command is called a **statement**, and it instructs the interpreter to do something. A call to the built-in `print` writes to the screen: it takes any number of arguments, separates them by spaces, and follows them by a newline unless told otherwise.
+
+```python
+print("Algorithm")
+print("terminated.")
+
+# several arguments, and a different ending
+print("Algorithm", "terminated", end=".\n")
+```
+
+Writing an `f` before the opening quote of a string makes it an **f-string**, in which any expression placed in braces is evaluated and its value substituted:
+
+```python
+n = 7
+print(f"{n} squared is {n * n}")   # 7 squared is 49
+```
+
+In mathematics the legality of an operation depends on what it is applied to: addition is defined for numbers, composition for maps. The computational counterpart of such an entity is an **object**, and every object carries a **type** which fixes the operations it admits. Types are how the interpreter enforces static semantics.
+
+Types divide into **scalar**, meaning indivisible, and **non-scalar**, meaning having internal structure. Python has four primitive scalar types.
+
+1. `int`, the integers, written as usual: `5`, `-12`.
+2. `float`, an approximation to the reals, written with a decimal point (`3.0`, `-28.72`) or in scientific notation (`1.6e-19`). Memory is finite and the reals are not, so a `float` holds one of finitely many values and `float` arithmetic is not the arithmetic of $\mathbb{R}$: the expression `0.1 + 0.2 == 0.3` evaluates to `False`.
+3. `bool`, inhabited by exactly two values, `True` and `False`.
+4. `None`, inhabited by one value, used for the absence of a result.
+
+### Expressions and Relational Operators
+
+Objects combined with operators according to the syntax form an **expression**, and every expression evaluates to a single object of some type. The built-in `type` reports which type an object has:
+
+```python
+type(5)     # int
+type(5.0)   # float
+```
+
+Control flow needs tests that come out `True` or `False`, and these are built with the **relational operators** `<`, `<=`, `>`, `>=`, `==` and `!=`. Every one of them evaluates to a `bool`.
+
+Here Python parts company with the notation of the previous section. Mathematical assignment $g \defeq e$ is written in Python with a single equals sign, `g = e`. Testing whether two expressions have the same value is `==`, and testing that they do not is `!=`.
+
+```python
+3.0 + 2.0   # the float 5.0
+3 != 2      # the bool True
+```
+
+<ProblemBlock>
+Give the value of `type(4 == 4)` and of `type(4.0)`. Then say what happens if the test in step 2 of Heron's method is written with `=` in place of `==`, and at which of the three hurdles of the previous section it fails.
+</ProblemBlock>
+
+### Arithmetic Operators
+
+Addition, subtraction and multiplication are `+`, `-` and `*`, and exponentiation is `**`. Division splits into three operators, two of which are the floor and the remainder of the last lesson.
+
+1. `/` always evaluates to a `float`: `5 / 3` gives `1.6666666666666667`.
+2. `//` is **floor division**, the largest integer not exceeding the quotient. So `5 // 3` is `1` and `-4 // 3` is `-2`.
+3. `%` is the **remainder**: `5 % 3` is `2`. The modulo operator is one of the foundations of discrete mathematics, and it and `//` are both carried out by any modern processor in a few clock cycles, so we count each of them as a single elementary operation.
+
+<RemarkBlock title="Floors and remainders in Python">
+For integers `a` and `b > 0`, `a // b` is $\lfloor a/b \rfloor$ and `a % b` is $a \bmod b$ as defined in [Definition 2.19](/courses/algorithms/lesson-2#def-2-3). The identity $z = b\lfloor z/b\rfloor + (z \bmod b)$ therefore reads
+
+```python
+a == b * (a // b) + a % b
+```
+
+and holds for every integer `a`. Flooring rather than truncation is what makes it hold for negative `a`.
+</RemarkBlock>
+
+<ProblemBlock>
+Verify that `a % b` and `a - (a // b) * b` are equal, first for $b = 3$ and $a = 7, 6, 0, -1, -4$, and then in general.
+
+Some languages, C++ among them, define integer division by truncation towards zero instead, so that `-4 / 3` is `-1`. What must the remainder then be for the identity to survive, and what happens to the guarantee $0 \leqslant a \bmod b < b$?
+</ProblemBlock>
+
+Compound expressions are read by **precedence**: `**` binds most tightly, then `*`, `/`, `//` and `%`, then `+` and `-`.
+
+```python
+print(2 + 3 * 4)   # 14, not 20
+print(5 + 4 % 3)   # 6, not 0   (% binds as tightly as * and /)
+print(2 ** 3 * 4)  # 32, not 4096
+```
+
+Operators of equal precedence are read by **associativity**. Most associate to the left; exponentiation associates to the right.
+
+```python
+print(5 - 4 - 3)    # -2, not 4
+print(4 ** 3 ** 2)  # 4 ** 9 = 262144, not 64 ** 2 = 4096
+print((4 ** 3) ** 2)  # 4096
+```
+
+### Logical Operators
+
+The three logical connectives, **negation**, **conjunction** and **disjunction**, are implemented as the keywords `not`, `and` and `or`. They act on `bool` values and are fixed by these tables, in which `T` and `F` abbreviate `True` and `False`.
+
+| `a` | `not a` |
+| --- | --- |
+| T | F |
+| F | T |
+
+| `a` | `b` | `a and b` | `a or b` |
+| --- | --- | --- | --- |
+| T | T | T | T |
+| T | F | F | T |
+| F | T | F | T |
+| F | F | F | F |
+
+So `a and b` holds exactly when both do, `a or b` when at least one does, and `not a` reverses the value. All three are reserved words and are part of the syntax of the language: they cannot be reassigned or used as names, which is what keeps the logical tests inside an algorithm free of ambiguity.
+
+Both `and` and `or` stop as soon as the answer is settled: in `a and b` the expression `b` is never evaluated when `a` is `False`, and in `a or b` it is never evaluated when `a` is `True`.
+
+```python
+(3 != 2) and (5 % 3 == 0)   # False, since 5 % 3 is 2
+```
+
+### The Operators in One Place
+
+| Category | Operators |
+| --- | --- |
+| Arithmetic | `+`, `-`, `*`, `/`, `//`, `**`, `%`, unary `-`, unary `+` |
+| Relational | `<`, `<=`, `>`, `>=`, `==`, `!=` |
+| Assignment | `=`, `+=`, `-=`, `*=`, `/=`, `//=`, `**=`, `%=`, `<<=`, `>>=` |
+| Logical | `and`, `or`, `not` |
+
+The compound assignments abbreviate an update in place: `total += x` means `total = total + x`.
+
+For now we are not covering the bitwise operators (`<<`, `>>`, `&`, `|`, `^`, `~`, `&=`, `|=`, `^=`). Since `<<=` and `>>=` depend on bitwise shifts, we leave those aside in this lesson too.
+
+## Variables and State
+
+An equation such as $y = x^2$ ties $y$ to $x$ permanently: change $x$ and $y$ changes with it. Assignment does no such thing. It creates a **binding**, at one moment in time, between a name and one object in memory, and the binding stands until it is replaced.
+
+```python
+pi = 3.14159
+radius = 11.0
+area = pi * (radius ** 2)
+radius = 14.0
+```
+
+The third statement evaluates `pi * (radius ** 2)` to the single `float` `380.13239` and binds `area` to it. The fourth rebinds `radius`, and `area` is untouched: it is bound to a number, not to a formula. This is what lets Heron's method overwrite its guess $g$ at every step while the input $x$ stays where it is.
+
+### Names and Comments
+
+A program has to be checked by a reader, and a correct program with opaque names is hard to check. The `#` symbol begins a comment, which the interpreter ignores.
+
+```python
+a = 3.14159
+b = 11.2
+c = a * (b ** 2)
+
+pi = 3.14159
+diameter = 11.2
+area = pi * ((diameter / 2.0) ** 2)
+```
+
+The two blocks compute different numbers, and only the second makes it visible which one is the area of a circle: the first squares a diameter where it should square a radius, and its names hide the fact.
+
+### Multiple Assignment
+
+Several names may be bound at once. Every expression on the right of the `=` is evaluated in full before any name on the left is rebound, so the two sides do not interfere.
+
+```python
+x, y = 2, 3
+x, y = y, x
+
+print("x is", x)   # x is 3
+print("y is", y)   # y is 2
+```
+
+Exchanging two values therefore needs no third name to hold one of them.
+
+<ProblemBlock>
+Start from `a, b = 1, 1` and perform `a, b = b, a + b` three times. Give the values of `a` and `b` after each of the three steps, and name the sequence they run through. Then say what `a, b = b, a + b` would produce if the right-hand side were evaluated one name at a time, left to right.
+</ProblemBlock>
+
+## Numbers in Other Bases
+
+The string $2812$ is a representation of a number rather than the number itself. Each digit occupies a position whose value is a power of ten:
+
+$$
+2812 = 2 \cdot 10^3 + 8 \cdot 10^2 + 1 \cdot 10^1 + 2 \cdot 10^0 .
+$$
+
+The rightmost digit sits in the units place, $10^0 = 1$, and each position to its left is worth ten times the one before, so the leftmost $2$ of $2812$ stands for two thousand while the rightmost stands for two. This is a **positional numeral system**: what a digit means depends on where it sits.
+
+Ten is a convention of anatomy rather than of mathematics, and for many purposes an awkward one. It is divisible by only four numbers, $1, 2, 5$ and $10$, which limits how easily fractions can be handled; twelve, divisible six ways by $1, 2, 3, 4, 6$ and $12$, would serve better. More to the point here, a digital circuit holds two voltage levels, high and low, so base two is the natural language of a machine: in binary, arithmetic is carried out directly by sequences of logic gates.
+
+That every natural number has exactly one representation of this shape in any base $b > 1$ is [Theorem 2.21](/courses/algorithms/lesson-2#thm-2-6) of the last lesson, and the notation is fixed by its [corollary](/courses/algorithms/lesson-2#cor-2-1). Read as a statement about digit strings, it says that the **base-$b$ expansion** of $n \in \mathbb{N}_0$ is the string $d_r d_{r-1} \cdots d_0$ satisfying three conditions:
+
+1. $n = d_r b^r + d_{r-1}b^{r-1} + \cdots + d_0 b^0$;
+2. every digit satisfies $0 \leqslant d_i < b$;
+3. if $n > 0$ then the leading digit $d_r$ is not $0$, and the expansion of $0$ is the string $0$ in every base.
+
+Each condition earns its place. The first says the digits record how many copies of each power of $b$ are wanted; in decimal the places from the right are units, tens, hundreds, and in binary they are $1, 2, 4, 8, 16, \ldots$. The second restricts the available digits to $0, 1, \ldots, b-1$, and without it uniqueness fails: if $\text{X}$ were a decimal digit standing for ten, then $\text{X}2$ and $102$ would both represent one hundred and two. The third bans leading zeros, without which $01423$ and $1423$ would be different strings for one number.
+
+Following the corollary we write
+
+$$
+(d_r d_{r-1} \cdots d_0)_b = d_r b^r + d_{r-1} b^{r-1} + \cdots + d_0 b^0
+$$
+
+for the number with this expansion, and a string carrying no subscript is decimal.
+
+<RemarkBlock title="Names of the small bases">
+The base-$2$, $3$, $8$, $10$ and $16$ expansions are called binary, ternary, octal, decimal and hexadecimal. Bases past ten need more than the ten digits, and the convention is to carry on with letters: $\text{A} = 10$, $\text{B} = 11$, and so on up to $\text{Z} = 35$.
+</RemarkBlock>
+
+<ExampleBlock title="One number in six bases">
+The decimal expansion of $1023$ is $1023$ itself. Since $1023 = 2^{10} - 1$, every power of two from $2^0$ to $2^9$ occurs exactly once and the binary expansion is ten ones. For base thirty-six, $1023 = 28 \cdot 36 + 15$, and $28$ is $\text{S}$ while $15$ is $\text{F}$. Altogether
+
+$$
+1023 = (1111111111)_2 = (1101220)_3 = (1777)_8 = (1023)_{10} = (3\text{FF})_{16} = (\text{SF})_{36} .
+$$
+</ExampleBlock>
+
+Python writes the three bases a machine uses with `bin`, `oct` and `hex`, each returning a string carrying a prefix that names the base:
+
+```python
+n = 1023
+
+bin(n)   # '0b1111111111'
+oct(n)   # '0o1777'
+hex(n)   # '0x3ff'
+```
+
+The same prefixes may be typed directly as literals, so the conversions can be checked against each other:
+
+```python
+a = 0b1111111111
+b = 0o1777
+c = 0x3FF
+
+a == b == c == 1023   # True
+```
+
+For any other base, `int` takes the base as a second argument and reads a string written in it:
+
+```python
+int('1101220', 3)   # 1023
+int('sf', 36)       # 1023
+```
+
+<ProblemBlock>
+Find the binary, ternary, octal, hexadecimal and base-$36$ expansions of $1729$ by hand, using $\text{A}$ to $\text{F}$ as the extra hexadecimal digits and $\text{A}$ to $\text{Z}$ for base thirty-six. Check each against `int`, and against `bin`, `oct` and `hex`.
+</ProblemBlock>
+
+<ProblemBlock>
+A number has octal expansion $(2745)_8$. Give its decimal value and its hexadecimal expansion.
+</ProblemBlock>
+
+<ProblemBlock>
+Let $b > 1$. Write down, in terms of $b$, the smallest and the largest number whose base-$b$ expansion has exactly three digits.
+</ProblemBlock>
+
+# Branching
+
+Everything written so far is a **straight-line program**: the statements run in the order they appear, each exactly once. Such a program is easy to reason about, and it is sharply limited. If one atomic operation takes one unit of time, a straight-line program of $N$ lines takes at most $N$ units however large its input, because no line ever runs twice.
+
+To do better the interpreter must be allowed to choose its own path through the text. The first mechanism for this is **branching**: a test is evaluated, and the block of statements that runs next depends on the answer.
+
+## Conditional Statements
+
+The basic branching construct is `if`–`else`. It consists of a test evaluating to `True` or `False`, a block run when the test is `True`, and an optional `else` block run when it is `False`.
+
+Python marks the extent of a block by **indentation**. Where other languages use braces or an `end` keyword, here the whitespace is the syntax, and the visual shape of the program is its logical shape.
+
+```python
+x = 14
+
+if x % 2 == 0:
+    print("The integer is even.")
+else:
+    print("The integer is odd.")
+
+print("Branching complete.")
+```
+
+The test uses `x % 2`, the remainder on division by two, which is the last digit of the binary expansion of `x`. It is `0` for even `x` and `1` for odd. The final `print` is not indented, so it belongs to neither block and runs either way; indenting it by four spaces would make it part of the `else` and suppress it for even `x`.
+
+Because indentation carries meaning, a long expression cannot simply be broken across lines at will. A backslash at the end of a line continues it explicitly, and a line inside unclosed brackets continues implicitly.
+
+```python
+# explicit continuation
+alpha = 1.61803398875 + \
+        2.71828182845 + \
+        3.14159265359
+
+# implicit continuation, inside parentheses
+beta = (1.61803398875 +
+        2.71828182845 +
+        3.14159265359)
+```
+
+## Nested Conditionals
+
+A block inside a branch may itself branch, which builds a decision tree.
+
+Where the cases are mutually exclusive, a chain of `else` blocks each containing one `if` grows an extra level of indentation per case. The keyword `elif` collapses the chain: its test is evaluated exactly when every test above it has come out `False`.
+
+```python
+n = 15
+
+if n % 2 == 0:
+    if n % 3 == 0:
+        print("n is a multiple of 6.")
+    else:
+        print("n is even, but not divisible by 3.")
+elif n % 3 == 0:
+    print("n is odd and divisible by 3.")
+else:
+    print("n is not divisible by 2 or 3.")
+```
+
+## Compound Tests and Updating State
+
+Tests may be combined with `and`, `or` and `not`. How they are combined changes how much work the program does.
+
+Take the problem of returning the largest positive number among $a$, $b$ and $c$, or, if none of them is positive, the smallest of the three. Each of the three is positive or not, so there are $2^3 = 8$ cases, and a program with one branch per case tests the same three comparisons over and over.
+
+Binding a provisional answer and updating it only when a later value beats it replaces the eight cases by three independent tests:
+
+```python
+a, b, c = -5, 12, 7
+
+# if none is positive the answer is the smallest, so start there
+target = min(a, b, c)
+
+if a > 0:
+    target = a
+if b > 0 and b > target:
+    target = b
+if c > 0 and c > target:
+    target = c
+
+print(target)   # 12
+```
+
+The built-in `min` returns the smallest of its arguments, and `max` the largest. Each of the three variables has its sign examined once.
+
+## Conditional Expressions
+
+For a choice between two values rather than between two blocks of work, Python supplies the **conditional expression**, which resolves an entire `if`–`else` into a single evaluable expression:
+
+```
+expression_if_true if test else expression_if_false
+```
+
+A variable may therefore be bound according to a test without a multi-line block. The absolute value of [Definition 1.65](/courses/algorithms/lesson-1#def-1-26) is given by cases, so there are several ways to compute it. The most direct is a standard `if` block:
+
+```python
+x = -10
+
+if x < 0:
+    x = -x
+```
+
+For a body consisting of a single short statement, Python permits writing the block on the same line as the `if`:
+
+```python
+if x < 0: x = -x   # only for very short statements
+```
+
+One might also try to avoid branching entirely, exploiting the fact that `True` and `False` behave as $1$ and $0$ in arithmetic:
+
+```python
+y = (x < 0) * (-x) + (x >= 0) * x   # this is awful
+```
+
+This works, but it is unreadable, evaluates both branches unconditionally, and hides the case split inside a multiplication. The conditional expression is the clean way:
+
+```python
+y = x if x >= 0 else -x
+```
+
+Python also provides the built-in `abs` for this purpose, so `abs(-10)` returns `10`.
+
+<ProblemBlock>
+Using conditional expressions and no `if` statements, write single-line definitions of
+
+1. the sign of $x$, which is $-1$, $0$ or $1$ according as $x$ is negative, zero or positive;
+2. the larger of $x$ and $y$, without using `max`;
+3. the distance $|x - y|$ between two reals, without using `abs`.
+</ProblemBlock>
+
+## Constant Time
+
+Branching widens what a program can express without overcoming the limitation of straight-line execution. Each block is entered at most once on a run, so if one atomic operation takes one unit of time, a branching program of $N$ lines can never exceed $N$ units, and its maximum running time is hard-bounded by a constant $k \leqslant N$.
+
+<DefinitionBlock title="Constant time">
+An algorithm runs in **constant time** if there is a constant $k$, depending on the algorithm alone, such that the algorithm performs at most $k$ atomic operations on every input, whatever the size or magnitude of that input.
+</DefinitionBlock>
+
+Every straight-line program runs in constant time, and so does every branching program, with $k$ the number of lines.
+
+<RemarkBlock title="Beyond constant time">
+Constant-time algorithms are highly restrictive. Consider computing the factorial of an integer $n$. It requires $n - 1$ multiplications, and $n$ is not bounded, so no fixed number of multiplication statements serves for every $n$; a program with one hard-coded branch per value of $n$ would need infinitely many branches and would violate the finiteness in the definition of an algorithm. The same objection meets the reading of the base-$b$ digits of a number, whose count grows like $\log_b n$. To reach computations whose length scales with the input, the machinery has to be widened to admit cyclic control flow.
+</RemarkBlock>
+
+<ProblemBlock>
+Let `a`, `b` and `c` be the coefficients of $ax^2 + bx + c$. Write a program that computes the discriminant $\Delta = b^2 - 4ac$ and reports whether the polynomial has two distinct real roots, one repeated real root, or none. Treat $a = 0$ separately, where the expression is linear rather than quadratic, and say what your program should report when $a = b = 0$.
+</ProblemBlock>
+
+<ProblemBlock>
+Consider the rule which replaces an integer $n$ by $3n + 1$ when $n$ is odd and by $n/2$ when $n$ is even. Using conditional expressions, write a program that applies the rule three times in succession to a given positive integer. Check that starting from $n = 7$ it produces $34$, and find a starting value below $10$ from which three applications return the starting value itself.
+</ProblemBlock>
+
+# Iteration
+
+Branching programs are bound by constant time: each instruction is executed at most once, so the whole computation is capped by the static length of the source. The base expansions of the first chapter showed the limitation directly. Every step applied the same pair of operations, `//` and `%`, to the current quotient, and with no way of repeating those operations automatically we performed each step by hand. Computing the factorial of $n$, testing whether a number is prime, extracting the digits of an arbitrarily large base expansion: these are tasks whose duration scales with the input, and no branching program can accommodate them.
+
+The remedy is **iteration**: a control structure that redirects execution back to an instruction already passed, creating a cycle. Where branching gives us trees, iteration gives us loops.
+
+<DefinitionBlock title="Iteration">
+An **iteration**, or **loop**, is a control structure that sends execution back to an instruction it has already passed, so that a block of statements runs repeatedly. How many times it runs is decided by the state of the computation while it runs, not by the length of the program.
+</DefinitionBlock>
+
+<figure class="fig">
+  <svg viewBox="0 0 500 200" width="500" role="img" aria-label="A flowchart for a loop: a test with two exits, the true exit leading into the loop body and back to the test, the false exit leading past the loop."><g fill="none" stroke="currentColor" stroke-width="1.3"><polygon points="130,40 200,78 130,116 60,78"/><rect x="292" y="60" width="180" height="36" rx="6"/></g><g fill="none" stroke="currentColor" stroke-width="1.3" class="hl"><rect x="55" y="142" width="150" height="38"/></g><g fill="none" stroke="currentColor" stroke-width="1.2"><line x1="130" y1="8" x2="130" y2="36"/><polyline points="125,30 130,39 135,30"/><line x1="200" y1="78" x2="288" y2="78"/><polyline points="282,73 291,78 282,83"/><line x1="130" y1="116" x2="130" y2="138"/><polyline points="125,132 130,141 135,132"/><polyline points="55,161 24,161 24,78 56,78"/><polyline points="50,73 59,78 50,83"/></g><g font-size="13" text-anchor="middle"><text x="130" y="82">test</text><text x="382" y="83">next statement</text><text x="130" y="166" class="hl">loop body</text></g><g font-size="12"><text x="140" y="133">true</text><text x="244" y="71" text-anchor="middle">false</text></g></svg>
+  <figcaption>Figure 3.2. The shape of a loop. The test is evaluated, the body runs when it holds, and control returns to the test; the loop is left by the other exit.</figcaption>
+</figure>
+
+## The While Loop
+
+Python's `while` statement has the syntax of `if`: a test, a colon, and an indented body. The test is evaluated; if it is `True` the body runs in full and control returns to the test; if it is `False` the body is skipped and execution continues after the loop.
+
+The following program computes $x^2$ by adding $x$ to a running total $x$ times.
+
+```python
+x = 3
+ans = 0
+num_iterations = 0
+
+while num_iterations != x:
+    ans = ans + x
+    num_iterations = num_iterations + 1
+
+print(f"{x} squared is {ans}")
+```
+
+Recording the values of the variables each time the test is reached, as though one were the interpreter, is called **hand simulation**, and it is the most reliable way to see what a loop does.
+
+| Test evaluation | `x` | `ans` | `num_iterations` | Test |
+| --- | --- | --- | --- | --- |
+| 1st | 3 | 0 | 0 | `True` |
+| 2nd | 3 | 3 | 1 | `True` |
+| 3rd | 3 | 6 | 2 | `True` |
+| 4th | 3 | 9 | 3 | `False` |
+
+On the fourth evaluation `num_iterations` has reached `x`, and the program prints `3 squared is 9`.
+
+Whether it stops at all depends on `x`, and there are three cases. If $x = 0$, the test fails at once, the body never runs, and `0 squared is 0` is printed. If $x > 0$, the counter starts below `x` and rises by exactly one per pass, so after $x$ passes it equals `x` and the loop ends with the right answer. If $x < 0$, the counter runs through $0, 1, 2, \ldots$ and never equals a negative number: the test is never `False`, and the program runs forever. This is an **infinite loop**.
+
+Weakening the test to `num_iterations < abs(x)` stops the loop after `abs(x)` passes, but each pass still adds the negative number `x`, so the program would announce that $(-3)^2 = -9$. The body has to be corrected too:
+
+```python
+x = -3
+ans = 0
+num_iterations = 0
+
+while num_iterations < abs(x):
+    ans = ans + abs(x)
+    num_iterations = num_iterations + 1
+
+print(f"{x} squared is {ans}")   # -3 squared is 9
+```
+
+<ExampleBlock title="The leading digit">
+Floor division by ten discards the last decimal digit, so applying it until one digit is left leaves the first digit. How many times it must be applied is not known before the loop starts, which is what a `while` loop is for.
+
+```python
+n = 72658489290098
+n = abs(n)
+
+while n >= 10:
+    n = n // 10
+
+print(n)   # 7
+```
+</ExampleBlock>
+
+Two further pieces of Python are needed for the problems below. Writing `+` between two strings joins them end to end, so `'X' + 'X'` is `'XX'`. And `input(prompt)` prints its prompt, waits for the user to type a line, and returns what was typed as a string; `int` converts a string of digits to the integer it denotes, so `int(input('n? '))` reads a number.
+
+<ProblemBlock>
+The program below should print the letter `X` a given number of times. Replace the comment by a `while` loop that appends `'X'` to `to_print` exactly `num_x` times, and say what your loop does when the user enters $0$ or a negative number.
+
+```python
+num_x = int(input('How many times should I print the letter X? '))
+to_print = ''
+# append X to to_print num_x times
+print(to_print)
+```
+</ProblemBlock>
+
+## Leaving a Loop Early
+
+A `break` statement ends the loop containing it at once and passes control to the first statement after it, without returning to the test.
+
+```python
+# the smallest positive integer divisible by both 11 and 12
+x = 1
+
+while True:
+    if x % 11 == 0 and x % 12 == 0:
+        break
+    x = x + 1
+
+print(x, 'is divisible by 11 and 12')   # 132 is divisible by 11 and 12
+```
+
+The test `while True` never fails, so the `break` is the only way out and carries the whole termination argument. This arrangement suits a loop whose exit condition is natural to check partway through the body rather than at the top.
+
+Where one loop sits inside another, a `break` ends only the loop that immediately contains it; the outer loop carries on.
+
+<ProblemBlock>
+Write a program that reads ten integers, one at a time, and then prints the largest odd number among them, or a message saying that none was odd. Do not use `max`.
+</ProblemBlock>
+
+## The For Loop
+
+The loops above share a pattern: a counter is set up, tested at the top, and advanced at the bottom of the body. The `for` statement does that bookkeeping itself. Its form is
+
+```
+for variable in sequence:
+    body
+```
+
+The variable is bound to the first entry of the sequence and the body runs; then to the second, and the body runs again; and so on until the sequence is exhausted or a `break` intervenes.
+
+```python
+total = 0
+
+for num in (77, 11, 3):
+    total = total + num
+
+print(total)   # 91
+```
+
+The object `(77, 11, 3)` is a **tuple**, an ordered finite sequence written in parentheses.
+
+### The Range Function
+
+The sequence is most often produced by `range`, which generates a progression of integers and takes one, two or three arguments.
+
+With one argument, `range(stop)` gives $0, 1, \ldots, \text{stop} - 1$.
+
+```python
+for i in range(4):
+    print(i)     # 0, then 1, then 2, then 3
+```
+
+With two, `range(start, stop)` gives $\text{start}, \text{start}+1, \ldots, \text{stop}-1$. The lower end is included and the upper end is not.
+
+```python
+total = 0
+
+for x in range(5, 11):
+    total = total + x
+
+print(total == 5 + 6 + 7 + 8 + 9 + 10)   # True
+```
+
+With three, `range(start, stop, step)` gives $\text{start}, \text{start} + \text{step}, \text{start} + 2\,\text{step}, \ldots$, and stops before reaching `stop`. For positive `step` the last entry is the largest $\text{start} + i\,\text{step}$ below `stop`; a negative `step` descends instead, so `range(40, 5, -10)` gives $40, 30, 20, 10$.
+
+```python
+total = 0
+
+for x in range(10, 3, -1):
+    if x % 2 == 1:
+        total = total + x
+
+print(total)   # 9 + 7 + 5 = 21
+```
+
+Choosing the step to land on the right numbers is often more trouble than testing them inside the body. The following sums the odd numbers between `m` and `n` whatever the parity of `m`:
+
+```python
+m, n = 4, 10
+total = 0
+
+for x in range(m, n + 1):
+    if x % 2 == 1:
+        total = total + x
+
+print(total)   # 5 + 7 + 9 = 21
+```
+
+The two-argument form covers the one-argument form: `range(0, 3)` produces the same sequence as `range(3)`. The entries are produced one at a time as the loop asks for them rather than stored all at once, so `range(1000000)` costs no more memory than `range(3)`.
+
+<RemarkBlock title="Which loop to use">
+A `for` loop is the right choice when the number of passes is settled before the loop begins, since `range` then states that number outright and no counter can be mismanaged. A `while` loop is the right choice when it is not: the leading-digit program above stops when the number falls below ten, and how many divisions that takes is a fact about the input rather than about the program.
+</RemarkBlock>
+
+<ExampleBlock title="Squaring by repeated addition again">
+The squaring program loses its counter entirely when written with `for`:
+
+```python
+x = -3
+ans = 0
+
+for num_iterations in range(abs(x)):
+    ans = ans + abs(x)
+
+print(f"{x} squared is {ans}")   # -3 squared is 9
+```
+
+There is no explicit test and no explicit increment; `range` supplies both.
+</ExampleBlock>
+
+### Reassigning the Loop Variable
+
+Assigning to the loop variable inside the body does not disturb the loop.
+
+```python
+for i in range(2):
+    print(i)
+    i = 0
+    print(i)
+```
+
+This prints `0`, `0`, `1`, `0` and stops. The sequence is fixed when the `for` statement is first reached, and at the start of each pass the variable is rebound to the next entry of it, whatever happened to the variable in between. The loop is equivalent to
+
+```python
+index = 0
+last_index = 1
+
+while index <= last_index:
+    i = index
+    print(i)
+    i = 0
+    print(i)
+    index = index + 1
+```
+
+For the same reason, changing a variable that was used in the `range` call has no effect, because the call is evaluated once:
+
+```python
+x = 1
+
+for i in range(x):
+    print(i)
+    x = 4
+
+# prints 0, and nothing else
+```
+
+An inner `for` is a different matter: its `range` call is reached afresh on every pass of the outer loop and so is evaluated again.
+
+```python
+x = 3
+
+for j in range(x):
+    print('Outer')
+    for i in range(x):
+        print('  Inner')
+        x = 2
+```
+
+The outer `range(x)` is evaluated once, with $x = 3$, so the outer loop makes three passes. The inner `range(x)` sees $x = 3$ on the first pass and $x = 2$ afterwards, giving $3 + 2 + 2 = 7$ inner passes in total.
+
+### Iterating Over a String
+
+A string is a sequence of characters. Its positions are numbered from $0$, so a string of length $k$ occupies positions $0, 1, \ldots, k-1$: `len(s)` gives the length, `s[i]` gives the character at position `i`, and the slice `s[i:j]` gives the characters at positions `i` up to but not including `j`. That upper end is excluded for the same reason it is excluded from `range`, and the two conventions agree: `s[0:len(s)]` is the whole of `s`, and the positions it covers are exactly those produced by `range(len(s))`.
+
+Combined with `in`, the `for` statement walks a string directly, binding the variable to one character at a time and dispensing with the positions altogether.
+
+```python
+total = 0
+
+for c in '12345678':
+    total = total + int(c)
+
+print(total)   # 36
+```
+
+<ProblemBlock>
+Write a program that computes $5 + 6 + \cdots + 100$ with a `for` loop, and check the result against the closed form for [an arithmetic progression](/courses/algorithms/lesson-2#ex-2-9) obtained in the last lesson. Then do the same for $5 + 7 + 9 + \cdots + 99$, once by choosing the step of the `range` and once by testing inside the body.
+</ProblemBlock>
+
+## Nested Loops
+
+A loop inside a loop runs the inner loop to completion on every pass of the outer one.
+
+<ExampleBlock title="Patterns">
+An $n \times n$ block of asterisks needs one loop for the rows and one for the columns:
+
+```python
+n = 5
+
+for row in range(n):
+    for col in range(n):
+        print('*', end='')
+    print()
+```
+
+```
+*****
+*****
+*****
+*****
+*****
+```
+
+The bare `print()` after the inner loop ends the line. Letting the inner range depend on the outer variable changes the shape:
+
+```python
+n = 5
+
+for row in range(n):
+    print(row, end=' ')
+    for col in range(row):
+        print('*', end=' ')
+    print()
+```
+
+```
+0
+1 *
+2 * *
+3 * * *
+4 * * * *
+```
+
+Row $k$ carries $k$ asterisks, so the block becomes a triangle.
+</ExampleBlock>
+
+## Continue and Pass
+
+Two keywords sit alongside `break`. A `continue` abandons the rest of the current pass and goes straight to the next one: back to the test for a `while`, on to the next entry for a `for`. A `pass` does nothing, and exists because Python's syntax requires a statement in places where no action is wanted.
+
+```python
+for n in range(200):
+    if n % 3 == 0:
+        continue
+    elif n == 8:
+        break
+    else:
+        pass
+    print(n, end=' ')
+
+# 1 2 4 5 7
+```
+
+The multiples of three never reach the `print`, the loop ends when `n` reaches $8$, and the remaining values pass through the `else` branch and are printed.
+
+## Divisibility and Primality
+
+<DefinitionBlock title="Divisibility">
+Let $d, n \in \mathbb{Z}$. We say $d$ **divides** $n$, written $d \mid n$, if $n = dq$ for some $q \in \mathbb{Z}$; equivalently, for $d \neq 0$, if $n \bmod d = 0$. In Python this is the test `n % d == 0`.
+</DefinitionBlock>
+
+<DefinitionBlock title="Prime and composite">
+An integer $n \geqslant 2$ is **prime** if its only positive divisors are $1$ and $n$, and **composite** otherwise. The integers $0$ and $1$ and the negative integers are neither.
+</DefinitionBlock>
+
+There is an asymmetry here worth naming. Checking that $91$ is composite takes a single operation once the divisor $7$ is in hand, since `91 % 7 == 0` settles it; *finding* that divisor is the work. Read as an instruction, the definition says to test every candidate between $2$ and $n - 1$ and to stop at the first one that divides.
+
+```python
+n = 91
+is_prime = n >= 2
+
+for factor in range(2, n):
+    if n % factor == 0:
+        is_prime = False
+        break
+
+if is_prime:
+    print(f'{n} is prime')
+else:
+    print(f'{n} is not prime')
+
+# 91 is not prime
+```
+
+A single divisor settles the question, which is why the loop breaks rather than finishing: one witness is enough to establish compositeness, and the rest of the candidates would tell us nothing more. Wrapping the whole thing in a second loop lists the primes below a bound:
+
+```python
+for n in range(2, 100):
+    is_prime = True
+    for factor in range(2, n):
+        if n % factor == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(n, end=' ')
+
+# 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97
+```
+
+### Trial Division to the Square Root
+
+Testing every candidate up to $n - 1$ is far more work than the definition really demands.
+
+<PropositionBlock title="A composite number has a small divisor">
+Let $n \geqslant 2$. Then $n$ is composite if and only if some integer $d$ with $2 \leqslant d \leqslant \sqrt{n}$ divides $n$.
+</PropositionBlock>
+
+<DiscussionBlock>
+Divisors come in pairs: if $d \mid n$ then $d$ and $n/d$ are both divisors and their product is $n$. A product of two numbers both exceeding $\sqrt{n}$ exceeds $n$, so the two members of a pair cannot both lie above $\sqrt{n}$, and one of them is at or below it. That is the whole content of the statement, and the proof only has to pick the right member of the right pair. Taking the least divisor above $1$ makes the choice automatic, since its partner is then the larger of the two and the inequality $d \leqslant n/d$ is available to square. The converse direction is immediate: a divisor in that range is neither $1$ nor $n$, because $\sqrt{n} < n$ once $n \geqslant 2$.
+</DiscussionBlock>
+
+<ProofBlock>
+Suppose $n$ is composite. The set $D = \{\, d \in \mathbb{Z} : d \geqslant 2 \text{ and } d \mid n \,\}$ contains $n$, so it is non-empty; let $d$ be its least element and write $n = dq$ with $q \in \mathbb{Z}$, so that $q \geqslant 1$ and $q \mid n$.
+
+We first rule out $q = 1$. If $q = 1$ then $d = n$. But $n$ is composite, so it has a divisor $e$ with $1 < e < n$; that $e$ lies in $D$ and is smaller than $n = d$, contradicting the minimality of $d$. Hence $q \geqslant 2$, so $q \in D$ and therefore $q \geqslant d$. Consequently
+
+$$
+d^2 \leqslant dq = n ,
+$$
+
+so $d \leqslant \sqrt{n}$.
+
+Conversely, suppose $2 \leqslant d \leqslant \sqrt{n}$ and $d \mid n$. From $n \geqslant 2$ we get $\sqrt{n} < n$, so $d \neq n$, and $d \neq 1$ by hypothesis. Thus $n$ has a positive divisor other than $1$ and $n$, so it is composite.
+</ProofBlock>
+
+Only the integers up to $\sqrt{n}$ need be tested, and $2$ can be dealt with separately so that the loop skips the even candidates:
+
+```python
+n = 1010809
+is_prime = n >= 2
+
+if n > 2 and n % 2 == 0:
+    is_prime = False
+else:
+    max_factor = round(n ** 0.5)
+    for factor in range(3, max_factor + 1, 2):
+        if n % factor == 0:
+            is_prime = False
+            break
+
+print(f'{n} is prime: {is_prime}')   # 1010809 is prime: True
+```
+
+`round(n ** 0.5)` returns either $\lfloor \sqrt{n} \rfloor$ or one more, never less, so the loop may test one candidate too many and never one too few.
+
+The saving is large. The first program tests up to $n - 2$ candidates and the second about $\sqrt{n}/2$; for $n = 1010809$ that is the difference between a million tests and roughly five hundred. Python's `time` module measures it. The statement `import time` makes the module's tools available, and `time.time()` returns the current time in seconds. A colon inside the braces of an f-string says how to format the value: `:.2f` prints it with two digits after the decimal point.
+
+```python
+import time
+
+n = 1010809
+
+time0 = time.time()
+is_prime_basic = True
+for factor in range(2, n):
+    if n % factor == 0:
+        is_prime_basic = False
+        break
+time1 = time.time()
+print(f'Basic: {(time1 - time0) * 1000:.2f} ms')
+
+time0 = time.time()
+is_prime_fast = n >= 2
+if n > 2 and n % 2 == 0:
+    is_prime_fast = False
+else:
+    max_factor = round(n ** 0.5)
+    for factor in range(3, max_factor + 1, 2):
+        if n % factor == 0:
+            is_prime_fast = False
+            break
+time1 = time.time()
+print(f'Optimised: {(time1 - time0) * 1000:.2f} ms')
+
+print(is_prime_basic == is_prime_fast)   # True
+```
+
+The two agree, and on an ordinary machine the first takes tens of milliseconds where the second takes a small fraction of one.
+
+### Searching for the $n$th Object
+
+Finding the $n$th number with a given property is a different shape of problem: the answer is not known in advance, so there is no range to run over. A counter of successes and a candidate that advances by one at a time turn it into a `while` loop.
+
+```python
+target = 5
+found = 0
+guess = 0
+
+while found <= target:
+    guess = guess + 1
+    if guess % 4 == 0 or guess % 7 == 0:
+        found = found + 1
+
+print(f'Counting from zero, entry {target} of the multiples of 4 or 7 is {guess}')
+# entry 5 is 16
+```
+
+The multiples of four or seven begin $4, 7, 8, 12, 14, 16$, and counting from zero the entry numbered $5$ is indeed $16$. Substituting the primality test for the divisibility test finds the $n$th prime:
+
+```python
+target = 10
+found = 0
+guess = 1
+
+while found <= target:
+    guess = guess + 1
+    is_prime = guess >= 2
+    if guess > 2 and guess % 2 == 0:
+        is_prime = False
+    else:
+        max_factor = round(guess ** 0.5)
+        for factor in range(3, max_factor + 1, 2):
+            if guess % factor == 0:
+                is_prime = False
+                break
+    if is_prime:
+        found = found + 1
+
+print(f'Counting from zero, prime {target} is {guess}')   # prime 10 is 31
+```
+
+The primes are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31$, and counting from zero the one numbered $10$ is $31$.
+
+<ProblemBlock>
+Write a program that prints the sum of the primes strictly between $2$ and $1000$, using a primality test nested inside a loop over the odd integers from $3$ to $999$. Then say how many candidate divisors your program tests in total, and how many the version without the square-root bound would test.
+</ProblemBlock>
+
+## Digits in an Arbitrary Base
+
+In the first chapter we read off base-$b$ expansions by hand, dividing by $b$, recording the remainder as the next digit from the right, and continuing with the quotient until it reached zero. Automating that needs a mechanism for repeating instructions until a condition is met, which we now have. The number of repetitions is the number of digits, and it is not known before the divisions are done.
+
+<PropositionBlock title="Digit extraction">
+Let $b > 1$ and $n \in \mathbb{N}$. Define $n_0 = n$ and $n_{k+1} = \lfloor n_k / b \rfloor$. Then $n_k = 0$ for some $k$, the least such $k$ is $m = \lfloor \log_b n \rfloor + 1$, and for $0 \leqslant i < m$
+
+$$
+n_i \bmod b = z_i ,
+$$
+
+where $z_{m-1} \cdots z_1 z_0$ is the base-$b$ expansion of $n$.
+</PropositionBlock>
+
+<DiscussionBlock>
+One pass of the loop performs the split $z = b\lfloor z/b \rfloor + (z \bmod b)$, which peels off the last digit and leaves the rest. So the claim is that iterating the split walks down the expansion one place at a time, and the way to say that is to identify $n_k$ explicitly: it should be the number whose digits are the top $m - k$ digits of $n$. Once that is set up as the inductive hypothesis the step is the split applied to it, and the only thing to check is that the remainder really is the digit $z_k$ and not some other residue, which is where the uniqueness half of [Theorem 2.21](/courses/algorithms/lesson-2#thm-2-6) is used. The count of steps then falls out: the sum defining $n_k$ is empty exactly when $k = m$, and is at least $1$ before that, because its leading digit is not zero.
+</DiscussionBlock>
+
+<ProofBlock>
+By [Corollary 2.22](/courses/algorithms/lesson-2#cor-2-1) the number $n$ has a unique expansion
+
+$$
+n = \sum_{i=0}^{m-1} z_i b^i, \qquad z_i \in \{0, \ldots, b-1\}, \quad z_{m-1} \neq 0, \quad m = \lfloor \log_b n \rfloor + 1 .
+$$
+
+We claim that
+
+$$
+n_k = \sum_{i=k}^{m-1} z_i b^{\,i-k} \qquad (0 \leqslant k \leqslant m).
+$$
+
+For $k = 0$ this is the expansion itself. Assume it for some $k < m$ and split off the term $i = k$:
+
+$$
+n_k = z_k + b\sum_{i=k+1}^{m-1} z_i b^{\,i-k-1} .
+$$
+
+The sum on the right is an integer and $0 \leqslant z_k < b$, so this is the division of $n_k$ by $b$ with quotient and remainder, and by the uniqueness of that division
+
+$$
+n_{k+1} = \left\lfloor \frac{n_k}{b} \right\rfloor = \sum_{i=k+1}^{m-1} z_i b^{\,i-k-1},
+\qquad
+n_k \bmod b = z_k ,
+$$
+
+which is the claim at $k+1$ together with the stated identity for the digits.
+
+At $k = m$ the sum is empty, so $n_m = 0$. For $k < m$ every term is non-negative and the term $i = m-1$ is $z_{m-1}b^{\,m-1-k} \geqslant 1$, so $n_k \geqslant 1$. Hence $m$ is the least index at which the sequence vanishes.
+</ProofBlock>
+
+The proposition describes exactly what the loop does. Digits are produced from the last to the first, so each new one is put in front of what has been built so far, and digits above nine are turned into letters: `str(d)` turns the number `d` into the string of its decimal digits, `ord(c)` gives the code number of the character `c`, `chr(k)` gives the character with code `k`, and the codes of `A` to `Z` run consecutively.
+
+```python
+n = 12345
+b = 17
+digits = ''
+
+while n > 0:
+    remainder = n % b
+    if remainder < 10:
+        digits = str(remainder) + digits
+    else:
+        digits = chr(ord('A') + remainder - 10) + digits
+    n = n // b
+
+print(digits)   # 28C3
+```
+
+<ExampleBlock title="Checking the expansion">
+Reading $(28\text{C}3)_{17}$ back gives
+
+$$
+2 \cdot 17^3 + 8 \cdot 17^2 + 12 \cdot 17 + 3 = 9826 + 2312 + 204 + 3 = 12345 ,
+$$
+
+so the loop has produced the digits the proposition promises.
+</ExampleBlock>
+
+<ProblemBlock>
+The loop above prints nothing when $n = 0$. Say why, in terms of the hypotheses of the proposition, and repair it so that it prints `'0'`. Then use it to find the base-$7$ and hexadecimal expansions of $9999$, and check them against the by-hand method of the first chapter.
+</ProblemBlock>
+
+<ProblemBlock>
+Write a program that repeatedly asks the user for a string and prints it back, stopping when the user enters `'done'`. It should then print `'Bye!'` followed by the number of strings entered, not counting `'done'`.
+</ProblemBlock>
+
+# Running Time
+
+Timing the two primality tests told us something about one machine on one afternoon. The number of instructions a program actually performs depends on the compiler and on the hardware, and we do not in any case know it exactly. What we want instead is a statement about the algorithm: how the amount of work grows as the input grows.
+
+<DefinitionBlock title="Elementary operation and running time">
+An **elementary operation** is one the machine performs in a bounded number of clock cycles independently of the values involved: an arithmetic operation or a comparison on numbers of bounded size, a read or a write of one stored value. Both `a // b` and `a % b` are elementary in this sense.
+
+The **running time** of an algorithm is the number of elementary operations it performs, counted as a function of its input.
+</DefinitionBlock>
+
+Two things still have to be pinned down: how the size of an input is to be measured, and how precisely we intend to count. The second comes first.
+
+## Landau Notation
+
+<DefinitionBlock title="Landau's $O$">
+Let $g : \mathbb{N} \to \mathbb{R}_{\geqslant 0}$. Then $O(g)$ is the set of functions $f : \mathbb{N} \to \mathbb{R}_{\geqslant 0}$ for which there exist $\alpha \in \mathbb{R}_{>0}$ and $n_0 \in \mathbb{N}$ with
+
+$$
+f(n) \leqslant \alpha \cdot g(n) \qquad \text{for all } n \geqslant n_0 .
+$$
+</DefinitionBlock>
+
+The constant $\alpha$ must not depend on $n$; were it allowed to, every function would lie in $O(1)$ and the definition would say nothing. Nor does the inequality have to hold everywhere: it may fail for finitely many $n$, so changing $f$ at the first million values leaves the statement untouched.
+
+Instead of $f \in O(g)$ one usually writes
+
+$$
+f = O(g), \qquad\text{or}\qquad f(x) = O\bigl(g(x)\bigr) \text{ as } x \to \infty ,
+$$
+
+read "$f$ is big-Oh of $g$". The equals sign here is not the symmetric one, since $O(g)$ is a set and $f$ is a member of it; even so the notation is the accepted one, and we use it.
+
+<ExampleBlock title="A cubic is $O(x^4)$">
+Take $f(x) = 4x^3 + 7x$ and $g(x) = x^4$. For $x \geqslant 1$ we have $x^3 \leqslant x^4$ and $x \leqslant x^4$, so
+
+$$
+4x^3 + 7x \leqslant 4x^4 + 7x^4 = 11x^4 ,
+$$
+
+and $\alpha = 11$ with $n_0 = 1$ meets the definition. Hence $4x^3 + 7x = O(x^4)$.
+</ExampleBlock>
+
+<ExampleBlock title="A tight bound">
+Take $f(n) = 3n^2 + 5n + 7$ and $g(n) = n^2$. For $n \geqslant 1$ we have $n \leqslant n^2$ and $1 \leqslant n^2$, so
+
+$$
+3n^2 + 5n + 7 \leqslant 3n^2 + 5n^2 + 7n^2 = 15n^2 ,
+$$
+
+and $\alpha = 15$ with $n_0 = 1$ serves. Hence $3n^2 + 5n + 7 = O(n^2)$.
+
+Here the bound grows at the same rate as $f$ itself, where the previous example bounded a cubic by a quartic. Both statements are true and the second gives away information, since $x^4$ outgrows $4x^3 + 7x$ outright; the identical argument with $\alpha = 11$ gives the sharper $4x^3 + 7x = O(x^3)$. A function lies in $O(g)$ for many different $g$, and the statement worth making is the one with the slowest-growing $g$ available.
+</ExampleBlock>
+
+<ExampleBlock title="When the definition fails">
+Not every pair of functions is related this way: $n^2$ is not $O(n)$. Suppose it were, so that $n^2 \leqslant \alpha n$ for some $\alpha > 0$ and all $n \geqslant n_0$. Dividing by $n$, which is positive, gives $n \leqslant \alpha$ for all $n \geqslant n_0$. But
+
+$$
+n = \max\bigl(n_0, \lceil \alpha \rceil\bigr) + 1
+$$
+
+satisfies $n \geqslant n_0$ and $n > \alpha$, which contradicts it. So no constant serves, and the direction of an $O$ statement is not reversible: $n = O(n^2)$ holds while $n^2 = O(n)$ does not.
+</ExampleBlock>
+
+The argument of the first two examples works whatever the exponents, and gives the statement one uses in practice.
+
+<PropositionBlock title="Polynomials">
+Let $f(n) = a_d n^d + a_{d-1}n^{d-1} + \cdots + a_1 n + a_0$ with every $a_i \geqslant 0$ and $d \in \mathbb{N}_0$. Then $f = O(n^d)$.
+</PropositionBlock>
+
+<DiscussionBlock>
+There is one inequality doing all the work: for $n \geqslant 1$ and $i \leqslant d$ we have $n^i \leqslant n^d$, because raising a number at least $1$ to a larger exponent cannot decrease it. Applying it to each term at once replaces every power by the top power, and what is left over is the sum of the coefficients, a constant. So the whole proof is that inequality applied $d+1$ times, and the constant $\alpha$ of the definition is just $a_d + \cdots + a_0$. The hypothesis that the coefficients are non-negative is what lets the terms be bounded one by one; without it the same bound still holds, but the absolute values of the coefficients have to be taken first.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $n \geqslant 1$. For each $i$ with $0 \leqslant i \leqslant d$ we have $n^i \leqslant n^d$, so $a_i n^i \leqslant a_i n^d$ since $a_i \geqslant 0$. Adding these $d+1$ inequalities,
+
+$$
+f(n) = \sum_{i=0}^{d} a_i n^i \;\leqslant\; \left(\sum_{i=0}^{d} a_i\right) n^d .
+$$
+
+Taking $\alpha = \sum_{i=0}^{d} a_i$, which is a positive constant unless every $a_i$ is $0$, and $n_0 = 1$, the definition is satisfied.
+</ProofBlock>
+
+<RemarkBlock title="The limit form">
+For a reader who has met limits there is a shorter route to most $O$ statements. Suppose $g(n) \neq 0$ from some point on and the ratio $f(n)/g(n)$ tends to a finite limit,
+
+$$
+\lim_{n \to \infty} \frac{f(n)}{g(n)} = L < \infty .
+$$
+
+Then $f = O(g)$: beyond some $n_0$ the ratio stays below $L + 1$, so $\alpha = L + 1$ meets the definition. The cubic example is settled in one line this way, since $(4x^3 + 7x)/x^4 \to 0$, and so is the tight bound, since $(3n^2 + 5n + 7)/n^2 \to 3$.
+
+The converse fails only because the ratio need not converge at all, and replacing the limit by the limit superior repairs it: $f = O(g)$ holds exactly when
+
+$$
+\limsup_{n \to \infty} \frac{f(n)}{g(n)} < \infty .
+$$
+
+A limit of $0$ says more than $O$ does. It says that $f$ is negligible against $g$ rather than merely bounded by a multiple of it, and that stronger relation is written $f = o(g)$; so $4x^3 + 7x = o(x^4)$, while $3n^2 + 5n + 7 = O(n^2)$ is not $o(n^2)$.
+</RemarkBlock>
+
+<RemarkBlock title="What $O$ does and does not see">
+The notation is insensitive to scaling: if $f = O(g)$ then $Cf = O(Dg)$ for any non-zero constants $C$ and $D$. It is equally insensitive to any finite initial stretch of the two functions. What it describes is therefore the **asymptotic** behaviour of $f$ and $g$, their conduct in the limit of large inputs rather than at any one input. This is the right level of precision for our purposes, since constant factors depend on things we are not modelling; it is also the reason an $O$ bound alone never settles which of two programs to run on a given machine.
+</RemarkBlock>
+
+## The Cost of Schoolbook Arithmetic
+
+We all learned at school how to add and multiply natural numbers written in decimal: once $m + n$ and $mn$ are known for the single digits $0 \leqslant m, n \leqslant 9$, sums and products of arbitrary numbers follow by working column by column and carrying. These schoolbook methods are algorithms in the sense of the first chapter, recipes with no guesswork in them, and they are the first whose cost we can count.
+
+<RemarkBlock title="The base does not matter">
+There is nothing special about ten here. The same algorithms work, with minor changes, in any base, binary included. Binary is in fact particularly convenient for multiplication, because the table of single-digit products that has to be known in advance is very much smaller.
+</RemarkBlock>
+
+Throughout this section the size of the input is the number of digits, which for $x$ written in base $b$ is $\lfloor \log_b x \rfloor + 1$ by [Corollary 2.22](/courses/algorithms/lesson-2#cor-2-1).
+
+<PropositionBlock title="Cost of schoolbook addition">
+Fix a base $b \geqslant 2$. Computing $x + y$ by the schoolbook algorithm takes $O(n)$ elementary operations, where $n$ is the larger of the numbers of base-$b$ digits of $x$ and of $y$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The algorithm treats one column at a time, and the claim is that each column costs the same bounded amount however large the numbers are. What a single column requires is the sum of three quantities: the digit of $x$ there, the digit of $y$ there, and the carry coming in from the column to its right. The first two lie in $\{0, \ldots, b-1\}$ and the third is $0$ or $1$, so there are at most $2b^2$ possible columns to deal with, a number fixed once $b$ is fixed and independent of $n$. So each column costs at most some constant $C = C(b)$, there are $n$ columns and at most one extra step to write a final carry, and the count is $Cn + C$. Padding the shorter number with leading zeros is what lets us say "$n$ columns" rather than treating the two lengths separately.
+</DiscussionBlock>
+
+<ProofBlock>
+Write $x$ and $y$ in base $b$, padding the shorter expansion with leading zeros so that both have $n$ digits.
+
+The algorithm works through the columns from right to left. At each column it adds three quantities: the digit of $x$ in that column, the digit of $y$ in that column, and the carry from the preceding column. The two digits lie in $\{0, \ldots, b-1\}$ and the carry is $0$ or $1$, so there are finitely many possible single-column computations, their number depending on $b$ alone. Since $b$ is fixed, there is a constant $C$ such that every single-column computation takes at most $C$ elementary operations.
+
+The algorithm performs one such computation for each of the $n$ columns and at most one further step to write a final carry, so its running time is at most $Cn + C$. By the proposition on polynomials this is $O(n)$.
+</ProofBlock>
+
+No algorithm can do better than $O(n)$ here, because $n$ is already the length of the output: nothing can be computed faster than it can be written down. Multiplication is a good deal worse.
+
+<PropositionBlock title="Cost of schoolbook multiplication">
+Fix a base $b \geqslant 2$. Computing $xy$ by the schoolbook algorithm takes $O(n^2)$ elementary operations, with $n$ as above.
+</PropositionBlock>
+
+<DiscussionBlock>
+The algorithm has two stages and each is bounded separately. In the first it forms one partial product for each digit of $y$: multiplying the whole of $x$ by a single digit is a column-by-column pass of the kind already costed, so it is $O(n)$, and there are $n$ digits of $y$, giving $O(n^2)$. Shifting a partial product leftwards costs nothing worth counting, since it only decides where the digits are written. In the second stage the $n$ partial products are added, and each addition involves numbers of at most $2n$ digits, so by the previous proposition each costs $O(n)$ and the $n$ of them cost $O(n^2)$. Two stages of $O(n^2)$ make $O(n^2)$, which is the only place the closure of $O$ under addition is used.
+</DiscussionBlock>
+
+<ProofBlock>
+Write $x$ and $y$ in base $b$, padded to $n$ digits each.
+
+The algorithm forms $n$ partial products, one for each digit $y_j$ of $y$. Forming the one belonging to $y_j$ means multiplying $y_j$ by each of the $n$ digits of $x$, one column at a time and carrying where needed, and then shifting the result $j$ places to the left to obtain $x \cdot y_j b^{\,j}$. Each single-digit product with a carry is one of finitely many computations depending on $b$ alone, so each partial product costs $O(n)$ and all $n$ of them cost $O(n^2)$.
+
+It then adds the $n$ partial products. Each is at most $2n$ digits long, so by the previous proposition each addition costs $O(n)$, and $n$ of them cost $O(n^2)$.
+
+Both stages are $O(n^2)$, so there are constants bounding each by a multiple of $n^2$ beyond some point; adding the two bounds gives a constant bounding the total, and the running time is $O(n^2)$.
+</ProofBlock>
+
+<RemarkBlock title="Faster multiplication">
+Multiplication algorithms asymptotically better than the schoolbook one do exist, though they are a great deal more complicated. The first was found by Karatsuba in 1960 and multiplies two $n$-digit numbers in $O(n^{\alpha})$ operations with $\alpha = \log 3 / \log 2 \approx 1.58$. More recently Harvey and van der Hoeven gave an $O(n \log n)$ algorithm, which is believed to be the best possible.
+
+This last also shows up a weakness of the notation. The running time is bounded by $Cn\log n$ for some constant $C$, but that $C$ is immense. The algorithm will eventually beat every rival once the inputs are large enough, and for any input size likely to arise in practice, methods with worse asymptotic behaviour and better constants are faster.
+</RemarkBlock>
+
+## The Cost of Trial Division
+
+<RemarkBlock title="The cost of the obvious method">
+The definition of primality suggests testing, for a given $n \geqslant 2$, every pair $a, b$ with $2 \leqslant a, b \leqslant n/2$ to see whether $n = ab$. That is up to $(n/2 - 1)^2$ multiplications. Today's machines perform several billion operations a second, and even so an eight-digit input on this method would occupy one of them for several hours.
+</RemarkBlock>
+
+Trial division does far better, and the proposition on small divisors says exactly how much better.
+
+<PropositionBlock title="Cost of trial division">
+Deciding whether $n \geqslant 2$ is prime by testing every candidate divisor from $2$ to $\lfloor \sqrt{n} \rfloor$ takes $O(\sqrt{n})$ elementary operations.
+</PropositionBlock>
+
+<DiscussionBlock>
+Each pass of the loop performs a fixed amount of work, one remainder and one comparison, both elementary, so the running time is a constant multiple of the number of passes and the whole question is how many passes there are. The loop runs over the integers from $2$ to $\lfloor \sqrt n \rfloor$ and may stop early at a divisor, so the count is at most $\lfloor \sqrt n \rfloor - 1$; the floor is at most $\sqrt n$, and the constants disappear into the $O$. The correctness of stopping at $\sqrt n$ rather than at $n-1$ is the earlier proposition on composite numbers, and nothing else about primes is needed here.
+</DiscussionBlock>
+
+<ProofBlock>
+By the proposition on small divisors, $n$ is composite exactly when some $d$ with $2 \leqslant d \leqslant \sqrt{n}$ divides it, so the loop over $d = 2, \ldots, \lfloor \sqrt{n} \rfloor$ decides the question. It makes at most $\lfloor \sqrt{n}\rfloor - 1 \leqslant \sqrt{n}$ passes, and each pass computes one remainder and one comparison, which is a bounded number $C$ of elementary operations. The total is at most $C\sqrt{n}$, which is $O(\sqrt{n})$.
+</ProofBlock>
+
+Two points about this bound deserve to be made separately.
+
+<RemarkBlock title="Avoiding the square root">
+It is not obvious that $\lfloor \sqrt{n} \rfloor$ can itself be computed with an elementary operation, and the algorithm need not compute it. Increasing the candidate $i$ by $1$ and stopping as soon as $i \cdot i > n$ tests exactly the same candidates and uses only multiplication and comparison. Every step of the algorithm is then well defined for every admissible input, the algorithm plainly stops after finitely many steps, and it returns the right answer, so it computes the function $f : \mathbb{N} \to \{\text{yes}, \text{no}\}$ taking the value yes exactly at the primes. We write $\{\text{true}, \text{false}\}$ or $\{0, 1\}$ for the two values just as readily.
+</RemarkBlock>
+
+<RemarkBlock title="Fast in $n$, slow in the input">
+An $O(\sqrt{n})$ bound looks excellent, and by the measure that matters it is not. The instance handed to the algorithm is the digit string of $n$, whose length is $m = \lfloor \log_b n \rfloor + 1$, so $n$ is about $b^{m}$ and $\sqrt{n}$ is about $b^{m/2}$. Measured against the length of its input, trial division takes exponentially many steps, which is why a three-hundred-digit number is beyond it however many billions of operations a second are available.
+</RemarkBlock>
+
+<ProblemBlock>
+Give the running time of each of the following in $O$ notation, as a function of $n$, and justify each answer.
+
+1. Summing the integers from $1$ to $n$ with a loop.
+2. Summing the integers from $1$ to $n$ with the closed form.
+3. Printing every pair $(i, j)$ with $1 \leqslant i < j \leqslant n$.
+4. Extracting the base-$b$ digits of $n$ by repeated division.
+</ProblemBlock>
+
+<ProblemBlock>
+A product $xy$ may be computed by adding $x$ to a running total $y$ times, using no multiplication at all. Let $x$ and $y$ have $n$ digits in base $b$.
+
+1. Give the running time of this method as a function of $n$ and $b$.
+2. Evaluate that count and the $n^2$ of the schoolbook algorithm at $b = 10$ for $n = 1$, $n = 3$ and $n = 20$. On a machine performing $10^9$ operations a second, say for which of the three the repeated-addition method is still usable.
+3. Both methods perform additions of $n$-digit numbers, and only one of them is out of reach for a twenty-digit input. Say which quantity in your answer to the first part is responsible, and why measuring the input by $n$ rather than by $y$ is what makes the difference visible.
+</ProblemBlock>
+
+<ProblemBlock>
+Two programs settle the same problem on inputs of size $n$. The first performs $100n$ elementary operations, the second $n^2/100$.
+
+1. Find every $n$ at which the second is the faster, and the size at which the first overtakes it.
+2. Give the running time of each in $O$ notation, and say what those two statements do and do not tell you about which program to run.
+3. A machine performs $10^9$ operations a second and no input ever exceeds $n = 5000$. Which program should be run, and how long does it take?
+</ProblemBlock>
+
+# Search and Approximation
+
+The loops of the previous chapters mostly *checked* something: whether any candidate divides $n$, whether every digit of a string is a digit. We now use them to *find* things instead, and the shift from checking to searching brings its own questions. How do we know that a search stops? How fast does it close in on its target? And what happens when the arithmetic the search relies on is itself inexact?
+
+## Exhaustive Enumeration
+
+The simplest search strategy is the one the primality test already used: try every candidate in some collection until one works. When the collection is finite, or can be made finite by bounding the range, this is **exhaustive enumeration**, and it finds a solution whenever one exists.
+
+### Cube Roots
+
+Suppose we want the integer cube root of a perfect cube. Given an integer $n$, we seek an integer $x$ with $x^3 = n$, or a report that no such integer exists.
+
+The strategy is direct: test $x = 0, 1, 2, \ldots$ in order until either $x^3 = |n|$, a success, or $x^3 > |n|$, a failure, the latter being conclusive because $a < b$ implies $a^3 < b^3$ for non-negative integers. For negative $n$ the cube root is the negative of the cube root of $|n|$.
+
+```python
+n = 27
+x = 0
+
+while x ** 3 < abs(n):
+    x = x + 1
+
+if x ** 3 != abs(n):
+    print(f'{n} is not a perfect cube')
+else:
+    if n < 0:
+        x = -x
+    print(f'Cube root of {n} is {x}')
+
+# Cube root of 27 is 3
+```
+
+Hand simulating for $n = 27$:
+
+| Test evaluation | `x` | `x ** 3` | `x ** 3 < 27` |
+| --- | --- | --- | --- |
+| 1st | 0 | 0 | `True` |
+| 2nd | 1 | 1 | `True` |
+| 3rd | 2 | 8 | `True` |
+| 4th | 3 | 27 | `False` |
+
+The loop stops with $x = 3$, and since $3^3 = 27 = |n|$ the program reports a cube.
+
+<ProblemBlock>
+Trace the program above for $n = 8$, $n = -8$ and $n = 9$. In each case build the hand-simulation table, state the value of `x` when the loop stops, and say whether the program reports a perfect cube.
+</ProblemBlock>
+
+<ExampleBlock title="The speed of exhaustive search">
+Take $n = 1{,}957{,}816{,}251$. Its cube root is $1{,}251$, so the loop makes $1{,}251$ passes and finishes at once. Take instead $n = 7{,}406{,}961{,}012{,}236{,}344{,}616$, whose cube root is $1{,}949{,}306$: the loop makes nearly two million passes and still finishes in well under a second. A processor executing billions of instructions a second treats a million passes as nothing.
+</ExampleBlock>
+
+### Termination and Decrementing Functions
+
+Every loop in a correct program must stop, unless it is deliberately endless. To prove that one does, we exhibit a quantity that strictly decreases at every pass and cannot go below zero.
+
+<DefinitionBlock title="Decrementing function">
+A **decrementing function** for a loop is an integer-valued expression $D$ in the program's variables such that
+
+1. $D \geqslant 0$ whenever the loop test holds, and
+2. $D$ strictly decreases at every pass of the body.
+
+A loop admitting a decrementing function stops after at most $D_0$ passes, where $D_0$ is the initial value of $D$.
+</DefinitionBlock>
+
+This turns "the loop eventually stops" from an assertion into an argument. For the cube-root search the natural candidate is $D = \lceil |n|^{1/3}\rceil - x$, written with the [ceiling](/courses/algorithms/lesson-2#def-2-3) of the last lesson, which may also be had from the floor as $\lceil x\rceil = -\lfloor -x\rfloor$.
+
+<TheoremBlock title="Termination of the cube-root search">
+The exhaustive cube-root search stops for every integer $n$.
+</TheoremBlock>
+
+<DiscussionBlock>
+Everything rests on choosing the right quantity to watch. The variable $x$ increases rather than decreases, so it is not itself a decrementing function; what does decrease is its distance from the value at which the loop must give up, and the loop can only give up once $x^3$ has caught $|n|$, that is, once $x$ has reached $|n|^{1/3}$. Since $x$ is an integer the target has to be rounded up, which is where the ceiling enters. The two conditions of the definition then have to be checked separately: non-negativity comes from the loop test, since the test holding means $x$ has not yet reached the target, and the strict decrease comes from the body, since the body adds exactly $1$ to $x$ and leaves the target alone.
+</DiscussionBlock>
+
+<ProofBlock>
+Put $D = \lceil |n|^{1/3} \rceil - x$. Initially $x = 0$, so $D = \lceil |n|^{1/3}\rceil \geqslant 0$.
+
+Suppose the loop test $x^3 < |n|$ holds. Then $x < |n|^{1/3} \leqslant \lceil |n|^{1/3}\rceil$, and both sides being integers gives $D \geqslant 1$, so in particular $D \geqslant 0$.
+
+Each pass replaces $x$ by $x + 1$ and changes nothing else, so $D$ falls by exactly $1$. Being a non-negative integer that falls by $1$ each pass, $D$ can do so at most $\lceil |n|^{1/3}\rceil$ times, and the loop stops after at most that many passes.
+</ProofBlock>
+
+<NoteBlock title="Decrementing functions as a diagnostic">
+When a program appears to run forever, the definition suggests where to look. Identify the quantity that ought to be decreasing; if there is none, the loop has no decrementing function, which is the signature of a possible endless loop. Otherwise print the candidate at every pass, and if the printed values fail to fall, the fault is in the body. Deleting `x = x + 1` from the cube-root search, for instance, leaves $D = \lceil |n|^{1/3}\rceil$ at every pass, constant instead of decreasing.
+</NoteBlock>
+
+<RemarkBlock title="The cost of exhaustive enumeration">
+Exhaustive enumeration is correct and simple, and it can be slow. The cube-root search tests $\lceil |n|^{1/3}\rceil$ candidates, so its running time is $O(n^{1/3})$. For $n = 10^{12}$ that is $10^4$ passes, nothing at all; for $n = 10^{30}$ it is $10^{10}$ passes, which is minutes or hours. The bisection search of the next section reduces $10^{10}$ steps to about a hundred.
+</RemarkBlock>
+
+## Approximate Solutions
+
+The cube-root search demands an exact integer answer, so it works only on perfect cubes. Many numerical problems have no exact answer in the integers, or even in the rationals: $\sqrt{2}$ is irrational, and no finite program returns it. The remedy is to ask for less, and to say precisely how much less.
+
+<DefinitionBlock title="$\varepsilon$-approximation">
+Let $f$ be a function, $y$ a target value and $\varepsilon > 0$ a prescribed **tolerance**. An **$\varepsilon$-approximation** to a solution of $f(x) = y$ is a value $\hat{x}$ with
+
+$$
+|f(\hat{x}) - y| < \varepsilon .
+$$
+</DefinitionBlock>
+
+The tolerance is chosen by whoever writes the program. A smaller $\varepsilon$ demands a more accurate answer and, as we are about to see, can demand vastly more computation for it.
+
+### Exhaustive Search for Square Roots
+
+Exhaustive enumeration adapts to the approximate setting. Rather than the integers $0, 1, 2, \ldots$ we test the values $0, \delta, 2\delta, 3\delta, \ldots$ for a small **step** $\delta > 0$, and accept the first $\hat{x}$ with $|\hat{x}^2 - n| < \varepsilon$.
+
+```python
+n = 25
+epsilon = 0.01
+step = 0.0001
+guess = 0.0
+num_guesses = 0
+
+while abs(guess ** 2 - n) >= epsilon and guess <= n:
+    guess = guess + step
+    num_guesses = num_guesses + 1
+
+if abs(guess ** 2 - n) >= epsilon:
+    print(f'Failed to find sqrt({n})')
+else:
+    print(f'{guess} is close to sqrt({n})')
+    print(f'Number of guesses: {num_guesses}')
+
+# 4.999000000001688 is close to sqrt(25)
+# Number of guesses: 49990
+```
+
+Roughly $n/\delta$ candidates are tested before the neighbourhood of $\sqrt{n}$ is reached, here $49{,}990$ of them. The answer is not $5$, and it is not meant to be: $4.999^2 = 24.990001$ is within $\varepsilon = 0.01$ of $25$, which is all that was asked.
+
+<ExampleBlock title="When the search space misses the answer">
+Run the same program with $n = 0.25$:
+
+```python
+n = 0.25
+epsilon = 0.01
+step = 0.0001
+guess = 0.0
+
+while abs(guess ** 2 - n) >= epsilon and guess <= n:
+    guess = guess + step
+
+if abs(guess ** 2 - n) >= epsilon:
+    print(f'Failed to find sqrt({n})')
+
+# Failed to find sqrt(0.25)
+```
+
+The search fails because $\sqrt{0.25} = 0.5$, while the guard `guess <= n` stops it at $0.25$. The guard was written for $n \geqslant 1$, where $\sqrt{n} \leqslant n$; for $0 < n < 1$ we have $\sqrt{n} > n$ and the upper bound has to be raised.
+</ExampleBlock>
+
+<ExampleBlock title="When the step is too large">
+Now take $n = 123{,}456$ with the same $\delta = 0.0001$. The program runs a long time and then reports failure: the step carries it over every value within $\varepsilon$ of $\sqrt{123456} \approx 351.363$ without ever landing on one. Shrinking $\delta$ to $10^{-6}$ repairs that and obliges the program to test some $351{,}000{,}000$ candidates. Starting nearer the answer would help, and presumes we already know roughly where the answer is.
+</ExampleBlock>
+
+The step $\delta$ controls the accuracy and the running time together, and pulls them in opposite directions. What is wanted is a different strategy, not a smaller step.
+
+## Bisection Search
+
+Exhaustive enumeration throws information away. Each failed guess reveals whether $\hat{x}^2$ was too small or too large, and the search discards that and moves blindly to $\hat{x} + \delta$. A better strategy uses the comparison to discard half the remaining candidates at every step.
+
+This is what one does with a dictionary. Nobody starts at page one; one opens it near the middle, and if the word sought comes later than the page shown, the first half is discarded and the second half is opened near its middle in turn.
+
+We state the algorithm on an interval, in the [notation](/courses/algorithms/lesson-1#def-1-25) of the first lesson.
+
+<DefinitionBlock title="Bisection search">
+Let $f$ preserve order on $[\ell, h]$, so that $a < b$ implies $f(a) < f(b)$ throughout. **Bisection search** solves $f(x) = y$ by maintaining the invariant that a solution lies in $[\ell, h]$ and halving the interval:
+
+1. compute the midpoint $m = (\ell + h)/2$;
+2. if $f(m)$ is too large, replace $h$ by $m$; if $f(m)$ is too small, replace $\ell$ by $m$;
+3. repeat until $|f(m) - y| < \varepsilon$.
+
+After $k$ steps the interval has width $(h_0 - \ell_0)/2^{k}$, where $h_0 - \ell_0$ is its initial width.
+</DefinitionBlock>
+
+<figure class="fig">
+  <svg viewBox="0 0 470 244" width="470" role="img" aria-label="Six stacked bars showing the interval surviving each step of a bisection search for the square root of 25, each with its midpoint marked, against a dashed vertical line at the true root five."><g stroke="currentColor" stroke-width="6" stroke-linecap="butt"><line x1="40" y1="34" x2="440" y2="34" opacity="0.28"/><line x1="40" y1="62" x2="240" y2="62" opacity="0.28"/><line x1="40" y1="90" x2="140" y2="90" opacity="0.28"/><line x1="90" y1="118" x2="140" y2="118" opacity="0.28"/><line x1="115" y1="146" x2="140" y2="146" opacity="0.28"/><line x1="115" y1="174" x2="127.5" y2="174" opacity="0.28"/></g><g class="hl"><line x1="120" y1="20" x2="120" y2="190" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/><g fill="currentColor"><circle cx="240" cy="34" r="3.4"/><circle cx="140" cy="62" r="3.4"/><circle cx="90" cy="90" r="3.4"/><circle cx="115" cy="118" r="3.4"/><circle cx="127.5" cy="146" r="3.4"/><circle cx="121.25" cy="174" r="3.4"/></g></g><g font-size="11" text-anchor="end" fill="currentColor"><text x="30" y="38">0</text><text x="30" y="66">1</text><text x="30" y="94">2</text><text x="30" y="122">3</text><text x="30" y="150">4</text><text x="30" y="178">5</text></g><g stroke="currentColor" stroke-width="1"><line x1="40" y1="202" x2="440" y2="202"/><line x1="40" y1="202" x2="40" y2="207"/><line x1="120" y1="202" x2="120" y2="207"/><line x1="200" y1="202" x2="200" y2="207"/><line x1="280" y1="202" x2="280" y2="207"/><line x1="360" y1="202" x2="360" y2="207"/><line x1="440" y1="202" x2="440" y2="207"/></g><g font-size="11" text-anchor="middle" fill="currentColor"><text x="40" y="220">0</text><text x="120" y="220">5</text><text x="200" y="220">10</text><text x="280" y="220">15</text><text x="360" y="220">20</text><text x="440" y="220">25</text></g><text x="240" y="238" text-anchor="middle" font-size="11" class="hl">midpoint of the surviving interval</text></svg>
+  <figcaption>Figure 3.3. The first six steps of a bisection search for $\sqrt{25}$ on $[0, 25]$. Each bar is the interval still under consideration, the dot on it is the midpoint tested, and the dashed line marks the root at $x = 5$.</figcaption>
+</figure>
+
+### Implementation
+
+```python
+n = 25
+epsilon = 0.01
+low = 0.0
+high = max(1.0, n)
+guess = (low + high) / 2.0
+num_guesses = 0
+
+while abs(guess ** 2 - n) >= epsilon:
+    num_guesses = num_guesses + 1
+    if guess ** 2 < n:
+        low = guess
+    else:
+        high = guess
+    guess = (low + high) / 2.0
+
+print(f'{guess} is close to sqrt({n})')
+print(f'Number of guesses: {num_guesses}')
+
+# 5.00030517578125 is close to sqrt(25)
+# Number of guesses: 13
+```
+
+Where exhaustive enumeration needed some fifty thousand guesses, bisection needs thirteen. The upper bound is `max(1.0, n)` rather than `n`, so that $\sqrt{n}$ lies in $[0, h]$ whether $n \geqslant 1$ or $0 < n < 1$; that is the failure of the previous section repaired.
+
+<ExampleBlock title="Hand simulating the bisection">
+The first four steps for $\sqrt{25}$ on $[0, 25]$:
+
+| Step | `low` | `high` | `guess` | `guess ** 2` | Action |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0.0 | 25.0 | 12.5 | 156.25 | too high, `high = 12.5` |
+| 1 | 0.0 | 12.5 | 6.25 | 39.0625 | too high, `high = 6.25` |
+| 2 | 0.0 | 6.25 | 3.125 | 9.765625 | too low, `low = 3.125` |
+| 3 | 3.125 | 6.25 | 4.6875 | 21.972656 | too low, `low = 4.6875` |
+
+Four steps have taken the interval from width $25$ to width $6.25 - 4.6875 = 1.5625$, and eight more bring it below $0.01$.
+</ExampleBlock>
+
+<ExampleBlock title="Bisection on a larger input">
+Exhaustive approximation failed on $n = 123{,}456$ because no step served: too large and it skipped the root, too small and it needed hundreds of millions of guesses. Bisection starts from $[0, 123456]$ and, by the theorem below, needs at most $\lceil \log_2(123456/0.01)\rceil = \lceil \log_2 12{,}345{,}600 \rceil = 24$ guesses to narrow the interval that far. Run, it stops after $30$, the excess coming from the test being on $|\hat{x}^2 - n|$ rather than on the width of the interval.
+</ExampleBlock>
+
+### Convergence
+
+Bisection produces guesses $m_0, m_1, m_2, \ldots$, and each step halves the interval holding the root, so the distance from the guess to the root falls by a factor of two every time. The bound this gives is stated with the **logarithm to base $2$**, written $\log_2 N$: the power to which $2$ must be raised to give $N$, so that $\log_2 8 = 3$ and $\log_2 1024 = 10$, and $\log_2 2500 \approx 11.29$ for an $N$ that is not a power of two.
+
+<TheoremBlock title="Convergence of bisection search">
+Let $[a, b]$ be the initial interval and $\varepsilon > 0$ the tolerance. Bisection search narrows the interval below $\varepsilon$ after at most $\lceil \log_2((b-a)/\varepsilon)\rceil$ steps.
+</TheoremBlock>
+
+<DiscussionBlock>
+The width of the interval is the only quantity the argument needs to follow, and its behaviour is settled by the definition: one step replaces the interval by one of its two halves, so the width is multiplied by $1/2$ regardless of which half survives. After $k$ steps it is therefore the initial width divided by $2^k$, and the question becomes: how large must $k$ be for that to fall below $\varepsilon$? Solving the inequality is a matter of taking $\log_2$ of both sides, and the ceiling appears because $k$ counts steps and must be an integer. This is the same shape of argument as the decrementing function above, with a width that is halved in place of a counter that is decreased by one, which is exactly why the step count is logarithmic rather than linear.
+</DiscussionBlock>
+
+<ProofBlock>
+Each step replaces $[\ell, h]$ by either $[\ell, m]$ or $[m, h]$ with $m$ the midpoint, so the new width is half the old one. After $k$ steps the width is therefore $(b-a)/2^{k}$, and since the midpoint of an interval of width $w$ is within $w/2$ of every point of it, the guess is within $(b-a)/2^{k+1}$ of the root.
+
+We need $(b-a)/2^{k} < \varepsilon$, that is $2^{k} > (b-a)/\varepsilon$, that is
+
+$$
+k > \log_2\!\left(\frac{b-a}{\varepsilon}\right) .
+$$
+
+The least integer meeting this is $\lceil \log_2((b-a)/\varepsilon)\rceil$.
+</ProofBlock>
+
+<ExampleBlock title="Checking the bound">
+For $\sqrt{25}$ on $[0, 25]$ with $\varepsilon = 0.01$ the theorem gives
+
+$$
+\left\lceil \log_2\!\left(\frac{25}{0.01}\right) \right\rceil = \lceil \log_2 2500 \rceil = \lceil 11.29 \rceil = 12 ,
+$$
+
+and the program used $13$: the test is on $|\hat{x}^2 - n|$ rather than on the width, and floating-point rounding can add a step.
+</ExampleBlock>
+
+<RemarkBlock title="Logarithmic against linear">
+Exhaustive enumeration with step $\delta$ tests about $n/\delta$ candidates; bisection tests about $\log_2(n/\varepsilon)$. For $n = 10^9$ and $\varepsilon = 0.01$ that is of the order of $10^{11}$ guesses against roughly $37$. Doubling the range doubles the work of the first and adds a single step to the second, which is the whole of what halving buys.
+</RemarkBlock>
+
+<ProblemBlock>
+Adapt the bisection program to approximate $\sqrt[3]{27}$ to within $\varepsilon = 0.001$. How many guesses does it need? Compare that with the number exhaustive enumeration with step $\delta = 0.001$ would need, and with the bound of the theorem.
+</ProblemBlock>
+
+## Machine Arithmetic
+
+The methods above assume that arithmetic on reals is exact: that $0.1 + 0.1 + 0.1$ is $0.3$, that halving an interval halves it, and that the only error is the tolerance we chose. On a machine none of that is so.
+
+### Binary Fractions
+
+A computer stores numbers in binary. Just as the decimal system writes fractions with negative powers of ten, so that $0.375 = 3/10 + 7/100 + 5/1000$, the binary system uses negative powers of two:
+
+$$
+(0.b_1 b_2 b_3 \ldots)_2 = \frac{b_1}{2} + \frac{b_2}{4} + \frac{b_3}{8} + \cdots .
+$$
+
+<ExampleBlock title="Exact binary fractions">
+The decimal $0.375$ has an exact binary form:
+
+$$
+0.375 = \frac{1}{4} + \frac{1}{8} = 0 \cdot \tfrac{1}{2} + 1 \cdot \tfrac{1}{4} + 1 \cdot \tfrac{1}{8} = (0.011)_2 .
+$$
+
+Likewise $0.5 = (0.1)_2$ and $0.625 = 1/2 + 1/8 = (0.101)_2$. These are exact because their denominators are powers of two: $0.375 = 3/8$, $0.5 = 1/2$ and $0.625 = 5/8$.
+</ExampleBlock>
+
+Not every decimal fraction is so obliging.
+
+<TheoremBlock title="One tenth is not a finite binary fraction">
+The number $1/10$ has no finite binary representation.
+</TheoremBlock>
+
+<DiscussionBlock>
+A finite binary fraction is a number with a power of two in the denominator, and that is the whole obstruction: the argument only has to make the denominator visible and then count the factor $5$. Suppose the representation existed with $k$ bits. Multiplying it through by $2^{k}$ clears every denominator at once and leaves an integer on the right, so the supposed identity becomes $2^{k} = 10M$ for an integer $M$. The right-hand side is divisible by $5$ and the left is a power of two, and no power of two has $5$ among its factors. The same count settles the general case: a fraction in lowest terms is a finite binary fraction exactly when its denominator is a power of two.
+</DiscussionBlock>
+
+<ProofBlock>
+Suppose $1/10 = (0.b_1 b_2 \ldots b_k)_2$ for some bits $b_1, \ldots, b_k$. Then
+
+$$
+\frac{1}{10} = \frac{b_1}{2} + \frac{b_2}{4} + \cdots + \frac{b_k}{2^{k}} = \frac{M}{2^{k}},
+\qquad
+M = b_1 2^{k-1} + b_2 2^{k-2} + \cdots + b_k \in \mathbb{N}_0 .
+$$
+
+Cross-multiplying gives $2^{k} = 10M$, so $5$ divides $2^{k}$. But $2^{k}$ is a product of $k$ factors of $2$, and $5$ is a prime different from $2$, so $5$ divides no power of $2$. The supposition is therefore false.
+</ProofBlock>
+
+This is not a peculiarity of $1/10$. A rational $p/q$ in lowest terms has a finite binary expansion exactly when $q$ is a power of two, and since $10 = 2 \cdot 5$, the fraction $1/10$ needs an infinite repeating binary expansion, just as $1/3 = 0.333\ldots$ repeats for ever in decimal.
+
+### What This Costs in Practice
+
+Python's `float` uses the IEEE 754 double-precision format: $64$ bits carrying a sign, an $11$-bit exponent and a $52$-bit significand with one further bit implied. That is about $15$ to $17$ significant decimal digits.
+
+The consequence is that a decimal constant which looks exact in the source is silently rounded to the nearest representable binary fraction. Putting the format specifier `:.20f` inside an f-string prints twenty digits after the point and exposes it:
+
+```python
+print(0.1)              # 0.1                     (the display is rounded)
+print(f'{0.1:.20f}')    # 0.10000000000000000555
+
+print(0.1 + 0.1 + 0.1 == 0.3)     # False
+print(f'{0.1 + 0.1 + 0.1:.20f}')  # 0.30000000000000004441
+print(f'{0.3:.20f}')              # 0.29999999999999998890
+```
+
+The sum overshoots by about $5.5 \times 10^{-17}$, while the literal `0.3` is itself rounded *downwards* from three tenths. The two errors go opposite ways, so `==` returns `False`.
+
+<ExampleBlock title="A loop that never lands">
+Counting from $0$ to $1$ in steps of a tenth:
+
+```python
+x = 0.0
+count = 0
+
+while x != 1.0:
+    x = x + 0.1
+    count = count + 1
+    if count > 20:
+        print('Gave up')
+        break
+```
+
+The loop never stops of its own accord. After ten additions `x` is `0.9999999999999999`, not `1.0`; the eleventh takes it to `1.0999999999999999`, and it has stepped over `1.0` without touching it. Replacing `!=` by `< 1.0`, or by `abs(x - 1.0) >= epsilon`, repairs it.
+</ExampleBlock>
+
+<RemarkBlock title="Never compare floats with $==$">
+Do not test floating-point numbers for exact equality. The expression `x == 0.3` is almost certainly wrong even when `x` was computed by a formula mathematically equal to three tenths. Test instead that the difference is small:
+
+```python
+x = 0.1 + 0.1 + 0.1
+print(abs(x - 0.3) < 1e-9)   # True
+```
+
+This is the $\varepsilon$-approximation of this chapter applied to equality itself, and the tolerance should reflect the precision of the computation rather than the precision of the display.
+</RemarkBlock>
+
+<ExampleBlock title="Rounding error accumulates">
+Adding a tenth a thousand times:
+
+```python
+total = 0.0
+
+for i in range(1000):
+    total = total + 0.1
+
+print(f'{total:.20f}')     # 99.99999999999859312538
+print(total == 100.0)      # False
+print(abs(total - 100.0))  # about 1.4e-12
+```
+
+Each addition contributes a rounding error of the order of $10^{-17}$, and over a thousand additions they accumulate to about $10^{-12}$: small in absolute terms, and quite enough to defeat an exact test.
+</ExampleBlock>
+
+<RemarkBlock title="When it matters">
+For the bisection search this error is harmless: an approximate answer was wanted, and $\varepsilon$ is vastly larger than the rounding. The danger is in code that quietly assumes exact arithmetic, by testing `x == 0.0` where it should test `abs(x) < epsilon`, or by expecting a counter incremented by `0.1` to arrive exactly at `1.0` after ten steps.
+</RemarkBlock>
+
+<ProblemBlock>
+The theorem above rules out $1/10$, and the paragraph following it makes the general claim: a rational $p/q$ in lowest terms has a finite binary expansion exactly when $q$ is a power of two. Prove both directions, following the argument of the theorem. Then say how many bits the expansion of $p/2^{k}$ needs when $p$ is odd, and give the expansions of $7/16$ and $5/6$ as far as each can be written.
+</ProblemBlock>
+
+<ProblemBlock>
+The loop of the example above adds $0.1$ a thousand times and lands about $1.4 \times 10^{-12}$ short of $100$.
+
+1. Write a second program that adds the integer $1$ a thousand times and divides by ten at the end, and compare its result with `100.0` using `==`.
+2. Say why the second is exact where the first is not, in terms of which numbers have a finite binary expansion.
+3. A sum of money is to be accumulated over many transactions, each an exact number of pounds and pence. Say which of the two arrangements should be used, and what the other would cost after a million transactions.
+</ProblemBlock>
+
+<Exercises title="Exercises on Types and Expressions">
+
+<ExerciseBlock>
+Give the type and the value of each expression.
+
+1. `7 / 2`;
+2. `7 // 2`;
+3. `7 % 2`;
+4. `7.0 // 2`;
+5. `2 ** 0.5`;
+6. `1 == 1.0`.
+</ExerciseBlock>
+
+<ExerciseBlock>
+State the value of `2 ** 3 ** 2`, `(2 ** 3) ** 2`, `-2 ** 2` and `(-2) ** 2`, and say which rule of precedence or associativity settles each one.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Predict the value of `0.1 + 0.2 == 0.3` and of `0.5 + 0.25 == 0.75`, then check both. Explain why the two come out differently, and give another pair of `float` values whose sum can be tested exactly.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Let `n` be a positive integer.
+
+1. Write an expression for its last two decimal digits.
+2. Write an expression for the digit in its hundreds place.
+3. Write an expression that is `True` exactly when `n` is a multiple of $3$ but not of $9$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Give the value of `int('101', b)` for $b = 2, 3, 8$ and $16$, and find the base $b$ for which it equals $122$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Explain why `x != 0 and 100 % x == 0` may be evaluated for any integer `x`, while `100 % x == 0 and x != 0` may not.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Explain what `a, b = b, a` does, and why performing `a = b` and then `b = a` does not do the same. Say what the second pair leaves in `a` and `b`.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="Exercises on Branching">
+
+<ExerciseBlock>
+Write a program that reads three integers and prints them in increasing order, using conditional statements only and no built-in sorting.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A year is a leap year when it is divisible by $4$, except that centuries are not, except that those divisible by $400$ are. Write a program that reads a year and reports whether it is a leap year, and check it on $1900$, $2000$, $2023$ and $2024$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that reads a real number `x` and prints which of the [intervals](/courses/algorithms/lesson-1#def-1-25) $(-\infty, -1)$, $[-1, 0)$, $[0, 1]$ and $(1, \infty)$ contains it.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that reads three numbers `a`, `b` and `c` and prints how many of them are strictly positive. Use branching only, with no loop and no arithmetic on the results of the tests.
+</ExerciseBlock>
+
+<ExerciseBlock>
+The expressions `1/x if x != 0 else 0` and `(x != 0) * (1/x)` agree for every non-zero `x`. Say what each does when `x` is `0`, and explain the difference in terms of which arms of a case split get evaluated.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Explain why a branching program of $N$ statements performs at most $N$ atomic operations on any input, and give a three-statement program whose count of operations depends on its input.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that reads three positive reals and reports whether they can be the side lengths of a triangle, that is, whether each of them is smaller than the sum of the other two. Use conditional statements only.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="Exercises on Iteration">
+
+<ExerciseBlock>
+Write a program that computes $n!$ for a given $n \geqslant 0$ with a `for` loop, and a second that does the same with a `while` loop. State how many multiplications each performs, and say what each returns for $n = 0$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that counts the digits of $n$ in base $b$ with a loop, for $n \in \mathbb{N}$ and $b > 1$. Check its count against [Corollary 2.22](/courses/algorithms/lesson-2#cor-2-1) for several $n$ and $b$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that sums the decimal digits of a positive integer using `//` and `%` only, with no strings. Extend it to repeat the process on the result until a single digit is left, and compare that digit with $n \bmod 9$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that prints the first $n$ Fibonacci numbers, using a single multiple assignment inside the loop to advance the pair.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that takes positive integers $a$ and $b$ and repeatedly replaces the pair by the smaller number and the remainder of the larger on division by it, stopping when the remainder is $0$. Hand simulate the loop on $(48, 18)$, and identify the surviving number as the largest integer dividing both $a$ and $b$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that prints every pair $(a, b)$ with $1 \leqslant a < b \leqslant N$ and $a \mid b$, for a given $N$. Say how many divisibility tests it performs as a function of $N$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Modify the trial-division program so that, when $n$ is composite, it also prints the least divisor of $n$ above $1$. Run it on three numbers near one million of your own choosing, and say which of them are prime.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that converts a string of base-$b$ digits to an integer with a loop, for a given $b > 1$, using [Horner’s scheme](/courses/algorithms/lesson-2#2-representation-in-a-base) rather than forming any power of $b$. Count the multiplications, and check the result against `int`.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that runs the loop replacing $n$ by $n/2$ when $n$ is even and by $3n + 1$ when $n$ is odd, stopping when $n$ reaches $1$, and counts its passes. Run it on each starting value from $1$ to $30$, and report which takes the most.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="Exercises on Running Time">
+
+<ExerciseBlock>
+Show directly from the definition that $\sum_{k=1}^{n} k = O(n^2)$, giving an explicit $\alpha$ and $n_0$, and that $n^2 = O\bigl(\sum_{k=1}^{n} k\bigr)$ as well, so that each of the two is $O$ of the other. Then do both again with the limit form.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Decide which of the following hold, with a proof or a counterexample in each case.
+
+1. $2^{n+1} = O(2^n)$;
+2. $2^{2n} = O(2^n)$;
+3. $\log_2 n = O(\log_{10} n)$;
+4. $n\log_2 n = O(n^2)$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Suppose $f_1 = O(g)$ and $f_2 = O(g)$. Prove that $f_1 + f_2 = O(g)$ and that $c\,f_1 = O(g)$ for every constant $c > 0$. Then give functions with $f_1 = O(g)$ and $f_2 = O(g)$ for which $f_1 f_2 = O(g)$ fails, so that $O$ survives sums and constant multiples but not products.
+</ExerciseBlock>
+
+<ExerciseBlock>
+An input of $n$ decimal digits denotes a number of size about $10^n$. Express the running time of trial division as a function of the number of digits of its input rather than of the number itself, and say how many digits a number may have before an algorithm performing $10^9$ operations a second needs more than an hour.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Count the elementary operations performed by the schoolbook algorithms on two $n$-digit numbers exactly, rather than up to $O$: give the number of single-column additions performed by the addition, and the number of single-digit multiplications performed by the multiplication.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="Exercises on Search and Approximation">
+
+<ExerciseBlock>
+Give a decrementing function for each of the following loops and state the bound on the number of passes it yields.
+
+1. `while n >= 10: n = n // 10`, for $n \in \mathbb{N}$;
+2. `while a != b: a, b = (a - b, b) if a > b else (a, b - a)`, for positive integers $a$ and $b$;
+3. the exhaustive square-root search of this chapter, whose body is `guess = guess + step`.
+</ExerciseBlock>
+
+<ExerciseBlock>
+The positions of a string are numbered from $0$. Write a program that prints the characters of a string `my_str` at the even positions, so that `'abcdefg'` produces `aceg`. Write it twice, once with `range` and indexing, and once with a `for` loop over the characters and a counter.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Let $N$ be an integer with $0 \leqslant N \leqslant 1000$. Write a program that finds $N$ by bisection search, printing the number of guesses it needed and the value found. When the midpoint of the current interval falls between two integers, take the smaller.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A positive integer $n$ is a **perfect power** if $n = r^{p}$ for integers $r \geqslant 1$ and $p \geqslant 2$. Write a program that reads $n$ and prints integers `root` and `pwr` with $1 < \text{pwr} < 6$ and $\text{root}^{\text{pwr}} = n$, or reports that no such pair exists. Test it on $64$, which admits $8^2$, $4^3$ and $2^6$, on $27$, and on $72$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Write a program that approximates $\log_2 x$ for a positive real $x$ to within $\varepsilon = 0.001$ by bisection. It must first find an interval $[L, H]$ containing $\log_2 x$: note that $2^0 = 1$, that $2^{k}$ grows without bound, and that $2^{-k}$ becomes arbitrarily small, so $L$ may have to be negative. Test it on $x = 1$, $x = 32$ and $x = 0.1$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Run the exhaustive square-root search and the bisection search on the same $n$ for $\varepsilon = 10^{-2}, 10^{-4}$ and $10^{-6}$, recording the number of guesses each makes. Say which of the two counts grows with $1/\varepsilon$ and which with $\log(1/\varepsilon)$, and check the readings against the two bounds.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Find two `float` values `a` and `b` for which `(a + b) + c` and `a + (b + c)` differ for some `c`, and explain the difference in terms of rounding. What does this say about summing a list of numbers in different orders?
+</ExerciseBlock>
+
+<ExerciseBlock>
+Which of the decimals $0.5$, $0.2$, $0.25$, $0.3$ and $0.125$ are exact as `float` values? Predict the answer from the theorem on binary fractions before checking each with `:.20f`.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="An Applied Exercise">
+
+<ExerciseBlock>
+A band puts $N = 5000$ tickets on sale for one night and prices them dynamically. The first ticket costs $p_0 = \pounds 40.00$. The tickets are sold in blocks of $k = 250$, and after each block the price is raised by $r = 8\%$ of the current price. The band will not charge more than a cap of $C = \pounds 120.00$: once a rise would take the price above the cap, the price is set to the cap and stays there for every remaining block.
+
+1. Write a program that sells all $N$ tickets under this rule and prints the price of each block together with the total revenue. Report the revenue.
+2. Give, in terms of $p_0$, $r$ and $C$, the number of rises after which the uncapped price would first exceed the cap, and hence the number of the first block sold at the cap. Check your formula against the output of your program.
+3. Consider the sequence of price increases between consecutive blocks. Show that before the cap binds these form a geometric sequence and give its ratio. Exactly one increase belongs to neither the geometric stretch nor the capped stretch: identify it, give its value, and say what it would have been without the cap.
+4. Show that once the cap binds the total revenue is a linear function of the number of tickets sold, and give its slope. Say what the revenue would look like as a function of $N$ if the cap were removed.
+5. Give the running time of your program in $O$ notation as a function of $N$ and $k$, and say which of the two the running time really depends on.
+6. Prices in pounds are not exact `float` values. Rewrite the simulation in integer pence, rounding each new price down to the nearest penny, and compare the two totals. The two disagree for two separate reasons; say which reason accounts for most of the gap, and which of the two totals the band should quote.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises kind="answers" lesson={3} title="Check Yourself" note="Fresh questions on the whole lesson — none of them is worked out above. Work each one out on paper or in your head before opening Python; the box only tells you whether you got there.">
+
+<AnswerExercise>
+What is the type of `5 % 2 == 1`?
+
+<Answer
+  kind="choice"
+  options={["$\\texttt{bool}$", "$\\texttt{int}$", "$\\texttt{float}$", "$\\texttt{None}$"]}
+  answer={"$\\texttt{bool}$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `7 // -2`?
+
+<Answer
+  kind="choice"
+  options={["$-4$", "$-3$", "$-3.5$", "$3$"]}
+  answer={"$-4$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `-7 % 3`?
+
+<Answer
+  kind="choice"
+  options={["$2$", "$1$", "$-1$", "$-2$"]}
+  answer={"$2$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `9 // 2 ** 2`?
+
+<Answer
+  kind="choice"
+  options={["$2$", "$20$", "$4$", "$0$"]}
+  answer={"$2$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+After `total = 0` and then `total += 5` twice, what is `total`?
+
+<Answer
+  kind="choice"
+  options={["$10$", "$5$", "$0$", "$25$"]}
+  answer={"$10$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `2 + 3 * 4 ** 2`?
+
+<Answer
+  kind="choice"
+  options={["$50$", "$80$", "$146$", "$400$"]}
+  answer={"$50$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+After `x, y = 1, 2` and then `x, y = y, x + y`, what is `y`?
+
+<Answer
+  kind="choice"
+  options={["$3$", "$2$", "$4$", "$1$"]}
+  answer={"$3$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+After `x = 5`, `y = x` and `x = 7`, what is `y`?
+
+<Answer
+  kind="choice"
+  options={["$5$", "$7$", "$12$", "$2$"]}
+  answer={"$5$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+How many values does `range(5, 20, 4)` produce?
+
+<Answer
+  kind="choice"
+  options={["$4$", "$3$", "$5$", "$15$"]}
+  answer={"$4$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the last value produced by `range(10, 3, -2)`?
+
+<Answer
+  kind="choice"
+  options={["$4$", "$3$", "$2$", "$6$"]}
+  answer={"$4$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+In a `for i in range(3)` loop whose body is a `for j in range(i)` loop, how many times does the inner body run in total?
+
+<Answer
+  kind="choice"
+  options={["$3$", "$9$", "$6$", "$0$"]}
+  answer={"$3$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Starting from `n = 4096`, how many times does the body of `while n >= 10: n = n // 10` run?
+
+<Answer
+  kind="choice"
+  options={["$3$", "$4$", "$2$", "$12$"]}
+  answer={"$3$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Testing $n = 200$ for primality by trial division, what is the largest candidate divisor that has to be tried?
+
+<Answer
+  kind="choice"
+  options={["$14$", "$15$", "$100$", "$199$"]}
+  answer={"$14$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `int('ff', 16)`?
+
+<Answer
+  kind="choice"
+  options={["$255$", "$15$", "$161$", "$256$"]}
+  answer={"$255$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What are the binary digits of $20$?
+
+<Answer
+  kind="choice"
+  options={["$10100$", "$1010$", "$10010$", "$11000$"]}
+  answer={"$10100$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Testing whether $n$ is prime by trial division up to $\lfloor\sqrt{n}\rfloor$ has which running time?
+
+<Answer
+  kind="choice"
+  options={["$O(\\sqrt{n})$", "$O(n)$", "$O(n^2)$", "$O(\\log n)$"]}
+  answer={"$O(\\sqrt{n})$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Multiplying two $n$-digit numbers by the schoolbook algorithm has which running time?
+
+<Answer
+  kind="choice"
+  options={["$O(n^2)$", "$O(n)$", "$O(n\\log n)$", "$O(n^3)$"]}
+  answer={"$O(n^2)$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+How many bisection steps are needed to narrow $[0, 64]$ to a width below $1$?
+
+<Answer
+  kind="choice"
+  options={["$6$", "$8$", "$32$", "$64$"]}
+  answer={"$6$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Starting from `x = 0`, how many times does the body of `while x ** 3 < 64: x = x + 1` run?
+
+<Answer
+  kind="choice"
+  options={["$4$", "$3$", "$5$", "$64$"]}
+  answer={"$4$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the value of `(3 > 2) or (1 / 0 == 0)`?
+
+<Answer
+  kind="choice"
+  options={["$\\texttt{True}$", "$\\texttt{False}$", "a division-by-zero error", "$\\texttt{None}$"]}
+  answer={"$\\texttt{True}$"}
+/>
+</AnswerExercise>
+
+</Exercises>
+

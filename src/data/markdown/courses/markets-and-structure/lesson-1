@@ -1,0 +1,23 @@
+---
+title: "Lesson 1"
+date: 2026-09-03
+description: ""
+tags: []
+kind: "lesson"
+tutorial: "markets-and-structure"
+lesson: 1
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
