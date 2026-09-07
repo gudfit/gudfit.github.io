@@ -67,11 +67,11 @@ Those are the three properties of an [equivalence relation](/courses/analysis-i/
 Write $L_n$ for the [cut](/courses/analysis-i/lesson-6#def-6-15) $\{x \in \mathbb{N}_0 \mid x < n\}$, so that $L_3 = \{0, 1, 2\}$. If $a$, $b$ and $c$ are distinct then $\{a, b, c\} \approx L_3$, witnessed by $a \mapsto 0$, $b \mapsto 1$, $c \mapsto 2$. Any other listing of the three letters gives another bijection, and the definition does not prefer one.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-1">
 Show that $A \times B \approx B \times A$ for all sets $A$ and $B$, and that $(A \times B) \times C \approx A \times (B \times C)$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-2">
 Show that $A \approx B$ implies $\mathcal{P}(A) \approx \mathcal{P}(B)$. Which of the theorems on images and preimages does your bijection rest on?
 </ProblemBlock>
 
@@ -339,11 +339,11 @@ In either case $f$ is both injective and surjective, hence a bijection.
 Finiteness is doing all the work. The successor map $s : \mathbb{N}_0 \to \mathbb{N}_0$ is injective by the third Peano condition and is not surjective, since $0$ is not a successor. So on $\mathbb{N}_0$ the two conditions come apart, and the theorem cannot be extended by weakening its hypothesis.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-3">
 Let $A$ and $B$ be finite with $\#A = \#B$ and let $f : A \to B$ be injective. Show that $f$ is a bijection.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-4">
 Let $A$ be finite and let $f : A \to A$ satisfy $f \circ f = f$. Show that $f = \mathrm{id}_A$ if $f$ is injective, and describe what $f$ can be otherwise.
 </ProblemBlock>
 
@@ -431,8 +431,17 @@ by the laws of addition.
 The familiar form of that identity subtracts the overlap, and we have written it with everything on the right instead. Subtraction is available to us only when the answer stays in $\mathbb{N}_0$, which it does here, but stating the law as an equation between sums spares us from checking that each time.
 </RemarkBlock>
 
+<ProblemBlock label="prob-7-22">
+Let $A$, $B$ and $C$ be finite. Show that
+
+$$
+\#(A \cup B \cup C) + \#(A \cap B) + \#(A \cap C) + \#(B \cap C)
+= \#A + \#B + \#C + \#(A \cap B \cap C).
+$$
+</ProblemBlock>
+
 <TheoremBlock title="Cardinality of a product">
-Let $A$ and $B$ be finite. Then $A \times B$ is finite and $\#(A \times B) = \#A \cdot \#B$, with multiplication as defined in the problems of the natural-numbers chapter.
+Let $A$ and $B$ be finite. Then $A \times B$ is finite and $\#(A \times B) = \#A \cdot \#B$, with [multiplication](/courses/analysis-i/lesson-5#prob-5-9) as the problems of the natural-numbers chapter defined it.
 </TheoremBlock>
 
 <DiscussionBlock>
@@ -459,15 +468,15 @@ $$
 the last step being the second clause of the definition of multiplication.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-5">
 Show that a union of finitely many finite sets is finite. State the claim carefully first: it is an assertion about an indexed family whose index set is a cut.
 </ProblemBlock>
 
-<ProblemBlock>
-Let $A$ be finite with $\#A = n$. Show that $\#\mathcal{P}(A) = 2^n$, with powers as defined in the problems of the natural-numbers chapter.
+<ProblemBlock label="prob-7-6">
+Let $A$ be finite with $\#A = n$. Show that $\#\mathcal{P}(A) = 2^n$, with [powers](/courses/analysis-i/lesson-5#prob-5-12) as the problems of the natural-numbers chapter defined them.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-7">
 Let $A$ and $B$ be finite. Show that the [Cartesian power](/courses/analysis-i/lesson-4#def-4-18) $A^B$, the set of functions from $B$ to $A$, is finite with $\#(A^B) = (\#A)^{\#B}$.
 </ProblemBlock>
 
@@ -495,7 +504,7 @@ $\mathbb{N}_0$ and $\mathbb{N}$ are infinite.
 The order on $\mathbb{N}_0$ is [strict and linear](/courses/analysis-i/lesson-6#thm-6-3), so the associated $\leqslant$ is a total order. Were $\mathbb{N}_0$ finite, it would be non-empty and so would have a maximum $M$; but $s(M) \in \mathbb{N}_0$ and $M < s(M)$, contradicting that $M$ is an upper bound. The same argument applies to $\mathbb{N}$, whose element $s(M)$ is positive because it is a successor.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-8">
 Show that a set with an infinite subset is infinite, and that the image of a finite set under any function is finite.
 </ProblemBlock>
 
@@ -562,6 +571,17 @@ The identity $\mathrm{id}_A$ is injective, so $\#A \leqslant \#A$.
 Let $f : A \to B$ and $g : B \to C$ be injections. If $g(f(x)) = g(f(y))$ then $f(x) = f(y)$ by injectivity of $g$, and $x = y$ by injectivity of $f$. So $g \circ f$ is an injection $A \to C$ and $\#A \leqslant \#C$.
 </ProofBlock>
 
+<ProblemBlock label="prob-7-23">
+Prove or refute each of the following, for arbitrary sets $A$, $B$ and $C$.
+
+1. If $\#A \leqslant \#B$ then $\#(A \times C) \leqslant \#(B \times C)$.
+2. $\#(A \setminus B) \leqslant \#B$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-7-24">
+Let $B$ be non-empty. Show that $\#A \leqslant \#(A \times B)$ for every set $A$.
+</ProblemBlock>
+
 ## The Schröder–Bernstein Theorem
 
 Antisymmetry is the property the last proposition does not deliver. For finite sets it is free, since $m \leqslant n \leqslant m$ forces $m = n$; in general it is a theorem, and a substantial one.
@@ -621,6 +641,10 @@ The theorem hands over the bijection in two pieces, one for the chained points a
 <ExampleBlock title="Informal">
 Assuming you know the real numbers, write $R$ for them and consider the closed interval $[0,1]$ and the open interval $(0,1)$. The inclusion of $(0,1)$ in $[0,1]$ is an injection one way. In the other direction $x \mapsto \tfrac{x}{2} + \tfrac{1}{4}$ is injective and carries $[0,1]$ into $(0,1)$, since $0$ goes to $\tfrac14$ and $1$ to $\tfrac34$. Schröder–Bernstein therefore supplies a bijection between the two intervals, although neither of the injections we wrote is surjective.
 </ExampleBlock>
+
+<ProblemBlock label="prob-7-25">
+Schröder–Bernstein is sometimes read as saying that injections $f : A \to B$ and $g : B \to A$ are each bijections. Exhibit sets $A$ and $B$ with injections both ways, neither of which is surjective.
+</ProblemBlock>
 
 <TheoremBlock title="Transitivity for strict comparison">
 Let $A$, $B$ and $C$ be sets.
@@ -712,16 +736,24 @@ $$
 a strictly increasing chain with no top, by transitivity for strict comparison.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-9">
 Show that if $\#A \leqslant \#B$ and $A \approx A'$ and $B \approx B'$, then $\#A' \leqslant \#B'$. Transport the injection along the two bijections.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-10">
 Prove parts 2 and 3 of the theorem on transitivity for strict comparison.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-11">
 Use Schröder–Bernstein, rather than an explicit pairing, to show that $\#\mathbb{N}_0 = \#(\mathbb{N}_0 \times \mathbb{N}_0)$ once you have an injection each way.
+</ProblemBlock>
+
+<ProblemBlock label="prob-7-26">
+Show that $\#A \leqslant \#B$ implies $\#\mathcal{P}(A) \leqslant \#\mathcal{P}(B)$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-7-27">
+Deduce from Cantor's theorem that $n < 2^n$ for every $n \in \mathbb{N}_0$.
 </ProblemBlock>
 
 # Infinite Sets
@@ -912,20 +944,24 @@ A hotel with a room for every natural number, all of them occupied, can still ta
 Assuming you know the whole numbers and the fractions: the whole numbers are the union of the natural numbers, their negatives and zero, so the theorem on countable unions makes them countable. Every fraction is determined by a pair of whole numbers, so the corollary on products makes the fractions countable as well. Both arguments become available as soon as those systems are built, and neither disturbs the impression that countability is difficult to escape.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-12">
 Let $A_1, \ldots, A_n$ be countable. Show that $A_1 \times \cdots \times A_n$ is countable, by induction on $n$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-13">
 Let $A$ be countable. Show that the set $\operatorname{Seq}(A)$ of finite sequences in $A$ is countable, and that the set of finite subsets of $A$ is countable.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-14">
 Show that the map $j$ of the theorem on pairs is a bijection onto $\mathbb{N}_0$, not merely an injection. Well-ordering applied to the set of $k$ with $x < T(s(k))$ will locate the diagonal on which $x$ sits.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-15">
 Let $A$ be countably infinite and let $B$ be finite and non-empty. Show that $A \cup B$ and $A \times B$ are countably infinite.
+</ProblemBlock>
+
+<ProblemBlock label="prob-7-28">
+Write $\mathbb{N}_0 \times \mathbb{N}_0$ as the union of a countably infinite family of pairwise disjoint countably infinite sets.
 </ProblemBlock>
 
 ## Finite and Infinite
@@ -1033,11 +1069,11 @@ If $M$ is finite, the theorem on finite self-maps gives both conditions. If $M$ 
 Only the second direction of the theorem used the axiom of choice, and it used it twice over, once to select elements and once through the recursion that strung the selections together. Dedekind took the property in the theorem as his definition of infinite, and without choice his definition and ours are not known to agree: there is no contradiction in a set that is infinite in our sense and yet admits no bijection with a proper subset. We accept choice, so for us the two notions are one.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-16">
 Show that a set $A$ is infinite if and only if for every $n \in \mathbb{N}_0$ there is an injection $L_n \to A$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-17">
 Let $A$ be infinite and $B$ countable. Show that $A \cup B \approx A$.
 </ProblemBlock>
 
@@ -1115,11 +1151,11 @@ Assuming you know the real numbers, the same argument shows there are uncountabl
 The same counting argument shows something less expected. The polynomials with fractional coefficients are countable, being determined by finite lists of fractions, and each has finitely many roots, so the numbers that are roots of such a polynomial form a countable set. Uncountably many real numbers are therefore roots of no such polynomial at all, although exhibiting even one takes real work.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-18">
 Let $A$ be uncountable and let $B \subset A$ be countable. Show that $A \setminus B$ is uncountable.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-19">
 Deduce from Cantor's theorem that there is no surjection $M \to \mathcal{P}(M)$, for any set $M$.
 </ProblemBlock>
 
@@ -1181,10 +1217,585 @@ $$
 which trichotomy forbids. That is Cantor's own argument, and it reaches the conclusion of the proposition on [no set of all sets](/courses/analysis-i/lesson-3#prop-3-5) by counting rather than by self-membership.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-20">
 Show that cardinal addition and multiplication are commutative and associative, and that $\#A \cdot (\#B + \#C) = \#A \cdot \#B + \#A \cdot \#C$. Each identity is a bijection between the sets involved.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-7-21">
 Show that $\aleph_0 + \aleph_0 = \aleph_0$ and $\aleph_0 \cdot \aleph_0 = \aleph_0$, and explain which theorems of this chapter each one is.
 </ProblemBlock>
+
+<ProblemBlock label="prob-7-29">
+Show that $A \approx B$ and $C \approx D$ imply $A^C \approx B^D$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-7-30">
+Show that $(A \times B)^C \approx A^C \times B^C$ for all sets $A$, $B$ and $C$.
+</ProblemBlock>
+
+<Exercises kind="answers" lesson={7}>
+
+<AnswerExercise>
+Let $A \defeq \{1, 2, 3, 4\}$ and $B \defeq \{3, 4, 5\}$.
+
+<Answer kind="choice" options={["5.", "7.", "4.", "3."]} answer="5.">
+$\#(A \cup B)$ is:
+</Answer>
+
+<Answer kind="choice" options={["2.", "3.", "1.", "4."]} answer="2.">
+$\#(A \setminus B)$ is:
+</Answer>
+
+<Answer kind="choice" options={["12.", "7.", "9.", "16."]} answer="12.">
+$\#(A \times B)$ is:
+</Answer>
+
+<Answer kind="choice" options={["8.", "6.", "3.", "9."]} answer="8.">
+$\#\mathcal{P}(B)$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\#(A \\cup B) + \\#(A \\cap B)$.",
+    "$\\#(A \\cup B)$.",
+    "$\\#(A \\cup B) - \\#(A \\cap B)$.",
+    "$\\#(A \\cup B) \\cdot \\#(A \\cap B)$."
+  ]}
+  answer={"$\\#(A \\cup B) + \\#(A \\cap B)$."}
+>
+The sum $\#A + \#B$ equals:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Each part asks for a bijection between two subsets of $\mathbb{N}_0$.
+
+<Answer
+  kind="choice"
+  options={[
+    "$n \\mapsto 5 \\cdot n + 2$.",
+    "$n \\mapsto 5 \\cdot n$.",
+    "$n \\mapsto n + 2$.",
+    "$n \\mapsto 2 \\cdot n + 5$."
+  ]}
+  answer={"$n \\mapsto 5 \\cdot n + 2$."}
+>
+A bijection from $\mathbb{N}_0$ onto $\{m \in \mathbb{N}_0 \mid m = 5 \cdot k + 2 \text{ for some } k \in \mathbb{N}_0\}$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The map sending $m$ to the unique $k$ with $m = 5 \\cdot k + 2$.",
+    "The map sending $m$ to $5 \\cdot m + 2$.",
+    "The map sending $m$ to $m + 2$.",
+    "There is no such map."
+  ]}
+  answer={"The map sending $m$ to the unique $k$ with $m = 5 \\cdot k + 2$."}
+>
+Its inverse is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$n \\mapsto 2 \\cdot n$.",
+    "$n \\mapsto 2 \\cdot n + 1$.",
+    "$n \\mapsto n + n + 2$.",
+    "$n \\mapsto n \\cdot n$."
+  ]}
+  answer={"$n \\mapsto 2 \\cdot n$."}
+>
+A bijection from $\mathbb{N}_0$ onto the even elements of $\mathbb{N}_0$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$n \\mapsto n + 2$.",
+    "$n \\mapsto s(n)$.",
+    "$n \\mapsto 2 \\cdot n$.",
+    "There is none, since the second set is smaller."
+  ]}
+  answer={"$n \\mapsto n + 2$."}
+>
+A bijection from $\mathbb{N}_0$ onto $\mathbb{N}_0 \setminus \{0, 1\}$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+There are seven days in a week.
+
+<Answer kind="choice" options={["Three.", "Two.", "Four.", "Seven."]} answer="Three.">
+Among any fifteen people, the largest number that must share a day of the week is:
+</Answer>
+
+<Answer kind="choice" options={["Four.", "Three.", "Five.", "Seven."]} answer="Four.">
+Among any twenty-two people, that number is:
+</Answer>
+
+<Answer kind="choice" options={["15.", "14.", "21.", "22."]} answer="15.">
+The least $n$ for which any $n$ people must include three born on the same day of the week is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$n + 1$.", "$n$.", "$m$.", "$m + n$."]}
+  answer={"$n + 1$."}
+>
+For a function from a set of $m \cdot n + 1$ elements to a set of $m$ elements, some value is taken at least this many times:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["None of them.", "Exactly one of them.", "Those that are surjective.", "All of them."]}
+  answer="None of them."
+>
+Of the functions $L_4 \to L_3$, the injective ones are:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+A study of $115$ breakfast eaters finds that $85$ also eat lunch, $58$ floss regularly and $27$ take a morning paper. Among the lunch eaters, $52$ floss and $15$ take the paper, and $10$ do both. Four flossers neither eat lunch nor take the paper.
+
+<Answer kind="choice" options={["12.", "10.", "14.", "8."]} answer="12.">
+The number who floss and take the paper is:
+</Answer>
+
+<Answer kind="choice" options={["10.", "12.", "5.", "2."]} answer="10.">
+The number who take the paper but neither floss nor eat lunch is:
+</Answer>
+
+<Answer kind="choice" options={["14.", "101.", "24.", "10."]} answer="14.">
+The number who do none of the three is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Classify each set as finite, countably infinite or uncountable.
+
+<Answer
+  kind="choice"
+  options={["Finite.", "Countably infinite.", "Uncountable.", "None of these."]}
+  answer="Finite."
+>
+$\mathcal{P}(L_3)$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Countably infinite.", "Finite.", "Uncountable.", "None of these."]}
+  answer="Countably infinite."
+>
+The multiples of $3$ in $\mathbb{N}_0$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Countably infinite.", "Finite.", "Uncountable.", "None of these."]}
+  answer="Countably infinite."
+>
+$\mathbb{N}_0 \times \mathbb{N}_0 \times \mathbb{N}_0$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Uncountable.", "Countably infinite.", "Finite.", "None of these."]}
+  answer="Uncountable."
+>
+$L_2^{\,\mathbb{N}_0}$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Countably infinite.", "Finite.", "Uncountable.", "None of these."]}
+  answer="Countably infinite."
+>
+The finite subsets of $\mathbb{N}_0$.
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["Uncountable.", "Countably infinite.", "Finite.", "None of these."]}
+  answer="Uncountable."
+>
+The subsets of $\mathbb{N}_0$ that are infinite.
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+On the comparison of sizes.
+
+<Answer
+  kind="choice"
+  options={[
+    "No: take $A = B = \\mathbb{N}_0$ and $f = g = s$.",
+    "No: take $A = \\mathbb{N}_0$ and $B = \\mathcal{P}(\\mathbb{N}_0)$.",
+    "Yes, and the bijection is $f$ itself.",
+    "Yes, but only when $A$ and $B$ are finite."
+  ]}
+  answer={"No: take $A = B = \\mathbb{N}_0$ and $f = g = s$."}
+>
+Someone reads Schröder–Bernstein as saying that injections $f : A \to B$ and $g : B \to A$ are each bijections. Is that right?
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Zorn's lemma.",
+    "The recursion theorem.",
+    "Well-ordering of $\\mathbb{N}_0$.",
+    "Nothing beyond the axioms of the naive chapter."
+  ]}
+  answer="Zorn's lemma."
+>
+Comparability of any two sets was proved from:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The recursion theorem, with no appeal to choice.",
+    "Zorn's lemma.",
+    "The axiom of choice, applied to the family of preimages.",
+    "Trichotomy for sizes."
+  ]}
+  answer="The recursion theorem, with no appeal to choice."
+>
+Schröder–Bernstein was proved from:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\#A < \\#B$.",
+    "$A \\approx B$.",
+    "$\\#B < \\#A$.",
+    "Nothing: the three cases need not be exclusive."
+  ]}
+  answer={"$\\#A < \\#B$."}
+>
+Suppose there is an injection $A \to B$ and no injection $B \to A$. Then:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+The pairing $j(m, n) = T(m + n) + m$ of the theorem on pairs of natural numbers, where $T(k) = \sum_{i=1}^{k} i$.
+
+<Answer kind="choice" options={["11.", "10.", "7.", "12."]} answer="11.">
+$j(1, 3)$ is:
+</Answer>
+
+<Answer kind="choice" options={["10.", "4.", "11.", "14."]} answer="10.">
+$j(0, 4)$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$(2, 2)$.", "$(2, 4)$.", "$(3, 1)$.", "$(1, 3)$."]}
+  answer={"$(2, 2)$."}
+>
+The pair sent to $12$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$k + 1$.", "$k$.", "$T(k)$.", "$2 \\cdot k$."]}
+  answer={"$k + 1$."}
+>
+The number of pairs $(m, n)$ with $m + n = k$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Finiteness by self-maps and by proper subsets.
+
+<Answer
+  kind="choice"
+  options={["Surjective.", "Injective.", "The identity.", "A transposition."]}
+  answer="Surjective."
+>
+A set $M$ is finite exactly when every injection $M \to M$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The infinite ones.",
+    "The countably infinite ones.",
+    "The uncountable ones.",
+    "None of them."
+  ]}
+  answer="The infinite ones."
+>
+The sets equinumerous with a proper subset of themselves are:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "That the theorem on self-maps of a finite set cannot drop its hypothesis.",
+    "That $\\mathbb{N}_0$ is uncountable.",
+    "That $s$ is not a function.",
+    "That $\\mathbb{N}_0$ has no proper subsets."
+  ]}
+  answer="That the theorem on self-maps of a finite set cannot drop its hypothesis."
+>
+The successor $s : \mathbb{N}_0 \to \mathbb{N}_0$ is injective and not surjective. That shows:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "The axiom of choice and the general recursion theorem.",
+    "Well-ordering alone.",
+    "The plain recursion theorem alone.",
+    "Zorn's lemma."
+  ]}
+  answer="The axiom of choice and the general recursion theorem."
+>
+The theorem that every infinite set has a countably infinite subset rests on:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Cardinal numbers.
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\#\\mathcal{P}(\\mathbb{N}_0)$.",
+    "$\\#(\\mathbb{N}_0 \\times \\mathbb{N}_0)$.",
+    "$\\#\\mathbb{N}_0$.",
+    "$\\#L_2$."
+  ]}
+  answer={"$\\#\\mathcal{P}(\\mathbb{N}_0)$."}
+>
+The cardinal $2^{\aleph_0}$ names:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "No, by Cantor's theorem.",
+    "Yes, namely $2^{\\aleph_0}$.",
+    "Yes, namely $\\#\\mathcal{P}(\\mathcal{P}(\\mathbb{N}_0))$.",
+    "The question is independent of the axioms."
+  ]}
+  answer="No, by Cantor's theorem."
+>
+Is there a largest cardinal number?
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Independent of the axioms we have listed.",
+    "A theorem of this chapter.",
+    "Refuted by Cantor's theorem.",
+    "Equivalent to the axiom of choice."
+  ]}
+  answer="Independent of the axioms we have listed."
+>
+The continuum hypothesis is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Because the sets equinumerous with $A$ do not form a set.",
+    "Because $\\approx$ is transitive only inside a fixed set.",
+    "Because $\\mathcal{P}(X)$ is finite.",
+    "Because $\\#A$ has to be a natural number."
+  ]}
+  answer="Because the sets equinumerous with $A$ do not form a set."
+>
+Why is the cardinal number of $A$ defined only for subsets of a fixed set $X$?
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={7}>
+
+The last sheet gave the checker the order on the carrier and the sets separation carves out. This chapter counts, and counting needs two things the checker has not had: a map read between two sets rather than across the whole universe, and the natural numbers as objects of that universe, so that the cuts have something to hold.
+
+### Maps between two sets
+
+A map has so far been an arrow `f : Obj → Obj` on everything at once, and `Injective f` and `Surjective f` asked their conditions everywhere. A map of this chapter has a [domain and a codomain](/courses/analysis-i/lesson-4#def-4-6), so the same conditions are written on the sets they are asserted of, and each is the statement the definitions of a [surjection](/courses/analysis-i/lesson-4#def-4-11) and an [injection](/courses/analysis-i/lesson-4#def-4-12) make it:
+
+```
+MapsTo f A B   is   ∀ x, x ∈ A → f x ∈ B
+InjOn f A      is   ∀ x y, x ∈ A → y ∈ A → f x = f y → x = y
+SurjOn f A B   is   ∀ y, y ∈ B → ∃ x, x ∈ A ∧ f x = y
+BijOn f A B    is   MapsTo f A B ∧ InjOn f A ∧ SurjOn f A B
+```
+
+Being those statements and not merely equivalent to them, they are opened with `intro` and used by applying them, in the way `A ⊆ B` has been since the sets sheet. A `BijOn` splits three ways at once, so `obtain ⟨hm, hi, hs⟩` takes one apart and `refine ⟨?_, ?_, ?_⟩` puts one together.
+
+<LeanExample
+  lesson={7}
+  statement={`example (f : Obj → Obj) (A : Obj) (h : Injective f) : InjOn f A := by`}
+  template={`  intro x y hx hy he\n  exact h x y he`}
+>
+A map injective everywhere is injective on any set. The converse fails, which is why the two conditions are kept apart.
+</LeanExample>
+
+<LeanExample
+  lesson={7}
+  statement={`example (f g : Obj → Obj) (A B C : Obj) (hf : MapsTo f A B) (hg : MapsTo g B C) :\n    MapsTo (g ∘ f) A C := by`}
+  template={`  intro x hx\n  exact hg (f x) (hf x hx)`}
+>
+The values of $f$ on $A$ lie in $B$, which is where $g$ is known to do its work.
+</LeanExample>
+
+<LeanExercise lesson={7} statement={`example (f : Obj → Obj) (A B : Obj) (h : InjOn f A) (hb : B ⊆ A) : InjOn f B := by`}>
+A restriction of an injection is an injection.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f : Obj → Obj) (A B C : Obj) (h : MapsTo f A B) (hbc : B ⊆ C) : MapsTo f A C := by`}>
+The codomain may be enlarged freely.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f g : Obj → Obj) (A B : Obj) (hf : MapsTo f A B) (hfi : InjOn f A)\n    (hgi : InjOn g B) : InjOn (g ∘ f) A := by`}>
+The first part of the theorem that [bijections compose](/courses/analysis-i/lesson-4#thm-4-2), read on two sets.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f g : Obj → Obj) (A B C : Obj) (hfs : SurjOn f A B) (hgs : SurjOn g B C) :\n    SurjOn (g ∘ f) A C := by`}>
+Its second part.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f g : Obj → Obj) (A B : Obj) (hf : MapsTo f A B) (h : InjOn (g ∘ f) A) :\n    InjOn f A := by`}>
+Only the first map need be injective for the composite to be.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f g : Obj → Obj) (A B : Obj) (hf : BijOn f A B) (hg : MapsTo g B A)\n    (h : ∀ y : Obj, y ∈ B → f (g y) = y) : BijOn g B A := by`}>
+The inverse of a bijection is a bijection. The checker cannot choose preimages, so the inverse arrives as a hypothesis rather than being built; what is left is the second part of <Ref to="prop-7-1" />.
+</LeanExercise>
+
+### Comparing sizes
+
+Two sets are compared by the functions running between them, which is what <Ref to="def-7-1" /> and <Ref to="def-7-4" /> say, so the two comparisons are typed as the existence statements they are:
+
+```
+A ≈ B   is   ∃ f : Obj → Obj, BijOn f A B
+A ≼ B   is   ∃ f : Obj → Obj, MapsTo f A B ∧ InjOn f A
+```
+
+typed `\approx` and `\preceq`. The second is $\#A \leqslant \#B$; the strict comparison is not notation of its own, being the second together with the denial of the first. A witness is supplied by `use` or as the first component of `refine ⟨_, ?_, ?_⟩`, and it is written as a function, `fun x => x` for the identity.
+
+<LeanExample
+  lesson={7}
+  statement={`example (A : Obj) : A ≈ A := by`}
+  template={`  use fun x => x\n  refine ⟨?_, ?_, ?_⟩\n  · intro x hx\n    exact hx\n  · intro x y hx hy he\n    exact he\n  · intro y hy\n    exact ⟨y, hy, Eq.refl y⟩`}
+>
+The first part of <Ref to="prop-7-1" />. Each of the three conditions is read at a point, and the identity satisfies all three without any work.
+</LeanExample>
+
+<LeanExercise lesson={7} statement={`example (A : Obj) : ∅ ≼ A := by`}>
+The empty function.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A B : Obj) (h : A ⊆ B) : A ≼ B := by`}>
+A subset is no larger than the set it sits in.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A B : Obj) (h : A ≈ B) : A ≼ B := by`}>
+A bijection is in particular an injection.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A B C : Obj) (hab : A ≼ B) (hbc : B ≼ C) : A ≼ C := by`}>
+The second part of <Ref to="prop-7-9" />.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A B C : Obj) (hab : A ≈ B) (hbc : B ≈ C) : A ≈ C := by`}>
+The third part of <Ref to="prop-7-1" />.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A A' B B' : Obj) (h1 : A' ≈ A) (h2 : A ≼ B) (h3 : B ≈ B') : A' ≼ B' := by`}>
+<Ref to="prob-7-9" />: a comparison transported along two bijections.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f : Obj → Obj) (A B a : Obj) (hf : BijOn f A B) (ha : a ∈ A) :\n    A \\ {a} ≈ B \\ {f a} := by`}>
+<Ref to="prop-7-3" />.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A B : Obj) (h : A ≼ B) : 𝒫 A ≼ 𝒫 B := by`}>
+<Ref to="prob-7-26" />. The map sends a subset of $A$ to its image. (Harder.)
+</LeanExercise>
+
+### Cantor's theorem
+
+<LeanExercise lesson={7} statement={`example (S : Obj) : S ≼ 𝒫 S := by`}>
+The first half of Cantor's theorem.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (f : Obj → Obj) (S : Obj) : ¬SurjOn f S (𝒫 S) := by`}>
+And the second, which is <Ref to="prob-7-19" />. The diagonal set is `{x ∈ S | x ∉ f x}`, and it is a subset of $S$ before it is anything else.
+</LeanExercise>
+
+### The natural numbers as objects
+
+The carrier `ℕ` of the Peano sheet is a type of its own, and the cuts are sets, so the two have to be brought together before a cut can be written down. `↑n`, typed `\up`, is the object the number `n` names; `ω` is the set of all of them, which is $\mathbb{N}_0$; and `L n` is the [cut](/courses/analysis-i/lesson-6#def-6-15). Their criteria are the definitions:
+
+```
+x ∈ ω     is   ∃ k : ℕ, x = ↑k
+x ∈ L n   is   ∃ k : ℕ, k < n ∧ x = ↑k
+```
+
+so a membership is built with `use` or `⟨_, _, _⟩` and taken apart with `obtain ⟨k, hk, he⟩`. That distinct numbers name distinct objects is `Num.inj`, and `Finite A` is `∃ n : ℕ, A ≈ L n`, which is <Ref to="def-7-2" /> verbatim.
+
+<LeanExample
+  lesson={7}
+  statement={`example (m n : ℕ) (h : m < n) : ↑m ∈ L n := by`}
+  template={`  exact ⟨m, h, Eq.refl ↑m⟩`}
+>
+The witness is the number itself, and the equation it has to satisfy is an identity.
+</LeanExample>
+
+<LeanExample
+  lesson={7}
+  statement={`example (n : ℕ) : ¬(n < 0) := by`}
+  template={`  intro h\n  obtain ⟨b, hb, he⟩ := h\n  exact hb (Nat.add_eq_zero he.symm).right`}
+>
+A strict inequality is a positive difference, and no positive difference reaches $0$. It is listed below as `Nat.not_lt_zero`, so the exercises may lean on it.
+</LeanExample>
+
+<LeanExercise lesson={7} statement={`example : L 0 = ∅ := by`}>
+The first part of <Ref to="prop-7-2" />.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (n : ℕ) : ↑n ∉ L n := by`}>
+Its last part.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (n : ℕ) : L n ⊆ ω := by`}>
+Every cut sits inside $\mathbb{N}_0$.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (m n : ℕ) (h : m < n) : L m ⊆ L n := by`}>
+And the cuts grow with their index.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (n : ℕ) : L (succ n) = L n ∪ {↑n} := by`}>
+The middle part of <Ref to="prop-7-2" />, which every induction of this chapter turns on.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (n : ℕ) : Finite (L n) := by`}>
+A cut counts itself.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example : Finite ∅ := by`}>
+And the empty set is counted by the cut that holds nothing.
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (a : Obj) : Finite {a} := by`}>
+A set with one point in it. (Harder.)
+</LeanExercise>
+
+<LeanExercise lesson={7} statement={`example (A : Obj) (h : Finite A) : A ≼ ω := by`}>
+A finite set injects into $\mathbb{N}_0$, which is the easy half of the characterisation of countability.
+</LeanExercise>
+
+</Exercises>

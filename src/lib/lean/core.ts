@@ -62,6 +62,8 @@ export const Iunion = (i: Expr, f: Expr) => app(Const("Iunion"), i, f);
 export const Singleton = (a: Expr) => app(Const("Singleton"), a);
 export const Insert = (a: Expr, s: Expr) => app(Const("Insert"), a, s);
 export const Succ = (n: Expr) => app(Const("Nat.succ"), n);
+export const Num = (n: Expr) => app(Const("Num"), n);
+export const Cut = (n: Expr) => app(Const("L"), n);
 export const Iinter = (i: Expr, f: Expr) => app(Const("Iinter"), i, f);
 
 export const False_ = Const("False");
@@ -85,6 +87,18 @@ export function unfoldApp(e: Expr): { head: Expr; args: Expr[] } {
 export function asConst(e: Expr, name: string, arity: number): Expr[] | null {
   const { head, args } = unfoldApp(e);
   if (head.k !== "const" || head.name !== name || args.length !== arity) return null;
+  return args;
+}
+
+/**
+ * The same, for a name that may still be an identifier. A statement is parsed
+ * before it is elaborated, so `InjOn f A` reaches the reducer with a `var` at
+ * its head; both spellings stand for the definition the chapter gave.
+ */
+export function asHead(e: Expr, name: string, arity: number): Expr[] | null {
+  const { head, args } = unfoldApp(e);
+  if (head.k !== "const" && head.k !== "var") return null;
+  if (head.name !== name || args.length !== arity) return null;
   return args;
 }
 
@@ -194,6 +208,19 @@ export function freshName(base: string, avoid: Set<string>): string {
 }
 
 /** Capture-avoiding substitution of `value` for the free variable `name`. */
+/*
+ * The names a renamed binder must steer clear of: the free names of the value
+ * being substituted, those of the body being renamed, and — the one that is
+ * easy to miss — the name being substituted for. Renaming a binder `x` to a
+ * name the second pass is about to replace would put the value under the
+ * binder, which is the capture the renaming was there to prevent.
+ */
+function avoiding(name: string, value: Expr, body: Expr): Set<string> {
+  const taken = freeVars(value, freeVars(body));
+  taken.add(name);
+  return taken;
+}
+
 export function subst(e: Expr, name: string, value: Expr): Expr {
   switch (e.k) {
     case "var":
@@ -209,7 +236,7 @@ export function subst(e: Expr, name: string, value: Expr): Expr {
       const dom = e.dom ? subst(e.dom, name, value) : null;
       if (e.x === name) return { ...e, dom };
       if (occurs(e.x, value)) {
-        const fresh = freshName(e.x, freeVars(value, freeVars(e.body)));
+        const fresh = freshName(e.x, avoiding(name, value, e.body));
         const body = subst(subst(e.body, e.x, Var(fresh)), name, value);
         return Lam(fresh, dom, body);
       }
@@ -219,7 +246,7 @@ export function subst(e: Expr, name: string, value: Expr): Expr {
       const dom = subst(e.dom, name, value);
       if (e.x === name) return { ...e, dom };
       if (occurs(e.x, value)) {
-        const fresh = freshName(e.x, freeVars(value, freeVars(e.body)));
+        const fresh = freshName(e.x, avoiding(name, value, e.body));
         const body = subst(subst(e.body, e.x, Var(fresh)), name, value);
         return Pi(fresh, dom, body, e.imp);
       }
@@ -404,6 +431,24 @@ function memberOf(x: Expr, set: Expr): Expr | null {
   const sep = asConst(set, "Sep", 2);
   if (sep) return And(Mem(x, sep[0]), app(sep[1], x));
 
+  // The natural numbers as objects: the cut `L n` holds the objects the numbers
+  // below n name, and `ω` holds them all. Both criteria are the definitions of
+  // the chapter read as membership, as the operations above are.
+  const cut = asHead(set, "L", 1);
+  if (cut) {
+    const k = freshName("k", freeVars(cut[0], freeVars(x)));
+    return Exists(
+      k,
+      NatT,
+      And(app(Const("Nat.lt"), Var(k), cut[0]), Eq(x, Num(Var(k)))),
+    );
+  }
+
+  if ((set.k === "const" || set.k === "var") && set.name === "Omega") {
+    const k = freshName("k", freeVars(x));
+    return Exists(k, NatT, Eq(x, Num(Var(k))));
+  }
+
   if (set.k === "const" && set.name === "Empty") return False_;
   return null;
 }
@@ -455,6 +500,62 @@ function surjectivePi(f: Expr): Expr {
   return Pi(y, Const("Obj"), Exists(x, Const("Obj"), Eq(app(f, Var(x)), Var(y))));
 }
 
+/*
+ * A map of this chapter has a domain and a codomain, which a bare arrow on the
+ * universe does not, so the three conditions are read on the sets they are
+ * asserted of. Each is the statement the chapter defined it to be, so `intro`
+ * opens one and `apply` uses one, exactly as with `A ⊆ B`.
+ */
+
+/** `MapsTo f A B` is `∀ x, x ∈ A → f x ∈ B`. */
+function mapsToPi(f: Expr, a: Expr, b: Expr): Expr {
+  const x = freshName("x", freeVars(b, freeVars(a, freeVars(f))));
+  return Pi(x, Const("Obj"), Arrow(Mem(Var(x), a), Mem(app(f, Var(x)), b)));
+}
+
+/** `InjOn f A` is `∀ x y, x ∈ A → y ∈ A → f x = f y → x = y`. */
+function injOnPi(f: Expr, a: Expr): Expr {
+  const taken = freeVars(a, freeVars(f));
+  const x = freshName("x", taken);
+  const y = freshName("y", new Set([...taken, x]));
+  return Pi(
+    x,
+    Const("Obj"),
+    Pi(
+      y,
+      Const("Obj"),
+      Arrow(
+        Mem(Var(x), a),
+        Arrow(
+          Mem(Var(y), a),
+          Arrow(Eq(app(f, Var(x)), app(f, Var(y))), Eq(Var(x), Var(y))),
+        ),
+      ),
+    ),
+  );
+}
+
+/** `SurjOn f A B` is `∀ y, y ∈ B → ∃ x, x ∈ A ∧ f x = y`. */
+function surjOnPi(f: Expr, a: Expr, b: Expr): Expr {
+  const taken = freeVars(b, freeVars(a, freeVars(f)));
+  const y = freshName("y", taken);
+  const x = freshName("x", new Set([...taken, y]));
+  return Pi(
+    y,
+    Const("Obj"),
+    Arrow(
+      Mem(Var(y), b),
+      Exists(x, Const("Obj"), And(Mem(Var(x), a), Eq(app(f, Var(x)), Var(y)))),
+    ),
+  );
+}
+
+/** `A ≈ B` and `A ≼ B`: a bijection one way, an injection one way. */
+function witnessed(body: (f: Expr) => Expr, a: Expr, b: Expr): Expr {
+  const f = freshName("f", freeVars(b, freeVars(a)));
+  return Exists(f, Arrow(Const("Obj"), Const("Obj")), body(Var(f)));
+}
+
 /**
  * One step of head reduction: beta, arithmetic on literals, and unfolding of
  * the definitions Lean also treats as transparent (`¬a` is `a → False`).
@@ -471,11 +572,48 @@ function whnfStep(e: Expr): Expr | null {
     // A statement is parsed before it is elaborated, so the three properties of
     // a map reach here as identifiers rather than as constants; both spellings
     // stand for the definition the chapter gave.
-    if ((head.k === "const" || head.k === "var") && args.length === 1) {
-      if (head.name === "Injective") return injectivePi(args[0]);
-      if (head.name === "Surjective") return surjectivePi(args[0]);
-      if (head.name === "Bijective") {
-        return And(app(Const("Injective"), args[0]), app(Const("Surjective"), args[0]));
+    if (head.k === "const" || head.k === "var") {
+      if (args.length === 1) {
+        if (head.name === "Injective") return injectivePi(args[0]);
+        if (head.name === "Surjective") return surjectivePi(args[0]);
+        if (head.name === "Bijective") {
+          return And(app(Const("Injective"), args[0]), app(Const("Surjective"), args[0]));
+        }
+        // `Finite A` is `∃ n, A ≈ L n`, which is the definition of the chapter.
+        if (head.name === "Finite") {
+          const n = freshName("n", freeVars(args[0]));
+          return Exists(n, NatT, app(Const("Equinum"), args[0], Cut(Var(n))));
+        }
+      }
+
+      if (args.length === 2) {
+        if (head.name === "InjOn") return injOnPi(args[0], args[1]);
+        // `A ≈ B` is a bijection from A onto B, `A ≼ B` an injection of A into
+        // B: the two comparisons the chapter makes with functions alone.
+        if (head.name === "Equinum") {
+          return witnessed((f) => app(Const("BijOn"), f, args[0], args[1]), args[0], args[1]);
+        }
+        if (head.name === "Dominated") {
+          return witnessed(
+            (f) => And(app(Const("MapsTo"), f, args[0], args[1]), app(Const("InjOn"), f, args[0])),
+            args[0],
+            args[1],
+          );
+        }
+      }
+
+      if (args.length === 3) {
+        if (head.name === "MapsTo") return mapsToPi(args[0], args[1], args[2]);
+        if (head.name === "SurjOn") return surjOnPi(args[0], args[1], args[2]);
+        if (head.name === "BijOn") {
+          return And(
+            app(Const("MapsTo"), args[0], args[1], args[2]),
+            And(
+              app(Const("InjOn"), args[0], args[1]),
+              app(Const("SurjOn"), args[0], args[1], args[2]),
+            ),
+          );
+        }
       }
     }
 

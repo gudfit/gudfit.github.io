@@ -9,7 +9,7 @@ import { TYPE_NAMES, tokenize, type Token } from "./syntax";
 
 const CONNECTIVES = new Set([
   "→", "↔", "∧", "∨", "¬", "∀", "∃", "⊢", "←", "≠", "≤", "≥",
-  "∈", "∉", "⊆", "⊂", "∪", "∩", "\\", "∅", "𝒫",
+  "∈", "∉", "⊆", "⊂", "∪", "∩", "\\", "∅", "𝒫", "≈", "≼", "↑",
 ]);
 
 export function escapeHtml(text: string): string {
@@ -38,6 +38,8 @@ function className(token: Token): string | null {
       return CONNECTIVES.has(token.text) ? "lean-connective" : "lean-symbol";
     case "ident":
       if (TYPE_NAMES.has(token.text)) return "lean-type";
+      // `ω` is the one lower-case name that stands for a set of the course.
+      if (token.text === "ω") return "lean-constant";
       // `Or.inl`, `Classical.em`: a dotted or capitalised name is from the library.
       if (token.text.includes(".") || /^[A-Z]/.test(token.text)) return "lean-constant";
       return null;

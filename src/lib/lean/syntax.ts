@@ -146,6 +146,9 @@ const SYMBOLS = [
   "≠",
   "≤",
   "≥",
+  "≈",
+  "≼",
+  "↑",
   "→",
   "←",
   "↔",
@@ -462,6 +465,10 @@ class Parser {
     if (this.eat("∉")) return Not(app(Const("Mem"), left, this.additive()));
     // The lecture writes ⊆ as ⊂; both are read as inclusion, proper or not.
     if (this.eat("⊆") || this.eat("⊂")) return app(Const("Subset"), left, this.additive());
+    // The two comparisons of sizes, which are statements about functions:
+    // `A ≈ B` is a bijection between them, `A ≼ B` an injection of A into B.
+    if (this.eat("≈")) return app(Const("Equinum"), left, this.additive());
+    if (this.eat("≼")) return app(Const("Dominated"), left, this.additive());
     return left;
   }
 
@@ -538,7 +545,7 @@ class Parser {
     if (token.kind === "ident" || token.kind === "number" || token.kind === "sorry") return true;
     if (token.kind === "keyword") return token.text === "fun";
     if (token.kind === "tactic") return true; // `left`/`right` also name lemmas
-    return ["(", "{", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂"].includes(
+    return ["(", "{", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂", "↑"].includes(
       this.text(),
     );
   }
@@ -639,6 +646,8 @@ class Parser {
 
     if (this.eat("∅")) return Const("Empty");
     if (this.eat("𝒫")) return app(Const("Powerset"), this.atom());
+    // `↑n` is the object the number n names inside ω.
+    if (this.eat("↑")) return app(Const("Num"), this.atom());
 
     if (this.at("_") || this.at("?_")) {
       this.next();
@@ -655,6 +664,7 @@ class Parser {
     if (token.text === "Type") return Sort("Type");
     if (token.text === "ℕ") return Const("Nat");
     if (token.text === "succ") return Const("Nat.succ");
+    if (token.text === "ω") return Const("Omega");
     if (TYPE_NAMES.has(token.text)) return Const(token.text);
     if (token.kind === "ident" || token.kind === "tactic") return Var(token.text);
 
@@ -943,6 +953,8 @@ const BINOP: Record<string, { symbol: string; prec: number }> = {
   Preimage: { symbol: "⁻¹'", prec: PREC.img },
   Comp: { symbol: "∘", prec: PREC.app - 1 },
   Sdiff: { symbol: "\\", prec: PREC.mul },
+  Equinum: { symbol: "≈", prec: PREC.rel },
+  Dominated: { symbol: "≼", prec: PREC.rel },
   and: { symbol: "&&", prec: PREC.and },
   or: { symbol: "||", prec: PREC.or },
   xor: { symbol: "^^", prec: PREC.or },
@@ -1017,6 +1029,9 @@ export function pretty(e: Expr, prec = 0): string {
   if (head.k === "const" && head.name === "Powerset" && args.length === 1) {
     return wrap(`𝒫 ${pretty(args[0], PREC.app + 1)}`, PREC.app);
   }
+  if (head.k === "const" && head.name === "Num" && args.length === 1) {
+    return `↑${pretty(args[0], PREC.app + 1)}`;
+  }
   if (head.k === "const" && args.length === 2) {
     const binop = BINOP[head.name];
     if (binop) {
@@ -1033,6 +1048,7 @@ export function pretty(e: Expr, prec = 0): string {
     case "const":
       if (e.name === "Nat") return "ℕ";
       if (e.name === "Nat.succ") return "succ";
+      if (e.name === "Omega") return "ω";
       return e.name === "Empty" ? "∅" : e.name;
     case "mvar":
       return `?m${e.id}`;

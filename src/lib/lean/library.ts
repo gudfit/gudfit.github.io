@@ -313,6 +313,53 @@ const COURSE: LibraryEntry[] = [
     origin: "theorem",
     note: "trichotomy, from the theorem that ℕ is strictly ordered",
   },
+
+  // --- Lesson 7: counting --------------------------------------------------
+  // The order results the last sheet finished with, the two facts about the
+  // successor that every cut argument turns on, and the one thing the
+  // construction of ω supplies: distinct numbers name distinct objects.
+  {
+    name: "Nat.lt_irrefl",
+    statement: "∀ (n : ℕ), ¬(n < n)",
+    lesson: 7,
+    origin: "exercise",
+    note: "anti-reflexivity, from the last sheet",
+  },
+  {
+    name: "Nat.lt_trans",
+    statement: "∀ {m n p : ℕ}, m < n → n < p → m < p",
+    lesson: 7,
+    origin: "exercise",
+    note: "transitivity of the strict order, from the last sheet",
+  },
+  {
+    name: "Nat.lt_succ_self",
+    statement: "∀ (n : ℕ), n < succ n",
+    lesson: 7,
+    origin: "exercise",
+    note: "every number is below its successor, from the last sheet",
+  },
+  {
+    name: "Nat.not_lt_zero",
+    statement: "∀ {n : ℕ}, ¬(n < 0)",
+    lesson: 7,
+    origin: "theorem",
+    note: "nothing lies below zero",
+  },
+  {
+    name: "Nat.lt_succ_iff",
+    statement: "∀ {m n : ℕ}, m < succ n ↔ m < n ∨ m = n",
+    lesson: 7,
+    origin: "theorem",
+    note: "nothing lies strictly between n and succ n",
+  },
+  {
+    name: "Num.inj",
+    statement: "∀ {m n : ℕ}, ↑m = ↑n → m = n",
+    lesson: 7,
+    origin: "definition",
+    note: "distinct numbers name distinct objects of ω",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -422,6 +469,22 @@ export const BUILTINS: Record<string, string> = {
   Iunion: "Obj → (Obj → Obj) → Obj",
   Iinter: "Obj → (Obj → Obj) → Obj",
   Empty: "Obj",
+  // A map of the counting chapter runs between two sets, so its three
+  // conditions are read on the sets they are asserted of, and the two
+  // comparisons of size are the statements about functions they were defined
+  // to be.
+  MapsTo: "(Obj → Obj) → Obj → Obj → Prop",
+  InjOn: "(Obj → Obj) → Obj → Prop",
+  SurjOn: "(Obj → Obj) → Obj → Obj → Prop",
+  BijOn: "(Obj → Obj) → Obj → Obj → Prop",
+  Equinum: "Obj → Obj → Prop",
+  Dominated: "Obj → Obj → Prop",
+  Finite: "Obj → Prop",
+  // The natural numbers as objects of the universe: `↑n` is the object the
+  // number n names, `ω` the set of all of them, and `L n` the cut below n.
+  Num: "ℕ → Obj",
+  Omega: "Obj",
+  L: "ℕ → Obj",
   // The sets the pairing axiom lists out: `{a}` is `Singleton a` and
   // `{a, b}` is `Insert a (Singleton b)`.
   // Separation, written `{x ∈ A | p x}`.
