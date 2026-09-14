@@ -279,7 +279,7 @@ The number $0$ and the empty set are not the same thing. Take the set of all num
 At certain times we wish to limit membership in a set not only by the rule but also by what is eligible for membership in the first place: when solving an equation about lengths, nobody intends "the colour blue" to be a candidate.
 
 <DefinitionBlock title="Universe of Discourse">
-The universe of discourse, usually written $U$, is a set fixed in advance such that for every object $b$ and every set $A$ under discussion,
+The universe of discourse, usually written $U$, is a set fixed in advance that contains every eligible object under discussion, so that for every eligible object $b$ and every set $A$ under discussion,
 $b \in U
 \text{ and }
 A \subset U.$
@@ -918,13 +918,14 @@ Let $n \in \NN$. For $a \geqslant 0$, the $n$-th root of $a$, written $\sqrt[n]{
 With roots in hand, an exponent may be any rational number at all.
 
 <DefinitionBlock title="Powers with Rational Exponents">
-For $a \geqslant 0$ and a rational exponent $r = p/q$ with $p \in \ZZ$ and $q \in \NN$, "$a$ raised to the power of $r$" is defined as
+For $a > 0$ and a rational exponent $r = p/q$ with $p \in \ZZ$ and $q \in \NN$, "$a$ raised to the power of $r$" is defined as
 $$
 a^{r} = \left(a^{p}\right)^{1/q}.
 $$
+For $a=0$, this definition is used only when $p>0$; expressions with a zero base and a non-positive rational exponent are undefined.
 </DefinitionBlock>
 
-The power rules above hold with $m$ and $n$ rational as well, and from here on we use them without comment.
+The power rules above hold with $m$ and $n$ rational whenever all the expressions involved are defined; in particular, they may be used freely with positive bases.
 
 <ProblemBlock>
 Simplify each of the following.
@@ -967,7 +968,7 @@ Use the third identity to compute $101 \times 99$ in your head.
 
 ## Surds
 
-Expressions such as $\sqrt{4}$ and $\sqrt{25}$ have exact numerical values, namely $\sqrt{4} = 2$ and $\sqrt{25} = 5$. Expressions such as $\sqrt{2}$, $\sqrt{3}$, $\sqrt{5}$ cannot be written as numerically exact quantities. We might say that
+Expressions such as $\sqrt{4}$ and $\sqrt{25}$ have exact numerical values, namely $\sqrt{4} = 2$ and $\sqrt{25} = 5$. Expressions such as $\sqrt{2}$, $\sqrt{3}$ and $\sqrt{5}$ cannot be written as exact terminating or repeating decimals. The root form itself is exact. We might say that
 $$
 \sqrt{2} = 1.4 \quad\text{correct to 2 significant figures,}
 $$
@@ -975,7 +976,7 @@ or that
 $$
 \sqrt{2} = 1.4142136 \quad\text{correct to 8 significant figures,}
 $$
-but we can never write down an exact quantity equal to $\sqrt{2}$. Such numbers are the irrational numbers met earlier, and it is often convenient to leave them in the form $\sqrt{2}$, or $\sqrt{3}$, and so on.
+but we cannot write down an exact terminating or repeating decimal equal to $\sqrt{2}$. Such numbers are the irrational numbers met earlier, and it is often convenient to leave them in the exact forms $\sqrt{2}$, $\sqrt{3}$, and so on.
 
 <DefinitionBlock title="Surd">
 A root left in its root form, rather than replaced by a decimal approximation, is called a surd.
@@ -1046,10 +1047,10 @@ $$
 \begin{aligned}
 \frac{3 - \sqrt{5}}{1 + 3\sqrt{5}}
 &= \frac{(3 - \sqrt{5})(1 - 3\sqrt{5})}{(1 + 3\sqrt{5})(1 - 3\sqrt{5})}
-= \frac{18 - 10\sqrt{5}}{1^2 - \left(3\sqrt{5}\right)^2} \\
-&= \frac{18 - 10\sqrt{5}}{-44}
-= \frac{9 - 5\sqrt{5}}{-22}
-= \frac{5\sqrt{5} - 9}{22}.
+= \frac{48 - 10\sqrt{5}}{1^2 - \left(3\sqrt{5}\right)^2} \\
+&= \frac{48 - 10\sqrt{5}}{-44}
+= \frac{24 - 5\sqrt{5}}{-22}
+= \frac{5\sqrt{5} - 24}{22}.
 \end{aligned}
 $$
 </ExampleBlock>
@@ -1241,9 +1242,9 @@ $$
 </ExerciseBlock>
 
 <ExerciseBlock>
-Simplify:
+Let $a,b,x>0$ and $n\in\ZZ$. Simplify:
 $$
-\text{(i) } \frac{3a^{n+1} \cdot 6x^{n+7} \cdot 9b^{x+1}}{3x^{n} \cdot 2b^{x+1} \cdot 3a},
+\text{(i) } \frac{3a^{n+1} \cdot 6x^{n+7} \cdot 9b^{n+1}}{3x^{n} \cdot 2b^{n+1} \cdot 3a},
 \qquad
 \text{(ii) } \sqrt[3]{a^3} \cdot \sqrt{a^8}.
 $$
@@ -1389,7 +1390,7 @@ What is the solution set of $x^2 - x - 6 = 0$?
 </AnswerExercise>
 
 <AnswerExercise>
-Simplify $\dfrac{p^{1/2} \cdot p^{-3/4}}{p^{-1/4}}$.
+For $p>0$, simplify $\dfrac{p^{1/2} \cdot p^{-3/4}}{p^{-1/4}}$.
 
 <Answer
   kind="choice"

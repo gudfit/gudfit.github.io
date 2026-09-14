@@ -1,0 +1,56 @@
+---
+title: "Introduction to Probability"
+date: 2026-09-10
+description: ""
+tags: ["Probability", "Statistics"]
+kind: "lesson"
+tutorial: "probability"
+lesson: 2
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ExerciseBlock from "../../../../components/mdx/ExerciseBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+
+# Introduction to Probability
+
+Creating a probabilistic model (model of a random experiement) is done with two steps, we describe all possible outcomes, and then we describe (our believes) about the likelyhood of each different accounts by describing a probability law.
+
+We introduce the act of describing all possible outcomes this is usually done by listing all outcomes in a set ($omega$) also called the samplespace and is the set of all possible outcomes of our experiement, it has two properties, mutually exclusivity that is at the end of an experiement exactly only one possible outcomes occurs and collectively exhaustive meaning together all items in the set exhausts all the outcomes (that is an outcome that occurs should be in the set).
+
+Of course like lesson 1 the outcome space should have some level of granuality to it depending on the experiement.
+example. Given an experiement of tossing a coin, the sample space of outcomes omega1 = {H, T} and omega2 = {H and a red car pass by, H and red car doesnt pass by, T and a red car pass by, T and a red car doesnt pass by} we prefer for this experiement of flipping a coin sample space omega1 because although omega2 is correct in terms of its sample space it isnt really answering the queston of flipping a coin, as it includes irrelevant details.
+
+Note that because of this the question it self which kind of sample spaces depends on the exact question you want answers to.
+
+Problem Which of these same space is correct and why is it correct or wrong For the experiement of rolling a dice, a)  {1, 2, 3 and its raining outside, 3 and its not raining outside, 4, 5, 6} b) {1, 2, 3 , 4 and flipping a coin is T, 5, 6}
+
+Which is the right sample space For the experiment of flipping a coin a) omega = {H and its raining, H and its not raining, T} b) omega = {H and its raining, T and its not raining, T}
+
+Since sample spaces are sets they can be a number of things, finite, countably infinite, discrete, continous etc, where a set is discrete if the possibilities can be listed off one by one, countable infinite if there exists a bijective function f: NN -> S and finite if there exist and n in NN  such that S <-> {1, ..., n} by bijection and continous if its contained with a interval ranging over the real numbers (ie can be any possible number within a range.)
+
+Examples: If we were to describe the experiment of flipping a coin once that would be discrete and finite omega = {H,T}, but if we were to describe the points on a square board such that x,y in RR where 0<=x,y<=1 and ur result was any a combination (how ever u see fit) of what ever point x,y on that board that would be continous, and the probability of me picking a random natural number from 0 to infinity would of course be infinite and descrete.
+
+We can of course have an experiement where the outcome happens multiple times? (this is called stages) in the case of throwing a 4 sided die called a thetrahegon twice we can of course get 1 then 2, or 2, then 3 or 1 then 4 or 4 then 1. One way to visualise this structure (or stages either real or imaged) is with a table or tree structure.
+for a table we have the list of stages on x and y axis which for this would be
+.... do the table her
+
+the problem with this is its quite hard to visualise for 3 or 4 or 20 stages but the tree has no such ... where the we start from the root and the end points are the leafs for the case of outcomes. Notice that in this case we still have a distinction where 2 then 3 is different from outcome 3 frollowed by a 2.
+
+<do tree here>
+
+Problem From this suppose Paul checks the weather forecast. If the forecast is good, Paul will go out for a walk. If the forecast is bad, then Paul will either stay home or go out. If he goes out, he might either remember or forget his umbrella. In the tree diagram below, identify the leaf that corresponds to the event that the forecast is bad and Paul stays home.
+<... tree here>
+Suppose you wanted to go for a walk but u need to come prepared, you decide to check ur shoes b4 walking. If the shoes have no holes you check if you socks are wet if not you go for that walk. If your shoes have holes you decide you wont go out but watch tv if something is on draw the tree
+

@@ -181,7 +181,7 @@ $$
 \frac{p(x)}{q(x)}
 $$
 
-with $p$ and $q$ polynomials. It is called **proper** if the degree of the numerator is less than the degree of the denominator, and **improper** if the degree of the numerator is greater than or equal to that of the denominator.
+with $p$ and $q$ polynomials, where $q$ is not the zero polynomial. Its domain consists of the real numbers for which $q(x)\neq 0$. It is called **proper** if the degree of the numerator is less than the degree of the denominator, and **improper** if the degree of the numerator is greater than or equal to that of the denominator.
 
 An improper numerical fraction such as $\tfrac{9}{7}$ may be written as a whole number plus a proper fraction,
 
@@ -588,11 +588,15 @@ The roots of $3x^2 + 2x - 1 = 0$ are $\alpha$ and $\beta$. Without solving the e
 
 # Logarithms
 
+If we have to find $x$ in $a^b = x$, we can simply work out $a^b$. To solve an equation like $x^a = b$ we need the $a$-th root of $b$. When the unknown is the index, as in $a^x = b$, neither will do, and this is where logarithms come in.
+
 A logarithm is another word for an index, read backwards. Since $2^3 = 8$, we may say that $3$ is the power to which the base $2$ must be raised to obtain $8$, or that $3$ is the logarithm which, with base $2$, gives $8$. This is written
 
 $$
 3 = \log_2 8 .
 $$
+
+For a positive base, $a^x$ has its usual real-number meaning for every real $x$, agreeing with the rational powers defined in Lesson 1. For $a>1$ these powers increase as $x$ increases; for $0<a<1$ they decrease, and in either case they take every positive value exactly once.
 
 <DefinitionBlock title="Logarithm">
 Let $a > 0$ with $a \neq 1$, and let $b > 0$. The **logarithm of $b$ to base $a$**, written $\log_a b$, is the number $x$ for which
@@ -601,8 +605,10 @@ $$
 a^x = b .
 $$
 
-The powers here are those of [Definition 1.29](/courses/prepa/lesson-1#def-1-24).
+For rational $x$, these powers agree with those of [Definition 1.29](/courses/prepa/lesson-1#def-1-24); for other real $x$, use the standard extension described above.
 </DefinitionBlock>
+
+The conditions are what make the definition work. When $a > 0$ and $a \neq 1$, the powers $a^x$ take every positive value, each exactly once, so for $b > 0$ there is exactly one real number $x$ with $a^x = b$. In particular, two equal powers of $a$ have equal indices.
 
 <ExampleBlock>
 Since $3^2 = 9$, the number $2$ is the logarithm which with base $3$ gives $9$, so $\log_3 9 = 2$. Since $\left(\tfrac15\right)^{-2} = 25$, we have $\log_{1/5} 25 = -2$.
@@ -616,11 +622,19 @@ $$
 
 these saying respectively that $10^{0.6990} = 5$, that $10^2 = 100$ and that $10^{-2} = 0.01$. Any base other than $10$ must be stated.
 
+Since $10^4 = 10000$, $\lg 10000 = 4$, and a common logarithm gives a rough count of the digits in a number: a whole number with $d$ digits lies between $10^{d-1}$ and $10^d$, so its common logarithm lies between $d - 1$ and $d$. Numerical values of logarithms are found with a calculator, unless the answer can be spotted, as with $\lg 10000$.
+
+Two values follow straight from the definition. Since $a^0 = 1$, $\log_a 1 = 0$ for every base $a$. Since the power to which $a$ must be raised to give $a^k$ is $k$, $\log_a\left(a^k\right) = k$, and in particular $\log_a a = 1$. Read the other way round, the definition says that
+
+$$
+a^{\log_a b} = b .
+$$
+
 ## The Laws of Logarithms
 
 Three rules carry all the manipulation, and each is a rule for indices in disguise.
 
-Let $\log_a b = x$ and $\log_a c = y$, so that $a^x = b$ and $a^y = c$.
+Let $b,c>0$, and let $\log_a b = x$ and $\log_a c = y$, so that $a^x = b$ and $a^y = c$.
 
 For the first rule, $bc = a^x a^y = a^{x+y}$, so $x + y = \log_a bc$, that is
 
@@ -634,7 +648,7 @@ $$
 \log_a b - \log_a c = \log_a \frac{b}{c} . \tag{2}
 $$
 
-For the third, put $z = \log_a b^{\,n}$, so that $a^z = b^{\,n} = (a^x)^n = a^{nx}$, whence $z = nx$, that is
+For the third, let $n$ be any real number and put $z = \log_a b^{\,n}$, so that $a^z = b^{\,n} = (a^x)^n = a^{nx}$, whence $z = nx$, that is
 
 $$
 n \log_a b = \log_a b^{\,n} . \tag{3}
@@ -649,6 +663,22 @@ $$
 \qquad
 \log x^{\,y} = y \log x .
 $$
+
+The laws can also be read straight from the identity $a^{\log_a b} = b$. For the first,
+
+$$
+a^{\log_a b + \log_a c} = a^{\log_a b}\, a^{\log_a c} = bc = a^{\log_a bc},
+$$
+
+and since two equal powers of $a$ have equal indices, $\log_a b + \log_a c = \log_a bc$. The second follows in the same way, and for the third
+
+$$
+a^{\,n \log_a b} = \left(a^{\log_a b}\right)^n = b^{\,n} = a^{\log_a b^{\,n}} .
+$$
+
+<RemarkBlock title="A warning">
+The base is the same throughout, and there is no law for a sum: $\log_a b + \log_a c$ is $\log_a bc$, and it is not $\log_a(b + c)$. For instance $\lg 2 + \lg 5 = \lg 10 = 1$, while $\lg(2 + 5) = \lg 7 = 0.8451$. Very few functions $f$ satisfy $f(b + c) = f(b) + f(c)$, so the idea that they do is one to get rid of.
+</RemarkBlock>
 
 <ExampleBlock>
 Using the laws, an expression may be broken into pieces:
@@ -688,7 +718,15 @@ $$
 \log_a c = \frac{\log_b c}{\log_b a} .
 $$
 
-Taking $c = b$ in this identity, and using $\log_b b = 1$, gives the special case
+The identity $a^{\log_a b} = b$ gives this in one line as well:
+
+$$
+b^{\log_b c} = c = a^{\log_a c} = \left(b^{\log_b a}\right)^{\log_a c} = b^{\,\log_b a \cdot \log_a c},
+$$
+
+and equating the indices of $b$ gives $\log_b c = \log_b a \cdot \log_a c$, which rearranges to the same identity.
+
+Taking $c = b$ in the change-of-base identity, and using $\log_b b = 1$, gives the special case
 
 $$
 \log_a b = \frac{1}{\log_b a} .
@@ -710,6 +748,8 @@ $$
 to three significant figures.
 </ExampleBlock>
 
+By the definition of a logarithm, the exact solution of $a^x = b$ is $x = \log_a b$, so the solution above is $x = \log_5 10$. Taking logarithms is how such a number is evaluated.
+
 Taking logarithms is no help when the unknown appears in a sum of powers, since $\log\bigl(2^{2x} + 3 \cdot 2^x\bigr)$ cannot be simplified. What works instead is a substitution which turns the equation into a quadratic.
 
 <ExampleBlock>
@@ -722,6 +762,18 @@ y^2 + 3y - 4 = 0, \qquad\text{that is}\qquad (y+4)(y-1) = 0,
 $$
 
 so $y = -4$ or $y = 1$. There is no real $x$ with $2^x = -4$, since a power of $2$ is positive. From $2^x = 1$ we get $x = 0$, which is the only solution.
+</ExampleBlock>
+
+<ExampleBlock>
+Solve $9^x - 12\left(3^x\right) + 27 = 0$.
+
+Putting everything on the same base, $9^x = \left(3^2\right)^x = \left(3^x\right)^2$, so the equation is a quadratic in $3^x$:
+
+$$
+\left(3^x\right)^2 - 12\left(3^x\right) + 27 = 0, \qquad\text{that is}\qquad \left(3^x - 3\right)\left(3^x - 9\right) = 0 .
+$$
+
+So $3^x = 3$ or $3^x = 9$, which give $x = 1$ or $x = 2$. The last step, going back from the values of $3^x$ to the values of $x$, is easily forgotten, and an answer that stops at $3^x = 3$ or $9$ loses marks in an examination.
 </ExampleBlock>
 
 <ExampleBlock>
@@ -1335,7 +1387,7 @@ The roots of $x^2 - 5x + 2 = 0$ are $\alpha$ and $\beta$. Without solving the eq
 </ExerciseBlock>
 
 <ExerciseBlock>
-Express in terms of $\log a$, $\log b$ and $\log c$.
+For positive $a,b,c$, with one fixed base throughout, express in terms of $\log a$, $\log b$ and $\log c$.
 
 1. $\log \dfrac{a^2b}{c}$;
 2. $\log \sqrt{ab}$;
@@ -1378,9 +1430,9 @@ Factorise as far as possible, using the factors of $a^3 \pm b^3$ where they help
 </ExerciseBlock>
 
 <ExerciseBlock>
-Expand the following.
+Expand the following, assuming $a\neq 0$ in the third part.
 
-1. $(1 + 2x)^4$;
+1. $(1 + 3x)^4$;
 2. $(x - 2y)^3$;
 3. $\left(a + \tfrac1a\right)^4$, simplifying each term.
 </ExerciseBlock>
@@ -1509,7 +1561,7 @@ What is $\log_4 64$?
 </AnswerExercise>
 
 <AnswerExercise>
-Written as a single logarithm, $2\log x - \log y$ is
+For positive $x$ and $y$, written as a single logarithm, $2\log x - \log y$ is
 
 <Answer
   kind="choice"
@@ -1574,4 +1626,3 @@ In the expansion of $(a+b)^5$, what is the coefficient of $a^2b^3$?
 </AnswerExercise>
 
 </Exercises>
-
