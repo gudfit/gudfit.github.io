@@ -162,15 +162,15 @@ Permutations are the right bookkeeping for any situation in which $n$ objects tr
 
 Two permutations are available on any set at all, with no work. One is the identity, a bijection because it is its own inverse. The other is the [transposition](/courses/analysis-i/lesson-7#def-7-8) $\tau_{a,b}$ of the counting chapter, which exchanges $a$ and $b$ and fixes every other point; it is [its own inverse](/courses/analysis-i/lesson-7#prop-7-11), hence a permutation of whatever set it is defined on. So $S_A$ is never empty, and holds more than one element as soon as $A$ holds two distinct points.
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-1">
 Write out every element of $S_2$ and of $S_3$ in two-row notation, with the top row ascending, and check that you have two and six of them respectively.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-2">
 With $\sigma$ and $\lambda$ as in the example of multiplication in $S_4$, compute $\sigma\sigma$ and $\lambda\lambda$, and decide whether either is the identity. Compute $\tau_{1,2}\,\sigma$ and $\sigma\,\tau_{1,2}$ and observe that they differ.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-3">
 Let $A$ be a set and let $h : \langle n \rangle \to A$ be a bijection. Show that $\sigma \mapsto h^{-1} \circ \sigma \circ h$ is a bijection from $S_A$ onto $S_n$, and that it carries products to products.
 </ProblemBlock>
 
@@ -257,15 +257,15 @@ Seven beads of distinct colours are strung on a cord whose ends are then tied, a
 Said the other way, call two rows [equivalent](/courses/analysis-i/lesson-6#def-6-3) when one is a rotation of the other or of its reversal; that is an equivalence relation, its [classes](/courses/analysis-i/lesson-6#def-6-13) are the necklaces, and each class holds fourteen rows.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-4">
 Show that $s(n)! = n! + n \cdot n!$ for every $n \in \mathbb{N}_0$, and that $n! \geqslant n$ for every $n$, with equality only at $n = 1$ and $n = 2$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-5">
 Give a second proof of the theorem on the number of bijections that does not partition $J$, but instead builds a bijection one value at a time and appeals to the product of cardinalities directly. Which of the two proofs makes the appearance of $n!$ more transparent?
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-6">
 Let $A$ be an $n$-set. Show that the permutations of $A$ fixing a chosen point of $A$ number $(n-1)!$, and that those moving every point of $A$ number fewer than $n!$ as soon as $n \geqslant 1$.
 </ProblemBlock>
 
@@ -375,15 +375,15 @@ $$
 Following $1$, $2$ and $3$ through the five factors from the right gives $1 \mapsto 3$, $2 \mapsto 2$ and $3 \mapsto 1$, so the product is $\sigma_3$ and the composite motion is the reflection $s_3$. Once the dictionary between motions and permutations is fixed, the arithmetic never consults a picture again.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-7">
 For the square with corners labelled $1, 2, 3, 4$ round the boundary, list the eight elements of $D_4$ in two-row notation, and name an element of $S_4$ that is not one of them.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-8">
 With the triangle dictionary above, compute $\sigma_5\sigma_5$ and $\sigma_5\sigma_5\sigma_5$ and read the answers as repeated turns.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-9">
 Show that $D_n$ is closed under products and under inverses. Argue geometrically, from the fact that a composite of rigid motions carrying the polygon onto itself is one, and that the inverse of such a motion is one.
 </ProblemBlock>
 
@@ -518,17 +518,27 @@ $$
 
 using the first part and the recursion clause for multiplication.
 
-For the third, induct on $s$. At $s = 0$ both sides are $\mathrm{id}$. Suppose $(\sigma^{-1})^s \sigma^s = \mathrm{id} = \sigma^s (\sigma^{-1})^s$. Then
+For the third, induct on $s$. At $s = 0$ both sides are $\mathrm{id}$. Suppose $(\sigma^{-1})^s \sigma^s = \mathrm{id} = \sigma^s (\sigma^{-1})^s$. The first part gives $\sigma^{s(s)} = \sigma^{1 + s} = \sigma \sigma^s$, so
 
 $$
 (\sigma^{-1})^{s(s)} \sigma^{s(s)}
-= \bigl((\sigma^{-1})^s \sigma^{-1}\bigr)\bigl(\sigma^s \sigma\bigr)
-= (\sigma^{-1})^s \bigl(\sigma^{-1} \sigma^s\bigr) \sigma
-= (\sigma^{-1})^s \sigma^{s} \bigl(\sigma^{-1}\sigma\bigr)
+= \bigl((\sigma^{-1})^s \sigma^{-1}\bigr)\bigl(\sigma \sigma^s\bigr)
+= (\sigma^{-1})^s \bigl(\sigma^{-1} \sigma\bigr) \sigma^s
+= (\sigma^{-1})^s \sigma^s
 = \mathrm{id},
 $$
 
-where the middle steps use associativity and the first part to move $\sigma^{-1}$ past $\sigma^s$, which is legitimate because $\sigma^{-1}\sigma^s = \sigma^{s}\sigma^{-1}$ holds by the first part applied to $\sigma$ and to $\sigma^{-1}$ in turn. The same computation in the other order gives $\sigma^{s(s)}(\sigma^{-1})^{s(s)} = \mathrm{id}$. So $(\sigma^{-1})^s$ is a two-sided inverse of $\sigma^s$, and inverses are [unique](/courses/analysis-i/lesson-4#thm-4-3).
+the second step by associativity, the third because $\sigma^{-1}\sigma = \mathrm{id}$, and the last by the inductive hypothesis. In the other order, the first part applied to $\sigma^{-1}$ gives $(\sigma^{-1})^{s(s)} = \sigma^{-1} (\sigma^{-1})^s$, and
+
+$$
+\sigma^{s(s)} (\sigma^{-1})^{s(s)}
+= \bigl(\sigma^s \sigma\bigr)\bigl(\sigma^{-1} (\sigma^{-1})^s\bigr)
+= \sigma^s \bigl(\sigma \sigma^{-1}\bigr) (\sigma^{-1})^s
+= \sigma^s (\sigma^{-1})^s
+= \mathrm{id}.
+$$
+
+So $(\sigma^{-1})^s$ is a two-sided inverse of $\sigma^s$, and inverses are [unique](/courses/analysis-i/lesson-4#thm-4-3).
 </ProofBlock>
 
 <RemarkBlock>
@@ -577,7 +587,7 @@ and $\sigma^t$ is one of $\sigma^0, \ldots, \sigma^{k-1}$.
 Suppose $\sigma^i = \sigma^j$ with $i < j$ and $j \leqslant k - 1$. Writing $j = i + d$ with $d \in \mathbb{N}$ and composing with $(\sigma^{-1})^i$ as before gives $\sigma^d = \mathrm{id}$ with $d \leqslant j < k$, contradicting the leastness of $k$. So the $k$ powers listed are pairwise distinct.
 </ProofBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-10">
 Let
 
 $$
@@ -591,11 +601,11 @@ $$
 Compute $\sigma^2, \sigma^3, \ldots$ until the identity appears, and state $\mathrm{ord}\,\sigma$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-11">
 Show that if $\sigma^m = \mathrm{id}$ for some $m \in \mathbb{N}$, then $\mathrm{ord}\,\sigma$ divides $m$, in the sense that $m = q \cdot \mathrm{ord}\,\sigma$ for some $q$. Division with remainder is the whole of the argument.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-12">
 Show that $\mathrm{ord}\,\sigma = \mathrm{ord}\,\sigma^{-1}$ for every $\sigma \in S_n$, and that $\mathrm{ord}\,\sigma = 1$ exactly when $\sigma = \mathrm{id}$.
 </ProblemBlock>
 
@@ -770,23 +780,27 @@ The decomposition is unique up to the order of the factors and up to where each 
 3. If $\alpha = (1 \ 2 \ 3)$ and $\beta = (2 \ 3 \ 4)$, the product $\alpha\beta$ is not written as a product of disjoint cycles, since the factors share the points $2$ and $3$. Following each point through $\beta$ and then $\alpha$ gives $\alpha\beta = (1 \ 2)(3 \ 4)$, which is.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-13">
 Show that an $r$-cycle has order $r$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-14">
 Write each of the following as a product of disjoint cycles and give its order.
 
 1. $\displaystyle \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 2 & 1 & 4 & 5 & 6 & 3 \end{pmatrix}$
 2. $(1 \ 3 \ 5)(2 \ 4 \ 6 \ 1)$, as an element of $S_6$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-15">
 Let $\sigma$ be a product of pairwise disjoint cycles of lengths $r_1, \ldots, r_m$. Show that $\sigma^k = \mathrm{id}$ exactly when every $r_i$ divides $k$, in the sense of the [problem on divisibility](/courses/analysis-i/lesson-6#prob-6-16), and deduce that $\mathrm{ord}\,\sigma$ is the least such $k$. Say where disjointness is used.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-16">
 Show that $\sigma \in S_n$ is a transposition if and only if it is a $2$-cycle, and that $\alpha\gamma\alpha^{-1} = (\alpha(a_1) \ \cdots \ \alpha(a_r))$ for every cycle $\gamma = (a_1 \ \cdots \ a_r)$ and every $\alpha \in S_n$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-8-29">
+Let $n \geqslant 3$ and let $\sigma \in S_n$ satisfy $\sigma\lambda = \lambda\sigma$ for every $\lambda \in S_n$. Show that $\sigma = \mathrm{id}$. Which elements of $S_2$ have the same property?
 </ProblemBlock>
 
 ## Transpositions and the Sign
@@ -981,7 +995,7 @@ three of the four lengths are even, namely $4$, $2$ and $2$, so three of the fou
 Any sequence of exchanges of two of $n$ labelled objects is a product of transpositions in $S_n$. If the rearrangement one is aiming at is odd, then no even number of exchanges reaches it, and if it is even, no odd number does. That single invariant rules out a great many proposed schemes without any examination of the intermediate states, which is the characteristic use of a parity argument: it decides a question about all possible routes by computing one number about the destination.
 </RemarkBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-17">
 Write
 
 $$
@@ -995,12 +1009,42 @@ $$
 as a product of disjoint cycles and then as a product of transpositions, and compute $\mathrm{sgn}\,\sigma$ in both ways.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-18">
 Show that the even permutations in $S_n$ are closed under products and under inverses, and that the odd ones are closed under neither.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-19">
 Let $n \geqslant 2$. Show that the even permutations in $S_n$ and the odd ones are [equinumerous](/courses/analysis-i/lesson-7#def-7-1), by fixing a transposition $\tau$ and considering the map $\sigma \mapsto \tau\sigma$. Conclude that $\#S_n$ is twice the number of even permutations.
+</ProblemBlock>
+
+<ProblemBlock label="prob-8-30">
+Let $\sigma \in S_n$. Show that $\sigma$ is a product of $r(\sigma)$ transpositions of the form $(k \ \ k+1)$ with $k < n$, and that no product of fewer such transpositions equals $\sigma$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-8-31">
+Let $n \geqslant 2$. Show that every permutation in $S_n$ is a product of transpositions of the form $(1 \ k)$ with $1 < k \leqslant n$, and that every permutation in $S_n$ is a product of factors each equal to $(1 \ 2)$ or to $(1 \ 2 \ \cdots \ n)$.
+</ProblemBlock>
+
+<ProblemBlock label="prob-8-32">
+Fifteen tiles numbered $1$ to $15$ lie in a $4 \times 4$ frame with one cell empty, and a move slides into the empty cell a tile from a cell sharing an edge with it. Decide whether a sequence of moves carries the first arrangement below to the second, and prove your answer.
+
+$$
+\begin{array}{|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 \\ \hline
+5 & 6 & 7 & 8 \\ \hline
+9 & 10 & 11 & 12 \\ \hline
+13 & 14 & 15 & \phantom{00} \\ \hline
+\end{array}
+\qquad\qquad
+\begin{array}{|c|c|c|c|}
+\hline
+15 & 14 & 13 & 12 \\ \hline
+11 & 10 & 9 & 8 \\ \hline
+7 & 6 & 5 & 4 \\ \hline
+3 & 2 & 1 & \phantom{00} \\ \hline
+\end{array}
+$$
 </ProblemBlock>
 
 # Binomial Coefficients
@@ -1196,15 +1240,15 @@ $$
 On a grid of streets $m$ blocks tall and $n$ blocks wide, a shortest walk from the bottom left corner to the top right uses $m + n$ blocks, of which $m$ are walked upwards and $n$ across. Such a walk is settled by saying which $n$ of its $m + n$ steps are the ones across, so there are $\dbinom{m+n}{n}$ shortest routes. On a square grid $n$ blocks each way there are $\dbinom{2n}{n}$.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-20">
 Compute $\dbinom{12}{3}$, $\dbinom{12}{9}$ and $\dbinom{12}{0}$ from the factorial formula, and check the first two against the symmetry $\dbinom{n}{k} = \dbinom{n}{n-k}$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-21">
 Prove the factorial formula a second time, by induction on $n$ with Pascal's identity as the inductive step, treating $k = 0$ and $k = n$ separately.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-22">
 How many $5$-subsets does a $52$-set have? If the $52$-set is partitioned into four $13$-sets, how many of those $5$-subsets lie inside a single part?
 </ProblemBlock>
 
@@ -1344,11 +1388,11 @@ $$
 namely $\dbinom{11}{6}(-3)^5 = 462 \cdot (-243) = -112{,}266$. Only one term of twelve is needed, which is the practical value of the theorem.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-23">
 Show that for every $n \in \mathbb{N}$ the binomial coefficients with even lower index add to the same total as those with odd lower index, and that each total is $2^{n-1}$.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-24">
 Expand $(1+x)^n(1+x)^m$ in two ways and compare the coefficients of $x^r$ to obtain Vandermonde's identity
 
 $$
@@ -1358,8 +1402,18 @@ $$
 for $n, m \in \mathbb{N}_0$ and $r \leqslant n + m$, reading $\dbinom{a}{b}$ as $0$ when $a < b$. Then prove the same identity by counting the $r$-subsets of a set split into an $n$-set and an $m$-set.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-25">
 Show that $\dbinom{n}{k} < \dbinom{n}{k+1}$ exactly when $2k + 1 < n$, and read off from that where a row of Pascal's triangle attains its largest entry, treating $n = 2m$ and $n = 2m+1$ separately. The absorption identity compares consecutive entries of a row.
+</ProblemBlock>
+
+<ProblemBlock label="prob-8-33">
+Show that
+
+$$
+n\binom{2n-1}{n-1} = \sum_{k=1}^{n} k\binom{n}{k}^2
+$$
+
+for every $n \in \mathbb{N}$.
 </ProblemBlock>
 
 ## Multinomial Coefficients
@@ -1505,7 +1559,7 @@ $$
 with $r_1 + r_2 + r_3 + r_4 = n$. All three exponents vanish exactly when $r_1 = r_2 = r_3 = r_4$, which forces $n = 4k$ and each $r_i = k$. So the constant term is $\dbinom{4k}{k, k, k, k}$ when $n$ is four times $k$, and $0$ otherwise.
 </ExampleBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-26">
 Show that
 
 $$
@@ -1516,10 +1570,216 @@ $$
 whenever $r_1 + \cdots + r_t = n$, by choosing the pieces one after another. Then check the identity a second time from the factorial formulas.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-27">
 How many distinct arrangements are there of the eleven letters of $\mathrm{MISSISSIPPI}$? State the count as a multinomial coefficient before evaluating it.
 </ProblemBlock>
 
-<ProblemBlock>
+<ProblemBlock label="prob-8-28">
 Expand $(x + y + z)^3$ by the multinomial theorem, and check the answer by multiplying the three factors out directly. How many terms does the expansion of $(x_1 + \cdots + x_t)^n$ have, before like terms are collected, and how many after?
 </ProblemBlock>
+
+<ProblemBlock label="prob-8-34">
+Let $n \in \mathbb{N}$. By counting the partitions of a $2n$-set into $2$-subsets, show that $(n+1)(n+2)\cdots(2n)$ is [divisible](/courses/analysis-i/lesson-6#prob-6-16) by $2^n$ and not by $2^{n+1}$.
+</ProblemBlock>
+
+<Exercises kind="answers" lesson={8}>
+
+<AnswerExercise>
+<Answer kind="choice" options={["$685$.", "$270$.", "$45$.", "$405$."]} answer="$685$.">
+The coefficient of $x^6$ in $(1 + 3x + x^2)^5$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer kind="choice" options={["$6$.", "$5$.", "$4$.", "$12$."]} answer="$6$.">
+The largest order of an element of $S_5$ is:
+</Answer>
+
+<Answer kind="choice" options={["$20$.", "$15$.", "$21$.", "$9$."]} answer="$20$.">
+The largest order of an element of $S_9$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Odd, whichever element it is.",
+    "Even, whichever element it is.",
+    "Odd for some such elements and even for others.",
+    "There is no element of $S_{10}$ of order $14$."
+  ]}
+  answer="Odd, whichever element it is."
+>
+An element of $S_{10}$ of order $14$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+In $S_8$ let $\sigma = (1 \ 2)(3 \ 4)(5 \ 6 \ 7)$ and $\tau = (2 \ 8)(1 \ 7)(3 \ 4 \ 5)$.
+
+<Answer kind="choice" options={["$24$.", "$12$.", "$48$.", "$72$."]} answer="$24$.">
+The number of $\alpha \in S_8$ with $\alpha\tau\alpha^{-1} = \sigma$ is:
+</Answer>
+
+<Answer kind="choice" options={["$24$.", "$12$.", "$48$.", "$6$."]} answer="$24$.">
+The number of $\alpha \in S_8$ with $\alpha\sigma = \sigma\alpha$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+For $i \in \mathbb{N}_0$ let $d_i$ be the number of permutations of an $i$-set that move every point of it.
+
+<Answer
+  kind="choice"
+  options={["$n!$.", "$2^n$.", "$(n+1)!$.", "$n \\cdot d_n$."]}
+  answer="$n!$."
+>
+For $n \in \mathbb{N}_0$, the sum $\sum_{i=0}^{n} \binom{n}{i} d_i$ equals:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $r \geqslant 2$ and $n \geqslant r + 1$. The integers $1, \ldots, r$ are placed in order, clockwise, at $r$ of $n$ positions spaced round a circle, so that no two consecutive integers, $r$ and $1$ included, sit in adjacent positions. Arrangements that differ by a rotation of the circle count as the same.
+
+<Answer
+  kind="choice"
+  options={[
+    "$\\dbinom{n-r-1}{r-1}$.",
+    "$\\dbinom{n-r}{r}$.",
+    "$n\\dbinom{n-r-1}{r-1}$.",
+    "$\\dbinom{n-r+1}{r}$."
+  ]}
+  answer={"$\\dbinom{n-r-1}{r-1}$."}
+>
+The number of such arrangements is:
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={8}>
+
+This chapter asks four new things of the checker: the factorial and the binomial coefficient on $\mathbb{N}_0$, the powers of a map, a name for a permutation, and the transposition as a map in its own right. The arithmetic comes first, written the way the Peano sheet wrote addition.
+
+### Factorials and binomial coefficients
+
+The factorial of <Ref to="def-8-6" /> is written `n !`, with a space, since `n!` is a single name to Lean. Like addition, it is not computed, and its two clauses are equations to rewrite with:
+
+```
+Nat.factorial_zero   0 ! = succ 0
+Nat.factorial_succ   (succ n) ! = succ n * n !
+```
+
+The binomial coefficient `choose n k` of <Ref to="def-8-15" /> is a count of subsets, and the checker has no counts, so it takes instead what <Ref to="thm-8-8" /> and <Ref to="thm-8-10" /> proved about that count:
+
+```
+Nat.choose_zero_right     choose n 0 = succ 0
+Nat.choose_eq_zero_of_lt  n < k → choose n k = 0
+Nat.choose_succ_succ      choose (succ n) (succ k) = choose n k + choose n (succ k)
+```
+
+The last is Pascal's identity with both indices moved up by one, so that no subtraction appears.
+
+<LeanExample
+  lesson={8}
+  statement={`example : (succ 0) ! = succ 0 := by`}
+  template={`  rw [Nat.factorial_succ, Nat.factorial_zero, Nat.mul_succ, Nat.mul_zero, Nat.zero_add]`}
+>
+$1! = 1$, from the two clauses and the arithmetic of the Peano sheet.
+</LeanExample>
+
+<LeanExample
+  lesson={8}
+  statement={`example : choose 0 (succ 0) = 0 := by`}
+  template={`  exact Nat.choose_eq_zero_of_lt (Nat.lt_succ_self 0)`}
+>
+A $1$-subset of the empty set would be larger than the set it sits in.
+</LeanExample>
+
+<LeanExercise lesson={8} statement={`example (n : ℕ) : (succ n) ! = n ! + n * n ! := by`}>
+The first part of <Ref to="prob-8-4" />.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (n : ℕ) : choose n n = succ 0 := by`}>
+The second half of the first part of <Ref to="thm-8-8" />, this time from Pascal's identity rather than by naming the one $n$-subset.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (n : ℕ) : choose n (succ 0) = n := by`}>
+The first half of its fourth part.
+</LeanExercise>
+
+### Powers
+
+The power $\sigma^t$ of <Ref to="def-8-10" /> is written `σ^[t]`, which is Lean's own notation for a map composed with itself $t$ times. The recursion is not computed either, and its clauses are
+
+```
+Function.iterate_zero_apply   σ^[0] x = x
+Function.iterate_succ_apply   σ^[succ t] x = σ^[t] (σ x)
+```
+
+the second being $\sigma^{s(t)} = \sigma^t \sigma$ read at a point. The checker cannot form an inverse, so the laws set below are the ones that need none.
+
+<LeanExample
+  lesson={8}
+  statement={`example (σ : Obj → Obj) (s t : ℕ) : ∀ x : Obj, σ^[s] (σ^[t] x) = σ^[s + t] x := by`}
+  template={`  induction t with k ih\n  · intro x\n    rw [Function.iterate_zero_apply, Nat.add_zero]\n  · intro x\n    rw [Function.iterate_succ_apply, ih (σ x), Nat.add_succ, Function.iterate_succ_apply]`}
+>
+The first part of <Ref to="thm-8-2" />, by induction on $t$. The point $x$ is left under the quantifier so that the inductive hypothesis can be used at $\sigma x$. The result is listed below as `Function.iterate_add_apply`.
+</LeanExample>
+
+<LeanExercise lesson={8} statement={`example (σ : Obj → Obj) (s t : ℕ) : ∀ x : Obj, (σ^[s])^[t] x = σ^[s * t] x := by`}>
+The second part.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (σ : Obj → Obj) (k q r : ℕ) (hk : ∀ x : Obj, σ^[k] x = x) :\n    ∀ x : Obj, σ^[q * k + r] x = σ^[r] x := by`}>
+The first half of <Ref to="thm-8-3" />, with the division already made: $k$ is any exponent at which $\sigma$ is the identity.
+</LeanExercise>
+
+### Permutations and transpositions
+
+<Ref to="def-8-1" /> is the last sheet's `BijOn` with the two sets equal, and it is written
+
+```
+Perm σ A   is   BijOn σ A A
+```
+
+so `obtain ⟨hm, hi, hs⟩` takes a permutation apart and `refine ⟨?_, ?_, ?_⟩` builds one. An equation between two maps on a set is read at each point of the set, as [equality of functions](/courses/analysis-i/lesson-4#prop-4-4) reads it.
+
+The transposition $(a \ b)$ is written `swap a b`. Its value at $x$ depends on whether $x$ is $a$, $b$ or neither, and the checker cannot decide an equation between two objects, so [its definition](/courses/analysis-i/lesson-7#def-7-8) comes as three equations:
+
+```
+swap_apply_left          swap a b a = b
+swap_apply_right         swap a b b = a
+swap_apply_of_ne_of_ne   x ≠ a → x ≠ b → swap a b x = x
+```
+
+An argument about `swap a b x` for an unknown `x` goes by cases, and excluded middle supplies them: `rcases Classical.em (x = a) with h | h` leaves one goal with `h : x = a` and one with `h : ¬x = a`.
+
+<LeanExample
+  lesson={8}
+  statement={`example (a b x : Obj) : swap a b (swap a b x) = x := by`}
+  template={`  rcases Classical.em (x = a) with h | h\n  · rw [h, swap_apply_left, swap_apply_right]\n  · rcases Classical.em (x = b) with h' | h'\n    · rw [h', swap_apply_right, swap_apply_left]\n    · rw [swap_apply_of_ne_of_ne h h', swap_apply_of_ne_of_ne h h']`}
+>
+[A transposition is its own inverse](/courses/analysis-i/lesson-7#prop-7-11). It is listed below as `swap_swap`.
+</LeanExample>
+
+<LeanExercise lesson={8} statement={`example (f g : Obj → Obj) (A B : Obj) (hf : MapsTo f A A) (hfB : ∀ x : Obj, x ∈ B → f x = x)\n    (hg : MapsTo g B B) (hgA : ∀ x : Obj, x ∈ A → g x = x) :\n    ∀ x : Obj, x ∈ A ∪ B → (g ∘ f) x = (f ∘ g) x := by`}>
+<Ref to="thm-8-4" />, read at each point of $A \cup B$.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (A a b : Obj) (ha : a ∈ A) (hb : b ∈ A) : Perm (swap a b) A := by`}>
+A transposition is a permutation of any set that holds its two points.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (α β : Obj → Obj) (a b y : Obj) (h1 : ∀ x : Obj, β (α x) = x)\n    (h2 : ∀ x : Obj, α (β x) = x) : α (swap a b (β y)) = swap (α a) (α b) y := by`}>
+The second part of <Ref to="prob-8-16" /> for a cycle of length two, with $\beta$ in the place of $\alpha^{-1}$.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (a c b x : Obj) (hac : a ≠ c) (hab : a ≠ b) (hcb : c ≠ b) :\n    swap a b x = swap c b (swap a c (swap c b x)) := by`}>
+The identity $(a \ b) = \pi \, (a \ \ b-1) \, \pi$ from the proof of <Ref to="prop-8-4" />, with $c$ in the place of $b - 1$.
+</LeanExercise>
+
+<LeanExercise lesson={8} statement={`example (h k σ : Obj → Obj) (A B : Obj) (hh : MapsTo h B A) (hk : MapsTo k A B)\n    (hkh : ∀ x : Obj, x ∈ B → k (h x) = x) (hhk : ∀ y : Obj, y ∈ A → h (k y) = y)\n    (hσ : Perm σ A) : Perm (k ∘ σ ∘ h) B := by`}>
+Part of <Ref to="prob-8-3" />: $h^{-1} \circ \sigma \circ h$ is a permutation of the domain of $h$. The checker cannot invert a bijection, so $h^{-1}$ arrives as $k$, together with the two equations that make it the inverse.
+</LeanExercise>
+
+</Exercises>

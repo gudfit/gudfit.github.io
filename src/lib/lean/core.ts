@@ -588,6 +588,9 @@ function whnfStep(e: Expr): Expr | null {
 
       if (args.length === 2) {
         if (head.name === "InjOn") return injOnPi(args[0], args[1]);
+        // `Perm σ A` is a bijection of A onto itself, which is what the
+        // permutations chapter defined a permutation to be.
+        if (head.name === "Perm") return app(Const("BijOn"), args[0], args[1], args[1]);
         // `A ≈ B` is a bijection from A onto B, `A ≼ B` an injection of A into
         // B: the two comparisons the chapter makes with functions alone.
         if (head.name === "Equinum") {

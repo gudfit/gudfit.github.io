@@ -516,9 +516,33 @@ class Parser {
     // Boolean `!` binds as tightly as application, so `!b = true` compares the
     // negated value rather than negating the comparison.
     if (this.eat("!")) return app(Const("not"), this.application());
-    let head = this.fields(this.atom());
-    while (this.startsAtom()) head = app(head, this.fields(this.atom()));
+    let head = this.postfix(this.fields(this.atom()));
+    while (this.startsAtom()) head = app(head, this.postfix(this.fields(this.atom())));
     return head;
+  }
+
+  /**
+   * The two postfix notations of the permutations chapter, which bind tighter
+   * than application, as they do in Lean: `f^[n]`, the n-th power of a map, and
+   * `n !`, the factorial. A `!` is postfix only when no term follows it; in
+   * front of a term it is Boolean negation, as it always was.
+   */
+  private postfix(operand: Expr): Expr {
+    let current = operand;
+    for (;;) {
+      if (this.text() === "^" && this.text(1) === "[") {
+        this.next();
+        this.next();
+        const exponent = this.term();
+        this.expect("]");
+        current = app(Const("Iter"), current, exponent);
+      } else if (this.text() === "!" && !this.startsAtom(1)) {
+        this.next();
+        current = app(Const("Nat.factorial"), current);
+      } else {
+        return current;
+      }
+    }
   }
 
   /**
@@ -539,14 +563,14 @@ class Parser {
     return current;
   }
 
-  private startsAtom(): boolean {
-    const token = this.peek();
+  private startsAtom(offset = 0): boolean {
+    const token = this.peek(offset);
     if (!token) return false;
     if (token.kind === "ident" || token.kind === "number" || token.kind === "sorry") return true;
     if (token.kind === "keyword") return token.text === "fun";
     if (token.kind === "tactic") return true; // `left`/`right` also name lemmas
     return ["(", "{", "⟨", "¬", "!", "∀", "∃", "_", "?_", "@", "∅", "𝒫", "⋃", "⋂", "↑"].includes(
-      this.text(),
+      this.text(offset),
     );
   }
 
@@ -664,6 +688,8 @@ class Parser {
     if (token.text === "Type") return Sort("Type");
     if (token.text === "ℕ") return Const("Nat");
     if (token.text === "succ") return Const("Nat.succ");
+    if (token.text === "swap") return Const("swap");
+    if (token.text === "choose") return Const("Nat.choose");
     if (token.text === "ω") return Const("Omega");
     if (TYPE_NAMES.has(token.text)) return Const(token.text);
     if (token.kind === "ident" || token.kind === "tactic") return Var(token.text);
@@ -781,9 +807,12 @@ function parseTacticBlock(lines: { tokens: Token[]; line: number; indent: number
         const arrow = rest.findIndex((t) => t.text === "=>");
         args = arrow >= 0 ? rest.slice(0, arrow) : rest;
         const tail = arrow >= 0 ? rest.slice(arrow + 1) : [];
-        if (tail.length > 0) inline = [{ tokens: tail, line: current.line, indent: current.indent + 1 }];
+        if (tail.length > 0) inline = [{ tokens: tail, line: current.line, indent: tail[0].col }];
       } else if (rest.length > 0) {
-        inline = [{ tokens: rest, line: current.line, indent: current.indent + 1 }];
+        // The inline step sits at the column it was typed in. Placing it one past
+        // the dot instead made `· have h : p := by` own the lines that follow its
+        // sub-proof at its own column, so they ran inside the `have`.
+        inline = [{ tokens: rest, line: current.line, indent: rest[0].col }];
         args = [];
       }
     }
@@ -1032,6 +1061,16 @@ export function pretty(e: Expr, prec = 0): string {
   if (head.k === "const" && head.name === "Num" && args.length === 1) {
     return `↑${pretty(args[0], PREC.app + 1)}`;
   }
+  // `f^[n]` and `n !` are postfix and bind tighter than application, so neither
+  // needs brackets of its own.
+  if (head.k === "const" && head.name === "Iter" && args.length >= 2) {
+    const power = `${pretty(args[0], PREC.app + 1)}^[${pretty(args[1])}]`;
+    if (args.length === 2) return power;
+    return wrap([power, ...args.slice(2).map((arg) => pretty(arg, PREC.app + 1))].join(" "), PREC.app);
+  }
+  if (head.k === "const" && head.name === "Nat.factorial" && args.length === 1) {
+    return `${pretty(args[0], PREC.app + 1)} !`;
+  }
   if (head.k === "const" && args.length === 2) {
     const binop = BINOP[head.name];
     if (binop) {
@@ -1048,6 +1087,7 @@ export function pretty(e: Expr, prec = 0): string {
     case "const":
       if (e.name === "Nat") return "ℕ";
       if (e.name === "Nat.succ") return "succ";
+      if (e.name === "Nat.choose") return "choose";
       if (e.name === "Omega") return "ω";
       return e.name === "Empty" ? "∅" : e.name;
     case "mvar":

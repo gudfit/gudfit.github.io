@@ -360,6 +360,98 @@ const COURSE: LibraryEntry[] = [
     origin: "definition",
     note: "distinct numbers name distinct objects of ω",
   },
+
+  // --- Lesson 8: permutations ----------------------------------------------
+  // Neither a transposition nor a power of a map is computed. Whether
+  // `swap a b x` is `b`, `a` or `x` turns on an equation between objects, which
+  // the checker cannot decide, and powers are kept as clauses the way addition
+  // was, so both arrive as the equations that define them. The binomial
+  // coefficient is a count, and the checker has no counts, so it arrives as the
+  // three facts the chapter proved about it.
+  {
+    name: "swap_apply_left",
+    statement: "∀ (a b : Obj), swap a b a = b",
+    lesson: 8,
+    origin: "definition",
+    note: "the transposition sends a to b",
+  },
+  {
+    name: "swap_apply_right",
+    statement: "∀ (a b : Obj), swap a b b = a",
+    lesson: 8,
+    origin: "definition",
+    note: "and b to a",
+  },
+  {
+    name: "swap_apply_of_ne_of_ne",
+    statement: "∀ {a b x : Obj}, x ≠ a → x ≠ b → swap a b x = x",
+    lesson: 8,
+    origin: "definition",
+    note: "and fixes every other point",
+  },
+  {
+    name: "swap_swap",
+    statement: "∀ (a b x : Obj), swap a b (swap a b x) = x",
+    lesson: 8,
+    origin: "theorem",
+    note: "a transposition is its own inverse",
+  },
+  {
+    name: "Function.iterate_zero_apply",
+    statement: "∀ (f : Obj → Obj) (x : Obj), f^[0] x = x",
+    lesson: 8,
+    origin: "definition",
+    note: "the first clause of the powers of a map",
+  },
+  {
+    name: "Function.iterate_succ_apply",
+    statement: "∀ (f : Obj → Obj) (n : ℕ) (x : Obj), f^[succ n] x = f^[n] (f x)",
+    lesson: 8,
+    origin: "definition",
+    note: "the second clause: f^[succ n] is f^[n] ∘ f",
+  },
+  {
+    name: "Function.iterate_add_apply",
+    statement: "∀ (f : Obj → Obj) (m n : ℕ) (x : Obj), f^[m + n] x = f^[m] (f^[n] x)",
+    lesson: 8,
+    origin: "theorem",
+    note: "the first law of exponents",
+  },
+  {
+    name: "Nat.factorial_zero",
+    statement: "0 ! = succ 0",
+    lesson: 8,
+    origin: "definition",
+    note: "the first clause of the factorial",
+  },
+  {
+    name: "Nat.factorial_succ",
+    statement: "∀ (n : ℕ), (succ n) ! = succ n * n !",
+    lesson: 8,
+    origin: "definition",
+    note: "the second clause of the factorial",
+  },
+  {
+    name: "Nat.choose_zero_right",
+    statement: "∀ (n : ℕ), choose n 0 = succ 0",
+    lesson: 8,
+    origin: "theorem",
+    note: "the empty set is the one 0-subset",
+  },
+  {
+    name: "Nat.choose_eq_zero_of_lt",
+    statement: "∀ {n k : ℕ}, n < k → choose n k = 0",
+    lesson: 8,
+    origin: "theorem",
+    note: "no subset is larger than the whole",
+  },
+  {
+    name: "Nat.choose_succ_succ",
+    statement: "∀ (n k : ℕ), choose (succ n) (succ k) = choose n k + choose n (succ k)",
+    lesson: 8,
+    origin: "theorem",
+    note: "Pascal's identity",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -485,6 +577,14 @@ export const BUILTINS: Record<string, string> = {
   Num: "ℕ → Obj",
   Omega: "Obj",
   L: "ℕ → Obj",
+  // The permutations chapter: a permutation of a set, the transposition
+  // `swap a b`, the powers `f^[n]` of a map, and the factorial `n !` and the
+  // binomial coefficient `choose n k` on the carrier.
+  Perm: "(Obj → Obj) → Obj → Prop",
+  swap: "Obj → Obj → Obj → Obj",
+  Iter: "(Obj → Obj) → ℕ → Obj → Obj",
+  "Nat.factorial": "ℕ → ℕ",
+  "Nat.choose": "ℕ → ℕ → ℕ",
   // The sets the pairing axiom lists out: `{a}` is `Singleton a` and
   // `{a, b}` is `Insert a (Singleton b)`.
   // Separation, written `{x ∈ A | p x}`.

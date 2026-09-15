@@ -856,9 +856,32 @@ function runInduction(state: ProofState, step: TacticStep, goal: Goal): void {
   );
 }
 
+/** The `]` that closes the `[` at `open`, so that a power `f^[n]` inside a rule does not end the list. */
+function matchingBracket(tokens: Token[], open: number): number {
+  if (open < 0) return -1;
+  let depth = 0;
+  for (let i = open; i < tokens.length; i++) {
+    if (tokens[i].text === "[") depth += 1;
+    else if (tokens[i].text === "]" && --depth === 0) return i;
+  }
+  return -1;
+}
+
+/** The comma that separates two rules, skipping those inside brackets of any kind. */
+function topLevelComma(tokens: Token[]): number {
+  let depth = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const text = tokens[i].text;
+    if (text === "(" || text === "[" || text === "⟨" || text === "{") depth += 1;
+    else if (text === ")" || text === "]" || text === "⟩" || text === "}") depth -= 1;
+    else if (text === "," && depth === 0) return i;
+  }
+  return -1;
+}
+
 function runRewrite(state: ProofState, step: TacticStep, goal: Goal): void {
   const open = step.args.findIndex((t) => t.text === "[");
-  const close = step.args.findIndex((t) => t.text === "]");
+  const close = matchingBracket(step.args, open);
   if (open < 0 || close < 0) fail(step, "'rw' takes a list of equations, as in: rw [h]");
 
   const atIndex = step.args.findIndex((t) => t.text === "at");
@@ -868,7 +891,7 @@ function runRewrite(state: ProofState, step: TacticStep, goal: Goal): void {
 
   let rules = step.args.slice(open + 1, close);
   while (rules.length > 0) {
-    const comma = rules.findIndex((t) => t.text === ",");
+    const comma = topLevelComma(rules);
     const chunk = comma < 0 ? rules : rules.slice(0, comma);
     rules = comma < 0 ? [] : rules.slice(comma + 1);
 
