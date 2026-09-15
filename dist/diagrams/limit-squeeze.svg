@@ -1,0 +1,41 @@
+<svg width="800" height="420" viewBox="0 0 800 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="420" rx="14" fill="#0F0F0F"/>
+  <g transform="translate(60,30)">
+    <rect x="-10" y="-10" width="700" height="360" rx="12" fill="url(#bg)"/>
+    <path d="M0 330H690" stroke="#242424" stroke-width="1"/>
+    <path d="M345 0V340" stroke="#242424" stroke-width="1"/>
+    <path d="M0 80H690" stroke="#1C1C1C" stroke-width="0.5"/>
+    <path d="M0 160H690" stroke="#1C1C1C" stroke-width="0.5"/>
+    <path d="M0 240H690" stroke="#1C1C1C" stroke-width="0.5"/>
+    <path d="M0 320H690" stroke="#1C1C1C" stroke-width="0.5"/>
+
+    <!-- envelopes e^{-|x|} and -e^{-|x|} -->
+    <path d="M0 180 Q120 110 220 80 Q300 60 345 50 Q390 60 470 80 Q570 110 690 180" stroke="#3CFF93" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+    <path d="M0 150 Q120 220 220 250 Q300 270 345 280 Q390 270 470 250 Q570 220 690 150" stroke="#3CFF93" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+
+    <!-- damped sin(1/x) stylized -->
+    <path d="M0 180
+      C40 70 80 290 120 140
+      C160 230 200 110 240 200
+      C260 250 300 120 320 170
+      C330 200 340 140 345 180
+      C350 140 360 200 370 170
+      C390 120 430 250 450 200
+      C490 110 530 230 570 140
+      C610 300 650 60 690 180" stroke="#7F5BF2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+    <!-- annotations -->
+    <circle cx="345" cy="180" r="6" fill="#FBBF24"/>
+    <text x="352" y="174" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="12">x→0</text>
+    <text x="20" y="40" fill="#e5e7eb" font-family="JetBrains Mono, monospace" font-size="14">e^{- |x|}</text>
+    <text x="20" y="320" fill="#e5e7eb" font-family="JetBrains Mono, monospace" font-size="14">-e^{- |x|}</text>
+    <text x="490" y="60" fill="#7F5BF2" font-family="JetBrains Mono, monospace" font-size="14">sin(1/x)</text>
+    <text x="10" y="355" fill="#6b7280" font-family="JetBrains Mono, monospace" font-size="12">Squeeze: sin(1/x) within ±e^{-|x|} → 0</text>
+  </g>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111111"/>
+      <stop offset="1" stop-color="#0B0B0B"/>
+    </linearGradient>
+  </defs>
+</svg>
