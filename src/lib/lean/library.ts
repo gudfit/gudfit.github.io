@@ -300,6 +300,20 @@ const COURSE: LibraryEntry[] = [
     note: "multiplication distributes over addition, from the last sheet",
   },
   {
+    name: "Nat.mul_assoc",
+    statement: "∀ (m n p : ℕ), (m * n) * p = m * (n * p)",
+    lesson: 6,
+    origin: "exercise",
+    note: "multiplication associates, from the problems of the last chapter",
+  },
+  {
+    name: "Nat.add_mul",
+    statement: "∀ (m n p : ℕ), (m + n) * p = m * p + n * p",
+    lesson: 6,
+    origin: "exercise",
+    note: "distributivity on the other side",
+  },
+  {
     name: "Nat.add_left_cancel",
     statement: "∀ {a m n : ℕ}, a + m = a + n → m = n",
     lesson: 6,
@@ -452,6 +466,81 @@ const COURSE: LibraryEntry[] = [
     origin: "theorem",
     note: "Pascal's identity",
   },
+
+  // --- Lesson 9: groups ----------------------------------------------------
+  // One group is fixed and the sheet works inside it, which is what every
+  // statement of the chapter does: the objects are its elements, `a ∗ b` is the
+  // product, `e` the identity and `a⁻¹` the inverse. The five entries are the
+  // group axioms of def-9-7 and nothing else, so each result of the chapter is
+  // still something to prove rather than something to cite.
+  {
+    name: "mul_assoc",
+    statement: "∀ (a b c : Obj), (a ∗ b) ∗ c = a ∗ (b ∗ c)",
+    lesson: 9,
+    origin: "axiom",
+    note: "the operation associates",
+  },
+  {
+    name: "e_mul",
+    statement: "∀ (a : Obj), e ∗ a = a",
+    lesson: 9,
+    origin: "axiom",
+    note: "the identity on the left",
+  },
+  {
+    name: "mul_e",
+    statement: "∀ (a : Obj), a ∗ e = a",
+    lesson: 9,
+    origin: "axiom",
+    note: "and on the right",
+  },
+  {
+    name: "inv_mul_cancel",
+    statement: "∀ (a : Obj), a⁻¹ ∗ a = e",
+    lesson: 9,
+    origin: "axiom",
+    note: "the inverse on the left",
+  },
+  {
+    name: "mul_inv_cancel",
+    statement: "∀ (a : Obj), a ∗ a⁻¹ = e",
+    lesson: 9,
+    origin: "axiom",
+    note: "and on the right",
+  },
+  {
+    name: "inv_inv",
+    statement: "∀ (a : Obj), (a⁻¹)⁻¹ = a",
+    lesson: 9,
+    origin: "theorem",
+    note: "worked above: inverting twice gives the element back",
+  },
+  {
+    name: "mul_left_cancel",
+    statement: "∀ {a x y : Obj}, a ∗ x = a ∗ y → x = y",
+    lesson: 9,
+    origin: "theorem",
+    note: "worked above: the left half of prop-9-5",
+  },
+
+  // --- Lesson 10: the integers ---------------------------------------------
+  // The chapter builds the integers out of pairs of natural numbers, so its
+  // sheet is written in the carrier the pairs come from. What it needs beyond
+  // the arithmetic already listed is the divisibility of prob-6-16.
+  {
+    name: "Nat.add_shuffle",
+    statement: "∀ (p q r s : ℕ), (p + q) + (r + s) = (p + r) + (q + s)",
+    lesson: 10,
+    origin: "theorem",
+    note: "worked above: the rearrangement every pair calculation needs",
+  },
+  {
+    name: "Nat.dvd_iff",
+    statement: "∀ {a b : ℕ}, a ∣ b ↔ ∃ c : ℕ, b = a * c",
+    lesson: 10,
+    origin: "definition",
+    note: "a divides b when b is a multiple of it",
+  },
 ];
 
 export const LIBRARY: LibraryEntry[] = [...CORE, ...COURSE];
@@ -585,6 +674,15 @@ export const BUILTINS: Record<string, string> = {
   Iter: "(Obj → Obj) → ℕ → Obj → Obj",
   "Nat.factorial": "ℕ → ℕ",
   "Nat.choose": "ℕ → ℕ → ℕ",
+  // The groups chapter fixes one group and works inside it: the objects are its
+  // elements, `a ∗ b` the product, `e` the identity and `a⁻¹` the inverse. A
+  // subgroup is a set, so it is an object like any other and membership in it is
+  // the `∈` the sets chapter already has.
+  Mul: "Obj → Obj → Obj",
+  e: "Obj",
+  Inv: "Obj → Obj",
+  // Divisibility on the carrier, as the chapter on the order defined it.
+  Dvd: "ℕ → ℕ → Prop",
   // The sets the pairing axiom lists out: `{a}` is `Singleton a` and
   // `{a, b}` is `Insert a (Singleton b)`.
   // Separation, written `{x ∈ A | p x}`.

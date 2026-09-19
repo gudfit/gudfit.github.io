@@ -131,6 +131,7 @@ export const TYPE_NAMES = new Set([
 /** Multi-character symbols, longest first so that `:=` never lexes as `:`. */
 const SYMBOLS = [
   "⁻¹'",
+  "⁻¹",
   "''",
   "<->",
   "?_",
@@ -168,6 +169,8 @@ const SYMBOLS = [
   "⊂",
   "∪",
   "∩",
+  "∗",
+  "∣",
   "∅",
   "𝒫",
   "⋃",
@@ -467,6 +470,7 @@ class Parser {
     if (this.eat("⊆") || this.eat("⊂")) return app(Const("Subset"), left, this.additive());
     // The two comparisons of sizes, which are statements about functions:
     // `A ≈ B` is a bijection between them, `A ≼ B` an injection of A into B.
+    if (this.eat("∣")) return app(Const("Dvd"), left, this.additive());
     if (this.eat("≈")) return app(Const("Equinum"), left, this.additive());
     if (this.eat("≼")) return app(Const("Dominated"), left, this.additive());
     return left;
@@ -486,6 +490,7 @@ class Parser {
     let left = this.setImage();
     for (;;) {
       if (this.eat("*")) left = app(Const("Nat.mul"), left, this.setImage());
+      else if (this.eat("∗")) left = app(Const("Mul"), left, this.setImage());
       else if (this.eat("/")) left = app(Const("Nat.div"), left, this.setImage());
       else if (this.eat("%")) left = app(Const("Nat.mod"), left, this.setImage());
       else if (this.eat("×")) left = Prod(left, this.setImage());
@@ -539,6 +544,9 @@ class Parser {
       } else if (this.text() === "!" && !this.startsAtom(1)) {
         this.next();
         current = app(Const("Nat.factorial"), current);
+      } else if (this.text() === "⁻¹") {
+        this.next();
+        current = app(Const("Inv"), current);
       } else {
         return current;
       }
@@ -691,6 +699,9 @@ class Parser {
     if (token.text === "swap") return Const("swap");
     if (token.text === "choose") return Const("Nat.choose");
     if (token.text === "ω") return Const("Omega");
+    // The identity of the group the chapter fixes. Like `ω`, it is a name of
+    // the language rather than something a binder may take over.
+    if (token.text === "e") return Const("e");
     if (TYPE_NAMES.has(token.text)) return Const(token.text);
     if (token.kind === "ident" || token.kind === "tactic") return Var(token.text);
 
@@ -973,6 +984,8 @@ const BINOP: Record<string, { symbol: string; prec: number }> = {
   "Nat.pow": { symbol: "^", prec: PREC.mul },
   "Nat.lt": { symbol: "<", prec: PREC.rel },
   "Nat.le": { symbol: "≤", prec: PREC.rel },
+  Mul: { symbol: "∗", prec: PREC.mul },
+  Dvd: { symbol: "∣", prec: PREC.rel },
   Mem: { symbol: "∈", prec: PREC.rel },
   Subset: { symbol: "⊆", prec: PREC.rel },
   Union: { symbol: "∪", prec: PREC.add },
@@ -1070,6 +1083,9 @@ export function pretty(e: Expr, prec = 0): string {
   }
   if (head.k === "const" && head.name === "Nat.factorial" && args.length === 1) {
     return `${pretty(args[0], PREC.app + 1)} !`;
+  }
+  if (head.k === "const" && head.name === "Inv" && args.length === 1) {
+    return `${pretty(args[0], PREC.app + 1)}⁻¹`;
   }
   if (head.k === "const" && args.length === 2) {
     const binop = BINOP[head.name];

@@ -766,3 +766,304 @@ Show that $\{\mathrm{id}, \tau_{1,2}\}$ is a subgroup of $S_3$ that is not norma
 <ProblemBlock>
 Let $\alpha : G_1 \to G_2$ be a homomorphism and let $H$ be a normal subgroup of $G_1$ contained in $\ker\alpha$. Show that there is exactly one homomorphism $\gamma : G_1/H \to G_2$ with $\alpha = \gamma \circ q$, where $q : G_1 \to G_1/H$ is the quotient map. The first isomorphism theorem is the case $H = \ker\alpha$.
 </ProblemBlock>
+
+<Exercises kind="answers" lesson={9}>
+
+<AnswerExercise>
+The symmetries of the square form $D_4$, with $\#D_4 = 8$.
+
+<Answer kind="choice" options={["$6$.", "$4$.", "$2$.", "$8$."]} answer="$6$.">
+The number of $\sigma \in D_4$ with $\sigma\sigma = \mathrm{id}$ is:
+</Answer>
+
+<Answer kind="choice" options={["$2$.", "$4$.", "$6$.", "$8$."]} answer="$2$.">
+The number of $\sigma \in D_4$ with $\sigma\sigma\sigma = \mathrm{id}$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $(G, *)$ be a finite group and write $a^n$ for the product of $n$ copies of $a$.
+
+<Answer
+  kind="choice"
+  options={[
+    "Non-empty, whatever $a$ is.",
+    "Non-empty exactly when $a \\neq e$.",
+    "Non-empty exactly when $\\#G$ is even.",
+    "Empty unless $G$ is abelian."
+  ]}
+  answer="Non-empty, whatever $a$ is."
+>
+For $a \in G$, the set $\{n \in \mathbb{N} \mid a^n = e\}$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Always.",
+    "Only when $G$ is abelian.",
+    "Only when $\\#G$ is prime.",
+    "Only when $G$ is trivial."
+  ]}
+  answer="Always."
+>
+There is a single $N \in \mathbb{N}$ with $a^N = e$ for every $a \in G$ at once:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "Even, and at least $2$.",
+    "Odd, and at least $1$.",
+    "Exactly $2$.",
+    "Even, and possibly $0$."
+  ]}
+  answer="Even, and at least $2$."
+>
+Let $(G, *)$ be a finite group with $\#G$ even. The number of $a \in G$ with $a * a = e$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $K \subset H \subset G$, with $H$ a subgroup of the finite group $G$ and $K$ a subgroup of $H$. Suppose $H$ has exactly $3$ right cosets in $G$, and $K$ exactly $4$ right cosets in $H$.
+
+<Answer
+  kind="choice"
+  options={["$12$.", "$7$.", "$4$.", "Not settled by what is given."]}
+  answer="$12$."
+>
+The number of right cosets of $K$ in $G$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $H$ be a subgroup of $S_n$ with $\#H = 20$.
+
+<Answer
+  kind="choice"
+  options={["$10$.", "$20$.", "$19$.", "Not settled by what is given."]}
+  answer="$10$."
+>
+If $H$ contains an odd permutation, the number of odd permutations in $H$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={["$0$.", "$10$.", "$1$.", "Not settled by what is given."]}
+  answer="$0$."
+>
+If $H$ contains no odd permutation, that number is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "Finite, and at most $15$.",
+    "Finite, and exactly $15$.",
+    "Finite, and at most $8$.",
+    "Possibly infinite."
+  ]}
+  answer="Finite, and at most $15$."
+>
+Let $G$ be an infinite group and let $H$ and $K$ be subgroups with exactly $3$ and exactly $5$ right cosets. The number of right cosets of $H \cap K$ in $G$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "A subgroup of $G$.",
+    "A normal subgroup of $G$.",
+    "A right coset of a subgroup, but not in general a subgroup.",
+    "Closed under $*$, but not in general a holder of $e$."
+  ]}
+  answer="A subgroup of $G$."
+>
+Let $S$ be a non-empty subset of a group $(G, *)$ and suppose the sets $b * S$, for $b \in G$, partition $G$. Then $S$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+For a group $(G, *)$ put $Z(G) \defeq \{a \in G \mid a * b = b * a \text{ for every } b \in G\}$.
+
+<Answer
+  kind="choice"
+  options={[
+    "A normal subgroup of $G$.",
+    "A subgroup of $G$, but not in general a normal one.",
+    "A subgroup of $G$ only when $G$ is finite.",
+    "Closed under $*$, but not in general under inversion."
+  ]}
+  answer="A normal subgroup of $G$."
+>
+Then $Z(G)$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "$k * b = b * k$ for every $b \\in G$.",
+    "$k * b = b * k$ for every $b \\in G$ only when $G$ is finite.",
+    "$G$ is abelian.",
+    "$k$ lies in every subgroup of $G$ other than $\\{e\\}$."
+  ]}
+  answer={"$k * b = b * k$ for every $b \\in G$."}
+>
+Let $K = \{e, k\}$ with $k \neq e$ be a normal subgroup of $(G, *)$. Then:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $K$ be a normal subgroup of $H$ and let $H$ be a normal subgroup of $G$.
+
+<Answer
+  kind="choice"
+  options={[
+    "Need not be normal in $G$.",
+    "Is always normal in $G$.",
+    "Is normal in $G$ whenever $G$ is finite.",
+    "Is normal in $G$ whenever $K$ is abelian."
+  ]}
+  answer="Need not be normal in $G$."
+>
+Then $K$:
+</Answer>
+
+<Answer kind="choice" options={["$S_4$.", "$S_3$.", "$S_2$.", "No symmetric group."]} answer="$S_4$.">
+The smallest symmetric group holding a pair that witnesses this is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "$\\bigcap_{b \\in G} b^{-1} * H * b$.",
+    "$\\bigcup_{b \\in G} b^{-1} * H * b$.",
+    "$H$ itself.",
+    "$\\{e\\}$, unless $H$ is normal already."
+  ]}
+  answer={"$\\bigcap_{b \\in G} b^{-1} * H * b$."}
+>
+Let $H$ be a subgroup of $(G, *)$. The largest normal subgroup of $G$ contained in $H$ is:
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={9}>
+
+Every statement of this chapter is made of one group, so the checker is given one and the sheet works inside it. The objects are its elements, and three new pieces of notation carry the structure:
+
+```
+a ∗ b    the product, typed \ast
+e        the identity
+a⁻¹      the inverse of a, typed \-1
+```
+
+The operation binds like a product, so `a ∗ b ∗ c` is `(a ∗ b) ∗ c` and brackets are written where the other reading is wanted. A subgroup is a set, hence an object like any other, and `a ∈ H` is the membership of the sets chapter.
+
+Five entries carry <Ref to="def-9-7" /> and nothing else is given away:
+
+```
+mul_assoc        (a ∗ b) ∗ c = a ∗ (b ∗ c)
+e_mul            e ∗ a = a
+mul_e            a ∗ e = a
+inv_mul_cancel   a⁻¹ ∗ a = e
+mul_inv_cancel   a ∗ a⁻¹ = e
+```
+
+Everything else in the chapter is a consequence, and the sheet asks for the consequences.
+
+### Multiplying an equation through
+
+The axioms are equations, so the work is rewriting. What the paper proofs do in one line — multiply both sides by $a^{-1}$ — the checker wants said explicitly, and `congrArg` says it: from `h : x = y` it builds `f x = f y` for any `f` written out as `fun t => …`. Once the equation has the factor on it, `rw [...] at h` cancels.
+
+<LeanExample
+  lesson={9}
+  statement={`example (a : Obj) (h : a ∗ a = a) : a = e := by`}
+  template={`  have h2 : a⁻¹ ∗ (a ∗ a) = a⁻¹ ∗ a := congrArg (fun t => a⁻¹ ∗ t) h\n  rw [← mul_assoc, inv_mul_cancel, e_mul] at h2\n  exact h2`}
+>
+The observation that settled the identity of a subgroup, in the discussion after <Ref to="def-9-9" />. Multiplying by $a^{-1}$ on the left is the whole of it.
+</LeanExample>
+
+<LeanExample
+  lesson={9}
+  statement={`example (a x y : Obj) (h : a ∗ x = a ∗ y) : x = y := by`}
+  template={`  have h2 : a⁻¹ ∗ (a ∗ x) = a⁻¹ ∗ (a ∗ y) := congrArg (fun t => a⁻¹ ∗ t) h\n  rw [← mul_assoc, ← mul_assoc, inv_mul_cancel, e_mul, e_mul] at h2\n  exact h2`}
+>
+The left half of <Ref to="prop-9-5" />. It is listed below as `mul_left_cancel`, so the exercises may lean on it.
+</LeanExample>
+
+<LeanExample
+  lesson={9}
+  statement={`example (a : Obj) : (a⁻¹)⁻¹ = a := by`}
+  template={`  have h : a⁻¹ ∗ (a⁻¹)⁻¹ = e := mul_inv_cancel a⁻¹\n  have h2 : a ∗ (a⁻¹ ∗ (a⁻¹)⁻¹) = a ∗ e := congrArg (fun t => a ∗ t) h\n  rw [← mul_assoc, mul_inv_cancel, e_mul, mul_e] at h2\n  exact h2`}
+>
+Inverting twice returns the element, noted after <Ref to="prop-9-2" />. It is listed below as `inv_inv`.
+</LeanExample>
+
+<LeanExercise lesson={9} statement={`example : e⁻¹ = e := by`}>
+The identity is its own inverse.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (f : Obj) (h : ∀ a : Obj, f ∗ a = a) : f = e := by`}>
+<Ref to="prop-9-1" />, with only the left-hand law assumed.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (a y z : Obj) (h : y ∗ a = z ∗ a) : y = z := by`}>
+The right half of <Ref to="prop-9-5" />.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (a b c : Obj) (hb : b ∗ a = e) (hc : a ∗ c = e) : b = c := by`}>
+<Ref to="prop-9-2" />, in the form <Ref to="prob-9-6" /> puts it.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (a b x : Obj) (h : a ∗ x = b) : x = a⁻¹ ∗ b := by`}>
+The equation $a * x = b$ has no second solution, as the remark after <Ref to="prop-9-5" /> observes.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (a b : Obj) : (a ∗ b)⁻¹ = b⁻¹ ∗ a⁻¹ := by`}>
+<Ref to="prop-9-3" />. Show first that $b^{-1} * a^{-1}$ multiplies with $a * b$ to give $e$.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (x b : Obj) : x ∗ b = b ∗ (b⁻¹ ∗ x ∗ b) := by`}>
+The rearrangement that carries a right coset onto a left one in <Ref to="thm-9-4" />.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (H x : Obj) (hx : x ∈ H) (h : ∀ a b : Obj, a ∈ H → b ∈ H → a ∗ b⁻¹ ∈ H) : e ∈ H := by`}>
+The first step of the backward direction of <Ref to="prop-9-6" />.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (H b : Obj) (he : e ∈ H) (hb : b ∈ H)\n    (h : ∀ a b : Obj, a ∈ H → b ∈ H → a ∗ b⁻¹ ∈ H) : b⁻¹ ∈ H := by`}>
+Its second step.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (H a b : Obj) (ha : a ∈ H) (hb : b⁻¹ ∈ H)\n    (h : ∀ a b : Obj, a ∈ H → b ∈ H → a ∗ b⁻¹ ∈ H) : a ∗ b ∈ H := by`}>
+And its third, which is where `inv_inv` earns its place.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (f : Obj → Obj) (hf : ∀ a b : Obj, f (a ∗ b) = f a ∗ f b) : f e = e := by`}>
+The first half of <Ref to="prop-9-8" />. A homomorphism is a map with the one property, so it arrives as an arrow together with the equation it satisfies.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (f : Obj → Obj) (hf : ∀ a b : Obj, f (a ∗ b) = f a ∗ f b) (hfe : f e = e) (a : Obj) :\n    f a⁻¹ = (f a)⁻¹ := by`}>
+Its second half, with the first half to hand.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (f : Obj → Obj) (K : Obj) (hf : ∀ a b : Obj, f (a ∗ b) = f a ∗ f b)\n    (hK : ∀ x : Obj, x ∈ K ↔ f x = e) (a b : Obj) (ha : a ∈ K) (hb : b ∈ K) : a ∗ b ∈ K := by`}>
+The kernel is closed under the operation, part of <Ref to="prop-9-9" />. The kernel arrives as a set together with its membership criterion.
+</LeanExercise>
+
+<LeanExercise lesson={9} statement={`example (f : Obj → Obj) (K : Obj) (hf : ∀ a b : Obj, f (a ∗ b) = f a ∗ f b) (hfe : f e = e)\n    (hinv : ∀ a : Obj, f a⁻¹ = (f a)⁻¹) (hK : ∀ x : Obj, x ∈ K ↔ f x = e)\n    (a b : Obj) (ha : a ∈ K) : b⁻¹ ∗ a ∗ b ∈ K := by`}>
+<Ref to="prop-9-10" />: the kernel is normal. (Harder.)
+</LeanExercise>
+
+</Exercises>

@@ -1926,3 +1926,297 @@ Show that $0v = 0$ and $(-c)v = -(cv)$ in any $R$-module, quoting the correspond
 <ProblemBlock>
 Show that an abelian group admits exactly one structure as a $\mathbb{Z}$-module. Where does the uniqueness come from?
 </ProblemBlock>
+
+<Exercises kind="answers" lesson={10}>
+
+<AnswerExercise>
+Define $F_1 \defeq F_2 \defeq 1$ and $F_n \defeq F_{n-1} + F_{n-2}$ for $n > 2$, which is the sequence of [the Fibonacci problem](/courses/analysis-i/lesson-5#prob-5-25) indexed from $1$.
+
+<Answer kind="choice" options={["Odd.", "Even.", "Odd exactly when $3 \\mid 2024$.", "Not settled without computing it."]} answer="Odd.">
+$F_{2024}$ is:
+</Answer>
+
+<Answer kind="choice" options={["Yes.", "No.", "Only if $F_{2024}$ is even.", "Not settled without computing it."]} answer="Yes.">
+And $F_{2024}$ is a multiple of $3$:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "$ab \\mid N$.",
+    "$ab \\mid N$ only when $N$ is positive.",
+    "$ab \\mid N$ only when $a$ and $b$ are prime.",
+    "$ab$ need not divide $N$."
+  ]}
+  answer={"$ab \\mid N$."}
+>
+Let $a, b \in \mathbb{N}$ be coprime and let $N \in \mathbb{Z}$ be a multiple of both. Then:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $a, b \in \mathbb{N}$ and $\lambda, \mu \in \mathbb{Z}$.
+
+<Answer
+  kind="choice"
+  options={[
+    "True.",
+    "False, and $\\gcd(a,b)$ divides $1$ regardless.",
+    "False, and nothing follows about $\\gcd(a,b)$.",
+    "True only when $a$ and $b$ are both prime."
+  ]}
+  answer="True."
+>
+If $\lambda a + \mu b = 1$, then $\gcd(a, b) = 1$:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "False, and $\\gcd(a,b)$ divides $7$.",
+    "True.",
+    "False, and $\\gcd(a,b)$ is a multiple of $7$.",
+    "False, and nothing follows about $\\gcd(a,b)$."
+  ]}
+  answer={"False, and $\\gcd(a,b)$ divides $7$."}
+>
+If $\lambda a + \mu b = 7$, then $\gcd(a, b) = 7$:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "Exists.",
+    "Does not exist.",
+    "Exists only among integers below $100!$.",
+    "Exists only if the primes run out."
+  ]}
+  answer="Exists."
+>
+A block of $100$ consecutive integers, each greater than $1$ and none of them prime:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $a, b, c, d \in \mathbb{N}$.
+
+<Answer
+  kind="choice"
+  options={[
+    "The first divides the second, and they may differ.",
+    "They are always equal.",
+    "The second divides the first, and they may differ.",
+    "Neither divides the other in general."
+  ]}
+  answer="The first divides the second, and they may differ."
+>
+Comparing $\gcd(a,b)\gcd(c,d)$ with $\gcd(ac, bd)$:
+</Answer>
+
+<Answer kind="choice" options={["$1$.", "$\\gcd(b, c)$.", "$bc$.", "Not settled by what is given."]} answer="$1$.">
+If $\gcd(a,b) = \gcd(a,c) = 1$, then $\gcd(a, bc)$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $d \in \mathbb{N}$.
+
+<Answer
+  kind="choice"
+  options={[
+    "Always exist.",
+    "Exist exactly when $\\gcd(d, 10) = 1$.",
+    "Exist exactly when $d$ is prime.",
+    "Need not exist."
+  ]}
+  answer="Always exist."
+>
+Integers $a > b \geqslant 0$ with $d \mid 10^a - 10^b$:
+</Answer>
+
+<Answer kind="choice" options={["$10^7 - 10$.", "$10^6 - 1$.", "$10^7 - 10^2$.", "$10^{35} - 1$."]} answer={"$10^7 - 10$."}>
+The least positive multiple of $35$ of that form is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $R$ be a ring with identity, let $R_0$ be a subring of $R$ containing that identity, and let $u \in R_0$.
+
+<Answer
+  kind="choice"
+  options={[
+    "Invertible in $R$.",
+    "Invertible in $R$ only when $R$ is commutative.",
+    "Invertible in $R$ only when $R_0 = R$.",
+    "Not necessarily invertible in $R$."
+  ]}
+  answer="Invertible in $R$."
+>
+If $u$ is invertible in $R_0$, then $u$ is:
+</Answer>
+
+<Answer
+  kind="choice"
+  options={[
+    "Not necessarily invertible in $R_0$.",
+    "Invertible in $R_0$.",
+    "Invertible in $R_0$ only when $R$ is an integral domain.",
+    "Never invertible in $R_0$ unless $u$ is the identity."
+  ]}
+  answer="Not necessarily invertible in $R_0$."
+>
+If instead $u$ is invertible in $R$, then $u$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "An integral domain.",
+    "A field.",
+    "A commutative ring with identity, but not in general free of zero divisors.",
+    "A ring with identity, but not in general commutative."
+  ]}
+  answer="An integral domain."
+>
+A subring of a field containing the identity of that field is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+<Answer
+  kind="choice"
+  options={[
+    "Always.",
+    "Only when $a \\mid b$.",
+    "Only when $a$ and $b$ are coprime.",
+    "Not in general."
+  ]}
+  answer="Always."
+>
+Let $a < b$ in $\mathbb{N}$. Every block of $b$ consecutive positive integers holds two distinct members whose product is a multiple of $ab$:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $a, b \in \mathbb{N}$ be coprime and call $m \in \mathbb{N}_0$ **reachable** if $m = xa + yb$ for some $x, y \in \mathbb{N}_0$.
+
+<Answer
+  kind="choice"
+  options={[
+    "Finite.",
+    "Infinite.",
+    "Empty.",
+    "Finite exactly when $a = 1$ or $b = 1$."
+  ]}
+  answer="Finite."
+>
+The set of unreachable $m$ is:
+</Answer>
+
+<Answer kind="choice" options={["$7$.", "$8$.", "$4$.", "$15$."]} answer="$7$.">
+For $a = 3$ and $b = 5$ the largest unreachable $m$ is:
+</Answer>
+</AnswerExercise>
+
+<AnswerExercise>
+Let $S$ be the set of positive integers leaving remainder $1$ on division by $10$, which the [remainder forms](#cor-10-4) show is closed under multiplication. Call $s \in S$ with $s > 1$ **prim** if it is not a product of two smaller members of $S$.
+
+<Answer kind="choice" options={["$4$.", "$5$.", "$3$.", "$2$."]} answer="$4$.">
+The number of prims among $11$, $21$, $51$, $91$ and $121$ is:
+</Answer>
+
+<Answer kind="choice" options={["$4641$.", "$441$.", "$1001$.", "There is none."]} answer="$4641$.">
+The least member of $S$ that is a product of prims in two genuinely different ways is:
+</Answer>
+</AnswerExercise>
+
+</Exercises>
+
+<Exercises kind="lean" title="Exercises in Lean" lesson={10}>
+
+An integer of this chapter is a class of pairs of natural numbers, and the [sum criterion](#def-10-1) that decides when two pairs name the same integer mentions nothing but addition on $\mathbb{N}_0$. So the whole construction can be checked in the carrier the pairs are drawn from, and the sheet is written there: a pair is two naturals $m$ and $n$, and $(m, n) \sim (m', n')$ is the equation
+
+```
+m + n' = n + m'
+```
+
+with no new notation needed for it. What the chapter proves about $\sim$ becomes an implication between such equations, which is what the exercises ask for.
+
+Two laws of multiplication join the arithmetic already listed, both from the problems of the chapter on the natural numbers:
+
+```
+Nat.mul_assoc   (m * n) * p = m * (n * p)
+Nat.add_mul     (m + n) * p = m * p + n * p
+```
+
+and divisibility arrives as the definition the [order chapter](/courses/analysis-i/lesson-6#prob-6-16) gave it, written `a ∣ b` and typed `\mid`:
+
+```
+Nat.dvd_iff     a ∣ b ↔ ∃ c : ℕ, b = a * c
+```
+
+It is an equivalence rather than a definition the checker unfolds, so it is used through `.mp` and `.mpr`.
+
+### Rearranging a sum
+
+Every calculation with pairs ends in the same place: four naturals added in one order have to be recognised as the same four added in another. The move is worth isolating once.
+
+<LeanExample
+  lesson={10}
+  statement={`example (p q r s : ℕ) : (p + q) + (r + s) = (p + r) + (q + s) := by`}
+  template={`  rw [Nat.add_assoc, ← Nat.add_assoc q r s, Nat.add_comm q r, Nat.add_assoc r q s, ← Nat.add_assoc p r (q + s)]`}
+>
+Associativity opens the bracketing, commutativity exchanges the middle pair, and associativity closes it again. It is listed below as `Nat.add_shuffle`.
+</LeanExample>
+
+<LeanExample
+  lesson={10}
+  statement={`example (m n m' n' : ℕ) (h : m + n' = n + m') : m' + n = n' + m := by`}
+  template={`  rw [Nat.add_comm m' n, Nat.add_comm n' m]\n  exact h.symm`}
+>
+Symmetry of $\sim$, which is the sum criterion read backwards with each side commuted.
+</LeanExample>
+
+<LeanExercise lesson={10} statement={`example (m n x : ℕ) : m + (n + x) = n + (m + x) := by`}>
+The exchange that <Ref to="prop-10-3" /> turns on.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (m n m' n' x : ℕ) (h1 : n' = n + x) (h2 : m' = m + x) : m + n' = n + m' := by`}>
+A common shift satisfies the sum criterion, which is the third condition of <Ref to="thm-10-1" /> implying the second.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (m n m' n' m'' n'' : ℕ) (h1 : m + n' = n + m') (h2 : m' + n'' = n' + m'') :\n    m + n'' = n + m'' := by`}>
+Transitivity, and with it <Ref to="prop-10-1" />. Adding $n''$ to the first equation is what makes the second substitutable, and cancellation clears what is left.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (m n a b m' n' a' b' : ℕ) (h : m + b = n + a) (h' : m' + b' = n' + a') :\n    (m + m') + (b + b') = (n + n') + (a + a') := by`}>
+<Ref to="prop-10-8" />: pre-addition respects the equivalence. This is what `Nat.add_shuffle` is for.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (a : ℕ) : a ∣ a := by`}>
+Every number divides itself.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (a b c : ℕ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c := by`}>
+The first part of <Ref to="prop-10-23" />, on the carrier.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (a b c : ℕ) (hb : a ∣ b) (hc : a ∣ c) : a ∣ b + c := by`}>
+And <Ref to="cor-10-3" />, whose subtraction half has no reading in $\mathbb{N}_0$.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (a b c : ℕ) (h : a ∣ b) : a * c ∣ b * c := by`}>
+A divisibility survives multiplying both sides by the same factor.
+</LeanExercise>
+
+<LeanExercise lesson={10} statement={`example (a b x y : ℕ) (hb : a ∣ b) (hx : a ∣ x) : a ∣ b * y + x := by`}>
+The third part of <Ref to="prop-10-23" />, in the form $\mathbb{N}_0$ can state. (Harder.)
+</LeanExercise>
+
+</Exercises>
