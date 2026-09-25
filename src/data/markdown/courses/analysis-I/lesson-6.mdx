@@ -29,11 +29,11 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Relations and Order
 
-People classify. Deciding which things belong together is how we keep the world sorted out, and mathematics does it on every page. This chapter builds a language for the habit: relations in general, then the two kinds that carry the weight, orders and equivalences, and finally the way an equivalence cuts a set into pieces.
+People classify: we decide which things belong together, and mathematics does this on every page. This chapter covers relations in general, then the two most important kinds, orders and equivalences, and finally the way an equivalence cuts a set into pieces.
 
 ## Relations
 
-A relation records, for each pair of elements, whether the two stand in a given relationship. Since a pair with an order to it is an [ordered pair](/courses/analysis-i/lesson-4#def-4-1), and the set of all of them is a [Cartesian product](/courses/analysis-i/lesson-4#def-4-3), a relation needs no new machinery at all.
+A relation records, for each pair of elements, whether the two stand in a given relationship. Since a pair with an order to it is an [ordered pair](/courses/analysis-i/lesson-4#def-4-1), and the set of all of them is a [Cartesian product](/courses/analysis-i/lesson-4#def-4-3), no new definitions are needed.
 
 <DefinitionBlock title="Binary relation">
 A **relation** $R$ on a set $S$ is a set of ordered pairs of elements of $S$, that is, a subset $R \subset S \times S$. We abbreviate $(x, y) \in R$ to $x \mathbin{R} y$, and say $x$ is **related to** $y$ by $R$; if $(x, y) \notin R$ we write $x \not\mathbin{R} y$.
@@ -66,7 +66,7 @@ A relation is an **equivalence relation** if it is reflexive, symmetric and tran
 </DefinitionBlock>
 
 <ExampleBlock>
-On $S = \{1, 2, 3, 4\}$ the relation $R = \{(1,2), (2,1), (1,1), (2,2)\}$ is symmetric and transitive but not reflexive, since $3 \not\mathbin{R} 3$. Adjoining exactly what is missing gives $R_1 \defeq R \cup \{(3,3), (4,4)\}$, which is reflexive, inherits symmetry and transitivity, and is therefore an equivalence relation. We call $R_1$ the **reflexive closure** of $R$: it supplements $R$ with what is essential and nothing more.
+On $S = \{1, 2, 3, 4\}$ the relation $R = \{(1,2), (2,1), (1,1), (2,2)\}$ is symmetric and transitive but not reflexive, since $3 \not\mathbin{R} 3$. Adjoining exactly what is missing gives $R_1 \defeq R \cup \{(3,3), (4,4)\}$, which is reflexive, inherits symmetry and transitivity, and is therefore an equivalence relation. We call $R_1$ the **reflexive closure** of $R$: it adds to $R$ only the pairs that reflexivity requires.
 </ExampleBlock>
 
 <ExampleBlock>
@@ -96,21 +96,21 @@ A **strict linear order** on a set $S$ is a relation, commonly written $<$, sati
 2. the **trichotomy law**: for all $x, y \in S$, exactly one of $x < y$, $x = y$, $y < x$ holds.
 </DefinitionBlock>
 
-When $x < y$ holds we say $x$ is **strictly less than** $y$. Strict linear orders are also called strict total orders, in contrast with the partial orders of the next section. The word *exactly* in the trichotomy law carries two promises: any two elements can be compared, and no comparison points both ways. Proofs reach for the second far more often than the first, so we isolate it.
+When $x < y$ holds we say $x$ is **strictly less than** $y$. Strict linear orders are also called strict total orders, in contrast with the partial orders of the next section. The word *exactly* in the trichotomy law says two things: any two elements can be compared, and no two of the alternatives hold at once. Proofs use the second far more often than the first, so we isolate it.
 
 <PropositionBlock title="Anti-reflexivity">
 Let $<$ be a strict linear order on a set $S$. Then $\neg(x < x)$ for every $x \in S$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The statement is a universally quantified negation, so we fix an arbitrary $x$ and rule out $x < x$. Only one law speaks about a single pair, the trichotomy law, so we apply it to the pair $x$ and $x$. It offers three alternatives, $x < x$, $x = x$ and $x < x$, and insists exactly one hold. The middle one holds outright, since equality is reflexive, which shuts out both of the outer alternatives; and each of those is the statement we wish to deny.
+The statement is a universally quantified negation, so we fix an arbitrary $x$ and rule out $x < x$. Only the trichotomy law says anything about a single pair, so we apply it to the pair $x$ and $x$. It offers three alternatives, $x < x$, $x = x$ and $x < x$, and exactly one of them holds. The middle one holds, since equality is reflexive, which rules out the other two; and each of those is the statement we wish to deny.
 </DiscussionBlock>
 
 <ProofBlock>
 Let $x \in S$. Trichotomy applied to $x$ and $x$ says that exactly one of $x < x$, $x = x$, $x < x$ holds. Since $x = x$ holds, neither occurrence of $x < x$ can, so $\neg(x < x)$.
 </ProofBlock>
 
-Trichotomy can be traded for the weaker demand that at least one alternative hold, provided anti-reflexivity is assumed to supply the exclusivity it no longer carries.
+Trichotomy can be traded for the weaker demand that at least one alternative hold, provided we also assume anti-reflexivity.
 
 <PropositionBlock title="Characterising strict linear orders">
 Let $<$ be a relation on a set $S$ such that
@@ -123,7 +123,7 @@ Then $<$ is a strict linear order on $S$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The definition asks for two laws, and the first is the first hypothesis verbatim, so only trichotomy is at stake. It splits in two: that at least one alternative holds is the second hypothesis, again verbatim, and the work is showing that no two hold together. There are only three ways a pair could collide, the two strict comparisons together or either strict comparison alongside $x = y$, and we take them in turn. Two opposite strict comparisons feed into transitivity and produce $x < x$; a strict comparison alongside an equality lets us substitute one letter for the other and produce $x < x$ again. Every collision ends in the same place, and the third hypothesis forbids it.
+The definition asks for two laws, and the first is the first hypothesis verbatim, so only trichotomy needs proof. It splits in two: that at least one alternative holds is the second hypothesis, again verbatim, and it remains to show that no two hold together. There are three possible pairs, the two strict comparisons together or either strict comparison alongside $x = y$, and we take them in turn. Two opposite strict comparisons feed into transitivity and produce $x < x$; a strict comparison alongside an equality lets us substitute one letter for the other and produce $x < x$ again. Each case gives $x < x$, which the third hypothesis forbids.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -132,7 +132,7 @@ The first hypothesis is the transitivity law. For trichotomy, let $x, y \in S$. 
 If both $x < y$ and $y < x$ held, transitivity would give $x < x$, against the third hypothesis. If $x < y$ and $x = y$ held, substitution gives $x < x$; and $y < x$ with $x = y$ gives $x < x$ likewise. So no two of the alternatives hold together, exactly one holds, and that is the trichotomy law.
 </ProofBlock>
 
-A strict order says which of two elements comes first. For bounds, minima and induction, the companion relation that also permits equality is the more useful of the two.
+A strict order says which of two elements comes first. For bounds, minima and induction it is more convenient to use the relation that also allows equality.
 
 <DefinitionBlock title="Associated non-strict order">
 Let $<$ be a strict linear order on a set $S$. The **associated non-strict order** $\leqslant$ is defined by: $x \leqslant y$ holds if and only if $(x < y) \lor (x = y)$ holds. When $x \leqslant y$ we say $x$ is **less than or equal to** $y$.
@@ -148,7 +148,7 @@ Let $<$ be a strict linear order on $S$ with associated $\leqslant$. For all $x,
 </PropositionBlock>
 
 <DiscussionBlock>
-All four are readings of the same list of three alternatives, so in each we walk the list and see which entries survive. The first is a disjunction and every entry produces one of its halves: $x < y$ gives $x \leqslant y$, $y < x$ gives $y \leqslant x$, and $x = y$ gives both. The second is a conditional whose conclusion is an equality, so we suppose $x \neq y$ and look for trouble: the definition upgrades both hypotheses to strict comparisons, transitivity delivers $x < x$, and anti-reflexivity forbids it. The last two are biconditionals settled by deletion. Denying $x \leqslant y$ deletes the first two entries and leaves $y < x$; conversely $y < x$ deletes those same two, since trichotomy allows only one. Denying $x < y$ deletes just the first entry, leaving $x = y$ or $y < x$, and that pair is what $y \leqslant x$ abbreviates.
+All four come from the list of three alternatives in trichotomy, so in each we go through the list and see which entries remain. The first is a disjunction and every entry produces one of its halves: $x < y$ gives $x \leqslant y$, $y < x$ gives $y \leqslant x$, and $x = y$ gives both. The second is a conditional whose conclusion is an equality, so we suppose $x \neq y$ and derive a contradiction: the definition turns both hypotheses into strict comparisons, transitivity gives $x < x$, and anti-reflexivity forbids it. The last two are biconditionals, proved by crossing entries off the list. Denying $x \leqslant y$ deletes the first two entries and leaves $y < x$; conversely $y < x$ deletes those same two, since trichotomy allows only one. Denying $x < y$ deletes just the first entry, leaving $x = y$ or $y < x$, and that pair is what $y \leqslant x$ abbreviates.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -171,7 +171,7 @@ Let $<$ be a strict linear order on $S$ with associated $\leqslant$, and let $x,
 </PropositionBlock>
 
 <DiscussionBlock>
-Each part has one strict hypothesis and one non-strict one, and the definition of $\leqslant$ splits the non-strict hypothesis into two cases, so each part costs two lines. In the equality case no order reasoning is needed at all: the conclusion is the strict hypothesis with one letter renamed. In the strict case both hypotheses are strict, which is exactly the shape the transitivity law accepts.
+Each part has one strict hypothesis and one non-strict one, and the definition of $\leqslant$ splits the non-strict hypothesis into two cases, so each part has two cases. In the equality case no order reasoning is needed at all: the conclusion is the strict hypothesis with one letter renamed. In the strict case both hypotheses are strict, so the transitivity law applies.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -231,14 +231,14 @@ The power set $\mathcal{P}(M)$ is partially ordered by $\subset$, and also by th
 </ExampleBlock>
 
 <RemarkBlock title="Partial versus strict">
-The two languages agree on total orders. If $<$ is a strict linear order and $\leqslant$ is the associated relation, then $\leqslant$ is a total order in the present sense: reflexivity is free, antisymmetry is one of the laws proved above, and transitivity is its corollary. Conversely, from a total order $\leqslant$ the relation $a < b \iff (a \leqslant b) \land (a \neq b)$ is a strict linear order. What partial orders add is the possibility that some pairs are incomparable.
+The two languages agree on total orders. If $<$ is a strict linear order and $\leqslant$ is the associated relation, then $\leqslant$ is a total order in the present sense: reflexivity is immediate, antisymmetry is one of the laws proved above, and transitivity is its corollary. Conversely, from a total order $\leqslant$ the relation $a < b \iff (a \leqslant b) \land (a \neq b)$ is a strict linear order. What partial orders add is the possibility that some pairs are incomparable.
 </RemarkBlock>
 
 <DefinitionBlock title="Minimal and maximal elements">
 Let $M$ be partially ordered and $A \subset M$ non-empty. An element $a_0 \in A$ is **minimal** in $A$ if no element of $A$ is strictly smaller, that is, $\{a \in A \mid a < a_0\} = \emptyset$; and $a_1 \in A$ is **maximal** in $A$ if no element of $A$ is strictly larger.
 </DefinitionBlock>
 
-The language of bounds separates being smaller than everything in a set from the requirement that the bound lie in the set.
+A bound of a set need not lie in the set; a minimum or maximum must.
 
 <DefinitionBlock title="Bounds, minima, maxima">
 Let $S$ be a subset of a partially ordered set $U$.
@@ -254,7 +254,7 @@ Let $S$ be a subset of a partially ordered set. If $b$ is a lower bound of $S$ a
 </PropositionBlock>
 
 <DiscussionBlock>
-The two halves are dual, so it is enough to plan the first and reverse the inequalities for the second. What we are given is a lower bound of $S$ that also lies in $S$. The bound hypothesis is $b \leqslant x$ for every $x \in S$, which is the inequality a minimum must satisfy, and the membership is precisely the extra clause the definition of a minimum asks for. Putting the two together is the whole claim; there is nothing to prove beyond noticing that the two definitions differ by exactly that clause.
+The two halves are dual, so it is enough to plan the first and reverse the inequalities for the second. What we are given is a lower bound of $S$ that also lies in $S$. The bound hypothesis is $b \leqslant x$ for every $x \in S$, which is the inequality a minimum must satisfy, and the membership is precisely the extra clause the definition of a minimum asks for. Together these are the claim; the two definitions differ only by that clause.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -268,7 +268,7 @@ Let $S$ be a subset of a partially ordered set. The minimum of $S$, if it exists
 </PropositionBlock>
 
 <DiscussionBlock>
-Suppose two elements both claim to be a minimum. Each, being a minimum, is below every element of $S$, and each, being a minimum, lies in $S$; so applying the defining property of the first to the second and of the second to the first gives the two inequalities antisymmetry needs. The argument for maxima is identical with the inequalities reversed. Note what the proposition does not say: nothing here asserts that a minimum exists, only that there cannot be two. Bounds outside $S$ are under no such restriction, since a set may have many lower bounds.
+Suppose two elements are both minima. Each, being a minimum, is below every element of $S$, and each, being a minimum, lies in $S$; so applying the defining property of the first to the second and of the second to the first gives the two inequalities antisymmetry needs. The argument for maxima is identical with the inequalities reversed. The proposition does not say that a minimum exists, only that there cannot be two. Bounds outside $S$ are under no such restriction, since a set may have many lower bounds.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -335,7 +335,7 @@ A_2 \defeq \{x \in S \mid x < 0\}, \qquad
 A_3 \defeq \{0\}.
 $$
 
-This is a partition only if $S$ holds a positive number, a negative number and zero, since blocks are required to be non-empty. Notice how much of the work the requirement does: without it, every set would be partitioned by every family of conditions, and the notion would carry no information.
+This is a partition only if $S$ holds a positive number, a negative number and zero, since blocks are required to be non-empty. Without that requirement every family of conditions would partition every set.
 </ExampleBlock>
 
 <ProblemBlock label="prob-6-5">
@@ -344,7 +344,7 @@ List the six three-block partitions of $\{1,2,3,4\}$.
 
 ### Equivalence Classes
 
-Fix an equivalence relation $\sim$ on a set $S$. The natural way to carve $S$ up is to clump together everything related to a given element.
+Fix an equivalence relation $\sim$ on a set $S$. We cut $S$ into pieces by grouping together everything related to a given element.
 
 <DefinitionBlock title="Equivalence class">
 Let $\sim$ be an equivalence relation on a set $S$ and let $x \in S$. The **equivalence class** of $x$ is
@@ -363,7 +363,7 @@ called $S$ **modulo** $\sim$, or the **quotient** of $S$ by $\sim$.
 </DefinitionBlock>
 
 <ExampleBlock>
-On $S = \{1,2,3,4\}$ with the equivalence relation $R_1$ above, $[1] = [2] = \{1,2\}$, $[3] = \{3\}$ and $[4] = \{4\}$. Distinct classes here do not meet, and the next proposition shows that is no accident.
+On $S = \{1,2,3,4\}$ with the equivalence relation $R_1$ above, $[1] = [2] = \{1,2\}$, $[3] = \{3\}$ and $[4] = \{4\}$. Distinct classes here do not meet, and the next proposition shows this always happens.
 </ExampleBlock>
 
 <PropositionBlock title="Characterising equivalence classes">
@@ -375,7 +375,7 @@ Let $\sim$ be an equivalence relation on a set $S$ and let $a, b \in S$. The fol
 </PropositionBlock>
 
 <DiscussionBlock>
-Three statements would ordinarily need six implications, but a cycle is enough: we prove $1 \implies 3 \implies 2 \implies 1$ and let each statement reach every other by going round. For $1 \implies 3$ we assume $a \sim b$ and aim at an equality of sets, so we chase an element: $c \in [a]$ means $c \sim a$, and the chain $c \sim a \sim b$ closes by transitivity, with symmetry supplying whichever direction the chain needs; the reverse inclusion is the same argument with $a$ and $b$ exchanged. For $3 \implies 2$ reflexivity puts $a$ in $[a]$, so if the classes agree then $a$ itself witnesses that they meet. For $2 \implies 1$ a shared element $c$ gives $c \sim a$ and $c \sim b$, and symmetry with transitivity rebuilds $a \sim b$. Nothing beyond the three defining properties is used, which is the real content: those properties already force "related", "same class" and "classes meet" to be one assertion.
+Three statements would ordinarily need six implications, but a cycle is enough: we prove $1 \implies 3 \implies 2 \implies 1$ and let each statement reach every other by going round. For $1 \implies 3$ we assume $a \sim b$ and aim at an equality of sets, so we chase an element: $c \in [a]$ means $c \sim a$, and the chain $c \sim a \sim b$ closes by transitivity, with symmetry supplying whichever direction the chain needs; the reverse inclusion is the same argument with $a$ and $b$ exchanged. For $3 \implies 2$ reflexivity puts $a$ in $[a]$, so if the classes agree then $a$ itself witnesses that they meet. For $2 \implies 1$ a shared element $c$ gives $c \sim a$ and $c \sim b$, and symmetry with transitivity gives $a \sim b$. Only the three defining properties are used.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -412,14 +412,14 @@ Let $f : S \to T$ be a map and declare $x \sim y$ on $S$ when $f(x) = f(y)$. Sho
 
 ### From Equivalence Relations to Partitions
 
-The remark above says an equivalence relation induces a partition. The two notions are in fact interchangeable, and we prove each direction in turn.
+An equivalence relation gives a partition, and a partition gives an equivalence relation. We prove each direction in turn.
 
 <TheoremBlock title="Equivalence relations induce partitions">
 Let $\sim$ be an equivalence relation on a non-empty set $S$. Then the family of its equivalence classes is a partition of $S$, called the partition **induced** by $\sim$.
 </TheoremBlock>
 
 <DiscussionBlock>
-We must check the three demands the definition of a partition makes: blocks non-empty, blocks pairwise disjoint, blocks covering $S$. Non-emptiness is free, since reflexivity puts $x$ in $[x]$. Disjointness is the previous proposition read contrapositively: if two classes meet they are equal, so distinct classes cannot meet. For the cover, the same reflexivity observation puts every $s$ in the block $[s]$, while the reverse inclusion is automatic because every class is a subset of $S$. The only bookkeeping is that one class may carry many labels, since $[x] = [y]$ whenever $x \sim y$; writing the family as one of distinct sets makes that repetition disappear rather than producing two blocks where there is one.
+We check the three conditions in the definition of a partition: blocks non-empty, blocks pairwise disjoint, blocks covering $S$. Non-emptiness is immediate, since reflexivity puts $x$ in $[x]$. Disjointness is the previous proposition read contrapositively: if two classes meet they are equal, so distinct classes cannot meet. For the cover, the same reflexivity observation puts every $s$ in the block $[s]$, while the reverse inclusion is automatic because every class is a subset of $S$. One class may have many labels, since $[x] = [y]$ whenever $x \sim y$, so we index the family by the distinct classes and do not count one block twice.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -437,7 +437,7 @@ Let $\Pi$ be a partition of a set $S$, and for $x, y \in S$ declare $x \sim y$ t
 </TheoremBlock>
 
 <DiscussionBlock>
-There are two jobs. For the first, the three properties read off the three demands on a partition in order. Reflexivity uses the cover, since every $x$ lies in some block. Symmetry is free, because "same block" does not care which element is named first. Transitivity is where disjointness earns its keep: if $x$ and $y$ share a block and $y$ and $z$ share a block, then $y$ lies in both, so the two blocks meet and are therefore the same block, which then holds $x$ and $z$. For the second job, fix $x$ and let $A$ be the block holding it. Then $y \in [x]$ exactly when $y$ shares a block with $x$, which is exactly when $y \in A$; so the class $[x]$ is the block $A$, and the family of classes is $\Pi$.
+There are two claims. For the first, the three properties come from the three conditions on a partition. Reflexivity uses the cover, since every $x$ lies in some block. Symmetry is immediate, since "same block" does not depend on which element is named first. Transitivity uses disjointness: if $x$ and $y$ share a block and $y$ and $z$ share a block, then $y$ lies in both, so the two blocks meet and are therefore the same block, which then holds $x$ and $z$. For the second claim, fix $x$ and let $A$ be the block holding it. Then $y \in [x]$ exactly when $y$ shares a block with $x$, which is exactly when $y \in A$; so the class $[x]$ is the block $A$, and the family of classes is $\Pi$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -458,7 +458,7 @@ How many equivalence relations are there on a set with three elements? Count the
 
 # The Order on the Natural Numbers
 
-We promised an order built from addition alone, and can now supply it. Throughout this section we work in $\mathbb{N}_0$, which is a [Peano system](/courses/analysis-i/lesson-5#thm-5-3) under $s$, so all five conditions and the [recursion theorem](/courses/analysis-i/lesson-5#thm-5-6) apply. Addition already suggests the order: $n$ lies beyond $m$ when it is reached from $m$ by adding something positive.
+We now define the order on the natural numbers from addition. Throughout this section we work in $\mathbb{N}_0$, which is a [Peano system](/courses/analysis-i/lesson-5#thm-5-3) under $s$, so all five conditions and the [recursion theorem](/courses/analysis-i/lesson-5#thm-5-6) apply. Addition already suggests the order: $n$ lies beyond $m$ when it is reached from $m$ by adding something positive.
 
 <DefinitionBlock title="Order on the natural numbers">
 For $m, n \in \mathbb{N}_0$ we define $m < n$ to hold if and only if there is a $b \in \mathbb{N}$ with $n = m + b$; in symbols,
@@ -468,7 +468,7 @@ m < n \iff \exists b \in \mathbb{N}\,(n = m + b).
 $$
 </DefinitionBlock>
 
-Since $0 \notin \mathbb{N}$, the difference $b$ is required to be positive. Admitting $b = 0$ would make every number precede itself and wreck trichotomy before we began.
+Since $0 \notin \mathbb{N}$, the difference $b$ is required to be positive. Admitting $b = 0$ would make every number less than itself and break trichotomy.
 
 <CorollaryBlock title="Adding a positive element moves you up">
 If $x \in \mathbb{N}_0$ and $y \in \mathbb{N}$ then $x < x + y$. In particular $m < s(m)$ for every $m \in \mathbb{N}_0$.
@@ -478,14 +478,14 @@ If $x \in \mathbb{N}_0$ and $y \in \mathbb{N}$ then $x < x + y$. In particular $
 Take $n = x + y$ in the definition. For the second claim take $y = 1$, which lies in $\mathbb{N}$, and recall $m + 1 = s(m)$.
 </ProofBlock>
 
-Differences are what the definition trades in, so before anything else we should know that a difference is never ambiguous.
+The definition is stated in terms of differences, so we first show that a difference is unique.
 
 <PropositionBlock title="Uniqueness of differences">
 Let $a, b \in \mathbb{N}_0$. Then $a + x = b$ has at most one solution $x \in \mathbb{N}_0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Uniqueness statements are proved by assuming two solutions and forcing them to agree, so we let $A(a)$ be the statement that any two solutions for that $a$ coincide, and induct on $a$. The base case needs no cleverness, since $0 + x = b$ already reads $x = b$ by [addition from the left](/courses/analysis-i/lesson-5#prop-5-8), and the solution is pinned down before any choice can be made. For the step we take $s(a) + x_1 = b = s(a) + x_2$; both sides are successors, of $a + x_1$ and of $a + x_2$, and the third Peano condition strips a successor from an equation, leaving exactly the situation the inductive hypothesis handles.
+Uniqueness statements are proved by assuming two solutions and forcing them to agree, so we let $A(a)$ be the statement that any two solutions for that $a$ coincide, and induct on $a$. The base case is immediate, since $0 + x = b$ reads $x = b$ by [addition from the left](/courses/analysis-i/lesson-5#prop-5-8). For the step we take $s(a) + x_1 = b = s(a) + x_2$; both sides are successors, of $a + x_1$ and of $a + x_2$, and the third Peano condition strips a successor from an equation, leaving an equation the inductive hypothesis handles.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -494,14 +494,14 @@ We induct on $a$. For $a = 0$, the equation $0 + x = b$ gives $x = b$ by [additi
 Suppose the claim holds for $a$ and that $s(a) + x_1 = b = s(a) + x_2$. By [addition from the left](/courses/analysis-i/lesson-5#prop-5-8), $s(a) + x_i = s(a + x_i)$, so $s(a + x_1) = s(a + x_2)$; the third Peano condition gives $a + x_1 = a + x_2$, and the inductive hypothesis gives $x_1 = x_2$. Induction completes the proof.
 </ProofBlock>
 
-Deciding whether $m \leqslant n$ therefore never needs the case split the definition of the associated order carries: one difference settles it, provided we now allow the difference to be $0$.
+To decide whether $m \leqslant n$ we do not need the case split in the definition of the associated order: one difference is enough, provided we now allow it to be $0$.
 
 <PropositionBlock title="The associated order on the natural numbers">
 For $m, n \in \mathbb{N}_0$ we have $m \leqslant n$ if and only if $n = m + b$ for some $b \in \mathbb{N}_0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The statement is a biconditional, so there are two conditionals. Going forwards, the definition of $\leqslant$ unfolds $m \leqslant n$ into the two cases $m < n$ and $m = n$, and we must produce a difference in each: the first hands us one directly, and the second is served by $b = 0$, which the enlarged range now permits. Going backwards we are handed a difference and must decide which half of $\leqslant$ it produces, so we split on whether $b$ is $0$; if it is then $m = n$, and if it is not then $b \in \mathbb{N}$ and the definition of $<$ applies. Either outcome is accepted by $\leqslant$.
+The statement is a biconditional, so there are two conditionals. Going forwards, the definition of $\leqslant$ unfolds $m \leqslant n$ into the two cases $m < n$ and $m = n$, and we must produce a difference in each: the first hands us one directly, and in the second $b = 0$ works. Going backwards we are given a difference and must decide which half of $\leqslant$ holds, so we split on whether $b$ is $0$; if it is then $m = n$, and if it is not then $b \in \mathbb{N}$ and the definition of $<$ applies. Either way $m \leqslant n$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -510,14 +510,14 @@ Suppose $m \leqslant n$. Then $m < n$ or $m = n$. In the first case the definiti
 Conversely suppose $n = m + b$ with $b \in \mathbb{N}_0$. If $b = 0$ then $m = n$, so $m \leqslant n$. If $b \neq 0$ then $b \in \mathbb{N}$, so $m < n$ and again $m \leqslant n$.
 </ProofBlock>
 
-When $m \leqslant n$ the $b$ with $m + b = n$ is unique, by the proposition on differences, and we write it $n - m$. So subtraction is available exactly when the answer stays in $\mathbb{N}_0$, and no further.
+When $m \leqslant n$ the $b$ with $m + b = n$ is unique, by the proposition on differences, and we write it $n - m$. So subtraction is defined exactly when the answer lies in $\mathbb{N}_0$.
 
 <PropositionBlock title="Positive means greater than zero">
 Let $n \in \mathbb{N}_0$. Then $n > 0$ if and only if $n \in \mathbb{N}$. Consequently $0 \leqslant n$ for every $n \in \mathbb{N}_0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Both directions run through the one equation $n = 0 + b$. Going forwards we must produce a difference witnessing $0 < n$, and $b = n$ satisfies the equation, lying in $\mathbb{N}$ because that is the hypothesis. Going backwards the definition hands us a $b \in \mathbb{N}$ with $n = 0 + b$, so $n$ and $b$ are the same element and the hypothesis transfers. The consequence then costs nothing: an element of $\mathbb{N}_0$ is either $0$, where equality serves, or lies in $\mathbb{N}$, where the biconditional gives $0 < n$.
+Both directions run through the one equation $n = 0 + b$. Going forwards we must produce a difference witnessing $0 < n$, and $b = n$ satisfies the equation, lying in $\mathbb{N}$ because that is the hypothesis. Going backwards the definition hands us a $b \in \mathbb{N}$ with $n = 0 + b$, so $n$ and $b$ are the same element and the hypothesis transfers. The consequence follows: an element of $\mathbb{N}_0$ is either $0$, where equality serves, or lies in $\mathbb{N}$, where the biconditional gives $0 < n$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -528,7 +528,7 @@ Conversely suppose $0 < n$. The definition gives $b \in \mathbb{N}$ with $n = 0 
 Finally, an $n \in \mathbb{N}_0$ is either $0$ or a member of $\mathbb{N}$; in the first case $0 = n$ and in the second $0 < n$, so $0 \leqslant n$ in both.
 </ProofBlock>
 
-The proof that $<$ is an order splits $\mathbb{N}_0$ at a chosen element, and the same splitting serves again for the induction variants and for well-ordering, so we name it once.
+The proof that $<$ is an order splits $\mathbb{N}_0$ at a chosen element, and we use the same splitting later for the induction variants and for well-ordering, so we give it a name.
 
 <DefinitionBlock title="Cuts">
 For $a \in \mathbb{N}_0$ we write
@@ -545,7 +545,7 @@ The relation of the definition above is a strict linear order on $\mathbb{N}_0$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The definition of a strict linear order wants transitivity and trichotomy, and the characterisation proved earlier lets us buy the second with weak trichotomy and anti-reflexivity instead, so there are three jobs. Transitivity is a calculation: two positive differences compose into a single one, and closure of the positive elements keeps the composite positive. Anti-reflexivity is a uniqueness argument in disguise, since $a < a$ would exhibit $a$ as $a + x$ with $x$ positive while $a = a + 0$ exhibits it with difference $0$, and only one difference is permitted. Weak trichotomy is the substantial part, and the cuts convert it into the set equation $L_a \cup R_a = \mathbb{N}_0$, which we prove by induction on $a$. The base case is the proposition just proved, since every element is at least $0$, so $R_0$ is everything. For the step we take an arbitrary $x$, use the hypothesis to place it on one side of $a$, and then place it relative to $s(a)$: an $x$ below $a$ stays below $s(a)$, an $x$ equal to $a$ falls below $s(a)$, and an $x$ above $a$ has a positive difference which, having a predecessor, pushes $s(a)$ up to $x$ or below it.
+The definition of a strict linear order wants transitivity and trichotomy, and the characterisation proved earlier lets us replace the second by weak trichotomy and anti-reflexivity, so there are three things to prove. Transitivity is a calculation: two positive differences add up to a single one, which is positive by closure. Anti-reflexivity follows from uniqueness of differences, since $a < a$ would exhibit $a$ as $a + x$ with $x$ positive while $a = a + 0$ exhibits it with difference $0$, and only one difference is permitted. Weak trichotomy is the main part; in terms of the cuts it is the set equation $L_a \cup R_a = \mathbb{N}_0$, which we prove by induction on $a$. The base case is the proposition just proved, since every element is at least $0$, so $R_0$ is everything. For the step we take an arbitrary $x$, use the hypothesis to place it on one side of $a$, and then place it relative to $s(a)$: an $x$ below $a$ stays below $s(a)$, an $x$ equal to $a$ falls below $s(a)$, and for an $x$ above $a$ the positive difference has a predecessor, which gives $s(a) \leqslant x$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -560,14 +560,14 @@ Suppose $L_a \cup R_a = \mathbb{N}_0$ and let $x \in \mathbb{N}_0$. If $x \in L_
 The characterisation of strict linear orders now applies.
 </ProofBlock>
 
-Nothing sits strictly between $n$ and its successor. The claim feels as though it should come free, which is exactly why it must be checked against the definition.
+Nothing lies strictly between $n$ and its successor. This looks obvious, but it has to be proved from the definition.
 
 <PropositionBlock title="Nothing between n and its successor">
 Let $n \in \mathbb{N}_0$. There is no $x \in \mathbb{N}_0$ with $n < x < s(n)$.
 </PropositionBlock>
 
 <DiscussionBlock>
-This is a non-existence claim, so we suppose such an $x$ exists and hunt for a contradiction. The two strict inequalities give two positive differences, $x = n + b$ and $s(n) = x + c$, and the plan is to eliminate $n$ between them and see what the differences are forced to be. Since $b$ is positive it has a predecessor, so $b = 1 + d$, and that is what lets the $s(n)$ of the second equation appear inside the first. Substituting turns $x$ into $x + (c + d)$, so $x$ carries the two differences $0$ and $c + d$; uniqueness forces $c + d = 0$, and a sum is zero only when both parts are, so $c = 0$, contradicting the choice of $c$ as positive.
+This is a non-existence claim, so we suppose such an $x$ exists and derive a contradiction. The two strict inequalities give two positive differences, $x = n + b$ and $s(n) = x + c$, and we eliminate $n$ between them. Since $b$ is positive it has a predecessor, so $b = 1 + d$, so the $s(n)$ of the second equation appears inside the first. Substituting turns $x$ into $x + (c + d)$, so $x$ carries the two differences $0$ and $c + d$; uniqueness forces $c + d = 0$, and a sum is zero only when both parts are, so $c = 0$, contradicting the choice of $c$ as positive.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -634,14 +634,14 @@ is defined, and prove all three.
 
 ## Well-Ordering and Induction Variants
 
-The order just built gives the frequently used form of induction that begins at an arbitrary natural number.
+With the order we can prove the form of induction that starts at an arbitrary natural number.
 
 <TheoremBlock title="Induction from an arbitrary starting point">
 Let $n_0 \in \mathbb{N}_0$ and let $A$ be a predicate on $\mathbb{N}_0$. If $A(n_0)$ holds, and if $A(n) \implies A(s(n))$ for every $n \geqslant n_0$, then $A(n)$ holds for every $n \geqslant n_0$.
 </TheoremBlock>
 
 <DiscussionBlock>
-Ordinary induction insists on starting at $0$, and the hypotheses say nothing at all below $n_0$, so the plan is to pad the set where $A$ holds until it is fit for the fifth Peano condition. Let $M$ be that set and put $M' \defeq M \cup L_{n_0}$, granting for free everything strictly below the starting point. We may assume $n_0 > 0$, since at $n_0 = 0$ ordinary induction already applies, and then $0 \in L_{n_0} \subset M'$ settles the base case without appealing to $A$ at all. For the step we take $n \in M'$ and compare $s(n)$ with $n_0$, which trichotomy resolves into three cases: below $n_0$ it lies in the padding, equal to $n_0$ it lies in $M$ by the base hypothesis, and above $n_0$ it forces $n$ itself to be at or above $n_0$, so the membership of $n$ in $M'$ must have come from $M$ and the given step carries it across. Induction then gives $M' = \mathbb{N}_0$; since the two cuts are disjoint and exhaust everything, the padding contributes nothing at or above $n_0$, and $R_{n_0} \subset M$ is what remains.
+Ordinary induction starts at $0$, and the hypotheses say nothing below $n_0$, so we enlarge the set where $A$ holds until the fifth Peano condition applies. Let $M$ be that set and put $M' \defeq M \cup L_{n_0}$, adding everything strictly below the starting point. We may assume $n_0 > 0$, since at $n_0 = 0$ ordinary induction already applies, and then $0 \in L_{n_0} \subset M'$ settles the base case without appealing to $A$ at all. For the step we take $n \in M'$ and compare $s(n)$ with $n_0$, which trichotomy resolves into three cases: below $n_0$ it lies in the padding, equal to $n_0$ it lies in $M$ by the base hypothesis, and above $n_0$ it forces $n$ itself to be at or above $n_0$, so $n$ lies in $M$ and the given step applies. Induction then gives $M' = \mathbb{N}_0$; since the two cuts are disjoint and exhaust everything, the added part $L_{n_0}$ has nothing at or above $n_0$, and $R_{n_0} \subset M$ is what remains.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -659,7 +659,7 @@ Every non-empty subset $M \subset \mathbb{N}_0$ has a smallest element: there is
 </TheoremBlock>
 
 <DiscussionBlock>
-A non-empty $M$ may stretch arbitrarily far upwards and no induction can chase it there, so the first move is to cut it down to a bounded piece. Choose any $a \in M$ and put $M' \defeq L_{s(a)} \cap M$, which holds $a$ and so is non-empty. A smallest element of $M'$ is already smallest in $M$, since everything in $M$ outside $L_{s(a)}$ is at least $s(a)$ and therefore above it. So we may assume $M \subset L_{s(a)}$ and induct on $a$, taking for $A(a)$ the statement that every non-empty subset of $L_{s(a)}$ has a smallest element. The base case is small enough to inspect: $L_1$ is $\{0\}$, so the only non-empty subset is $\{0\}$. For the step, take a non-empty subset of $L_{s(s(a))}$ and intersect it with $L_{s(a)}$; if the intersection is empty then nothing between $s(a)$ and its successor leaves only $\{s(a)\}$, and otherwise the hypothesis supplies a smallest element of the intersection, which the cutting-down argument promotes to a smallest element of the whole.
+A non-empty $M$ may be unbounded, so we first cut it down to a bounded piece. Choose any $a \in M$ and put $M' \defeq L_{s(a)} \cap M$, which holds $a$ and so is non-empty. A smallest element of $M'$ is already smallest in $M$, since everything in $M$ outside $L_{s(a)}$ is at least $s(a)$ and therefore above it. So we may assume $M \subset L_{s(a)}$ and induct on $a$, taking for $A(a)$ the statement that every non-empty subset of $L_{s(a)}$ has a smallest element. The base case can be checked directly: $L_1$ is $\{0\}$, so the only non-empty subset is $\{0\}$. For the step, take a non-empty subset of $L_{s(s(a))}$ and intersect it with $L_{s(a)}$; if the intersection is empty then nothing between $s(a)$ and its successor leaves only $\{s(a)\}$, and otherwise the hypothesis supplies a smallest element of the intersection, which by the cutting-down argument is smallest in the whole set.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -685,7 +685,7 @@ Let $A$ be a predicate on $\mathbb{N}_0$ with $A(0)$ true, and suppose that for 
 </TheoremBlock>
 
 <DiscussionBlock>
-Ordinary induction hands the step a single predecessor, while here the step may help itself to all of them at once, and well-ordering is what makes that legitimate. So instead of building up the set where $A$ holds we go after the set where it fails: assume it non-empty and let $n_0$ be its smallest element. The base hypothesis rules out $n_0 = 0$, so $n_0$ has a predecessor $p$. Minimality says $A(m)$ holds for every $m < n_0$, and since nothing lies strictly between $p$ and $n_0$, those $m$ are precisely the $m \leqslant p$ — which is exactly what the step demands at $p$. The step therefore yields $A(s(p))$, that is $A(n_0)$, and $n_0$ was chosen to make $A$ fail.
+In ordinary induction the step uses only the previous case; here it may use all earlier cases at once, and we prove this from well-ordering. Instead of building up the set where $A$ holds we look at the set where it fails: assume it non-empty and let $n_0$ be its smallest element. The base hypothesis rules out $n_0 = 0$, so $n_0$ has a predecessor $p$. Minimality says $A(m)$ holds for every $m < n_0$, and since nothing lies strictly between $p$ and $n_0$, those $m$ are precisely the $m \leqslant p$, which is what the step needs at $p$. The step therefore yields $A(s(p))$, that is $A(n_0)$, and $n_0$ was chosen to make $A$ fail.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -715,7 +715,7 @@ Let $n \in \mathbb{N}_0$. Show that there is exactly one $m \in \mathbb{N}_0$ wi
 
 ### Division with Remainder
 
-Well-ordering pays for itself immediately. Dividing one natural number by another leaves a quotient and a remainder, and both are determined by the pair we started with.
+A first use of well-ordering: dividing one natural number by another leaves a quotient and a remainder, both determined by the two numbers.
 
 <TheoremBlock title="Division with remainder">
 Let $n \in \mathbb{N}_0$ and $m \in \mathbb{N}$. Then there is exactly one pair $q, r \in \mathbb{N}_0$ with
@@ -726,7 +726,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-An "exactly one" claim asks for existence and uniqueness, and the two want different tools. For existence we hunt for the remainder rather than the quotient: the set of numbers of the form $n - q \cdot m$ that remain in $\mathbb{N}_0$ is non-empty, since $q = 0$ leaves $n$ itself, so well-ordering hands us its least member $r$, and minimality is exactly what forces $r < m$ — were $r$ at least $m$ we could subtract one more $m$ and get something smaller still. For uniqueness we assume two decompositions and trap a difference between bounds only $0$ can meet. Subtracting gives a multiple of $m$ equal to a difference of two remainders, and that difference is below $m$ because each remainder is; but a non-zero multiple of $m$ is at least $m$, so the multiple is $0$, the quotients agree, and the remainders follow.
+An "exactly one" claim asks for existence and uniqueness, and the two need different arguments. For existence we look for the remainder rather than the quotient: the set of numbers of the form $n - q \cdot m$ that remain in $\mathbb{N}_0$ is non-empty, since $q = 0$ leaves $n$ itself, so well-ordering gives us its least member $r$, and minimality forces $r < m$: were $r$ at least $m$ we could subtract one more $m$ and get something smaller still. For uniqueness we assume two decompositions and show that a certain multiple of $m$ must be $0$. Subtracting gives a multiple of $m$ equal to a difference of two remainders, and that difference is below $m$ because each remainder is; but a non-zero multiple of $m$ is at least $m$, so the multiple is $0$, the quotients agree, and the remainders follow.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -757,14 +757,14 @@ Show that divisibility orders $\mathbb{N}$ as a partial order in the sense of <R
 
 ### Descent in Action
 
-Infinite descent was recorded above as a corollary of well-ordering. Here is what it buys.
+Here is an application of infinite descent.
 
 <PropositionBlock title="Odd squares are odd">
 Let $n \in \mathbb{N}_0$. If $n \cdot n$ is even then $n$ is even.
 </PropositionBlock>
 
 <DiscussionBlock>
-We prove the contrapositive, which is the easier direction to compute with: an odd $n$ is $2k+1$ by the remainder classes, and squaring it and collecting terms exhibits the result as twice something plus one. The laws of addition and multiplication do all the work, and the point of the remainder classes is that "not even" gives us a usable form rather than merely a denial.
+We prove the contrapositive, which is the easier direction to compute with: an odd $n$ is $2k+1$ by the remainder classes, and squaring it and collecting terms exhibits the result as twice something plus one. Only the laws of addition and multiplication are needed; the remainder classes turn "not even" into the usable form $2k + 1$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -782,9 +782,9 @@ There are no $d, a \in \mathbb{N}$ with $d \cdot d = 2 \cdot (a \cdot a)$.
 </TheoremBlock>
 
 <DiscussionBlock>
-We argue by contradiction, and the contradiction is a descent, so what we must build is a non-empty set every member of which has a smaller member. Suppose some pair works and let $M$ be the set of all $a \in \mathbb{N}$ admitting a partner $d$; the supposition puts something in $M$. The descent then comes from parity twice over. From $d \cdot d = 2(a \cdot a)$ the square $d \cdot d$ is even, so $d$ is even by the proposition above; writing $d = 2d'$ and substituting makes $a \cdot a$ even, hence $a$ even too, say $a = 2a'$. Cancelling a factor of four leaves $d' \cdot d' = 2(a' \cdot a')$, which puts $a'$ in $M$ as well, and $a' < a$ because halving a positive number decreases it. That is exactly the descending property descent forbids.
+We argue by contradiction, using infinite descent, so we build a non-empty set in which every member has a smaller member. Suppose some pair works and let $M$ be the set of all $a \in \mathbb{N}$ admitting a partner $d$; the supposition puts something in $M$. The descent comes from using parity twice. From $d \cdot d = 2(a \cdot a)$ the square $d \cdot d$ is even, so $d$ is even by the proposition above; writing $d = 2d'$ and substituting makes $a \cdot a$ even, hence $a$ even too, say $a = 2a'$. Cancelling a factor of four leaves $d' \cdot d' = 2(a' \cdot a')$, which puts $a'$ in $M$ as well, and $a' < a$ because halving a positive number decreases it. Infinite descent forbids this.
 
-Read through the fractions we have not yet built, this is the statement that no fraction squares to two; stated over the naturals it needs nothing we do not have.
+In terms of fractions, which we have not built yet, this says that no fraction squares to two.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -812,7 +812,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The digits come from dividing repeatedly: set $q_0 = n$, divide by $g$ to leave the lowest digit $a_0$ and a quotient $q_1$, divide that to leave $a_1$, and so on. Two questions must be answered before the scheme counts as a proof. It stops because $g \geqslant 2$ makes each non-terminal quotient strictly smaller than the number it came from, and a scheme that never halted would descend for ever through $\mathbb{N}_0$, which descent forbids. The digits add back to $n$ because each equation expresses one quotient in terms of the next, so substituting upwards leaves the displayed sum. Uniqueness runs the same divisions in reverse: division with remainder determines $a_0$ and $q_1$ from $n$, then $a_1$ and $q_2$ from $q_1$, and so on, fixing the leading digit and the final index along with the rest.
+The digits come from dividing repeatedly: set $q_0 = n$, divide by $g$ to leave the lowest digit $a_0$ and a quotient $q_1$, divide that to leave $a_1$, and so on. Two things must be checked. It stops because $g \geqslant 2$ makes each non-terminal quotient strictly smaller than the number it came from, and a scheme that never halted would descend for ever through $\mathbb{N}_0$, which descent forbids. The digits add back to $n$ because each equation expresses one quotient in terms of the next, so substituting upwards leaves the displayed sum. Uniqueness runs the same divisions in reverse: division with remainder determines $a_0$ and $q_1$ from $n$, then $a_1$ and $q_2$ from $q_1$, and so on, fixing the leading digit and the final index along with the rest.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -839,7 +839,7 @@ $$
 n = \Bigl(\cdots\bigl((a_r g + a_{r-1})g + a_{r-2}\bigr)g + \cdots + a_1\Bigr)g + a_0.
 $$
 
-This is Horner's scheme in base-$g$ clothing. It uses one multiplication by $g$ at each stage, $r$ in all, where computing every power first and then forming every term uses up to twice as many.
+This is Horner's scheme for base $g$. It uses one multiplication by $g$ at each stage, $r$ in all, where computing every power first and then forming every term uses up to twice as many.
 
 <ProblemBlock label="prob-6-17">
 Write $1000$ in base $7$, and write $(110\,1101)_2$ in base $10$.
@@ -858,7 +858,7 @@ Let $W \subset \mathbb{N}_0$ be non-empty with an upper bound in $\mathbb{N}_0$.
 </TheoremBlock>
 
 <DiscussionBlock>
-We cannot induct on $W$, which is an arbitrary set, so we induct on the bound instead: let $T$ be the set of those $B$ such that every non-empty subset bounded above by $B$ has a maximum, and aim at $T = \mathbb{N}_0$; once that is known, any upper bound of the given $W$ lies in $T$ and hands $W$ its maximum. The base case is small enough to inspect, since a set bounded above by $0$ can only be $\{0\}$, every element being at least $0$. For the step we take a non-empty $S$ bounded above by $s(n)$ and split on whether $s(n)$ belongs to $S$: if it does, it is a bound lying in the set and the previous proposition finishes at once; if it does not, then $n$ is itself an upper bound, because an element strictly above $n$ and at or below $s(n)$ but different from it would sit strictly between $n$ and its successor, which nothing does.
+We cannot induct on $W$, which is an arbitrary set, so we induct on the bound instead: let $T$ be the set of those $B$ such that every non-empty subset bounded above by $B$ has a maximum, and aim at $T = \mathbb{N}_0$; once that is known, any upper bound of the given $W$ lies in $T$ and gives $W$ a maximum. The base case can be checked directly, since a set bounded above by $0$ can only be $\{0\}$, every element being at least $0$. For the step we take a non-empty $S$ bounded above by $s(n)$ and split on whether $s(n)$ belongs to $S$: if it does, it is a bound lying in the set and the previous proposition finishes at once; if it does not, then $n$ is itself an upper bound, because an element strictly above $n$ and at or below $s(n)$ but different from it would sit strictly between $n$ and its successor, which nothing does.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -871,14 +871,14 @@ Suppose $n \in T$ and let $S$ be non-empty with upper bound $s(n)$. If $s(n) \in
 By induction $T = \mathbb{N}_0$. Given $W$ non-empty with upper bound $B$, we have $B \in T$, so $W$ has a maximum.
 </ProofBlock>
 
-A partially ordered set in which every non-empty subset has a minimum is called **well-ordered**. By the theorem above $\mathbb{N}_0$ is well-ordered, and so is $\mathbb{N}$, whose non-empty subsets are non-empty subsets of $\mathbb{N}_0$. There is a strong sense in which $\mathbb{N}_0$ is the only example, because it carries two further order properties that are easy to overlook: every element beyond the minimum has an immediate predecessor, and there is no greatest element. Those three together determine the order completely.
+A partially ordered set in which every non-empty subset has a minimum is called **well-ordered**. By the theorem above $\mathbb{N}_0$ is well-ordered, and so is $\mathbb{N}$, whose non-empty subsets are non-empty subsets of $\mathbb{N}_0$. $\mathbb{N}_0$ has two further order properties: every element beyond the minimum has an immediate predecessor, and there is no greatest element. Together with well-ordering these determine the order completely.
 
 <TheoremBlock title="Characterisation of the natural numbers">
 Let $M$ be a non-empty well-ordered set in which every element other than $\min M$ has an immediate predecessor, meaning an element $p < a$ with nothing of $M$ strictly between, and which has no greatest element. Then there is an order-preserving bijection from $\mathbb{N}_0$ to $M$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The conclusion asks for the order of $\mathbb{N}_0$ inside $M$, so the plan is to build a successor map on $M$ from the three hypotheses and then check that it reaches everything. In $\mathbb{N}_0$ the successor of $n$ is the least element above $n$, and that phrase makes sense in $M$: the absence of a greatest element keeps the set of elements above $a$ non-empty, and well-ordering hands it a minimum, which we call $\nu(a)$. The predecessor hypothesis is what makes $\nu$ behave like a successor map, since nothing is reached from below except through an immediate predecessor, so $\min M$ is never a value of $\nu$ and two elements cannot share one. With $\nu$ in hand the [recursion theorem](/courses/analysis-i/lesson-5#thm-5-6) builds the candidate: start at $\min M$ and keep applying $\nu$. As $\nu(a) > a$, the values climb, which already gives order-preservation and injectivity; the work is surjectivity, and there we go after the least element never reached, which cannot exist because its immediate predecessor is reached and $\nu$ carries that to it.
+The conclusion asks for the order of $\mathbb{N}_0$ inside $M$, so the plan is to build a successor map on $M$ from the three hypotheses and then check that it reaches everything. In $\mathbb{N}_0$ the successor of $n$ is the least element above $n$, and that phrase makes sense in $M$: the absence of a greatest element keeps the set of elements above $a$ non-empty, and well-ordering gives it a minimum, which we call $\nu(a)$. The predecessor hypothesis makes $\nu$ behave like a successor map, since nothing is reached from below except through an immediate predecessor, so $\min M$ is never a value of $\nu$ and two elements cannot share one. With $\nu$ in hand the [recursion theorem](/courses/analysis-i/lesson-5#thm-5-6) builds the candidate: start at $\min M$ and keep applying $\nu$. As $\nu(a) > a$, the values climb, which already gives order-preservation and injectivity; the main work is surjectivity, where we take the least element never reached, which cannot exist because its immediate predecessor is reached and $\nu$ carries that to it.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -892,7 +892,7 @@ For surjectivity, let $A$ be the range of $f$. Then $m_0 \in A$, and $A$ is clos
 </ProofBlock>
 
 <RemarkBlock>
-The proof never carries out an induction inside $M$: surjectivity is well-ordering dressed as a least counterexample, and $f$ itself comes from the recursion theorem on $\mathbb{N}_0$. One may therefore take well-ordering, the predecessor property and the absence of a greatest element as axioms in place of Peano's; the theorem says the two systems describe the same ordered set.
+The proof never carries out an induction inside $M$: surjectivity uses well-ordering through a least counterexample, and $f$ itself comes from the recursion theorem on $\mathbb{N}_0$. One may therefore take well-ordering, the predecessor property and the absence of a greatest element as axioms in place of Peano's; the theorem says the two systems describe the same ordered set.
 </RemarkBlock>
 
 <ProblemBlock label="prob-6-19">
@@ -949,7 +949,7 @@ Restriction gives the initial pieces of a sequence: for $f$ defined on $\mathbb{
 
 ## The General Recursion Theorem
 
-The recursion theorem of the last chapter lets the next value depend on the previous one, and its parametrised form lets it depend on the index as well. Neither is enough when the next value depends on *all* the earlier ones at once. Now that sequences are available we can say what such a rule is, and the order lets us prove it works.
+The recursion theorem of the last chapter lets the next value depend on the previous one, and its parametrised form lets it depend on the index as well. Neither is enough when the next value depends on *all* the earlier ones at once. With sequences we can state such a rule, and with the order we can prove that it defines a function.
 
 <TheoremBlock title="General recursion">
 Let $S$ be a set and let $g : \operatorname{Seq}(S) \to S$. Then there is exactly one $f : \mathbb{N}_0 \to S$ with
@@ -960,7 +960,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The rule wants the whole history at each step, so we recurse on histories rather than on values: instead of building $f$ directly we build the sequence of its initial pieces. Let $G$ send a pair $(t, n)$ to $t$ extended by the value $g(t)$ at position $n$, whenever $t$ has length $n$, and to the empty sequence otherwise; that second clause is bookkeeping only, since the case never arises. [Parametrised recursion](/courses/analysis-i/lesson-5#prop-5-11) then gives a map $F$ on $\mathbb{N}_0$ with $F(0)$ the empty sequence and $F(s(n)) = G(F(n), n)$, and an induction shows $F(n)$ has length exactly $n$, so the bookkeeping clause is never reached. Each $F(n)$ extends its predecessors, so their union is a single function $f$ on $\mathbb{N}_0$ whose restriction to $L_n$ is $F(n)$, and reading the construction back gives the required identity. Uniqueness is where strong induction earns its place: two solutions agreeing everywhere below $n$ have the same restriction to $L_n$, so $g$ returns the same value at $n$, and ordinary induction would not deliver that hypothesis.
+The rule wants the whole history at each step, so we recurse on histories rather than on values: instead of building $f$ directly we build the sequence of its initial pieces. Let $G$ send a pair $(t, n)$ to $t$ extended by the value $g(t)$ at position $n$, whenever $t$ has length $n$, and to the empty sequence otherwise; that second clause is bookkeeping only, since the case never arises. [Parametrised recursion](/courses/analysis-i/lesson-5#prop-5-11) then gives a map $F$ on $\mathbb{N}_0$ with $F(0)$ the empty sequence and $F(s(n)) = G(F(n), n)$, and an induction shows $F(n)$ has length exactly $n$, so the bookkeeping clause is never reached. Each $F(n)$ extends its predecessors, so their union is a single function $f$ on $\mathbb{N}_0$ whose restriction to $L_n$ is $F(n)$, and reading the construction back gives the required identity. Uniqueness uses strong induction: two solutions agreeing everywhere below $n$ have the same restriction to $L_n$, so $g$ returns the same value at $n$, and ordinary induction would not deliver that hypothesis.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -999,7 +999,7 @@ Let $S$ be a set and $g : \operatorname{Seq}(S) \to S$. Show that the finite seq
 
 ## General Associativity
 
-A debt is now payable. Addition was defined for two arguments and proved associative and commutative for two and three; the notation $a_1 + \cdots + a_n$ presumes rather more, namely that the brackets and the order may be chosen freely. With finite sequences and induction in hand we can say what that means and prove it.
+We can now prove something used without proof earlier. Addition was defined for two arguments and proved associative and commutative for two and three; the notation $a_1 + \cdots + a_n$ assumes more, namely that the brackets and the order may be chosen freely. With finite sequences and induction in hand we can say what that means and prove it.
 
 Fix a left-associated reading once and for all: for a finite sequence $a$ of length $n$ in a Peano system with addition, define
 
@@ -1021,7 +1021,7 @@ Let $a$ be a finite sequence of length $n$ in a Peano system with addition.
 </TheoremBlock>
 
 <DiscussionBlock>
-The first part is an induction on $n$, but a bracketing may split the sum anywhere, so the step needs one auxiliary fact: the left-associated sum of the whole is the left-associated sum of the first $k$ entries added to that of the rest. That splitting identity is itself a short induction on the length of the second block, using nothing but binary associativity, and once it is available the step reads off the two halves of the bracketing and glues them.
+The first part is an induction on $n$, but a bracketing may split the sum anywhere, so the step needs one auxiliary fact: the left-associated sum of the whole is the left-associated sum of the first $k$ entries added to that of the rest. That splitting identity is itself a short induction on the length of the second block, using nothing but binary associativity, and with it the step applies the hypothesis to the two halves of the bracketing and adds the results.
 
 Once every bracketing is identified with $p$, the second part may ignore brackets altogether. Exchanging neighbours rearranges a two-term middle and nothing else, so binary commutativity sorts that middle and the splitting identity puts the rest of the list back around it.
 </DiscussionBlock>
@@ -1059,7 +1059,7 @@ Show that any rearrangement of a finite sequence is a string of neighbour exchan
 
 ## Zorn's Lemma
 
-We close with the far end of the axiom of choice, and with the reason some mathematicians decline to accept it.
+Finally, two statements equivalent to the axiom of choice, and the reason some mathematicians do not accept it.
 
 <DefinitionBlock title="Chains and inductively ordered sets">
 Let $M$ be a partially ordered set. A subset $A \subset M$ is a **chain** if the order $M$ induces on $A$ is a total order, that is, if any two elements of $A$ are comparable. The set $M$ is **inductively ordered** if every chain in $M$ has an upper bound in $M$.
@@ -1074,7 +1074,7 @@ Every inductively ordered set has at least one maximal element.
 </TheoremBlock>
 
 <DiscussionBlock>
-We state this without proof. It is not a theorem of the axioms we have listed: on the basis of the rest, Zorn's lemma is *equivalent* to the [axiom of choice](/courses/analysis-i/lesson-4#ax-4-1), so proving it would amount to deriving one from the other, and the derivation is long enough to belong to a course in set theory rather than here. What is worth noticing is the shape of the statement. The hypothesis is about chains, which are the totally ordered pieces of $M$, and the conclusion is about a maximal element, which need not be a maximum: nothing says the element found is comparable with everything, only that nothing strictly exceeds it. That is exactly the weakening a partial order forces, and it is why the lemma is stated for partial orders rather than total ones, where it would say much less.
+We state this without proof. It is not a theorem of the axioms we have listed: on the basis of the rest, Zorn's lemma is *equivalent* to the [axiom of choice](/courses/analysis-i/lesson-4#ax-4-1), so proving it would amount to deriving one from the other, and the derivation is long enough to belong to a course in set theory rather than here. Note the form of the statement. The hypothesis is about chains, which are the totally ordered pieces of $M$, and the conclusion is about a maximal element, which need not be a maximum: nothing says the element found is comparable with everything, only that nothing strictly exceeds it. In a partial order a maximal element need not be a maximum, which is why the conclusion is stated this way.
 </DiscussionBlock>
 
 <RemarkBlock>
@@ -1086,7 +1086,7 @@ Every non-empty set can be ordered so that every non-empty subset has a least el
 </TheoremBlock>
 
 <DiscussionBlock>
-Again we state without proof, and again the reason is that this is choice in another costume: on the basis of the other axioms the well-ordering theorem, Zorn's lemma and the axiom of choice are all equivalent to one another. The statement is the most alarming of the three. Well-ordering of $\mathbb{N}_0$ was a theorem we proved, resting on the successor structure; here the claim is that *any* set whatever admits such an order, however little structure it carries and however unlike the natural numbers it looks.
+Again we state without proof, for the same reason: on the basis of the other axioms the well-ordering theorem, Zorn's lemma and the axiom of choice are all equivalent to one another. Of the three it is the hardest to believe. Well-ordering of $\mathbb{N}_0$ was a theorem we proved, resting on the successor structure; here the claim is that *any* set whatever admits such an order, however little structure it carries and however unlike the natural numbers it looks.
 </DiscussionBlock>
 
 <RemarkBlock title="Informal">
@@ -1630,7 +1630,7 @@ And the universal relation is transitive.
 </LeanExercise>
 
 <LeanExercise lesson={6} statement={`example (R x y : Obj)\n    (hs : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R)\n    (ht : ∀ a b c : Obj, (a, b) ∈ R → (b, c) ∈ R → (a, c) ∈ R)\n    (h : (x, y) ∈ R) : (x, x) ∈ R ∧ (y, y) ∈ R := by`}>
-Symmetry and transitivity buy reflexivity, but only at the elements the relation already reaches.
+Symmetry and transitivity give reflexivity, but only at the elements the relation already reaches.
 </LeanExercise>
 
 <LeanExercise lesson={6} statement={`example (S R x y : Obj)\n    (hs : ∀ a b : Obj, (a, b) ∈ R → (b, a) ∈ R)\n    (ht : ∀ a b c : Obj, (a, b) ∈ R → (b, c) ∈ R → (a, c) ∈ R)\n    (hx : x ∈ S) (h : (x, y) ∈ R) : x ∈ {t ∈ S | (t, t) ∈ R} := by`}>

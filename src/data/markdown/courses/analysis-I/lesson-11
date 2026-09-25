@@ -29,7 +29,7 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Primes and Factorisation
 
-To this day the primes remain mysterious creatures, but two things about them are settled and are settled here. There are infinitely many, and every integer above $1$ is built from them in exactly one way. Strong induction does the building; the taking apart needs a lemma of Euclid, and that lemma needs the greatest common divisor of the last chapter.
+Much about the primes is still unknown, but two things are settled, and we prove them here. There are infinitely many, and every integer above $1$ is a product of primes in exactly one way. Existence of the factorisation uses strong induction; uniqueness needs a lemma of Euclid, and that lemma needs the greatest common divisor of the last chapter.
 
 ## Greatest Common Divisors, Revisited
 
@@ -51,7 +51,7 @@ Suppose $d'$ also fits. Since $d'$ is a common divisor and every common divisor 
 Finally, let $c$ be any common divisor. Then $c \mid d$ with $d$ positive, so $c \leqslant d$.
 </ProofBlock>
 
-Computing $d$ by scanning the combinations $ax + by$ for the least positive one is hopeless: the set is infinite and no finite search certifies a winner. Listing all divisors of $a$ and of $b$ is finite but grows intolerable. Euclid's algorithm avoids both, and this proposition is its engine.
+Computing $d$ by scanning the combinations $ax + by$ for the least positive one is hopeless: the set is infinite and no finite search certifies a winner. Listing all divisors of $a$ and of $b$ is finite but quickly becomes impractical. Euclid's algorithm avoids both, and it rests on this proposition.
 
 <PropositionBlock title="Passing to the remainder">
 Let $a, b, q, r \in \mathbb{Z}$ with $b$ and $r$ not both $0$, and suppose $a = bq + r$. Then
@@ -62,7 +62,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Both sides are positive integers characterised by the previous proposition, so it is enough to show each divides the other. That is where the single equation $a = bq + r$ does all the work, because it can be read in two directions. Read as $r = a - bq$, it presents $r$ as a combination of $a$ and $b$, so anything dividing $a$ and $b$ divides $r$ as well — that is the [third part of the arithmetic of divisibility](/courses/analysis-i/lesson-10#prop-10-23) — making $\gcd(a,b)$ a common divisor of $b$ and $r$, hence a divisor of $\gcd(b,r)$. Read forwards as $a = bq + r$, it presents $a$ as a combination of $b$ and $r$, and the same argument runs with the pairs exchanged.
+Both sides are positive integers characterised by the previous proposition, so it is enough to show each divides the other. The equation $a = bq + r$ can be read in two directions. Read as $r = a - bq$, it presents $r$ as a combination of $a$ and $b$, so anything dividing $a$ and $b$ divides $r$ as well (the [third part of the arithmetic of divisibility](/courses/analysis-i/lesson-10#prop-10-23)), making $\gcd(a,b)$ a common divisor of $b$ and $r$, hence a divisor of $\gcd(b,r)$. Read forwards as $a = bq + r$, it presents $a$ as a combination of $b$ and $r$, and the same argument runs with the pairs exchanged.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -76,7 +76,7 @@ Two positive integers dividing each other are equal, so $d = e$.
 </ProofBlock>
 
 <RemarkBlock title="Euclid's algorithm">
-Signs cost nothing, since $a$ and $-a$ have the same divisors and so $\gcd(a,b) = \gcd(|a|, |b|)$; assume then that $a$ and $b$ are positive. [Division with remainder](/courses/analysis-i/lesson-10#thm-10-12) gives $a = bq + r_1$ with $0 \leqslant r_1 < b$. If $r_1 = 0$ then $b \mid a$ and $\gcd(a,b) = b$. Otherwise divide $b$ by $r_1$ to get $r_2 < r_1$, then $r_1$ by $r_2$, and so on. The remainders strictly decrease in $\mathbb{N}_0$, so by [infinite descent](/courses/analysis-i/lesson-6#cor-6-3) the process cannot run for ever and some remainder is $0$. The proposition gives
+Signs do not matter, since $a$ and $-a$ have the same divisors and so $\gcd(a,b) = \gcd(|a|, |b|)$; assume then that $a$ and $b$ are positive. [Division with remainder](/courses/analysis-i/lesson-10#thm-10-12) gives $a = bq + r_1$ with $0 \leqslant r_1 < b$. If $r_1 = 0$ then $b \mid a$ and $\gcd(a,b) = b$. Otherwise divide $b$ by $r_1$ to get $r_2 < r_1$, then $r_1$ by $r_2$, and so on. The remainders strictly decrease in $\mathbb{N}_0$, so by [infinite descent](/courses/analysis-i/lesson-6#cor-6-3) the process cannot run for ever and some remainder is $0$. The proposition gives
 
 $$
 \gcd(a,b) = \gcd(b, r_1) = \gcd(r_1, r_2) = \cdots = \gcd(r_k, 0) = r_k,
@@ -91,14 +91,14 @@ Show that $\gcd(a, b) = \gcd(|a|, |b|)$ for all $a, b \in \mathbb{Z}$ not both $
 
 ## Euclid's Lemma
 
-If a product of two integers is divisible by $5$, at least one of them is. One believes it; proving it is another matter, and the property turns out to be exactly what distinguishes a prime from any other integer above $1$.
+If a product of two integers is divisible by $5$, at least one of them is. This needs proof, and the property characterises the primes among the integers above $1$.
 
 <PropositionBlock title="Euclid's lemma">
 Let $p$ be [prime](/courses/analysis-i/lesson-10#def-10-19) and let $a, b \in \mathbb{Z}$. If $p \mid ab$, then $p \mid a$ or $p \mid b$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The conclusion is a disjunction, so we assume the hypothesis together with the failure of the first alternative and derive the second: assume $p \mid ab$ and $p \nmid a$, and prove $p \mid b$. The assumption $p \nmid a$ looks unusable, being a negative statement, and the move that makes it usable is to feed it to the greatest common divisor. The only positive divisors of $p$ are $1$ and $p$, and $p$ is excluded by $p \nmid a$, so $\gcd(a, p) = 1$. Bézout turns that into an equation, $xp + ya = 1$, and an equation is something to multiply: multiplying by $b$ writes $b$ as $p(xb) + (ab)y$, in which $p$ divides the first term for the obvious reason and the second by hypothesis. The arithmetic of divisibility adds them.
+The conclusion is a disjunction, so we assume the hypothesis together with the failure of the first alternative and derive the second: assume $p \mid ab$ and $p \nmid a$, and prove $p \mid b$. The assumption $p \nmid a$ is a negative statement, and we use it through the greatest common divisor. The only positive divisors of $p$ are $1$ and $p$, and $p$ is excluded by $p \nmid a$, so $\gcd(a, p) = 1$. Bézout turns that into an equation, $xp + ya = 1$, and multiplying by $b$ writes $b$ as $p(xb) + (ab)y$, in which $p$ divides the first term clearly and the second by hypothesis. The arithmetic of divisibility adds them.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -127,7 +127,7 @@ Let $m > 1$ be an integer. Then $m$ is prime if and only if $m \mid ab$ implies 
 If $m$ is prime the implication is Euclid's lemma. If $m$ is not prime, it has a positive divisor $a$ other than $1$ and $m$, so $m = ab$ with $1 < a < m$ and $1 < b < m$. Then $m \mid ab$, while $m \nmid a$ and $m \nmid b$, since a positive divisor of a positive integer is at most that integer.
 </ProofBlock>
 
-The hypothesis of primality is doing real work: $6 \mid 3 \cdot 4$ while $6 \nmid 3$ and $6 \nmid 4$.
+The hypothesis of primality is needed: $6 \mid 3 \cdot 4$ while $6 \nmid 3$ and $6 \nmid 4$.
 
 ## The Fundamental Theorem of Arithmetic
 
@@ -136,7 +136,7 @@ Let $n > 1$ be an integer. Then $n = p_1 \cdots p_k$ for some $k \geqslant 1$ an
 </PropositionBlock>
 
 <DiscussionBlock>
-Ordinary induction is useless here: a factorisation of $n$ says nothing whatever about $n + 1$. What is useful is a factor of $n$ itself, and the proper factors of a composite $n$ are smaller than $n$ — so the hypothesis we want is about *all* smaller integers, which is [strong induction](/courses/analysis-i/lesson-6#thm-6-6). The base is $2$, prime and therefore its own one-factor product. The step splits on whether $n$ is prime. A prime is again its own product. A composite has a positive divisor other than $1$ and itself, so $n = ab$ with both factors strictly between $1$ and $n$; both are then in range of the hypothesis, and concatenating their factorisations gives one for $n$.
+Ordinary induction does not help here: a factorisation of $n$ says nothing about $n + 1$. What is useful is a factor of $n$ itself, and the proper factors of a composite $n$ are smaller than $n$, so the hypothesis we want is about *all* smaller integers, which is [strong induction](/courses/analysis-i/lesson-6#thm-6-6). The base is $2$, prime and therefore its own one-factor product. The step splits on whether $n$ is prime. A prime is again its own product. A composite has a positive divisor other than $1$ and itself, so $n = ab$ with both factors strictly between $1$ and $n$; both are then in range of the hypothesis, and concatenating their factorisations gives one for $n$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -164,7 +164,7 @@ with all $p_i$ and $q_j$ prime. Then $r = s$, and if the primes are labelled so 
 </TheoremBlock>
 
 <DiscussionBlock>
-The natural move is to strike a prime common to the two factorisations and compare what is left, and what is left is a factorisation of a smaller number — possibly a much smaller one, so strong induction is again the right form. The base is $n = 2$, where primality forces both lists to be the single factor $2$. For the step, the first prime $p_1$ divides the product $q_1 \cdots q_s$, so the corollary on long products puts $p_1 \mid q_i$ for some $i$; two primes dividing one another are equal, so $p_1 = q_i$, and relabelling brings that factor to the front. Cancelling it — legitimate because $\mathbb{Z}$ has [no zero divisors](/courses/analysis-i/lesson-10#thm-10-14) — leaves two factorisations of a smaller integer, which the hypothesis matches, unless nothing is left, in which case both lists have ended together.
+We remove a prime common to the two factorisations and compare what is left, which is a factorisation of a smaller number, possibly much smaller; so we again use strong induction. The base is $n = 2$, where primality forces both lists to be the single factor $2$. For the step, the first prime $p_1$ divides the product $q_1 \cdots q_s$, so the corollary on long products puts $p_1 \mid q_i$ for some $i$; two primes dividing one another are equal, so $p_1 = q_i$, and relabelling brings that factor to the front. Cancelling it (allowed because $\mathbb{Z}$ has [no zero divisors](/courses/analysis-i/lesson-10#thm-10-14)) leaves two factorisations of a smaller integer, which the hypothesis matches, unless nothing is left, in which case both lists have ended together.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -196,7 +196,7 @@ Take the factorisation of the proposition with its factors in increasing order a
 </ProofBlock>
 
 <RemarkBlock title="No rational square root of two, a second time">
-The theorem that [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8) was proved by descent, with no divisibility theory at all. Euclid's lemma gives the argument usually credited to the Pythagoreans. Suppose $a^2 = 2b^2$ with $a, b \in \mathbb{N}$, and cancel common prime factors using the canonical factorisation so that $\gcd(a, b) = 1$. Then $2 \mid a^2$, so $2 \mid a$ by Euclid's lemma; writing $a = 2m$ gives $4m^2 = 2b^2$, hence $b^2 = 2m^2$, so $2 \mid b$ as well — contradicting $\gcd(a,b) = 1$. The two proofs are genuinely different: the first needs only the order, the second needs the whole of this section.
+The theorem that [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8) was proved by descent, with no divisibility theory at all. Euclid's lemma gives the argument usually credited to the Pythagoreans. Suppose $a^2 = 2b^2$ with $a, b \in \mathbb{N}$, and cancel common prime factors using the canonical factorisation so that $\gcd(a, b) = 1$. Then $2 \mid a^2$, so $2 \mid a$ by Euclid's lemma; writing $a = 2m$ gives $4m^2 = 2b^2$, hence $b^2 = 2m^2$, so $2 \mid b$ as well, contradicting $\gcd(a,b) = 1$. The two proofs are different: the first needs only the order, the second needs the whole of this section.
 </RemarkBlock>
 
 ## Least Common Multiples
@@ -246,7 +246,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Both sides are positive integers, so by unique factorisation it is enough to compare the exponent of each prime on the two sides. The previous proposition gives those exponents on the left: $\min\{\alpha_i,\beta_i\}$ from the divisor and $\max\{\alpha_i,\beta_i\}$ from the multiple, which add. On the right the exponent is $\alpha_i + \beta_i$. So everything turns on the observation that the minimum and the maximum of two numbers are those two numbers in some order, whichever way the comparison goes, so their sum is $\alpha_i + \beta_i$ either way.
+Both sides are positive integers, so by unique factorisation it is enough to compare the exponent of each prime on the two sides. The previous proposition gives those exponents on the left: $\min\{\alpha_i,\beta_i\}$ from the divisor and $\max\{\alpha_i,\beta_i\}$ from the multiple, which add. On the right the exponent is $\alpha_i + \beta_i$. So it comes down to the fact that the minimum and the maximum of two numbers are those two numbers in some order, whichever way the comparison goes, so their sum is $\alpha_i + \beta_i$ either way.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -278,7 +278,7 @@ For every $n \in \mathbb{N}$ there are at least $n$ distinct primes.
 </TheoremBlock>
 
 <DiscussionBlock>
-As it stands "infinitely many" is not a statement induction can take hold of, so we rephrase it as a claim about each $n$: there are at least $n$ primes. The base is a single prime, and $2$ obliges. The step must manufacture one new prime from any $n$ already in hand, and Euclid's device is to multiply them and add one. The resulting number exceeds $1$, so the proposition on existence of factorisations gives it a prime divisor $q$; and $q$ cannot be one of the $n$ we started with, because such a $q$ would divide both the product and the product plus one, hence would divide $1$, which no prime does. Notice what the argument does not do: it never assumes there are finitely many primes, so it is not a proof by contradiction, though it is often retold as one.
+As it stands "infinitely many" is not a statement induction can take hold of, so we rephrase it as a claim about each $n$: there are at least $n$ primes. The base is a single prime, and $2$ is one. The step must produce a new prime from any $n$ given ones, and Euclid's idea is to multiply them and add one. The resulting number exceeds $1$, so the proposition on existence of factorisations gives it a prime divisor $q$; and $q$ cannot be one of the $n$ we started with, because such a $q$ would divide both the product and the product plus one, hence would divide $1$, which no prime does. The argument never assumes there are finitely many primes, so it is not a proof by contradiction, though it is often retold as one.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -294,13 +294,13 @@ Since each $p_i \geqslant 2$, we have $N \geqslant 3$, so $N$ has a prime diviso
 </ProofBlock>
 
 <RemarkBlock title="Running the machine">
-The proof is constructive and worth running. Start with $2$; then $2 + 1 = 3$ is prime, $2 \cdot 3 + 1 = 7$ is prime, and $2 \cdot 3 \cdot 7 + 1 = 43$ is prime. The streak breaks at
+The proof is constructive, and we can run it. Start with $2$; then $2 + 1 = 3$ is prime, $2 \cdot 3 + 1 = 7$ is prime, and $2 \cdot 3 \cdot 7 + 1 = 43$ is prime. The streak breaks at
 
 $$
 2 \cdot 3 \cdot 7 \cdot 43 + 1 = 1807 = 13 \cdot 139,
 $$
 
-so the next prime the machine yields is $13$, the least prime divisor on offer, and the list continues $2, 3, 7, 43, 13, \ldots$ one prime at a time. Euclid states the argument in Book IX, Proposition 20; he never mentions induction, simply showing how to lengthen any finite list of primes by one, and he omits the base case, presumably finding the existence of one prime untroubling.
+so the next prime the construction gives is $13$, the least prime divisor, and the list continues $2, 3, 7, 43, 13, \ldots$ one prime at a time. Euclid states the argument in Book IX, Proposition 20; he never mentions induction, simply showing how to lengthen any finite list of primes by one, and he omits the base case, presumably finding the existence of one prime untroubling.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -321,7 +321,7 @@ Give a second proof that no finite list $p_1, \ldots, p_k$ exhausts the primes, 
 
 # Modular Arithmetic
 
-[Congruence modulo $m$](/courses/analysis-i/lesson-10#def-10-22) was defined in the last chapter, shown to be an [equivalence relation](/courses/analysis-i/lesson-10#prop-10-26) whose classes correspond to the remainders $0, 1, \ldots, m-1$, and used to build the ring $\mathbb{Z}/m\mathbb{Z}$. What was not done there is the arithmetic: congruences may be added and multiplied much as equations may, and once they can, a string of consequences follows that has nothing to do with ring theory and everything to do with computing.
+[Congruence modulo $m$](/courses/analysis-i/lesson-10#def-10-22) was defined in the last chapter, shown to be an [equivalence relation](/courses/analysis-i/lesson-10#prop-10-26) whose classes correspond to the remainders $0, 1, \ldots, m-1$, and used to build the ring $\mathbb{Z}/m\mathbb{Z}$. What was not done there is the arithmetic: congruences may be added and multiplied much as equations may, and this is useful for computation.
 
 ## The Arithmetic of Congruences
 
@@ -336,7 +336,7 @@ All congruences are modulo $m$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The first part is two computations with the definition, and each turns on the difference collapsing. For addition, $(a+c) - (b+c)$ is $a - b$ outright, so the same divisibility persists with nothing to check. For multiplication, $ac - bc$ factors as $c(a-b)$, and a divisor of one factor divides the product by the [arithmetic of divisibility](/courses/analysis-i/lesson-10#prop-10-23).
+The first part is two computations with the definition, and in each the difference simplifies. For addition, $(a+c) - (b+c)$ is $a - b$, so the same divisibility holds. For multiplication, $ac - bc$ factors as $c(a-b)$, and a divisor of one factor divides the product by the [arithmetic of divisibility](/courses/analysis-i/lesson-10#prop-10-23).
 
 The second part is the first applied twice and chained by transitivity, which is the standard way one manipulates equations too: change one side at a time. From $b \equiv b'$ we get $a + b \equiv a + b'$; from $a \equiv a'$ we get $a + b' \equiv a' + b'$; transitivity joins them. Multiplication is the same with products.
 
@@ -352,7 +352,7 @@ For the third, induct on $n$. At $n = 1$ the claim is the hypothesis. If $a^n \e
 </ProofBlock>
 
 <RemarkBlock title="Even and odd, renamed">
-The chapter on order called $n$ even when $n = 2k$ and odd when $n = 2k+1$, and the [remainder forms](/courses/analysis-i/lesson-10#cor-10-4) at $m = 2$ say every integer is congruent to exactly one of $0$ and $1$ modulo $2$. So $n$ is even exactly when $n \equiv 0 \pmod 2$ and odd exactly when $n \equiv 1 \pmod 2$: no new definition, only a new name for the two remainder classes. The theorem above then delivers the parity rules — even plus even is even, odd plus odd is even, odd times odd is odd — as three instances of one statement.
+The chapter on order called $n$ even when $n = 2k$ and odd when $n = 2k+1$, and the [remainder forms](/courses/analysis-i/lesson-10#cor-10-4) at $m = 2$ say every integer is congruent to exactly one of $0$ and $1$ modulo $2$. So $n$ is even exactly when $n \equiv 0 \pmod 2$ and odd exactly when $n \equiv 1 \pmod 2$: no new definition, only a new name for the two remainder classes. The theorem above then gives the parity rules (even plus even is even, odd plus odd is even, odd times odd is odd) as three instances of one statement.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -373,7 +373,7 @@ Adding $52$ hours to a twelve-hour clock has the same effect as adding $4$. Phra
 
 ## Digit Tests
 
-The [expansion in a base](/courses/analysis-i/lesson-6#thm-6-9) writes a natural number as $n = \sum_{i=0}^{k} d_i g^i$ with digits below $g$. Congruence arithmetic turns that expansion into divisibility tests, and all the work is in reducing the powers of the base.
+The [expansion in a base](/courses/analysis-i/lesson-6#thm-6-9) writes a natural number as $n = \sum_{i=0}^{k} d_i g^i$ with digits below $g$. Congruence arithmetic turns that expansion into divisibility tests, and the work is in reducing the powers of the base.
 
 <PropositionBlock title="Powers of ten">
 For every $i \in \mathbb{N}_0$,
@@ -388,7 +388,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Each is the third part of the theorem above applied to a congruence at $i = 1$, so the whole proposition is three raisings to a power. Modulo $9$ the starting point is $10 \equiv 1$, since $9 \mid 9$; raising gives $10^i \equiv 1^i = 1$. Modulo $3$ one could repeat that, but it is cheaper to notice that $3 \mid 9$ and $9 \mid 10^i - 1$, so transitivity of divisibility gives $3 \mid 10^i - 1$ without a second induction. Modulo $11$ the starting point is $10 \equiv -1$, since $11 \mid 11$, and raising gives $(-1)^i$. The case $i = 0$ is $1 \equiv 1$ in each.
+Each is the third part of the theorem above applied to a congruence at $i = 1$. Modulo $9$ the starting point is $10 \equiv 1$, since $9 \mid 9$; raising gives $10^i \equiv 1^i = 1$. Modulo $3$ one could repeat that, but it is quicker to note that $3 \mid 9$ and $9 \mid 10^i - 1$, so transitivity of divisibility gives $3 \mid 10^i - 1$ without a second induction. Modulo $11$ the starting point is $10 \equiv -1$, since $11 \mid 11$, and raising gives $(-1)^i$. The case $i = 0$ is $1 \equiv 1$ in each.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -414,11 +414,11 @@ Then $n \equiv s \pmod 9$, $n \equiv s \pmod 3$ and $n \equiv t \pmod{11}$. In p
 <DiscussionBlock>
 Each congruence is the previous proposition multiplied through by the digit and then summed. Multiplying $10^i \equiv 1$ by $d_i$ gives $d_i 10^i \equiv d_i$, which is the first part of the theorem on congruences; adding those $k+1$ congruences is the same theorem iterated, and the two sides are exactly $n$ and $s$. The alternating version is identical with $(-1)^i$ in place of $1$.
 
-The divisibility claims are one general observation: if $a \equiv b \pmod m$ then $m \mid a$ exactly when $m \mid b$, because $m \mid a$ says $a \equiv 0$, and transitivity moves that between $a$ and $b$. That is worth isolating, because it is the step that turns a congruence into a *test*.
+The divisibility claims are one general observation: if $a \equiv b \pmod m$ then $m \mid a$ exactly when $m \mid b$, because $m \mid a$ says $a \equiv 0$, and transitivity moves that between $a$ and $b$. This is the step that turns a congruence into a *test*.
 </DiscussionBlock>
 
 <ProofBlock>
-By the proposition and the first part of the theorem on congruences, $d_i 10^i \equiv d_i \pmod 9$ for each $i$. Adding these congruences, which the second part licenses, gives
+By the proposition and the first part of the theorem on congruences, $d_i 10^i \equiv d_i \pmod 9$ for each $i$. Adding these congruences, which the second part allows, gives
 
 $$
 n = \sum_{i=0}^{k} d_i 10^i \equiv \sum_{i=0}^{k} d_i = s \pmod 9 .
@@ -440,7 +440,7 @@ so the remainder of $n$ on division by $g^j$ depends only on the last $j$ digits
 </PropositionBlock>
 
 <DiscussionBlock>
-The general statement contains the first, at $j = 1$. Its proof is a single observation about where the terms of the expansion sit: every term $a_i g^i$ with $i \geqslant j$ carries a factor $g^j$, so the whole tail from $j$ upwards is a multiple of $g^j$, and subtracting the head leaves exactly that tail. Splitting the sum at $j$ is the [splitting theorem](/courses/analysis-i/lesson-10#thm-10-5) for interval sums, and the divisibility of the tail is the theorem that each factor divides a product, applied term by term and then added.
+The general statement contains the first, at $j = 1$. For the proof, note that every term $a_i g^i$ with $i \geqslant j$ carries a factor $g^j$, so the whole tail from $j$ upwards is a multiple of $g^j$, and subtracting the head leaves exactly that tail. Splitting the sum at $j$ is the [splitting theorem](/courses/analysis-i/lesson-10#thm-10-5) for interval sums, and the divisibility of the tail is the theorem that each factor divides a product, applied term by term and then added.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -484,7 +484,7 @@ Let $m \in \mathbb{N}$ and $a \in \mathbb{Z}$. Then $[a]$ is a unit in $\mathbb{
 </TheoremBlock>
 
 <DiscussionBlock>
-A biconditional, and each direction converts between an equation in $\mathbb{Z}/m\mathbb{Z}$ and one in $\mathbb{Z}$. Forwards, $[a][b] = [1]$ says $m \mid ab - 1$, so $ab - cm = 1$ for some $c$; any common divisor of $a$ and $m$ divides the left-hand side and therefore divides $1$, leaving $1$ as the only positive candidate. Backwards is [Bézout's identity](/courses/analysis-i/lesson-10#thm-10-15), which turns $\gcd(a,m) = 1$ into $ax + my = 1$ and so into $ax \equiv 1$; the class of $x$ is the inverse. Notice that this is the same argument, run in the two directions, as the one that made a prime modulus give a field — that theorem is now the special case in which $m$ is prime and every non-zero class is coprime to it.
+A biconditional, and each direction converts between an equation in $\mathbb{Z}/m\mathbb{Z}$ and one in $\mathbb{Z}$. Forwards, $[a][b] = [1]$ says $m \mid ab - 1$, so $ab - cm = 1$ for some $c$; any common divisor of $a$ and $m$ divides the left-hand side and therefore divides $1$, leaving $1$ as the only positive candidate. Backwards is [Bézout's identity](/courses/analysis-i/lesson-10#thm-10-15), which turns $\gcd(a,m) = 1$ into $ax + my = 1$ and so into $ax \equiv 1$; the class of $x$ is the inverse. This is the same argument as the one that made a prime modulus give a field; that theorem is the special case in which $m$ is prime and every non-zero class is coprime to it.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -498,7 +498,7 @@ $(\mathbb{Z}/m\mathbb{Z})^{\times}$ is an abelian [group](/courses/analysis-i/le
 </TheoremBlock>
 
 <DiscussionBlock>
-This is the proposition on [the invertible elements](/courses/analysis-i/lesson-9#prop-9-4) of a monoid, which says exactly that the invertible elements of any monoid form a group. The multiplicative structure of $\mathbb{Z}/m\mathbb{Z}$ is a commutative monoid by the [ring theorem](/courses/analysis-i/lesson-10#thm-10-16), so there is nothing left to prove: closure, the identity and inverses were all settled once and for all in the chapter on groups. Commutativity is inherited by any subset. Writing the argument out again would be repeating that chapter.
+This is the proposition on [the invertible elements](/courses/analysis-i/lesson-9#prop-9-4) of a monoid, which says exactly that the invertible elements of any monoid form a group. The multiplicative structure of $\mathbb{Z}/m\mathbb{Z}$ is a commutative monoid by the [ring theorem](/courses/analysis-i/lesson-10#thm-10-16), so closure, the identity and inverses were already settled in the chapter on groups. Commutativity is inherited by any subset.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -506,7 +506,7 @@ $(\mathbb{Z}/m\mathbb{Z}, \cdot)$ is a commutative monoid with identity $[1]$. T
 </ProofBlock>
 
 <RemarkBlock title="Where the fields sit">
-Combining the two theorems: $\mathbb{Z}/m\mathbb{Z}$ is a field exactly when every non-zero class is coprime to $m$, and that happens exactly when $m$ is prime — which is the [theorem on a prime modulus](/courses/analysis-i/lesson-10#thm-10-17) of the last chapter, now visible as a statement about units rather than a separate construction. For composite $m$ the failure is concrete: writing $m = ab$ with $1 < a, b < m$ gives $[a][b] = [0]$ with neither factor zero, so $[a]$ is a zero divisor and no zero divisor can be a unit.
+Combining the two theorems: $\mathbb{Z}/m\mathbb{Z}$ is a field exactly when every non-zero class is coprime to $m$, and that happens exactly when $m$ is prime. This is the [theorem on a prime modulus](/courses/analysis-i/lesson-10#thm-10-17) of the last chapter, now as a statement about units. For composite $m$: writing $m = ab$ with $1 < a, b < m$ gives $[a][b] = [0]$ with neither factor zero, so $[a]$ is a zero divisor and no zero divisor can be a unit.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -527,7 +527,7 @@ Are the units of $\mathbb{Z}$ under multiplication, namely $\{1, -1\}$, closed u
 
 # The Rational Numbers
 
-The integers are an [integral domain](/courses/analysis-i/lesson-10#thm-10-14) and not a field: only $1$ and $-1$ have multiplicative inverses. The remedy is the one that worked before. The chapter on the integers ended with a theorem saying that any regular commutative monoid sits inside a group, and remarked that applying it to a multiplicative monoid would build the rationals. That is what happens here, with one thing the theorem does not supply — addition — left to be built by hand.
+The integers are an [integral domain](/courses/analysis-i/lesson-10#thm-10-14) and not a field: only $1$ and $-1$ have multiplicative inverses. We fix this the same way as before. The chapter on the integers ended with a theorem saying that any regular commutative monoid sits inside a group, and remarked that applying it to a multiplicative monoid would build the rationals. That is what happens here, except that addition, which the theorem does not supply, has to be built by hand.
 
 ## Fraction Equivalence
 
@@ -545,14 +545,14 @@ $$
 The relation $\sim$ is called **fraction equivalence**, and the displayed equation is the **cross-multiplication criterion**.
 </DefinitionBlock>
 
-Read $(a, b)$ as a formal stand-in for the quotient $a/b$, legible whether or not that quotient exists in $\mathbb{Z}$. As in the chapter on the integers, $\sim$ is written for whatever equivalence relation is at hand; in this chapter it is only the one just defined.
+Read $(a, b)$ as a formal stand-in for the quotient $a/b$, which makes sense whether or not that quotient exists in $\mathbb{Z}$. As in the chapter on the integers, $\sim$ is written for whatever equivalence relation is at hand; in this chapter it is only the one just defined.
 
 <PropositionBlock title="Fraction equivalence is an equivalence relation">
 The relation $\sim$ is an [equivalence relation](/courses/analysis-i/lesson-6#def-6-3) on $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Reflexivity and symmetry are commutativity of multiplication and nothing else. Transitivity is the step with content, and it has the same shape as the corresponding step for the integers: two equations are given, a third is wanted, and the middle pair must be eliminated. Multiplying the first equation by $f$ and the second by $b$ makes the two right-hand sides match, and chaining them leaves $adf = bde$, from which the unwanted $d$ has to be removed. Removing it is cancellation by a non-zero integer, which is available exactly because $\mathbb{Z}$ has [no zero divisors](/courses/analysis-i/lesson-10#thm-10-14) — the same regularity that made the earlier construction work, now in the multiplicative monoid instead of the additive one.
+Reflexivity and symmetry follow from commutativity of multiplication. Transitivity is the step that needs work, and it has the same shape as the corresponding step for the integers: two equations are given, a third is wanted, and the middle pair must be eliminated. Multiplying the first equation by $f$ and the second by $b$ makes the two right-hand sides match, and chaining them leaves $adf = bde$, from which the unwanted $d$ has to be removed. Removing it is cancellation by a non-zero integer, which is available because $\mathbb{Z}$ has [no zero divisors](/courses/analysis-i/lesson-10#thm-10-14): the same regularity that made the earlier construction work, now in the multiplicative monoid instead of the additive one.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -580,7 +580,7 @@ Let $(a,b) \in \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Each is a direct check of the criterion, and the checks are short enough that the interest lies in what they license rather than in how they go. The first says a common non-zero factor may be cancelled from the two coordinates, which is the formal content of "reducing a fraction". The second is the case $k = -1$, and it lets one always arrange a positive denominator — the arrangement the whole of the ordering will rest on. The third identifies the class that will be zero, and says one may test for it by looking at any single representative.
+Each is a direct check of the criterion. The first says a common non-zero factor may be cancelled from the two coordinates, which is the formal content of "reducing a fraction". The second is the case $k = -1$, and it lets one always arrange a positive denominator, which the ordering will use. The third identifies the class that will be zero, and says one may test for it by looking at any single representative.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -618,17 +618,17 @@ The map $\jmath : \mathbb{Z} \to \mathbb{Q}$ given by $\jmath(z) \defeq [(z, 1)]
 </PropositionBlock>
 
 <DiscussionBlock>
-Equal values mean related representatives, and the criterion for the two particular pairs $(z,1)$ and $(z',1)$ is $z \cdot 1 = 1 \cdot z'$, which is the conclusion with two factors of $1$ in the way. As with the integers, the whole content is that the relation was designed not to identify what it should not.
+Equal values mean related representatives, and the criterion for the two particular pairs $(z,1)$ and $(z',1)$ is $z \cdot 1 = 1 \cdot z'$, which is the conclusion up to two factors of $1$.
 </DiscussionBlock>
 
 <ProofBlock>
 If $[(z,1)] = [(z',1)]$ then $(z,1) \sim (z',1)$, so $z \cdot 1 = 1 \cdot z'$, that is $z = z'$.
 </ProofBlock>
 
-By the third part of the scaling proposition, $[(a,b)] = [(0,1)]$ exactly when $a = 0$, so a class is non-zero precisely when one, equivalently every, representative has non-zero first coordinate. That observation is what connects the construction to the theorem it was promised to follow.
+By the third part of the scaling proposition, $[(a,b)] = [(0,1)]$ exactly when $a = 0$, so a class is non-zero precisely when one, equivalently every, representative has non-zero first coordinate. This connects the construction to the embedding theorem.
 
 <RemarkBlock title="Where the multiplicative group comes from">
-Restrict attention to pairs with $a \neq 0$, that is to $(\mathbb{Z} \setminus \{0\}) \times (\mathbb{Z} \setminus \{0\})$, and the relation $\sim$ becomes exactly the relation of the [embedding theorem](/courses/analysis-i/lesson-10#thm-10-13) applied to the monoid $(\mathbb{Z} \setminus \{0\}, \cdot)$ — which is commutative, has identity $1$, and is [regular](/courses/analysis-i/lesson-9#def-9-8) because $\mathbb{Z}$ has no zero divisors. That theorem therefore already tells us that the non-zero classes form an abelian group under the product defined below, with $\jmath$ as its embedding and with every element of the form $\jmath(a)\jmath(b)^{-1}$; and it tells us the group is the only one with those properties, up to a unique isomorphism. What the theorem says nothing about is addition, since the monoid it was applied to has only one operation. Supplying addition, and checking that it agrees with the multiplication already in hand, is the work of the next two sections.
+Restrict attention to pairs with $a \neq 0$, that is to $(\mathbb{Z} \setminus \{0\}) \times (\mathbb{Z} \setminus \{0\})$, and the relation $\sim$ becomes exactly the relation of the [embedding theorem](/courses/analysis-i/lesson-10#thm-10-13) applied to the monoid $(\mathbb{Z} \setminus \{0\}, \cdot)$, which is commutative, has identity $1$, and is [regular](/courses/analysis-i/lesson-9#def-9-8) because $\mathbb{Z}$ has no zero divisors. That theorem therefore already tells us that the non-zero classes form an abelian group under the product defined below, with $\jmath$ as its embedding and with every element of the form $\jmath(a)\jmath(b)^{-1}$; and it tells us the group is the only one with those properties, up to a unique isomorphism. The theorem says nothing about addition, since the monoid it was applied to has only one operation. The next two sections define addition and check that it fits with the multiplication.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -653,7 +653,7 @@ $$
 \left(\frac{a}{b}\right)^{-1} = \frac{b}{a}
 $$
 
-dictate what the definitions have to be. Each second coordinate produced is non-zero, because a product of non-zero integers is non-zero.
+suggest the definitions. Each second coordinate produced is non-zero, because a product of non-zero integers is non-zero.
 
 <DefinitionBlock title="Pre-operations on pairs">
 On $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$ define
@@ -679,7 +679,7 @@ Let $(a,b) \sim (a', b')$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Four well-definedness checks, all of the same kind: write down the criterion the conclusion demands, expand it, and steer it back to the hypothesis $ab' = ba'$. Addition is the messiest, because the pre-sum has a cross term and the criterion expands into four products on each side; distributivity separates them, and after rearranging, three of the four match outright while the remaining pair differ exactly by the hypothesis. Negation is immediate. Multiplication is shorter than addition precisely because there is no cross term. The reciprocal is shortest of all: swapping coordinates turns the criterion $ab' = ba'$ into $ba' = ab'$, the same equation. Its side condition needs a word — if $a \neq 0$ then $a' \neq 0$, since $a' = 0$ would make the hypothesis read $ab' = 0$ with $b' \neq 0$, forcing $a = 0$.
+Four well-definedness checks, all of the same kind: write down the criterion the conclusion demands, expand it, and reduce it to the hypothesis $ab' = ba'$. Addition is the messiest, because the pre-sum has a cross term and the criterion expands into four products on each side; distributivity separates them, and after rearranging, three of the four match outright while the remaining pair differ exactly by the hypothesis. Negation is immediate. Multiplication is shorter than addition because there is no cross term. The reciprocal is shortest of all: swapping coordinates turns the criterion $ab' = ba'$ into $ba' = ab'$, the same equation. As for its side condition, if $a \neq 0$ then $a' \neq 0$, since $a' = 0$ would make the hypothesis read $ab' = 0$ with $b' \neq 0$, forcing $a = 0$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -711,7 +711,7 @@ $$
 \end{aligned}
 $$
 
-and for $x = [(a,b)] \neq [(0,1)]$ the **reciprocal** $x^{-1} \defeq [(b,a)]$, legitimate because every representative then has $a \neq 0$. The previous proposition makes each right-hand side depend only on the classes. Subtraction and division are $x - y \defeq x + (-y)$ and, for $y \neq [(0,1)]$, $x/y \defeq x \cdot y^{-1}$.
+and for $x = [(a,b)] \neq [(0,1)]$ the **reciprocal** $x^{-1} \defeq [(b,a)]$, which makes sense because every representative then has $a \neq 0$. The previous proposition makes each right-hand side depend only on the classes. Subtraction and division are $x - y \defeq x + (-y)$ and, for $y \neq [(0,1)]$, $x/y \defeq x \cdot y^{-1}$.
 </DefinitionBlock>
 
 <PropositionBlock title="The embedding preserves arithmetic">
@@ -727,7 +727,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Three one-line expansions. Each is the definition of the corresponding operation applied to pairs whose second coordinate is $1$, and in every case the arithmetic collapses because multiplying by $1$ changes nothing: the cross term of the sum becomes $z \cdot 1 + 1 \cdot z'$ and the denominators become $1 \cdot 1$. There is nothing to arrange, which is the point of choosing $1$ as the denominator of the copy.
+Three one-line expansions. Each is the definition of the corresponding operation applied to pairs whose second coordinate is $1$, and in every case the arithmetic simplifies because multiplying by $1$ changes nothing: the cross term of the sum becomes $z \cdot 1 + 1 \cdot z'$ and the denominators become $1 \cdot 1$. This is why $1$ is chosen as the denominator of the copy.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -749,7 +749,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is that the suggestive notation is not merely suggestive: the class of the pair really is the quotient of the two embedded integers, computed with the division just defined. Since $b \neq 0$ the class $\jmath(b)$ is not zero, so its reciprocal exists and is $[(1,b)]$ by the definition, which swaps the coordinates of $(b,1)$. Multiplying $[(a,1)]$ by that is a single application of the product rule, and the denominators multiply to $b$.
+The claim is that the class of the pair is the quotient of the two embedded integers, computed with the division just defined. Since $b \neq 0$ the class $\jmath(b)$ is not zero, so its reciprocal exists and is $[(1,b)]$ by the definition, which swaps the coordinates of $(b,1)$. Multiplying $[(a,1)]$ by that is a single application of the product rule, and the denominators multiply to $b$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -777,7 +777,7 @@ With the operations above, $\mathbb{Q}$ is a [field](/courses/analysis-i/lesson-
 </TheoremBlock>
 
 <DiscussionBlock>
-The definition of a field asks for an abelian group under addition, a commutative monoid under multiplication with inverses for everything non-zero, distributivity, and $0 \neq 1$. Almost every clause reduces to the corresponding law in $\mathbb{Z}$ applied to the coordinate formulae, and those are computations rather than arguments. Two steps are worth watching. The additive inverse produces $[(0, b^2)]$ rather than $[(0,1)]$ on the nose, and the two agree not because their coordinates match but because the criterion is satisfied — this is where the scaling proposition earns its keep, and the same thing happens for the multiplicative inverse, which produces $[(ab, ab)]$. Distributivity likewise produces two pairs that are not equal but are related by scaling by $b$. The last claim is the previous two propositions, and the multiplicative half of the theorem could equally be quoted from the embedding theorem, as the remark above explained.
+The definition of a field asks for an abelian group under addition, a commutative monoid under multiplication with inverses for everything non-zero, distributivity, and $0 \neq 1$. Almost every clause reduces to the corresponding law in $\mathbb{Z}$ applied to the coordinate formulae, and those are computations. Two steps need care. The additive inverse produces $[(0, b^2)]$ rather than $[(0,1)]$ exactly, and the two agree not because their coordinates match but because the criterion is satisfied; this uses the scaling proposition, and the same thing happens for the multiplicative inverse, which produces $[(ab, ab)]$. Distributivity likewise produces two pairs that are not equal but are related by scaling by $b$. The last claim is the previous two propositions, and the multiplicative half of the theorem could equally be quoted from the embedding theorem, as the remark above explained.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -825,7 +825,7 @@ The claims about $\jmath$ are the two previous propositions.
 </ProofBlock>
 
 <RemarkBlock title="What is still missing">
-$\mathbb{Q}$ is a field, and it is still not enough for geometry. The theorem that [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8) says there is no $x \in \mathbb{Q}$ with $x^2 = 2$, and the argument through Euclid's lemma above generalises: for any prime $p$ there is no rational whose square is $p$, since $a^2 = pb^2$ with $\gcd(a,b) = 1$ forces $p \mid a$, then $p \mid b$. Constructing $\mathbb{Q}$ does not create those missing roots and was never going to; what eventually forces them into existence is a completeness axiom, which is where analysis begins and this book ends.
+$\mathbb{Q}$ is a field, and it is still not enough for geometry. The theorem that [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8) says there is no $x \in \mathbb{Q}$ with $x^2 = 2$, and the argument through Euclid's lemma above generalises: for any prime $p$ there is no rational whose square is $p$, since $a^2 = pb^2$ with $\gcd(a,b) = 1$ forces $p \mid a$, then $p \mid b$. Constructing $\mathbb{Q}$ does not create those missing roots; that needs completeness, which is where analysis begins.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -846,11 +846,11 @@ Show that no prime is the square of a rational, adapting the argument of the rem
 
 # Order on the Rationals
 
-The field $\mathbb{Q}$ inherits an order from $\mathbb{Z}$, and it inherits exactly one. Proving that — and drawing out what it gives, namely the Archimedean property and a copy of $\mathbb{Q}$ inside every ordered field — is the last business of the book.
+The field $\mathbb{Q}$ inherits an order from $\mathbb{Z}$, and it inherits exactly one. We prove this and derive two consequences: the Archimedean property, and a copy of $\mathbb{Q}$ inside every ordered field.
 
 ## Positivity, Abstractly
 
-The [order on the integers](/courses/analysis-i/lesson-10#def-10-11) was built from a particular set of positive elements, the image of $\mathbb{N}$. One may instead ask which sets *could* have served, and the answer turns out to be: only that one.
+The [order on the integers](/courses/analysis-i/lesson-10#def-10-11) was built from a particular set of positive elements, the image of $\mathbb{N}$. One may instead ask which sets *could* have served, and the answer is: only that one.
 
 <DefinitionBlock title="Domain of positivity">
 Let $R$ be a [ring](/courses/analysis-i/lesson-10#def-10-20). A subset $P \subset R$ is a **domain of positivity** on $R$ if
@@ -888,7 +888,7 @@ The only domain of positivity on $\mathbb{Z}$ is $\mathbb{N}$.
 </TheoremBlock>
 
 <DiscussionBlock>
-Two inclusions. That $\mathbb{N} \subset P$ is an induction: $1 \in P$ by the previous proposition, and closure under addition carries $n \in P$ to $n + 1 \in P$. That $P \subset \mathbb{N}$ is then forced by trichotomy rather than proved directly: an $x \in P$ outside $\mathbb{N}$ is either $0$, which trichotomy excludes from $P$, or has $-x \in \mathbb{N} \subset P$, which puts both $x$ and $-x$ in $P$ and again contradicts trichotomy. That $\mathbb{N}$ itself qualifies is the content of the chapter on the integers: trichotomy is the proposition that [every integer has exactly one sign](/courses/analysis-i/lesson-10#prop-10-11), and the two closure clauses are the proposition that [positives are closed under the operations](/courses/analysis-i/lesson-10#prop-10-12).
+Two inclusions. That $\mathbb{N} \subset P$ is an induction: $1 \in P$ by the previous proposition, and closure under addition carries $n \in P$ to $n + 1 \in P$. That $P \subset \mathbb{N}$ then follows from trichotomy: an $x \in P$ outside $\mathbb{N}$ is either $0$, which trichotomy excludes from $P$, or has $-x \in \mathbb{N} \subset P$, which puts both $x$ and $-x$ in $P$ and again contradicts trichotomy. That $\mathbb{N}$ itself qualifies is the content of the chapter on the integers: trichotomy is the proposition that [every integer has exactly one sign](/courses/analysis-i/lesson-10#prop-10-11), and the two closure clauses are the proposition that [positives are closed under the operations](/courses/analysis-i/lesson-10#prop-10-12).
 </DiscussionBlock>
 
 <ProofBlock>
@@ -912,7 +912,7 @@ If $(a,b) \sim (c,d)$, then $ab \in \mathbb{N}$ if and only if $cd \in \mathbb{N
 </PropositionBlock>
 
 <DiscussionBlock>
-The hypothesis $ad = bc$ relates the two pairs but not obviously the two products $ab$ and $cd$, so the first task is to manufacture a relation between those. Multiplying $ad = bc$ through by $bd$ and rearranging produces $(ab)d^2 = (cd)b^2$, which is exactly what is wanted: the two products differ by the positive factors $b^2$ and $d^2$, positive because $b$ and $d$ are non-zero and squares of non-zero integers are positive. Multiplying by a positive integer cannot change a sign, so $ab$ and $cd$ have the same one.
+The hypothesis $ad = bc$ relates the two pairs but not obviously the two products $ab$ and $cd$, so we first derive a relation between those. Multiplying $ad = bc$ through by $bd$ and rearranging produces $(ab)d^2 = (cd)b^2$, which is what we need: the two products differ by the positive factors $b^2$ and $d^2$, positive because $b$ and $d$ are non-zero and squares of non-zero integers are positive. Multiplying by a positive integer cannot change a sign, so $ab$ and $cd$ have the same one.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -930,7 +930,7 @@ Let $[(a,b)] \in \mathbb{Q}$ with $b \in \mathbb{N}$, which the scaling proposit
 </PropositionBlock>
 
 <DiscussionBlock>
-With $b$ positive, multiplying by $b$ preserves signs, so $ab$ is positive exactly when $a$ is; the three cases for $a$ — positive, zero, negative — send $ab$ to positive, zero, negative respectively. The second claim is the third part of the scaling proposition, already proved. The value of this reformulation is practical: every argument below arranges a positive denominator first and then works entirely with the numerator.
+With $b$ positive, multiplying by $b$ preserves signs, so $ab$ is positive exactly when $a$ is; the three cases for $a$ (positive, zero, negative) send $ab$ to positive, zero, negative respectively. The second claim is the third part of the scaling proposition, already proved. Every argument below first arranges a positive denominator and then works with the numerator.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -942,7 +942,7 @@ $P_{\mathbb{Q}}$ is a domain of positivity on $\mathbb{Q}$, so $\mathbb{Q}$ is a
 </TheoremBlock>
 
 <DiscussionBlock>
-Three clauses and a fourth claim, and each is reduced to $\mathbb{Z}$ by first arranging positive denominators. Trichotomy for a class then becomes trichotomy for its numerator, since the previous proposition matches the three cases one for one and negation leaves the denominator alone. Closure under addition and multiplication becomes closure of $\mathbb{N}$ under the same operations, once one notices that the denominators $bd$ produced by the two formulae are positive whenever $b$ and $d$ are. Order-preservation for $\jmath$ is the computation $\jmath(z') - \jmath(z) = \jmath(z' - z) = [(z' - z, 1)]$, whose numerator is positive exactly when $z < z'$.
+Three clauses and a fourth claim, and each is reduced to $\mathbb{Z}$ by first arranging positive denominators. Trichotomy for a class then becomes trichotomy for its numerator, since the previous proposition matches the three cases one for one and negation leaves the denominator alone. Closure under addition and multiplication becomes closure of $\mathbb{N}$ under the same operations, since the denominators $bd$ produced by the two formulae are positive whenever $b$ and $d$ are. Order-preservation for $\jmath$ is the computation $\jmath(z') - \jmath(z) = \jmath(z' - z) = [(z' - z, 1)]$, whose numerator is positive exactly when $z < z'$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -966,7 +966,7 @@ There is exactly one domain of positivity on $\mathbb{Q}$ for which $\jmath$ pre
 </TheoremBlock>
 
 <DiscussionBlock>
-Existence is the previous theorem, so only uniqueness is at stake. Let $P'$ be any competitor. The strategy is to show that membership in $P'$ is forced for every rational, and the lever is that a rational is a quotient $\jmath(a)\jmath(b)^{-1}$ whose denominator can be cleared by multiplying by the square $\jmath(b)^2$ — a square that is positive in $P'$, because squares are positive in any ordered ring. Multiplying by a positive element does not change which side of zero one is on, so $\jmath(a)\jmath(b)^{-1}$ lies in $P'$ exactly when $\jmath(a)\jmath(b) = \jmath(ab)$ does; and since $\jmath$ preserves order and the positives of $\mathbb{Z}$ are forced to be $\mathbb{N}$ by the earlier theorem, that happens exactly when $ab \in \mathbb{N}$. Which is the definition of $P_{\mathbb{Q}}$.
+Existence is the previous theorem, so only uniqueness needs proof. Let $P'$ be another such domain of positivity. We show that membership in $P'$ is determined for every rational. A rational is a quotient $\jmath(a)\jmath(b)^{-1}$ whose denominator can be cleared by multiplying by the square $\jmath(b)^2$, which lies in $P'$ because squares are positive in any ordered ring. Multiplying by a positive element does not change which side of zero one is on, so $\jmath(a)\jmath(b)^{-1}$ lies in $P'$ exactly when $\jmath(a)\jmath(b) = \jmath(ab)$ does; and since $\jmath$ preserves order and the positives of $\mathbb{Z}$ are forced to be $\mathbb{N}$ by the earlier theorem, that happens exactly when $ab \in \mathbb{N}$, which is the definition of $P_{\mathbb{Q}}$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -998,7 +998,7 @@ $\mathbb{Q}$ is Archimedean. Equivalently, for every positive $x \in \mathbb{Q}$
 </TheoremBlock>
 
 <DiscussionBlock>
-The two-variable statement reduces to a one-variable one by scaling: multiplying the desired inequality $nx > y$ through by the positive $x^{-1}$ turns it into $n > yx^{-1}$, so it is enough to find an integer above a single given positive rational. Write that rational with a positive denominator, so it is $[(a,b)]$ with $a, b \in \mathbb{N}$, and the obvious candidate is $n = a + 1$: the difference $\jmath(n) - [(a,b)]$ has numerator $nb - a$, and since $a$ and $b$ are both at least $1$ we get $nb - a \geqslant ab + b - a \geqslant b \geqslant 1$. The reciprocal form is the same statement read through the fact that inverting reverses order among positives.
+The two-variable statement reduces to a one-variable one by scaling: multiplying the desired inequality $nx > y$ through by the positive $x^{-1}$ turns it into $n > yx^{-1}$, so it is enough to find an integer above a single given positive rational. Write that rational with a positive denominator, so it is $[(a,b)]$ with $a, b \in \mathbb{N}$, and we take $n = a + 1$: the difference $\jmath(n) - [(a,b)]$ has numerator $nb - a$, and since $a$ and $b$ are both at least $1$ we get $nb - a \geqslant ab + b - a \geqslant b \geqslant 1$. The reciprocal form is the same statement read through the fact that inverting reverses order among positives.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1015,13 +1015,13 @@ Taking $y = 1$ gives $\jmath(n) > x$ for some $n$. Applying the first form with 
 
 ## Every Ordered Field Contains the Rationals
 
-An ordered field need not be $\mathbb{Q}$, but it always contains a copy. The route is the map sending $n$ to the $n$-fold sum of the identity.
+An ordered field need not be $\mathbb{Q}$, but it always contains a copy. The copy comes from the map sending $n$ to the $n$-fold sum of the identity.
 
 <DefinitionBlock title="Integer multiples of the identity">
 Let $F$ be a field with identity $1$. For $n \in \mathbb{N}$ write $n \cdot 1$ for the sum of $n$ copies of $1$ in $(F, +)$, set $0 \cdot 1 \defeq 0$, and set $(-n) \cdot 1 \defeq -(n \cdot 1)$. Write $\iota_F : \mathbb{Z} \to F$ for the map $n \mapsto n \cdot 1$.
 </DefinitionBlock>
 
-The notation is deliberately heavy. Here $n$ is an integer while $1$ is an element of $F$, and $n \cdot 1$ is a repeated sum, not a product of two elements of $F$ — at least not until the theorem below has put a copy of $\mathbb{Z}$ inside $F$.
+The notation is deliberately heavy. Here $n$ is an integer while $1$ is an element of $F$, and $n \cdot 1$ is a repeated sum, not a product of two elements of $F$, at least until the theorem below puts a copy of $\mathbb{Z}$ inside $F$.
 
 <PropositionBlock title="Multiples preserve arithmetic">
 Let $F$ be a field. For all $m, n \in \mathbb{Z}$,
@@ -1036,7 +1036,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-The third identity is the definition when $n$ is positive and trivial at $0$. For non-negative $m$ and $n$ the first is an induction on $n$: the base adds nothing, and the step appends one more copy of $1$ to each side. The second is a second induction on $n$ with $m$ fixed, and it is the only place distributivity is needed — the step expands $\iota_F(m)\bigl(\iota_F(n) + 1\bigr)$ and uses the first identity to recombine. Negative arguments are then handled by the [sign rules in a ring](/courses/analysis-i/lesson-10#prop-10-25), which hold in any field.
+The third identity is the definition when $n$ is positive and trivial at $0$. For non-negative $m$ and $n$ the first is an induction on $n$: the base adds nothing, and the step appends one more copy of $1$ to each side. The second is a second induction on $n$ with $m$ fixed, and it is the only place distributivity is needed: the step expands $\iota_F(m)\bigl(\iota_F(n) + 1\bigr)$ and uses the first identity to recombine. Negative arguments are then handled by the [sign rules in a ring](/courses/analysis-i/lesson-10#prop-10-25), which hold in any field.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1068,7 +1068,7 @@ Let $F$ be an ordered field with domain of positivity $P$. Then $\iota_F$ is inj
 </TheoremBlock>
 
 <DiscussionBlock>
-Injectivity of a map preserving addition is the statement that only $0$ goes to $0$, so everything turns on showing $n \cdot 1 \neq 0$ for $n \in \mathbb{N}$ — and the order is what shows it. Squares are positive, so $1 = 1^2$ is positive; adding positives keeps them positive, so every $n \cdot 1$ is positive by induction, and nothing positive is $0$. The rest follows: if two multiples agreed, their difference would be a positive multiple equal to $0$. Infinitude is then immediate, since the multiples are pairwise distinct, and that rules out ordering any finite field — the fields $\mathbb{F}_p$ of the previous chapter among them.
+Injectivity of a map preserving addition is the statement that only $0$ goes to $0$, so it is enough to show $n \cdot 1 \neq 0$ for $n \in \mathbb{N}$, and the order shows this. Squares are positive, so $1 = 1^2$ is positive; adding positives keeps them positive, so every $n \cdot 1$ is positive by induction, and nothing positive is $0$. The rest follows: if two multiples agreed, their difference would be a positive multiple equal to $0$. Infinitude is then immediate, since the multiples are pairwise distinct, and that rules out ordering any finite field, including the fields $\mathbb{F}_p$ of the previous chapter.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1090,7 +1090,7 @@ is a well-defined injective map $\mathbb{Q} \to F$ preserving addition, multipli
 <ProofBlock>
 For well-definedness, suppose $[(a,b)] = [(c,d)]$, so $ad = bc$. Then $\iota_F(a)\iota_F(d) = \iota_F(b)\iota_F(c)$, and $\iota_F(b), \iota_F(d)$ are non-zero by the theorem, so multiplying by $\iota_F(b)^{-1}\iota_F(d)^{-1}$ gives $\iota_F(a)\iota_F(b)^{-1} = \iota_F(c)\iota_F(d)^{-1}$.
 
-Addition and multiplication are preserved because the coordinate formulae for sums and products of fractions become, after applying $\iota_F$, the corresponding identities in $F$ — the same computation as for $\jmath$, with $\iota_F$ in place of the embedding of $\mathbb{Z}$ into $\mathbb{Q}$.
+Addition and multiplication are preserved because the coordinate formulae for sums and products of fractions become, after applying $\iota_F$, the corresponding identities in $F$; this is the same computation as for $\jmath$, with $\iota_F$ in place of the embedding of $\mathbb{Z}$ into $\mathbb{Q}$.
 
 If $\jmath_F([(a,b)]) = 0$ then $\iota_F(a) = 0$, so $a = 0$ and the class is zero; hence $\jmath_F$ is injective.
 
@@ -1098,12 +1098,12 @@ For the order, $\iota_F(b)^2 \in P$ by the proposition on squares, and multiplyi
 </ProofBlock>
 
 <RemarkBlock title="Where this leaves us">
-Taken together with the uniqueness theorem, the corollary says that $\mathbb{Q}$ is the smallest ordered field: every ordered field contains a copy of it, carrying the only order it could carry, and one may henceforth write $\mathbb{Q} \subset F$ without comment. What no theorem here supplies is a field in which every positive element has a square root, and the remark on missing roots said why: the construction of $\mathbb{Q}$ cannot create what unique factorisation forbids. The axiom that finally does — that every non-empty set bounded above has a least upper bound — is the first line of analysis, and the next chapter is where it stops being an axiom and becomes a theorem about an object built from the rationals.
+Taken together with the uniqueness theorem, the corollary says that $\mathbb{Q}$ is the smallest ordered field: every ordered field contains a copy of it, carrying the only order it could carry, and one may henceforth write $\mathbb{Q} \subset F$ without comment. What no theorem here supplies is a field in which every positive element has a square root, and the remark on missing roots said why: the construction of $\mathbb{Q}$ cannot create what unique factorisation forbids. The property that gives them, that every non-empty set bounded above has a least upper bound, is the starting point of analysis, and in the next chapter it becomes a theorem about an object built from the rationals.
 </RemarkBlock>
 
 ## Absolute Value and Intervals
 
-Two pieces of notation ride along free once an order is present, and both will be used constantly from here on.
+An order gives two pieces of notation, both used constantly from here on.
 
 <DefinitionBlock title="Absolute value">
 Let $F$ be an ordered field with domain of positivity $P$. The **absolute value** of $x \in F$ is
@@ -1128,7 +1128,7 @@ Let $F$ be an ordered field and $x, y \in F$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The first two are the case analysis the definition invites, with the sign rules supplying the four patterns for the product. The third is the one worth thinking about, and the economical route avoids cases: from the definition, $-|x| \leqslant x \leqslant |x|$ and likewise for $y$, and adding those two chains bounds $x + y$ between $-(|x|+|y|)$ and $|x|+|y|$, which is precisely what $|x+y| \leqslant |x|+|y|$ says once one notes that $|z| \leqslant a$ and $-a \leqslant z \leqslant a$ are the same statement for $a \geqslant 0$. The fourth is the third applied twice, writing $x$ as $(x - y) + y$ and $y$ as $(y - x) + x$, and taking whichever of the two resulting inequalities is needed.
+The first two are the case analysis the definition invites, with the sign rules supplying the four patterns for the product. For the third we avoid cases: from the definition, $-|x| \leqslant x \leqslant |x|$ and likewise for $y$, and adding those two chains bounds $x + y$ between $-(|x|+|y|)$ and $|x|+|y|$, which is what $|x+y| \leqslant |x|+|y|$ says once one notes that $|z| \leqslant a$ and $-a \leqslant z \leqslant a$ are the same statement for $a \geqslant 0$. The fourth is the third applied twice, writing $x$ as $(x - y) + y$ and $y$ as $(y - x) + x$, and taking whichever of the two resulting inequalities is needed.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1167,7 +1167,7 @@ Let $F$ be an ordered field and let $a < b$ in $F$. Then the open interval $(a,b
 </PropositionBlock>
 
 <DiscussionBlock>
-The candidate is the average, and the only thing to check is that the average is available and lands where it should. It is available because $2 \cdot 1$ is positive, hence non-zero, hence invertible — this is where the theorem on ordered fields containing $\mathbb{Z}$ is doing quiet work, since in a field of characteristic two the argument would collapse. That the average lies strictly between $a$ and $b$ is then two applications of the rule that adding to both sides and multiplying by a positive preserve strict inequalities.
+We take the average, and check that it exists and lies between $a$ and $b$. It exists because $2 \cdot 1$ is positive, hence non-zero, hence invertible; this uses the theorem on ordered fields containing $\mathbb{Z}$, and in a field with $1 + 1 = 0$ the argument would fail. That the average lies strictly between $a$ and $b$ is then two applications of the rule that adding to both sides and multiplying by a positive preserve strict inequalities.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1177,7 +1177,7 @@ From $a < b$ we get $a + a < a + b$, so $at < a + b$ and hence $a < x$ on multip
 </ProofBlock>
 
 <RemarkBlock title="What intervals do not yet give">
-A descending chain of closed intervals $I_1 \supset I_2 \supset \cdots$ in $\mathbb{Q}$ may have empty intersection: intervals with rational endpoints closing in on a square root of two do exactly that, and the theorem that two is not a ratio of squares says no rational survives. The axiom that forbids this — nested closed intervals meeting, or equivalently least upper bounds existing — is the one that separates the field built so far from the field analysis needs, and the next chapter supplies the difference. Everything else is here.
+A descending chain of closed intervals $I_1 \supset I_2 \supset \cdots$ in $\mathbb{Q}$ may have empty intersection: intervals with rational endpoints closing in on a square root of two do exactly that, and the theorem that two is not a ratio of squares says no rational survives. The property that rules this out (nested closed intervals always meet, or equivalently least upper bounds exist) is what separates the field built so far from the field analysis needs, and the next chapter supplies it.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -1202,7 +1202,7 @@ Show that $\mathbb{Z}/m\mathbb{Z}$ admits no domain of positivity for any $m \ge
 
 # What Generalises
 
-Two threads of this book stop short of where they naturally go, and it costs little to say where that is. The first is unique factorisation, which was proved for $\mathbb{Z}$ using division with remainder and nothing else, and therefore holds wherever division with remainder does. The second is the absolute value, which was built from an order but can be built from much less.
+Two topics of this chapter go further, and we say briefly how. The first is unique factorisation, which was proved for $\mathbb{Z}$ using division with remainder and nothing else, and therefore holds wherever division with remainder does. The second is the absolute value, which was built from an order but can be built from much less.
 
 ## Euclidean Rings
 
@@ -1229,7 +1229,7 @@ Let $R$ be a Euclidean ring and $a, b \in R$. Then there is $d \in R$ dividing b
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is the one Bézout's identity made for $\mathbb{Z}$, and the proof is Euclid's algorithm turned into an induction — on $\beta(b)$, which is a natural number and so may be inducted on even though $R$ itself carries no order. If $b = 0$ then $a$ divides both and is the answer. Otherwise divide $a$ by $b$; if the remainder is $0$ then $b$ divides $a$ and $b$ is the answer. If not, the remainder has strictly smaller $\beta$-value, so the inductive hypothesis supplies a greatest common divisor of $b$ and $r$ — and the passing-to-the-remainder argument, which used only the arithmetic of divisibility, shows that it is one for $a$ and $b$ as well. The combination is then carried along: substituting $r = a - qb$ into the expression for $d$ in terms of $b$ and $r$ produces one in terms of $a$ and $b$.
+The statement is the one Bézout's identity made for $\mathbb{Z}$, and the proof is Euclid's algorithm turned into an induction on $\beta(b)$, which is a natural number and so may be inducted on even though $R$ itself carries no order. If $b = 0$ then $a$ divides both and is the answer. Otherwise divide $a$ by $b$; if the remainder is $0$ then $b$ divides $a$ and $b$ is the answer. If not, the remainder has strictly smaller $\beta$-value, so the inductive hypothesis supplies a greatest common divisor of $b$ and $r$, and the passing-to-the-remainder argument, which used only the arithmetic of divisibility, shows that it is one for $a$ and $b$ as well. The combination is then carried along: substituting $r = a - qb$ into the expression for $d$ in terms of $b$ and $r$ produces one in terms of $a$ and $b$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1251,7 +1251,7 @@ Let $R$ be a Euclidean ring. Then every [ideal](/courses/analysis-i/lesson-10#de
 </TheoremBlock>
 
 <DiscussionBlock>
-An ideal is a set, and to show it is $(a)$ one must produce the $a$. The only thing available to choose by is the $\beta$-value, which lands in $\mathbb{N}_0$, so [well-ordering](/courses/analysis-i/lesson-6#thm-6-5) picks an element of least $\beta$-value — provided the ideal has a non-zero element at all, the zero ideal being $(0)$ already. That element generates: for any $b$ in the ideal, dividing $b$ by $a$ leaves a remainder that is again in the ideal, being $b$ minus a multiple of $a$, and whose $\beta$-value would be smaller than the least. So the remainder is $0$ and $b$ is a multiple of $a$.
+To show an ideal is $(a)$ we must find $a$. The $\beta$-value lands in $\mathbb{N}_0$, so [well-ordering](/courses/analysis-i/lesson-6#thm-6-5) picks an element of least $\beta$-value, provided the ideal has a non-zero element (the zero ideal is $(0)$ already). That element generates: for any $b$ in the ideal, dividing $b$ by $a$ leaves a remainder that is again in the ideal, being $b$ minus a multiple of $a$, and whose $\beta$-value would be smaller than the least. So the remainder is $0$ and $b$ is a multiple of $a$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1264,7 +1264,7 @@ Conversely let $b \in \mathfrak{a}$ and write $b = qa + r$ with $r = 0$ or $\bet
 
 ## Irreducible and Prime
 
-Two notions of indecomposability part company in a general integral domain, and it takes a principal ideal domain to reunite them.
+In a general integral domain two notions of indecomposability differ, and they agree when every ideal is principal.
 
 <DefinitionBlock title="Associates, irreducible, prime">
 Let $R$ be an integral domain, with units as defined above. Two non-zero $a, b \in R$ are **associated** if $b = ua$ for a unit $u$. A non-zero non-unit $p$ is
@@ -1281,9 +1281,9 @@ Let $R$ be an integral domain.
 </PropositionBlock>
 
 <DiscussionBlock>
-For the first, let $p$ be prime and $p = xy$. Then $p$ divides the product $xy$, so it divides one factor, say $x$; but $x$ also divides $p$, so the two are associated and the other factor $y$ must be a unit. The argument that mutual divisibility forces associates is short and worth having: from $b = q_1a$ and $a = q_2b$ one gets $a = q_2q_1a$, so $(1 - q_1q_2)a = 0$, and $a \neq 0$ with no zero divisors gives $q_1q_2 = 1$.
+For the first, let $p$ be prime and $p = xy$. Then $p$ divides the product $xy$, so it divides one factor, say $x$; but $x$ also divides $p$, so the two are associated and the other factor $y$ must be a unit. Mutual divisibility forces associates: from $b = q_1a$ and $a = q_2b$ one gets $a = q_2q_1a$, so $(1 - q_1q_2)a = 0$, and $a \neq 0$ with no zero divisors gives $q_1q_2 = 1$.
 
-The second is where principality is spent. Let $p$ be irreducible with $p \mid ab$ and $p \nmid b$. The ideal $(p, b)$ is principal, say $(d)$; then $d \mid p$, so irreducibility makes $d$ a unit or an associate of $p$ — and an associate would give $p \mid b$, which is excluded. So $d$ is a unit, the ideal is everything, and $1 = rp + sb$ for some $r, s$. Multiplying by $a$ writes $a$ as $rap + sab$, both terms divisible by $p$. That is Bézout's argument again, with the ideal doing the work the identity did in $\mathbb{Z}$.
+The second uses principality. Let $p$ be irreducible with $p \mid ab$ and $p \nmid b$. The ideal $(p, b)$ is principal, say $(d)$; then $d \mid p$, so irreducibility makes $d$ a unit or an associate of $p$, and an associate would give $p \mid b$, which is excluded. So $d$ is a unit, the ideal is everything, and $1 = rp + sb$ for some $r, s$. Multiplying by $a$ writes $a$ as $rap + sab$, both terms divisible by $p$. That is Bézout's argument again, with the principal ideal in place of Bézout's identity.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1299,11 +1299,11 @@ Both terms are divisible by $p$, the first visibly and the second because $p \mi
 </ProofBlock>
 
 <RemarkBlock title="Primes in the integers">
-In $\mathbb{Z}$ every ideal is principal, so the two notions coincide and both agree with the [prime numbers](/courses/analysis-i/lesson-10#def-10-19) of the last chapter — with one difference of convention. A prime *element* of $\mathbb{Z}$ is anything associated to a prime number, so $-2$ and $-3$ are prime elements; by *prime number* one traditionally means only the positive ones, $2, 3, 5, 7, \ldots$. And $1$ is not a prime number precisely because a prime element is required not to be a unit.
+In $\mathbb{Z}$ every ideal is principal, so the two notions coincide and both agree with the [prime numbers](/courses/analysis-i/lesson-10#def-10-19) of the last chapter, with one difference of convention. A prime *element* of $\mathbb{Z}$ is anything associated to a prime number, so $-2$ and $-3$ are prime elements; by *prime number* one traditionally means only the positive ones, $2, 3, 5, 7, \ldots$. And $1$ is not a prime number precisely because a prime element is required not to be a unit.
 </RemarkBlock>
 
 <RemarkBlock title="Where they differ">
-The hypothesis in the second part cannot be dropped. In the integral domain $\mathbb{Z}[\sqrt{-3}]$ of numbers $m + n\sqrt{-3}$, the element $2$ is irreducible but not prime: $2 \mid 4$ and $4 = (1 + \sqrt{-3})(1 - \sqrt{-3})$, while $2$ divides neither factor. Unique factorisation fails there for exactly that reason, and $4$ has two genuinely different factorisations into irreducibles.
+The hypothesis in the second part cannot be dropped. In the integral domain $\mathbb{Z}[\sqrt{-3}]$ of numbers $m + n\sqrt{-3}$, the element $2$ is irreducible but not prime: $2 \mid 4$ and $4 = (1 + \sqrt{-3})(1 - \sqrt{-3})$, while $2$ divides neither factor. Unique factorisation fails there for exactly that reason, and $4$ has two different factorisations into irreducibles.
 </RemarkBlock>
 
 <TheoremBlock title="Divisor chains terminate">
@@ -1311,7 +1311,7 @@ Let $R$ be an integral domain in which every ideal is principal, and let $a_0, a
 </TheoremBlock>
 
 <DiscussionBlock>
-Divisibility running one way is inclusion of principal ideals running the other, so the chain of elements becomes an ascending chain of ideals $(a_0) \subset (a_1) \subset \cdots$. The union of an ascending chain of ideals is an ideal — the only thing to check is that two elements of the union lie in a common member, which holds because the chain is ascending — and principality makes that union $(d)$ for some $d$. But $d$, lying in the union, lies in some $(a_{j_0})$, and from there on the ideals are trapped between $(a_{j_0})$ and $(d)$ and so all equal. Equal principal ideals mean associated generators.
+Divisibility running one way is inclusion of principal ideals running the other, so the chain of elements becomes an ascending chain of ideals $(a_0) \subset (a_1) \subset \cdots$. The union of an ascending chain of ideals is an ideal (the only thing to check is that two elements of the union lie in a common member, which holds because the chain is ascending), and principality makes that union $(d)$ for some $d$. But $d$, lying in the union, lies in some $(a_{j_0})$, and from there on the ideals are trapped between $(a_{j_0})$ and $(d)$ and so all equal. Equal principal ideals mean associated generators.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1333,7 +1333,7 @@ Let $R$ be an integral domain in which every ideal is principal. Then every non-
 <ProofBlock>
 For existence, suppose some non-zero non-unit $a$ is not a product of irreducibles. Then $a$ is not itself irreducible, so $a = a_0a_1$ with both factors non-units, and at least one of them again fails to be such a product. Repeating produces an infinite chain of proper divisors, none associated to its predecessor, contradicting the theorem on divisor chains. So every non-zero non-unit is a product of irreducibles, which by the proposition are prime.
 
-For uniqueness, let $a = p_1 \cdots p_r = q_1 \cdots q_s$ with all factors prime and $r \geqslant s$, and induct on $r$. At $r = 1$ primality forces $s = 1$ and $p_1 = q_1$. For the step, $p_r$ divides $q_1 \cdots q_s$, so $p_r \mid q_\sigma$ for some $\sigma$; both being irreducible, $q_\sigma = up_r$ for a unit $u$. Cancelling $p_r$ — legitimate since $R$ has no zero divisors — leaves two factorisations of a product of $r-1$ primes, to which the hypothesis applies.
+For uniqueness, let $a = p_1 \cdots p_r = q_1 \cdots q_s$ with all factors prime and $r \geqslant s$, and induct on $r$. At $r = 1$ primality forces $s = 1$ and $p_1 = q_1$. For the step, $p_r$ divides $q_1 \cdots q_s$, so $p_r \mid q_\sigma$ for some $\sigma$; both being irreducible, $q_\sigma = up_r$ for a unit $u$. Cancelling $p_r$ (allowed since $R$ has no zero divisors) leaves two factorisations of a product of $r-1$ primes, to which the hypothesis applies.
 </ProofBlock>
 
 The fundamental theorem of arithmetic is now the case $R = \mathbb{Z}$, whose ideals are principal because $\mathbb{Z}$ is Euclidean. The same corollary applies to $\mathbb{K}[x]$, where the primes are called **irreducible polynomials**.
@@ -1355,7 +1355,7 @@ One writes $|x|$ for $\varphi(x)$ when no confusion arises.
 <ExampleBlock title="Three valuations">
 Every ordered field is valued by its own absolute value, the three conditions being the proposition proved above. Every field carries the **trivial** valuation, $|x| = 1$ for $x \neq 0$ and $|0| = 0$.
 
-Less obviously, $\mathbb{Q}$ carries one valuation for each prime. Fix $p$; by unique factorisation every non-zero rational is uniquely $\frac{a}{b}p^n$ with $n \in \mathbb{Z}$ and $p$ dividing neither $a$ nor $b$. Setting $|x|_p \defeq p^{-n}$ and $|0|_p \defeq 0$ gives a valuation, the **$p$-adic** one, which satisfies the sharper inequality $|x_1 + x_2|_p \leqslant \max\{|x_1|_p, |x_2|_p\}$. In it, a number is *small* when it is divisible by a high power of $p$ — a notion of size with nothing to do with the order.
+Less obviously, $\mathbb{Q}$ carries one valuation for each prime. Fix $p$; by unique factorisation every non-zero rational is uniquely $\frac{a}{b}p^n$ with $n \in \mathbb{Z}$ and $p$ dividing neither $a$ nor $b$. Setting $|x|_p \defeq p^{-n}$ and $|0|_p \defeq 0$ gives a valuation, the **$p$-adic** one, which satisfies the sharper inequality $|x_1 + x_2|_p \leqslant \max\{|x_1|_p, |x_2|_p\}$. In it, a number is *small* when it is divisible by a high power of $p$, a notion of size unrelated to the order.
 </ExampleBlock>
 
 <PropositionBlock title="Rules for a valuation">
@@ -1363,7 +1363,7 @@ Let $\varphi$ be a valuation on $\mathbb{K}$. Then $|1| = 1$, $|-x| = |x|$, $|x^
 </PropositionBlock>
 
 <DiscussionBlock>
-Each is squeezed out of multiplicativity, since that is the only condition that lets one value be computed from another. From $|1||1| = |1 \cdot 1| = |1|$ and $|1| \neq 0$ we get $|1| = 1$; the same computation on $|-1|$ gives $|-1|^2 = 1$, and positivity picks $|-1| = 1$, whence $|-x| = |x|$. Inverses follow from $|x||x^{-1}| = |1| = 1$. The reverse triangle inequality is the ordinary one applied twice, exactly as it was for the absolute value.
+Each follows from multiplicativity. From $|1||1| = |1 \cdot 1| = |1|$ and $|1| \neq 0$ we get $|1| = 1$; the same computation on $|-1|$ gives $|-1|^2 = 1$, and positivity picks $|-1| = 1$, whence $|-x| = |x|$. Inverses follow from $|x||x^{-1}| = |1| = 1$. The reverse triangle inequality is the ordinary one applied twice, exactly as it was for the absolute value.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1382,10 +1382,10 @@ Let $\mathbb{K}$ be a finite field and $\varphi$ a valuation on it. Then $\varph
 Let $x \neq 0$. The powers $x, x^2, x^3, \ldots$ lie in the finite set $\mathbb{K} \setminus \{0\}$, so two coincide and some $x^n = 1$ with $n \in \mathbb{N}$. Then $|x|^n = |1| = 1$. If $|x| > 1$ then $|x|^n > 1$ for every $n$, and if $|x| < 1$ then $|x|^n < 1$; both contradict $|x|^n = 1$. So $|x| = 1$.
 </ProofBlock>
 
-An ordered field can have no square root of $-1$, since squares are positive. Adjoining one costs the order, and nothing else.
+An ordered field can have no square root of $-1$, since squares are positive. We can adjoin one if we give up the order.
 
 <TheoremBlock title="Adjoining a square root of minus one">
-Let $\mathbb{K}_0$ be a field in which $a^2 + b^2 \neq 0$ whenever $(a,b) \neq (0,0)$ — an ordered field, for instance. Then $\mathbb{K} \defeq \mathbb{K}_0 \times \mathbb{K}_0$ is a field under
+Let $\mathbb{K}_0$ be a field in which $a^2 + b^2 \neq 0$ whenever $(a,b) \neq (0,0)$, for instance an ordered field. Then $\mathbb{K} \defeq \mathbb{K}_0 \times \mathbb{K}_0$ is a field under
 
 $$
 (a_1,b_1) + (a_2,b_2) \defeq (a_1 + a_2, \; b_1 + b_2),
@@ -1397,7 +1397,7 @@ Writing $a$ for $(a,0)$ and $i$ for $(0,1)$, every element is uniquely $a + bi$ 
 </TheoremBlock>
 
 <DiscussionBlock>
-Addition is coordinatewise, so the additive group is free. The multiplication is the one forced by insisting on distributivity and $i^2 = -1$, and its commutativity, associativity and distributivity are computations in $\mathbb{K}_0$ with no idea in them. The one clause needing thought is inverses, and the trick is the conjugate: multiplying $(a,b)$ by $(a,-b)$ gives $(a^2 + b^2, 0)$, a non-zero element of the embedded copy of $\mathbb{K}_0$ whenever $(a,b) \neq (0,0)$ — which is exactly the hypothesis, and exactly what fails without it. Dividing by that scalar produces the inverse. Unorderability is then one line: in an ordered field every square is positive, so $i^2 = -1$ would make $-1$ positive, while $1$ is positive too.
+Addition is coordinatewise, so the additive group is immediate. The multiplication is the one forced by insisting on distributivity and $i^2 = -1$, and its commutativity, associativity and distributivity are computations in $\mathbb{K}_0$. The one clause needing thought is inverses, and we use the conjugate: multiplying $(a,b)$ by $(a,-b)$ gives $(a^2 + b^2, 0)$, a non-zero element of the embedded copy of $\mathbb{K}_0$ whenever $(a,b) \neq (0,0)$, by the hypothesis. Dividing by that scalar produces the inverse. Unorderability is then one line: in an ordered field every square is positive, so $i^2 = -1$ would make $-1$ positive, while $1$ is positive too.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1423,7 +1423,7 @@ Applying the theorem to $\mathbb{K}_0 = \mathbb{Q}$ gives the field $\mathbb{Q}[
 </DefinitionBlock>
 
 <RemarkBlock title="The complex numbers">
-The same theorem applied to the real numbers gives $\mathbb{C}$, and we cannot apply it: the reals have not been built, and building them is where analysis starts. Everything else transfers. The quantity $c\overline{c} = a^2 + b^2$ is non-negative, so over a field in which positive elements have square roots one may define $|c| \defeq \sqrt{c\overline{c}}$ and check that it is a valuation — which is the sense in which $\mathbb{C}$ is a valued field but never an ordered one. Over $\mathbb{Q}[i]$ that square root need not exist inside the field, so the valuation there takes its values outside; the definition of a valued field was stated with a separate value field $\mathbb{K}_0$ for exactly this reason.
+The same theorem applied to the real numbers gives $\mathbb{C}$, and we cannot apply it: the reals have not been built, and building them is where analysis starts. Everything else transfers. The quantity $c\overline{c} = a^2 + b^2$ is non-negative, so over a field in which positive elements have square roots one may define $|c| \defeq \sqrt{c\overline{c}}$ and check that it is a valuation; so $\mathbb{C}$ is a valued field but not an ordered one. Over $\mathbb{Q}[i]$ that square root need not exist inside the field, so the valuation there takes its values outside; the definition of a valued field was stated with a separate value field $\mathbb{K}_0$ for exactly this reason.
 </RemarkBlock>
 
 <ProblemBlock>

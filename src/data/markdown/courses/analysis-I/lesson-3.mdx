@@ -47,7 +47,7 @@ If $A$ is a set, then $A$ is also an object. In particular, a box $A$ is itself 
 </AxiomBlock>
 
 <RemarkBlock>
-Georg Cantor built set theory on that move somewhere between 1870 and 1890, taking the totality of objects sharing a given property to be one new object. The subject so founded divides into two: a first-order study of the sets themselves, and a higher-order study that turns upon the first to ask how far such knowledge can reach, where it shades into metamathematics, (we wont study this far). The creation itself irritated his contemporaries, for such an object might be infinite, and to enclose an infinity within a single box was more than most would grant.
+Georg Cantor built set theory on that move somewhere between 1870 and 1890, taking the totality of objects sharing a given property to be one new object. The subject so founded divides into two: a first-order study of the sets themselves, and a higher-order study that turns upon the first to ask how far such knowledge can reach, where it shades into metamathematics, (we wont study this far). Many of his contemporaries objected, since such an object might be infinite.
 </RemarkBlock>
 
 
@@ -150,7 +150,7 @@ We can ask a few questions, like what the elements of $R$ are. Any of the sets w
 1. Suppose $R \in R$. The defining property of $R$ tells us that each of its elements is a set which does not have itself as an element, so $R \notin R$.
 2. Suppose $R \notin R$. Then $R$ is a set which does not have itself as an element, and that is the defining property, so $R \in R$.
 
-Each assumption gives us its own negation, so $R \in R \iff R \notin R$. Nothing behaves this way, and the fault is not with $R$ but with the notation that produced it: we let the predicate range over everything at once.
+Each assumption gives us its own negation, so $R \in R \iff R \notin R$. No statement is equivalent to its own negation, so the fault is with the notation that produced $R$: we let the predicate range over everything at once.
 
 <ProblemBlock>
 Is $\{x \mid x \neq x\}$ a paradoxical set? Say why or why not; (b) does it have any elements?
@@ -208,7 +208,7 @@ The hypothesis names a set but says nothing about its elements, so we can neithe
 Let $A$ be a set. By <Ref to="ax-3-4" />, $B = \{x \in A \mid x \neq x\}$ is a set, and $x \in B \iff x \in A \land x \neq x$ for every object $x$. Since $x = x$ for every object, $x \neq x$ is $\bot$, and $x \notin B$. As $x$ was arbitrary, $B$ has no elements.
 </ProofBlock>
 
-The gain from restricting the notation is a set theory that does not fall over. What we give up is the set of everything.
+Restricting the notation avoids the paradox. The cost is that there is no set of everything.
 
 <PropositionBlock title="No set of all sets">
 There is no set $V$ such that every set is an element of $V$, that is, $\neg\exists V\,\forall X\,(X \in V)$, with $X$ ranging over sets.
@@ -224,7 +224,7 @@ Suppose $V$ is a set containing every set. By <Ref to="ax-3-4" />, $R = \{x \in 
 
 ## Pairs
 
-Were these the only axioms we had, set theory would be a paper thin subject: <Ref to="ax-3-1" /> gives us the empty set, and <Ref to="ax-3-4" /> only ever carves into a set we are already holding, so every set we could name would be empty. The axioms below build.
+Were these the only axioms we had, set theory would be a paper thin subject: <Ref to="ax-3-1" /> gives us the empty set, and <Ref to="ax-3-4" /> only ever carves into a set we are already holding, so every set we could name would be empty. The axioms below build new sets.
 
 <AxiomBlock title="Pairing">
 For any two objects there is a set containing exactly those two, $\forall x\,\forall y\,\exists z\,\forall w\,(w \in z \iff (w = x \lor w = y))$.
@@ -340,7 +340,7 @@ Let $A$, $A'$ and $B$ be sets with $A = A'$. Then $A \cup B = A' \cup B$.
 </PropositionBlock>
 
 <DiscussionBlock>
-An operation on sets should not depend on how we happened to name its arguments, and the criterion of <Ref to="prop-3-7" /> is what secures that here: membership in $A \cup B$ is decided by membership in $A$ and in $B$, and $A = A'$ makes membership in $A$ and in $A'$ the same question. So the two unions meet the same criterion at every object, and <Ref to="ax-3-3" /> does the rest.
+An operation on sets should not depend on how we happened to name its arguments, and the criterion of <Ref to="prop-3-7" /> ensures this here: membership in $A \cup B$ is decided by membership in $A$ and in $B$, and $A = A'$ makes membership in $A$ and in $A'$ the same question. So the two unions meet the same criterion at every object, and <Ref to="ax-3-3" /> gives the equality.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -375,7 +375,7 @@ Let $a$ and $b$ be objects and let $A$, $B$ and $C$ be sets. Then
 </PropositionBlock>
 
 <DiscussionBlock>
-Every claim is an equality of sets, so by <Ref to="ax-3-3" /> each is a biconditional at an arbitrary object $x$, and <Ref to="prop-3-7" /> turns each side into a disjunction of memberships. What is left is a propositional identity in each case: Commutativity of $\lor$ for the second claim, Associativity for the third, and for the fourth, Idempotence for $A \cup A$ together with the [axiom of Identity](/courses/analysis-i/lesson-1#1-equivalence-proofs) for the two involving $\emptyset$, since $x \in \emptyset$ is $\bot$ by <Ref to="ax-3-1" />. The first claim is the one that reaches back further: <Ref to="ax-3-5" /> gives $x = a \lor x = b$ on the left, and <Ref to="prop-3-6" /> reads each singleton on the right as a single equation, so the two sides meet at the same disjunction.
+Every claim is an equality of sets, so by <Ref to="ax-3-3" /> each is a biconditional at an arbitrary object $x$, and <Ref to="prop-3-7" /> turns each side into a disjunction of memberships. What is left is a propositional identity in each case: Commutativity of $\lor$ for the second claim, Associativity for the third, and for the fourth, Idempotence for $A \cup A$ together with the [axiom of Identity](/courses/analysis-i/lesson-1#1-equivalence-proofs) for the two involving $\emptyset$, since $x \in \emptyset$ is $\bot$ by <Ref to="ax-3-1" />. The first claim uses earlier results: <Ref to="ax-3-5" /> gives $x = a \lor x = b$ on the left, and <Ref to="prop-3-6" /> reads each singleton on the right as a single equation, so the two sides meet at the same disjunction.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -426,7 +426,7 @@ Let $a$, $b$, $c$ be objects. We write $\{a, b, c\}$ for $\{a\} \cup \{b\} \cup 
 The set $\{1, 2\} \cup \{2, 3\}$ holds those objects lying in $\{1,2\}$, or in $\{2,3\}$, or in both, which are $1$, $2$ and $3$. So $\{1, 2\} \cup \{2, 3\} = \{1, 2, 3\}$.
 </ExampleBlock>
 
-The phrase "and so on" is doing work we cannot yet justify. Writing a set of $n$ objects for an unspecified $n$ means iterating the construction $n$ times, and we have not said what iterating a construction a given number of times amounts to; a set of infinitely many objects is further out of reach still. Later axioms will build sets that large.
+The phrase "and so on" cannot yet be justified. Writing a set of $n$ objects for an unspecified $n$ means iterating the construction $n$ times, and we have not said what iterating a construction a given number of times amounts to; a set of infinitely many objects is further out of reach still. Later axioms will build sets that large.
 
 <ProblemBlock>
 Let $A$ be a set. Show that $\bigcup \{A\} = A$.
@@ -459,7 +459,7 @@ Let $A$, $B$ and $C$ be sets. If $A \subset B$ and $B \subset C$, then $A \subse
 </PropositionBlock>
 
 <DiscussionBlock>
-The conclusion $A \subset C$ is itself a universally quantified implication, so we assume $x \in A$ for an arbitrary object $x$ and must reach $x \in C$. The definition of subset is the only tool needed: $A \subset B$ trades membership in $A$ for membership in $B$, and $B \subset C$ trades membership in $B$ for membership in $C$, so the element walks through $B$.
+The conclusion $A \subset C$ is itself a universally quantified implication, so we assume $x \in A$ for an arbitrary object $x$ and must reach $x \in C$. The definition of subset is the only tool needed: $A \subset B$ trades membership in $A$ for membership in $B$, and $B \subset C$ trades membership in $B$ for membership in $C$, so $x$ is carried into $B$ and then into $C$.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -486,7 +486,7 @@ Let $A$ and $B$ be sets. If $A \subset B$ and $B \subset A$, then $A = B$.
 </PropositionBlock>
 
 <DiscussionBlock>
-By <Ref to="ax-3-3" /> the conclusion is a biconditional at an arbitrary object $x$, and by the [defining equivalence of the biconditional](/courses/analysis-i/lesson-1#1-equivalence-proofs) that biconditional is the conjunction of two implications. Those two implications are exactly what the two inclusions say, so the hypotheses deliver the conclusion once we have unfolded both sides into their logical form.
+By <Ref to="ax-3-3" /> the conclusion is a biconditional at an arbitrary object $x$, and by the [defining equivalence of the biconditional](/courses/analysis-i/lesson-1#1-equivalence-proofs) that biconditional is the conjunction of two implications. Those two implications are exactly what the two inclusions say, so the hypotheses give the conclusion once both sides are unfolded into their logical form.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -554,7 +554,7 @@ $$
 the set of those objects lying in every member of $A$.
 </DefinitionBlock>
 
-Carving out of $\bigcup A$ rather than out of nothing is what makes the definition legitimate: an object lying in every member of $A$ lies in some member, so it was in $\bigcup A$ to begin with. It also decides the one case where a naive reading would misbehave. Every object vacuously lies in every member of $\emptyset$, so "the objects lying in every member of $\emptyset$" would be everything there is, which <Ref to="prop-3-5" /> forbids; carving out of $\bigcup \emptyset = \emptyset$ gives $\bigcap \emptyset = \emptyset$ instead.
+The definition carves out of $\bigcup A$, which makes it legitimate: an object lying in every member of $A$ lies in some member, so it was in $\bigcup A$ to begin with. It also settles the case $A = \emptyset$. Every object vacuously lies in every member of $\emptyset$, so "the objects lying in every member of $\emptyset$" would be everything there is, which <Ref to="prop-3-5" /> forbids; carving out of $\bigcup \emptyset = \emptyset$ gives $\bigcap \emptyset = \emptyset$ instead.
 
 <ProblemBlock>
 Prove that last sentence.
@@ -565,7 +565,7 @@ Let $S$ and $T$ be sets. Then $\bigcap \{S, T\} = S \cap T$.
 </PropositionBlock>
 
 <DiscussionBlock>
-This is the counterpart of $\bigcup \{S, T\} = S \cup T$: <Ref to="ax-3-3" /> makes it a biconditional at an arbitrary $x$, and <Ref to="ax-3-5" /> says the only members of $\{S, T\}$ are $S$ and $T$. So the bounded universal claim $\forall C \in \{S, T\}\,(x \in C)$ has just two instances, and a universal quantifier over two cases is the conjunction of them, which is the criterion for $S \cap T$. The membership in $\bigcup \{S, T\}$ that the definition also demands comes free, since anything in both sets is in one of them.
+This is the counterpart of $\bigcup \{S, T\} = S \cup T$: <Ref to="ax-3-3" /> makes it a biconditional at an arbitrary $x$, and <Ref to="ax-3-5" /> says the only members of $\{S, T\}$ are $S$ and $T$. So the bounded universal claim $\forall C \in \{S, T\}\,(x \in C)$ has just two instances, and a universal quantifier over two cases is the conjunction of them, which is the criterion for $S \cap T$. The membership in $\bigcup \{S, T\}$ that the definition also demands is automatic, since anything in both sets is in one of them.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -626,7 +626,7 @@ Let $L$ be a set. The following are equivalent.
 </TheoremBlock>
 
 <DiscussionBlock>
-Four statements would ordinarily need twelve implications, but a loop is enough: we prove the chain $1 \implies 2 \implies 3 \implies 4 \implies 1$, and every statement then reaches every other by going round. Step $1 \implies 2$ is an equality of sets, so it is two inclusions, one of which we already have from <Ref to="prop-3-13" />. Step $2 \implies 3$ has no object to point at, so it goes by contradiction, and the case $M = \emptyset$ is what collapses it. Step $3 \implies 4$ is again two inclusions, and the work is splitting the "or" in $x \in M \cup L$, where the second alternative is ruled out by the hypothesis. Step $4 \implies 1$ is a single inclusion, read off <Ref to="prop-3-13" /> and the hypothesis.
+Four statements would ordinarily need twelve implications, but a loop is enough: we prove the chain $1 \implies 2 \implies 3 \implies 4 \implies 1$, and every statement then reaches every other by going round. Step $1 \implies 2$ is an equality of sets, so it is two inclusions, one of which we already have from <Ref to="prop-3-13" />. Step $2 \implies 3$ has no object to point at, so it goes by contradiction, using the case $M = \emptyset$. Step $3 \implies 4$ is again two inclusions, and the work is splitting the "or" in $x \in M \cup L$, where the second alternative is ruled out by the hypothesis. Step $4 \implies 1$ is a single inclusion, read off <Ref to="prop-3-13" /> and the hypothesis.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -674,14 +674,14 @@ $\{1, 2, 3, 4\} \setminus \{2, 4, 6\} = \{1, 3\}$. The set being removed need no
 With complements taken in $S$, what are $\overline{S}$, $\overline{\emptyset}$ and $\overline{\overline{A}}$? Name the logic law behind the last one.
 </ProblemBlock>
 
-Complements breed negative statements like $x \notin A$, and the standard tool for proving those is [proof by contradiction](/courses/analysis-i/lesson-2#2-indirect-proofs): to show a statement true, assume its negation and derive a contradiction; the contradiction cannot stand, so the assumption was false and the statement we wanted holds.
+Complements produce negative statements like $x \notin A$, and the standard tool for proving those is [proof by contradiction](/courses/analysis-i/lesson-2#2-indirect-proofs): to show a statement true, assume its negation and derive a contradiction; the contradiction cannot stand, so the assumption was false and the statement we wanted holds.
 
 <PropositionBlock title="Complements reverse inclusion">
 Let $A, B \subset S$. If $A \subset B$, then $\overline{B} \subset \overline{A}$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The conclusion is a universally quantified implication, so we take $x \in \overline{B}$ and must reach $x \in \overline{A}$. Both memberships are negative statements by the definition of the complement, so what has to be shown is $x \notin A$ from $x \notin B$, and that is the [contrapositive](/courses/analysis-i/lesson-1#1-contrapositive-converse-and-inverse) of the implication $A \subset B$ hands us. Elementwise the same step is a contradiction: assume $x \in A$, push it through $A \subset B$ to $x \in B$, and collide with $x \notin B$.
+The conclusion is a universally quantified implication, so we take $x \in \overline{B}$ and must reach $x \in \overline{A}$. Both memberships are negative statements by the definition of the complement, so what has to be shown is $x \notin A$ from $x \notin B$, and that is the [contrapositive](/courses/analysis-i/lesson-1#1-contrapositive-converse-and-inverse) of the implication $A \subset B$ hands us. Elementwise the same step is a contradiction: assume $x \in A$, push it through $A \subset B$ to $x \in B$, which contradicts $x \notin B$.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -712,7 +712,7 @@ By now a dictionary has emerged: complement is $\neg$, intersection is $\land$, 
 
 Before taking complements of combinations we should check they may be taken at all. If $S$ and $T$ are subsets of $X$, then so are $S \cup T$ and $S \cap T$: an element of $S \cup T$ lies in $S$ or in $T$ and so in $X$ either way, and $S \cap T \subset S \subset X$ by <Ref to="prop-3-13" /> and <Ref to="prop-3-10" />. Complements of both are therefore defined in $X$.
 
-Feeding [De Morgan's laws](/courses/analysis-i/lesson-1#thm-1-6) through the dictionary produces their set-theoretic form: the complement bar breaks over $\cap$ and $\cup$, swapping one for the other.
+Translating [De Morgan's laws](/courses/analysis-i/lesson-1#thm-1-6) through the dictionary gives their form for sets: the complement of a union is the intersection of the complements, and the complement of an intersection is the union of the complements.
 
 <TheoremBlock title="De Morgan's laws for sets">
 Let $S$ and $T$ be subsets of an ambient set. Then
@@ -750,11 +750,11 @@ $$
 The biconditional holds for every $x$, so <Ref to="ax-3-3" /> gives $\overline{S \cup T} = \overline{S} \cap \overline{T}$.
 </ProofBlock>
 
-The set law is the logic law read through the dictionary, and the logical proof is barely more than the act of reading it.
+The set law is the logic law translated through the dictionary, and the logical proof is that translation.
 
 ### The Distributive Laws
 
-De Morgan's laws show union and intersection entangled through the complement; they also interact directly, one applied to the output of the other. The pattern is distribution, as with numbers, though sets are more even-handed about it: multiplication distributes over addition but not the other way round, while here each operation distributes over the other.
+Union and intersection also distribute over each other. For numbers, multiplication distributes over addition but not the other way round; for sets each operation distributes over the other.
 
 <TheoremBlock title="Distributive laws for sets">
 Let $S$, $T$ and $R$ be sets. Then
@@ -767,7 +767,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-We prove the first. It is an equality of sets, so two inclusions. For $S \cup (T \cap R) \subset (S \cup T) \cap (S \cup R)$ we assume $x \in S \cup (T \cap R)$; a union assumption is an "or", so we split into the cases $x \in S$ and $x \in T \cap R$, and in each we must put $x$ in both $S \cup T$ and $S \cup R$. For the reverse inclusion we assume $x \in (S \cup T) \cap (S \cup R)$, which hands us two "or" statements at once; the clean way through is to split on whether $x \in S$, since if not, each "or" is forced to its other option. The logical proof needs only the [axiom of Distributivity](/courses/analysis-i/lesson-1#1-equivalence-proofs) applied to the membership predicates.
+We prove the first. It is an equality of sets, so two inclusions. For $S \cup (T \cap R) \subset (S \cup T) \cap (S \cup R)$ we assume $x \in S \cup (T \cap R)$; a union assumption is an "or", so we split into the cases $x \in S$ and $x \in T \cap R$, and in each we must put $x$ in both $S \cup T$ and $S \cup R$. For the reverse inclusion we assume $x \in (S \cup T) \cap (S \cup R)$, which hands us two "or" statements at once; we split on whether $x \in S$, since if not, each "or" is forced to its other option. The logical proof needs only the [axiom of Distributivity](/courses/analysis-i/lesson-1#1-equivalence-proofs) applied to the membership predicates.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -791,7 +791,7 @@ $$
 By <Ref to="ax-3-3" /> we have the equality.
 </ProofBlock>
 
-The comparison is a habit by now: the elementwise proof of the second inclusion needed a small idea, splitting on whether $x \in S$, while the logical proof needed no ideas at all, only the table.
+The elementwise proof of the second inclusion needed an idea, splitting on whether $x \in S$, while the logical proof used only the table.
 
 <TheoremBlock title="The algebra of intersection">
 Let $A$, $B$ and $C$ be sets. Then
@@ -836,7 +836,7 @@ These identities, together with the complement laws, are what it means to say th
 
 ### Power Sets
 
-Sets collect objects, and nothing forbids those objects from being sets themselves: here we collect all the subsets of one set into a single set, a construction we will meet far more often than its modest definition suggests.
+Sets collect objects, and nothing forbids those objects from being sets themselves: here we collect all the subsets of one set into a single set.
 
 Collecting the subsets of $A$ is not a case of comprehension, since it does not carve out of a set already in hand: the subsets of $A$ are not among the elements of $A$, and there is no larger set on the table to cut them from. So the set has to be supplied.
 
@@ -937,7 +937,7 @@ z \in B \iff P(x, z) \text{ for some } x \in A.
 $$
 </AxiomBlock>
 
-The condition that each $x$ have at most one partner is what keeps the axiom honest. A statement free to pair one $x$ with many $y$ could sweep in everything in sight, and we would be back with the unrestricted notation and its paradox; tying each element to a single partner means every object in the new set is the partner of something in $A$, so nothing enters that $A$ did not put there.
+The condition that each $x$ have at most one partner is needed: if one $x$ could have many partners, the axiom could produce arbitrarily large collections and we would be back with the unrestricted notation and its paradox. With at most one partner each, every object in the new set is the partner of an element of $A$.
 
 <ExampleBlock>
 Take $A = \{3, 5, 9\}$ and let $P(x, y)$ be the statement $y = x + 1$. Each $x$ in $A$ has exactly one partner, so the axiom applies, and the set it hands back is $\{4, 6, 10\}$.
@@ -956,7 +956,7 @@ Let $A$ be a set and $Q$ a predicate. Then replacement alone produces a set whos
 </PropositionBlock>
 
 <DiscussionBlock>
-Replacement builds a set by transforming elements, while comprehension builds one by selecting them, so the work is to make a transformation do the selecting. We transform each element into itself, and only when $Q$ holds of it: the statement $P(x, y)$ saying "$x = y$ and $Q(x)$" pairs an element satisfying $Q$ with itself and leaves an element failing $Q$ with no partner at all. The at-most-one condition is then met for a reason worth noticing, since some elements have no partner rather than one, and the set of partners is exactly the set of elements we wanted to keep.
+Replacement builds a set by transforming elements, while comprehension builds one by selecting them, so we use a transformation to do the selecting. We transform each element into itself, and only when $Q$ holds of it: the statement $P(x, y)$ saying "$x = y$ and $Q(x)$" pairs an element satisfying $Q$ with itself and leaves an element failing $Q$ with no partner at all. The at-most-one condition holds because each element has one partner or none, and the set of partners is exactly the set of elements we wanted to keep.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -965,7 +965,7 @@ Let $P(x, y)$ be the statement "$x = y$ and $Q(x)$", and let $x \in A$. If $Q(x)
 Suppose $z \in B$. Then some $x \in A$ has $x = z$ and $Q(x)$, so $z \in A$ by substitution, and $Q(z)$ likewise. Conversely, if $z \in A$ and $Q(z)$, then $x = z$ is itself a witness, so $z \in B$. Hence $z \in B \iff (z \in A \land Q(z))$ for every object $z$, which is the criterion of $\{x \in A \mid Q(x)\}$.
 </ProofBlock>
 
-So <Ref to="ax-3-4" /> could have been left out. We keep it anyway, and that is an editorial choice rather than anything the proposition settles: the discussion of Russell's paradox turned on carving into a set we already hold, and it is the axiom we reach for constantly. The two also combine, so to build $\{f(x) : x \in A,\ P(x)\}$ we first form $\{x \in A \mid P(x)\}$ by comprehension and then apply replacement to it.
+So <Ref to="ax-3-4" /> could have been left out. We keep it anyway, by choice: the discussion of Russell's paradox turned on carving into a set we already hold, and it is the axiom we reach for constantly. The two also combine, so to build $\{f(x) : x \in A,\ P(x)\}$ we first form $\{x \in A \mid P(x)\}$ by comprehension and then apply replacement to it.
 
 <RemarkBlock>
 Replacement is a schema, as comprehension is: one axiom for each statement $P$, not a single statement quantifying over all of them.
@@ -973,7 +973,7 @@ Replacement is a schema, as comprehension is: one axiom for each statement $P$, 
 
 ## Regularity (Optional)
 
-Our set-builder notation was rejected for producing a set that could not exist. The damage runs further than that one set: unrestricted, the notation also hands us the collection of every object at once, and since sets are objects by <Ref to="ax-3-2" />, such a collection would contain itself. A box holding itself is not something the picture we started from can draw.
+Our set-builder notation was rejected for producing a set that could not exist. Unrestricted, the notation also gives the collection of every object at once, and since sets are objects by <Ref to="ax-3-2" />, such a collection would contain itself. The box picture has no place for a box that holds itself.
 
 The intuition that keeps this from happening is that objects come in stages. At the bottom sit the objects that are not sets at all, such as the number $37$. Above them sit the sets built only from those, like $\{3, 4, 7\}$ and $\emptyset$. Above those sit the sets built from everything so far, like $\{3, 4, 7, \{3, 4, 7\}\}$, and so on upward. A box at any stage holds only boxes opened at earlier stages, so no box ever ends up inside itself.
 
@@ -1001,7 +1001,7 @@ Use regularity, together with <Ref to="ax-3-5" />, to show that $A \notin A$ for
 Show, assuming the other axioms, that the unrestricted notation is equivalent to postulating a set $\Omega$ containing every object: if the notation is permitted then such an $\Omega$ exists, and if such an $\Omega$ exists then the notation is legitimate.
 </ProblemBlock>
 
-<Ref to="prob-3-17" /> is worth a second look once it is done. It says that for any set $A$ there is always an object outside $A$, namely $A$ itself, so we may always add one more element and form the larger set $A \cup \{A\}$. It also gives a second route to <Ref to="prop-3-5" />, since a set $\Omega$ holding every object would hold itself, which regularity forbids. We proved that proposition from comprehension alone, so the two arguments lean on nothing in common.
+<Ref to="prob-3-17" /> is worth a second look once it is done. It says that for any set $A$ there is always an object outside $A$, namely $A$ itself, so we may always add one more element and form the larger set $A \cup \{A\}$. It also gives a second route to <Ref to="prop-3-5" />, since a set $\Omega$ holding every object would hold itself, which regularity forbids. We proved that proposition from comprehension alone, so the two arguments use different axioms.
 
 **(REALLY OPTIONAL).** Taking a further look into $A$ to $A \cup \{A\}$: if we start from the empty set and apply it over and over we get
 

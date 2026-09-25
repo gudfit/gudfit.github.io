@@ -29,7 +29,7 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Operations and Semigroups
 
-The last chapter produced a set with a multiplication on it. The permutations of a set compose, the composite is again a permutation, the composition is associative, there is an identity, and every element has an inverse. Not one of those five facts mentions what a permutation *is*. This chapter keeps the five facts and throws the permutations away, and the surprise is how much survives: the arithmetic of $S_A$ turns out to be the arithmetic of a great many other things, and results proved once now hold everywhere at once.
+The last chapter produced a set with a multiplication on it. The permutations of a set compose, the composite is again a permutation, the composition is associative, there is an identity, and every element has an inverse. None of those five facts mentions what a permutation *is*. This chapter keeps the five facts and drops the permutations. Many other sets with an operation satisfy the same five facts, so a result proved from them holds for all of these at once.
 
 ## Operations
 
@@ -43,27 +43,27 @@ $$
 One writes $a * b$ for the value of $*$ at the [ordered pair](/courses/analysis-i/lesson-4#def-4-1) $(a, b)$. The pair $(S, *)$ is a set equipped with an operation.
 </DefinitionBlock>
 
-Two things are being asked for and only two. The first is that a value is named for *every* ordered pair of elements, which is what makes $*$ a function on all of $S \times S$. The second is that the value lands back in $S$, and one says that $S$ is **closed** under $*$. Writing $a * b$ instead of $*\bigl((a,b)\bigr)$ is a convenience of the eye; the object underneath is still a function, and two operations are equal exactly when they agree at every pair.
+Two things are asked for. The first is that a value is named for *every* ordered pair of elements, which is what makes $*$ a function on all of $S \times S$. The second is that the value lands back in $S$, and one says that $S$ is **closed** under $*$. Writing $a * b$ instead of $*\bigl((a,b)\bigr)$ is only notation; the object underneath is still a function, and two operations are equal exactly when they agree at every pair.
 
 <ExampleBlock title="Operations already in hand">
 1. $(\mathbb{N}_0, +)$ and $(\mathbb{N}_0, \cdot)$, with [addition](/courses/analysis-i/lesson-5#def-5-4) as built in the chapter on the natural numbers and multiplication as [defined](/courses/analysis-i/lesson-5#prob-5-9) in its problems. So are $(\mathbb{N}, +)$ and $(\mathbb{N}, \cdot)$, since a sum or product of positive numbers is [positive](/courses/analysis-i/lesson-5#prop-5-10).
 2. For a non-empty set $A$, the [Cartesian power](/courses/analysis-i/lesson-4#def-4-18) $A^A$, the set of all functions $A \to A$, carries [composition](/courses/analysis-i/lesson-4#def-4-14), $(f, g) \mapsto f \circ g$. Its subset $S_A$ of [permutations](/courses/analysis-i/lesson-8#def-8-1) is closed under the same operation, since [composition sends bijections to bijections](/courses/analysis-i/lesson-4#thm-4-2); that closure is what let us write $\sigma\lambda$ at all.
 3. For any set $X$, the [power set](/courses/analysis-i/lesson-3#def-3-13) $\mathcal{P}(X)$ carries both $\cup$ and $\cap$.
 4. On a [totally ordered](/courses/analysis-i/lesson-6#def-6-9) set $M$, the rule sending $(a, b)$ to whichever of $a$ and $b$ is the larger is an operation, since comparability names one of them and [antisymmetry](/courses/analysis-i/lesson-6#prop-6-3) makes the choice unambiguous when they are equal.
-5. On any non-empty $S$, the rule $a * b \defeq a$ — keep the left factor — is an operation.
+5. On any non-empty $S$, the rule $a * b \defeq a$ (keep the left factor) is an operation.
 </ExampleBlock>
 
 <ExampleBlock title="Two failures of closure">
 Call $n \in \mathbb{N}$ **prime** if $n > 1$ and the only $k \in \mathbb{N}$ dividing $n$ are $1$ and $n$, in the sense of [divisibility](/courses/analysis-i/lesson-6#prob-6-16). The primes are closed under neither addition nor multiplication: $3 + 5 = 8$ and $3 \cdot 5 = 15$, and neither is prime. Restricting $+$ or $\cdot$ to the primes therefore does not produce an operation on them, and the restricted function is not a function into the primes at all.
 
-The odd numbers show that the two can part company. They are closed under multiplication, since the [remainder classes](/courses/analysis-i/lesson-6#cor-6-4) write two odd numbers as $2j + 1$ and $2k + 1$, whose product is $2(2jk + j + k) + 1$; they are not closed under addition, since $1 + 1 = 2$.
+The odd numbers show that the two can differ. They are closed under multiplication, since the [remainder classes](/courses/analysis-i/lesson-6#cor-6-4) write two odd numbers as $2j + 1$ and $2k + 1$, whose product is $2(2jk + j + k) + 1$; they are not closed under addition, since $1 + 1 = 2$.
 </ExampleBlock>
 
 <DefinitionBlock title="Closed subsets">
 Let $*$ be an operation on $S$ and let $S' \subset S$ be non-empty. Then $S'$ is **closed** under $*$ if $a * b \in S'$ for all $a, b \in S'$. In that case the [restriction](/courses/analysis-i/lesson-4#def-4-8) of $*$ to $S' \times S'$ is an operation on $S'$, and $(S', *)$ is a **substructure** of $(S, *)$.
 </DefinitionBlock>
 
-Closure is the whole of what must be checked, and it is checked by an inclusion. Every named structure below — semigroup, group, subgroup — is this definition with further conditions piled on, and the further conditions are always inherited or always need checking, never something in between.
+Closure is all that must be checked. Every named structure below (semigroup, group, subgroup) is this definition with further conditions added, and each further condition is either always inherited or always needs checking.
 
 <ExampleBlock title="A substructure of the natural numbers">
 Fix $\ell \in \mathbb{N}$ and let $\ell\mathbb{N}_0 \defeq \{n \in \mathbb{N}_0 \mid n = \ell k \text{ for some } k \in \mathbb{N}_0\}$ be the multiples of $\ell$. If $n = \ell k$ and $m = \ell j$ then $n + m = \ell(k + j)$ by [distributivity](/courses/analysis-i/lesson-5#prob-5-10) and $n \cdot m = \ell(k \cdot \ell \cdot j)$, so $\ell\mathbb{N}_0$ is closed under both operations and is a substructure of $(\mathbb{N}_0, +)$ and of $(\mathbb{N}_0, \cdot)$.
@@ -78,15 +78,15 @@ Let $*$ be an operation on $S$.
 2. The operation is **commutative** if $a * b = b * a$ for all $a, b \in S$. A commutative semigroup is also called **abelian**.
 </DefinitionBlock>
 
-Both conditions are equalities required to hold identically, so both are inherited by every substructure: a law true of all elements of $S$ is in particular true of all elements of a subset. That is the first dividend of stating things this way, and it is claimed once here rather than re-checked in each example.
+Both conditions are equalities required to hold identically, so both are inherited by every substructure: a law true of all elements of $S$ is in particular true of all elements of a subset. We note this once here rather than re-checking it in each example.
 
 <ExampleBlock title="Which of them associate">
 Addition and multiplication on $\mathbb{N}_0$ are associative and commutative by the [laws of addition](/courses/analysis-i/lesson-5#thm-5-8) and the corresponding [laws of multiplication](/courses/analysis-i/lesson-5#prob-5-10). Composition on $A^A$ is associative by the [theorem on associativity of composition](/courses/analysis-i/lesson-4#thm-4-1), so $A^A$ and $S_A$ are semigroups under $\circ$. Union and intersection on $\mathcal{P}(X)$ are associative and commutative by the [basic properties of unions](/courses/analysis-i/lesson-3#prop-3-9) and by [the algebra of intersection](/courses/analysis-i/lesson-3#thm-3-5). Taking the larger of two elements of a totally ordered set is associative and commutative, both sides of each law naming the largest of the elements involved.
 
-Keeping the left factor, $a * b \defeq a$, is associative — both $(a * b) * c$ and $a * (b * c)$ are $a$ — and is not commutative as soon as $S$ has two distinct points.
+Keeping the left factor, $a * b \defeq a$, is associative, since both $(a * b) * c$ and $a * (b * c)$ are $a$, and is not commutative as soon as $S$ has two distinct points.
 </ExampleBlock>
 
-Composition is the standing reminder that the two conditions are independent. It is associative on every $A^A$, and already in $S_3$ there are permutations with $\sigma\lambda \neq \lambda\sigma$, as the [worked product](/courses/analysis-i/lesson-8#def-8-5) of the last chapter showed in $S_4$. Associativity is the condition that pays, and the next theorem is what it buys.
+Composition shows that the two conditions are independent. It is associative on every $A^A$, and already in $S_3$ there are permutations with $\sigma\lambda \neq \lambda\sigma$, as the [worked product](/courses/analysis-i/lesson-8#def-8-5) of the last chapter showed in $S_4$. Associativity is the more useful of the two, because of the next theorem.
 
 ## Products of Many Factors
 
@@ -115,7 +115,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-This is the theorem on [general associativity and neighbour swaps](/courses/analysis-i/lesson-6#thm-6-13) with $+$ replaced by $*$, and the point worth making is that the earlier proof never mentioned $\mathbb{N}_0$: it used the associativity of $+$ for the first two parts and its commutativity for the third, and nothing else. So the argument transfers unchanged, and the only reason to write anything here is that the reader deserves to see which step carries the weight. That step is the first part, the splitting identity, which says a left-associated product may be cut anywhere; it is an induction on the length of the second block, with the recursion clause as the base and a single application of associativity in the step. The second part is then an induction on $n$ in which a bracketing $L * R$ is split at its own top-level cut and the two halves identified by the inductive hypothesis. The third puts the exchanged pair in the middle by two applications of the first part, exchanges it by commutativity, and reassembles.
+This is the theorem on [general associativity and neighbour swaps](/courses/analysis-i/lesson-6#thm-6-13) with $+$ replaced by $*$, and the earlier proof never mentioned $\mathbb{N}_0$: it used the associativity of $+$ for the first two parts and its commutativity for the third, and nothing else. So the argument transfers unchanged. We repeat the main step, which is the first part, the splitting identity, which says a left-associated product may be cut anywhere; it is an induction on the length of the second block, with the recursion clause as the base and a single application of associativity in the step. The second part is then an induction on $n$ in which a bracketing $L * R$ is split at its own top-level cut and the two halves identified by the inductive hypothesis. The third puts the exchanged pair in the middle by two applications of the first part, exchanges it by commutativity, and reassembles.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -136,7 +136,7 @@ by the recursion clause, the inductive hypothesis, associativity, and the recurs
 The second and third parts are the two parts of the earlier theorem, whose proof used only the binary laws just used here; substituting $*$ for $+$ throughout gives the argument verbatim, with the first part standing in for the splitting identity recorded there.
 </ProofBlock>
 
-The second part is what licenses writing $a_1 * a_2 * \cdots * a_n$ with no brackets at all in a semigroup, and we do so from here on. The third part licenses exchanging neighbours when the operation commutes — and neighbours are enough, because the last chapter proved that every rearrangement is a string of neighbour exchanges.
+The second part allows us to write $a_1 * a_2 * \cdots * a_n$ with no brackets at all in a semigroup, and we do so from here on. The third part allows exchanging neighbours when the operation commutes, and neighbours are enough, because the last chapter proved that every rearrangement is a string of neighbour exchanges.
 
 <CorollaryBlock title="Rearranging a product">
 Let $(S, *)$ be an abelian semigroup, let $a_1, \ldots, a_n \in S$ and let $\sigma \in S_n$. Then
@@ -151,7 +151,7 @@ The proposition that [neighbour swaps suffice](/courses/analysis-i/lesson-8#prop
 </ProofBlock>
 
 <RemarkBlock>
-That corollary is where three chapters meet. The bracketing was settled for sums in the chapter on sequences, the reduction of an arbitrary rearrangement to neighbour exchanges was set as a problem there and proved in the chapter on permutations, and the assembly is one line. Nothing about $\mathbb{N}_0$ was used anywhere along the way, which is why the statement now holds for unions, for intersections, for the larger-of-two operation, and for every abelian semigroup yet to be met.
+The corollary uses results from three chapters. The bracketing was settled for sums in the chapter on sequences, the reduction of an arbitrary rearrangement to neighbour exchanges was set as a problem there and proved in the chapter on permutations, and the assembly is one line. Nothing about $\mathbb{N}_0$ was used, so the statement holds for unions, for intersections, for the larger-of-two operation, and for every abelian semigroup yet to be met.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -180,7 +180,7 @@ Let $(S, *)$ be an abelian semigroup and let $a_{j,k} \in S$ for $j \in \langle 
 
 # Identity, Inverses and Groups
 
-A semigroup asks one law of its operation. Two further demands — a neutral element, and an inverse for each element — turn it into the structure this chapter is named for, and each demand is worth isolating first, because each has consequences of its own.
+A semigroup asks one law of its operation. Two further conditions, an identity element and an inverse for each element, give a group. We look at each condition separately first.
 
 ## The Identity
 
@@ -195,14 +195,14 @@ $$
 A semigroup with an identity is called a **monoid**.
 </DefinitionBlock>
 
-An operation written additively usually has its identity written $0$, and one written multiplicatively usually has it written $1$. The choice is cosmetic and is fixed once the operation is named; the definition demands the law on both sides, and the next section shows why one side alone is a weaker thing.
+An operation written additively usually has its identity written $0$, and one written multiplicatively usually has it written $1$. The choice is only notation. The definition asks for the law on both sides, and the next section shows why one side alone is weaker.
 
 <PropositionBlock title="Uniqueness of the identity">
 An operation has at most one identity.
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is a uniqueness statement, so we suppose two identities $e$ and $e'$ and derive $e = e'$. The whole argument is that a single product may be evaluated in two ways: reading $e * e'$ with the left factor as the identity gives $e'$, reading it with the right factor as the identity gives $e$, and one element cannot be two things. No associativity is needed, which is why the proposition is stated for an operation and not for a semigroup.
+The claim is a uniqueness statement, so we suppose two identities $e$ and $e'$ and derive $e = e'$. We evaluate one product in two ways: reading $e * e'$ with the left factor as the identity gives $e'$, reading it with the right factor as the identity gives $e$, so the two are equal. No associativity is needed, which is why the proposition is stated for an operation and not for a semigroup.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -227,14 +227,14 @@ $$
 If $a$ has an inverse, $a$ is **invertible**.
 </DefinitionBlock>
 
-Multiplicative notation writes $a^{-1}$ for the inverse and additive notation writes $-a$. The two-sided demand is the same shape as the one made of [inverse functions](/courses/analysis-i/lesson-4#def-4-15), and for the same reason: a one-sided inverse is a genuinely weaker thing until associativity is available to play the two sides off against each other. The next proposition is where that happens.
+Multiplicative notation writes $a^{-1}$ for the inverse and additive notation writes $-a$. The two-sided demand is the same shape as the one made of [inverse functions](/courses/analysis-i/lesson-4#def-4-15), and for the same reason: a one-sided inverse is weaker unless associativity lets us combine the two sides, as in the next proposition.
 
 <PropositionBlock title="Uniqueness of inverses">
 Let $(S, *)$ be a monoid and let $a \in S$ be invertible. Then $a$ has exactly one inverse.
 </PropositionBlock>
 
 <DiscussionBlock>
-Uniqueness again, so we take two inverses $b$ and $c$ of the same $a$ and show they agree. The method is to build a single expression that can be read as either one: put $a$ between them, as $b * a * c$, and bracket it the two available ways. Bracketing to the right uses that $c$ is an inverse and leaves $b$; bracketing to the left uses that $b$ is one and leaves $c$. The re-bracketing is the one appeal to associativity, and it is essential — without it the two readings are different expressions and the argument says nothing.
+Uniqueness again, so we take two inverses $b$ and $c$ of the same $a$ and show they agree. We form one expression that can be read as either: put $a$ between them, as $b * a * c$, and bracket it the two available ways. Bracketing to the right uses that $c$ is an inverse and leaves $b$; bracketing to the left uses that $b$ is one and leaves $c$. The re-bracketing uses associativity, and without it the argument fails.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -262,7 +262,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-There are two assertions, an existence claim and a formula, and one calculation settles both: if the element named on the right multiplies with $a * b$ to give $e$ on both sides, then $a * b$ is invertible and, by the uniqueness just proved, that element is the inverse. So there is nothing to find and only something to check. The check is a product of four factors, which general associativity lets us write without brackets; cancelling the inner pair $a^{-1} * a$ leaves $b^{-1} * b$, and cancelling that leaves $e$. The reversal of order is exactly what makes the inner pair adjacent, and is not a convention one could choose otherwise.
+There are two assertions, an existence claim and a formula, and one calculation settles both: if the element named on the right multiplies with $a * b$ to give $e$ on both sides, then $a * b$ is invertible and, by the uniqueness just proved, that element is the inverse. The check is a product of four factors, which general associativity lets us write without brackets; cancelling the inner pair $a^{-1} * a$ leaves $b^{-1} * b$, and cancelling that leaves $e$. The order is reversed so that the inner pair is adjacent.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -275,7 +275,7 @@ $$
 and in the same way $(a * b) * (b^{-1} * a^{-1}) = a * (b * b^{-1}) * a^{-1} = a * a^{-1} = e$. So $b^{-1} * a^{-1}$ is an inverse of $a * b$, and by uniqueness it is the inverse.
 </ProofBlock>
 
-The reversal is not new. It is the [inverse of a composition](/courses/analysis-i/lesson-4#thm-4-4) met for functions, and the rule $(\sigma\lambda)^{-1} = \lambda^{-1}\sigma^{-1}$ used without comment for permutations. Having proved it once here, we have proved it for both and for everything else of the same shape, which is the economy the chapter is for.
+The reversal is not new. It is the [inverse of a composition](/courses/analysis-i/lesson-4#thm-4-4) met for functions, and the rule $(\sigma\lambda)^{-1} = \lambda^{-1}\sigma^{-1}$ used without comment for permutations. The proof here covers both, and every other monoid as well.
 
 <PropositionBlock title="The invertible elements">
 Let $(S, *)$ be a monoid with identity $e$ and let
@@ -300,7 +300,7 @@ Hence $G$ is a closed subset containing $e$, and it inherits associativity and t
 <ExampleBlock title="Who is invertible">
 In $(\mathbb{N}_0, +)$ only $0$ is invertible, since $a + b = 0$ forces $a = b = 0$ by the [corollary on sums that vanish](/courses/analysis-i/lesson-5#cor-5-3). In $(\mathbb{N}_0, \cdot)$ only $1$ is invertible. In $\mathcal{P}(X)$ under $\cup$ only $\emptyset$ is invertible, and under $\cap$ only $X$.
 
-The example that matters is composition. In the monoid $A^A$ the invertible elements are exactly the bijections $A \to A$, by the theorem on [invertibility and bijections](/courses/analysis-i/lesson-4#thm-4-3); that is to say, they are exactly the permutations, and the set they form is $S_A$. The previous proposition, applied to $A^A$, is therefore the statement that $S_A$ is closed under composition and under inversion — a fact we proved twice already, once for functions and once for permutations, and which now falls out of a proposition about monoids.
+The main example is composition. In the monoid $A^A$ the invertible elements are exactly the bijections $A \to A$, by the theorem on [invertibility and bijections](/courses/analysis-i/lesson-4#thm-4-3); that is to say, they are exactly the permutations, and the set they form is $S_A$. The previous proposition, applied to $A^A$, is therefore the statement that $S_A$ is closed under composition and under inversion. We proved this twice already, once for functions and once for permutations; here it follows from a proposition about monoids.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -321,32 +321,32 @@ Let $(S, *)$ be a monoid and let $a, b, c \in S$ satisfy $a * b = e$ and $b * c 
 A **group** is a monoid in which every element is invertible: a set $G$ with an associative operation, an identity $e$, and an inverse for each of its elements. A group whose operation is commutative is abelian, in the sense already fixed for semigroups.
 </DefinitionBlock>
 
-The proposition on invertible elements now reads: *the invertible elements of any monoid form a group*. Applied to $A^A$ under composition it says that $S_A$ is a group, and it says it without looking at a single permutation. That is the abstract content of the observation the last chapter opened with.
+The proposition on invertible elements now reads: *the invertible elements of any monoid form a group*. Applied to $A^A$ under composition it says that $S_A$ is a group, without using anything about permutations.
 
 <ExampleBlock title="Groups already met">
 1. For any non-empty set $A$, the symmetric group $S_A$ under composition. For $A = \langle n \rangle$ this is $S_n$, with $\#S_n = n!$ by the [count of bijections](/courses/analysis-i/lesson-8#thm-8-1).
 2. The [dihedral group](/courses/analysis-i/lesson-8#def-8-9) $D_n \subset S_n$. That it is closed under products and inverses was a [problem](/courses/analysis-i/lesson-8#prob-8-9) of the last chapter, and the identity permutation is a symmetry of every polygon, so $D_n$ is a group with $\#D_n = 2n$.
 3. The [even permutations](/courses/analysis-i/lesson-8#def-8-14) in $S_n$, closed under products and inverses by another [problem](/courses/analysis-i/lesson-8#prob-8-18) there. For $n \geqslant 2$ this group is written $A_n$ and called the **alternating group** on $n$ letters.
-4. The one-element set $\{e\}$ with the only operation available to it. It is a group, called the **trivial group**, and it is the smallest one there is, since a group must contain an identity.
+4. The one-element set $\{e\}$ with the only operation available to it. It is a group, called the **trivial group**, and it is the smallest group, since a group must contain an identity.
 5. $S_2 = \{\mathrm{id}, \tau_{1,2}\}$, the smallest group with more than one element. Its whole multiplication is $\tau_{1,2} * \tau_{1,2} = \mathrm{id}$, which is the proposition that [a transposition is its own inverse](/courses/analysis-i/lesson-7#prop-7-11).
 
 None of $(\mathbb{N}_0, +)$, $(\mathbb{N}, +)$ and $(\mathbb{N}_0, \cdot)$ is a group. The first is a monoid in which only $0$ is invertible; the second has no identity at all; the third is a monoid in which only $1$ is invertible.
 </ExampleBlock>
 
 <RemarkBlock title="The groups not yet available">
-The familiar first examples of groups are the integers under addition and the non-zero rationals or reals under multiplication. We do not have them: the integers are the subject of the next chapter, and they are built precisely by forcing $(\mathbb{N}_0, +)$ to acquire the inverses it lacks. The examples above are the ones already constructed, and they are enough to prove everything in this chapter; the arithmetic ones will slot in as instances once they exist.
+The familiar first examples of groups are the integers under addition and the non-zero rationals or reals under multiplication. We do not have them: the integers are the subject of the next chapter, and they are built by adding to $(\mathbb{N}_0, +)$ the inverses it lacks. The examples above are the ones already constructed, and they are enough to prove everything in this chapter; the arithmetic ones become further examples once they are built.
 </RemarkBlock>
 
-The definition asks for a two-sided identity and two-sided inverses, four conditions in all. It turns out that the two left-handed ones already force the others.
+The definition asks for a two-sided identity and two-sided inverses, four conditions in all. The two left-handed ones already imply the others.
 
 <TheoremBlock title="A left identity with left inverses is enough">
 Let $(G, *)$ be a semigroup. Suppose there is $\ell \in G$ with $\ell * a = a$ for every $a \in G$, and suppose that for every $a \in G$ there is $b \in G$ with $b * a = \ell$. Then $\ell$ is an identity, every such $b$ is an inverse of $a$, and $(G, *)$ is a group.
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is an implication from a shortened list of axioms to the full one, so we assume the two left-handed conditions and must produce the two right-handed ones. There is only one thing available to do, which is to apply the hypotheses repeatedly and re-bracket, and the order matters: the right-inverse law must come first, because the right-identity law is proved from it.
+The statement is an implication from a shortened list of axioms to the full one, so we assume the two left-handed conditions and must produce the two right-handed ones. We apply the hypotheses repeatedly and re-bracket, in a particular order: the right-inverse law must come first, because the right-identity law is proved from it.
 
-To get $a * b = \ell$, take a left inverse $b$ of $a$ and then a left inverse $c$ of $b$. Insert $\ell$ in front of $a * b$ using the left identity, replace that $\ell$ by $c * b$, and re-bracket so that $b * a$ becomes adjacent; that inner pair collapses to $\ell$, which the left identity absorbs, leaving $c * b = \ell$. Once $a * b = \ell$ is known, $a * \ell$ can be written as $a * (b * a)$, re-bracketed to $(a * b) * a = \ell * a = a$, which is the right-identity law. No appeal to uniqueness is needed anywhere; the calculation produces the two-sided laws outright.
+To get $a * b = \ell$, take a left inverse $b$ of $a$ and then a left inverse $c$ of $b$. Insert $\ell$ in front of $a * b$ using the left identity, replace that $\ell$ by $c * b$, and re-bracket so that $b * a$ becomes adjacent; that inner pair becomes $\ell$, which the left identity removes, leaving $c * b = \ell$. Once $a * b = \ell$ is known, $a * \ell$ can be written as $a * (b * a)$, re-bracketed to $(a * b) * a = \ell * a = a$, which is the right-identity law. No appeal to uniqueness is needed anywhere; the calculation gives the two-sided laws directly.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -371,7 +371,7 @@ so $\ell$ is a right identity as well as a left one. Hence $\ell$ is an identity
 </ProofBlock>
 
 <RemarkBlock title="Right axioms, mixed axioms">
-The same argument with left and right exchanged shows that a right identity together with right inverses is equally sufficient. A left identity paired with *right* inverses is not enough, and a counterexample with two elements exists; producing one is a problem below. The moral is that the two halves of the definition may be dropped in matching pairs but not in mismatched ones.
+The same argument with left and right exchanged shows that a right identity together with right inverses is equally sufficient. A left identity paired with *right* inverses is not enough, and a counterexample with two elements exists; producing one is a problem below. So the two halves of the definition may be dropped in matching pairs but not in mismatched ones.
 </RemarkBlock>
 
 <PropositionBlock title="Cancellation in a group">
@@ -379,7 +379,7 @@ Let $(G, *)$ be a group and let $a, x_1, x_2, y_1, y_2 \in G$. If $a * x_1 = a *
 </PropositionBlock>
 
 <DiscussionBlock>
-Two implications of the same shape, and the second is the first read in a mirror, so only one need be written out. In each the hypothesis is an equation with a common factor on one side, and the way to remove a factor is to introduce its inverse on that same side and re-bracket: the inverse then meets $a$ and the pair collapses to $e$, which the identity law absorbs. Both the associativity and the existence of $a^{-1}$ are used, and each once.
+Two implications of the same shape, and the second is the mirror image of the first, so only one need be written out. In each the hypothesis is an equation with a common factor on one side, and the way to remove a factor is to introduce its inverse on that same side and re-bracket: the inverse then meets $a$ and the pair becomes $e$, which the identity law removes. Both the associativity and the existence of $a^{-1}$ are used, and each once.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -395,18 +395,18 @@ $$
 The second implication is the same computation with $a^{-1}$ applied on the right.
 </ProofBlock>
 
-Cancellation says exactly that, for each fixed $a$, the maps $x \mapsto a * x$ and $y \mapsto y * a$ are [injective](/courses/analysis-i/lesson-4#def-4-12). When $G$ is finite they are therefore [bijective](/courses/analysis-i/lesson-7#thm-7-4), so each of the equations $a * x = b$ and $y * a = b$ has exactly one solution. In fact they are bijective whether or not $G$ is finite, since $x \mapsto a^{-1} * x$ undoes the first — but the finite case is worth noticing separately, because it uses nothing about inverses and so applies to semigroups that are not groups.
+Cancellation says exactly that, for each fixed $a$, the maps $x \mapsto a * x$ and $y \mapsto y * a$ are [injective](/courses/analysis-i/lesson-4#def-4-12). When $G$ is finite they are therefore [bijective](/courses/analysis-i/lesson-7#thm-7-4), so each of the equations $a * x = b$ and $y * a = b$ has exactly one solution. In fact they are bijective whether or not $G$ is finite, since $x \mapsto a^{-1} * x$ undoes the first; the finite case is worth noting separately, because it uses nothing about inverses and so applies to semigroups that are not groups.
 
 <DefinitionBlock title="Regular semigroup">
-A monoid in which cancellation holds on both sides — $a * x_1 = a * x_2$ implies $x_1 = x_2$, and $y_1 * a = y_2 * a$ implies $y_1 = y_2$ — is called **regular**.
+A monoid in which cancellation holds on both sides (that is, $a * x_1 = a * x_2$ implies $x_1 = x_2$, and $y_1 * a = y_2 * a$ implies $y_1 = y_2$) is called **regular**.
 </DefinitionBlock>
 
-Every group is regular, by the proposition. The converse fails, and the two standard failures are the ones we have been carrying all along.
+Every group is regular, by the proposition. The converse fails, and our standard examples show it.
 
 <ExampleBlock title="The natural numbers cancel">
 $(\mathbb{N}_0, +)$ is regular, since $x + z = y + z$ implies $x = y$ by the [cancellation problem](/courses/analysis-i/lesson-5#prob-5-14) of the chapter on the natural numbers. It is not a group. Multiplication on $\mathbb{N}$ is regular too: if $a \cdot x_1 = a \cdot x_2$ with $a$ positive and, say, $x_1 \leqslant x_2$, write $x_2 = x_1 + s$ and cancel to get $a \cdot s = 0$, whence $s = 0$ because a product of positive numbers is [positive](/courses/analysis-i/lesson-5#prop-5-10). It is not a group either.
 
-So regularity is strictly weaker than being a group, and it is exactly the condition one would want of a monoid one hopes to enlarge into a group. That is what the next chapter does to $(\mathbb{N}_0, +)$.
+So regularity is strictly weaker than being a group, and it is the condition we need of a monoid we want to enlarge into a group. That is what the next chapter does to $(\mathbb{N}_0, +)$.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -431,14 +431,14 @@ The **symmetric difference** $A \oplus B \defeq (A \setminus B) \cup (B \setminu
 Let $(G, *)$ be a group with identity $e$ and let $H \subset G$ be non-empty. Then $H$ is a **subgroup** of $G$ if $e \in H$, if $a * b \in H$ for all $a, b \in H$, and if $a^{-1} \in H$ for all $a \in H$. A subgroup other than $\{e\}$ and $G$ is called **proper**.
 </DefinitionBlock>
 
-The three conditions say precisely that $(H, *)$ is itself a group under the restricted operation, and it is worth seeing that nothing has been quietly assumed. Suppose $H$ is a closed subset that happens to be a group in its own right, with identity $f \in H$. Then $f * f = f$ holds in $G$, and cancelling $f$ there gives $f = e$: a subset cannot have an identity of its own. Likewise the inverse of $a \in H$ computed inside $H$ is an inverse of $a$ inside $G$, so uniqueness of inverses makes it $a^{-1}$. The conditions listed are therefore necessary as well as sufficient, and they may be checked in $G$ without a second thought about where the computation is taking place.
+The three conditions say precisely that $(H, *)$ is itself a group under the restricted operation, and nothing extra is assumed. Suppose $H$ is a closed subset that happens to be a group in its own right, with identity $f \in H$. Then $f * f = f$ holds in $G$, and cancelling $f$ there gives $f = e$: a subset cannot have an identity of its own. Likewise the inverse of $a \in H$ computed inside $H$ is an inverse of $a$ inside $G$, so uniqueness of inverses makes it $a^{-1}$. The conditions listed are therefore necessary as well as sufficient, and they may be checked by computing in $G$.
 
 <PropositionBlock title="One-step subgroup criterion">
 Let $(G, *)$ be a group and let $H \subset G$ be non-empty. Then $H$ is a subgroup of $G$ if and only if $a * b^{-1} \in H$ for all $a, b \in H$.
 </PropositionBlock>
 
 <DiscussionBlock>
-A biconditional between the three conditions of the definition and a single one, so there are two directions and they are very unequal. Forwards is immediate: a subgroup contains $b^{-1}$ and is closed, so it contains $a * b^{-1}$. Backwards is the content, and the plan is to extract the three conditions from the one by choosing $a$ and $b$ cleverly. Non-emptiness supplies some $a \in H$ to start from; taking $b = a$ produces $e$; taking $a = e$ then produces $b^{-1}$ for every $b \in H$; and once inverses are available, the product $a * b$ is $a * (b^{-1})^{-1}$, which the hypothesis covers. Each of the three uses the hypothesis exactly once, in the order stated, and none may be taken out of turn.
+A biconditional between the three conditions of the definition and a single one, and one direction is much easier than the other. Forwards is immediate: a subgroup contains $b^{-1}$ and is closed, so it contains $a * b^{-1}$. Backwards, we get the three conditions from the one by choosing $a$ and $b$ suitably. Non-emptiness supplies some $a \in H$ to start from; taking $b = a$ produces $e$; taking $a = e$ then produces $b^{-1}$ for every $b \in H$; and once inverses are available, the product $a * b$ is $a * (b^{-1})^{-1}$, which the hypothesis covers. Each step uses the hypothesis once, and the steps must come in this order.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -450,7 +450,7 @@ Conversely suppose $a * b^{-1} \in H$ whenever $a, b \in H$. Since $H$ is non-em
 <ExampleBlock title="Subgroups already met">
 $D_n$ is a subgroup of $S_n$, and for $n \geqslant 2$ the alternating group $A_n$ is a subgroup of $S_n$. Inside $S_A$, the permutations fixing a chosen point $a \in A$ form a subgroup: the identity fixes $a$, a composite of two maps fixing $a$ fixes $a$, and if $\sigma(a) = a$ then $\sigma^{-1}(a) = a$. Every group has the two subgroups $\{e\}$ and $G$.
 
-For each $\ell \in \mathbb{N}$ the multiples of $\ell$ form a subgroup of the integers under addition — an example we shall be able to state properly once the integers exist.
+For each $\ell \in \mathbb{N}$ the multiples of $\ell$ form a subgroup of the integers under addition, an example we can state properly once the integers are built.
 </ExampleBlock>
 
 <ProblemBlock>
@@ -467,7 +467,7 @@ List every subgroup of $S_3$, and check each against the one-step criterion.
 
 # Homomorphisms and Quotients
 
-A subgroup cuts a group into pieces of equal size, and the pieces can sometimes be made into a group themselves. The tool for both is the map that respects the operation, and it is the last thing this chapter defines.
+A subgroup cuts a group into pieces of equal size, and sometimes the pieces form a group themselves. The last notion of this chapter is a map that respects the operation.
 
 ## Cosets
 
@@ -486,7 +486,7 @@ Let $H$ be a subgroup of a group $(G, *)$ and define $a_1 \sim a_2$ to mean $a_1
 </PropositionBlock>
 
 <DiscussionBlock>
-Three assertions. The first asks for the three defining properties of an equivalence relation, and each is one of the three subgroup conditions in disguise: reflexivity is $e \in H$, symmetry is closure under inverses applied to $a_1 * a_2^{-1}$, and transitivity is closure under the operation applied to a product that telescopes. The second is an equality of sets, so it is two inclusions, and both come from writing an element of one side in the form the other side demands. The third is a counting claim, and since [cardinality classifies finite sets](/courses/analysis-i/lesson-7#cor-7-2) it is enough to produce a bijection $H \to H * b$; the map $h \mapsto h * b$ is one, being surjective by the definition of the coset and injective by cancellation.
+Three assertions. The first asks for the three defining properties of an equivalence relation, and each comes from one of the three subgroup conditions: reflexivity is $e \in H$, symmetry is closure under inverses applied to $a_1 * a_2^{-1}$, and transitivity is closure under the operation applied to a product that telescopes. The second is an equality of sets, so it is two inclusions, and both come from writing an element of one side in the form the other side demands. The third is a counting claim, and since [cardinality classifies finite sets](/courses/analysis-i/lesson-7#cor-7-2) it is enough to produce a bijection $H \to H * b$; the map $h \mapsto h * b$ is one, being surjective by the definition of the coset and injective by cancellation.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -526,14 +526,14 @@ $$
 Its **kernel** is $\ker \alpha \defeq \alpha^{-1}(\{e_2\})$, the [preimage](/courses/analysis-i/lesson-4#def-4-10) of the identity of $G_2$, and its **image** is $\alpha(G_1)$. A bijective homomorphism is an **isomorphism**; groups with an isomorphism between them are **isomorphic**, written $G_1 \cong G_2$. An isomorphism from a group to itself is an **automorphism**. Throughout, $e_1$ and $e_2$ are the identities of $G_1$ and of $G_2$.
 </DefinitionBlock>
 
-The same symbol $*$ is doing duty for two different operations, one on each side of the equation, and that is deliberate: the condition says that computing in $G_1$ and then transporting gives the same answer as transporting and then computing in $G_2$.
+The same symbol $*$ denotes two different operations, one on each side of the equation, and that is deliberate: the condition says that computing in $G_1$ and then transporting gives the same answer as transporting and then computing in $G_2$.
 
 <PropositionBlock title="Homomorphisms respect the identity and inverses">
 Let $\alpha : G_1 \to G_2$ be a homomorphism. Then $\alpha(e_1) = e_2$ and $\alpha(a^{-1}) = \alpha(a)^{-1}$ for every $a \in G_1$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Neither conclusion is assumed by the definition, which mentions only products, so both must be squeezed out of the product condition. For the first, $e_1$ is characterised inside $G_1$ by $e_1 * e_1 = e_1$; applying $\alpha$ turns that into an equation about $\alpha(e_1)$ alone, and cancellation in $G_2$ finishes it. For the second, apply $\alpha$ to the defining equation $a * a^{-1} = e_1$ and use the first part: the result says $\alpha(a^{-1})$ is an inverse of $\alpha(a)$, and inverses are unique.
+Neither conclusion is assumed by the definition, which mentions only products, so both must be derived from the product condition. For the first, $e_1$ is characterised inside $G_1$ by $e_1 * e_1 = e_1$; applying $\alpha$ turns that into an equation about $\alpha(e_1)$ alone, and cancellation in $G_2$ finishes it. For the second, apply $\alpha$ to the defining equation $a * a^{-1} = e_1$ and use the first part: the result says $\alpha(a^{-1})$ is an inverse of $\alpha(a)$, and inverses are unique.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -577,7 +577,7 @@ For the third, let $\alpha$ be an isomorphism and let $a_2, b_2 \in G_2$ have pr
 <ExampleBlock title="The sign is a homomorphism">
 The [sign](/courses/analysis-i/lesson-8#def-8-14) of a permutation takes two values, and the group with two elements is $S_2 = \{\mathrm{id}, \tau_{1,2}\}$. Define $\mathrm{sg} : S_n \to S_2$ by sending an even permutation to $\mathrm{id}$ and an odd one to $\tau_{1,2}$. The theorem on the [properties of the sign](/courses/analysis-i/lesson-8#thm-8-7) says the sign of a product is the product of the signs, which is exactly the statement that $\mathrm{sg}$ is a homomorphism: the four cases of "even or odd times even or odd" are the four products in $S_2$.
 
-Its kernel is the set of even permutations, which is $A_n$ — so the alternating group being a subgroup, checked by hand last chapter, is now a consequence of the proposition on kernels. For $n \geqslant 2$ the map is surjective, since a transposition is odd, so its image is all of $S_2$.
+Its kernel is the set of even permutations, which is $A_n$. So the fact that the alternating group is a subgroup, checked by hand last chapter, now follows from the proposition on kernels. For $n \geqslant 2$ the map is surjective, since a transposition is odd, so its image is all of $S_2$.
 </ExampleBlock>
 
 <TheoremBlock title="Cayley's theorem">
@@ -585,7 +585,7 @@ Every group is isomorphic to a subgroup of a symmetric group. Precisely: if $(G,
 </TheoremBlock>
 
 <DiscussionBlock>
-There are three things to check and they come in order. First, the proposed values must lie where the theorem says: $\lambda_a$ must be a permutation of $G$, and it is, because $\lambda_{a^{-1}}$ undoes it on both sides, so it is invertible and hence a bijection. Second, the map must be a homomorphism, and since both sides are functions on $G$ the check is an equality of functions, settled by evaluating at an arbitrary $x$; associativity is the only thing used, and it is used once. Third, injectivity, which by the previous proposition is the triviality of the kernel: if $\lambda_a$ is the identity permutation then it fixes $e$ in particular, and $\lambda_a(e) = a$. The isomorphism onto a subgroup is then the image, which the previous proposition already knows to be a subgroup.
+There are three things to check. First, the proposed values must lie where the theorem says: $\lambda_a$ must be a permutation of $G$, and it is, because $\lambda_{a^{-1}}$ undoes it on both sides, so it is invertible and hence a bijection. Second, the map must be a homomorphism, and since both sides are functions on $G$ the check is an equality of functions, settled by evaluating at an arbitrary $x$; associativity is the only thing used, and it is used once. Third, injectivity, which by the previous proposition is the triviality of the kernel: if $\lambda_a$ is the identity permutation then it fixes $e$ in particular, and $\lambda_a(e) = a$. The isomorphism onto a subgroup is then the image, which the previous proposition already knows to be a subgroup.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -609,7 +609,7 @@ If $a \in \ker\Lambda$ then $\lambda_a = \mathrm{id}_G$, so $a = a * e = \lambda
 </ProofBlock>
 
 <RemarkBlock>
-Read one way, Cayley's theorem says that groups in general are no more general than groups of permutations, so the last chapter was not a special case but the whole subject in disguise. Read the other way, it is a warning about how weak such a statement can be: $S_G$ has $\#G\,!$ elements when $G$ is finite, so the copy of $G$ inside it is a very small part of a very large group, and locating it is no easier than knowing $G$ already.
+Cayley's theorem says that every group is a group of permutations, so in that sense the last chapter already covered all groups. The statement is weak, though: $S_G$ has $\#G\,!$ elements when $G$ is finite, so the copy of $G$ inside it is a very small part of a very large group, and locating it is no easier than knowing $G$ already.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -632,14 +632,14 @@ Kernels satisfy a condition that not every subgroup does, and it is exactly the 
 A subgroup $H$ of a group $(G, *)$ is **normal** if $b^{-1} * a * b \in H$ for all $a \in H$ and $b \in G$.
 </DefinitionBlock>
 
-In an abelian group $b^{-1} * a * b = a$, so every subgroup is normal and the condition says nothing. Its content is entirely in the non-commutative case.
+In an abelian group $b^{-1} * a * b = a$, so every subgroup is normal, and the condition only matters in the non-commutative case.
 
 <PropositionBlock title="Kernels are normal">
 The kernel of a homomorphism $\alpha : G_1 \to G_2$ is a normal subgroup of $G_1$.
 </PropositionBlock>
 
 <DiscussionBlock>
-That the kernel is a subgroup is already proved, so only the normality condition is left, and it is a membership claim: we must show $\alpha$ sends $b^{-1} * a * b$ to $e_2$. Applying the homomorphism condition twice turns that element into a product of three values of $\alpha$, the middle one being $e_2$ because $a$ lies in the kernel; the outer two are inverse to each other by the proposition on how homomorphisms treat inverses, so the product collapses.
+That the kernel is a subgroup is already proved, so only the normality condition is left, and it is a membership claim: we must show $\alpha$ sends $b^{-1} * a * b$ to $e_2$. Applying the homomorphism condition twice turns that element into a product of three values of $\alpha$, the middle one being $e_2$ because $a$ lies in the kernel; the outer two are inverse to each other by the proposition on how homomorphisms treat inverses, so the product is $e_2$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -683,9 +683,9 @@ is a well-defined operation on $G/H$, making $G/H$ a group with identity $H = H 
 </TheoremBlock>
 
 <DiscussionBlock>
-The first and hardest word in the statement is *well-defined*. The proposed rule names the answer using $a$ and $b$, but the arguments of the operation are the cosets, and a coset has many names; so we must show that replacing $a$ by any $a'$ with $H * a' = H * a$, and $b$ likewise, leaves $H * (a * b)$ unchanged. Written in terms of the equivalence relation, that means $a' * a^{-1} \in H$ and $b' * b^{-1} \in H$ should force $(a' * b') * (a * b)^{-1} \in H$, and the calculation that achieves it is where normality enters — the two known members of $H$ are separated by a $b$, and normality is exactly the permission to move it past.
+The main difficulty is showing that the operation is *well defined*. The proposed rule names the answer using $a$ and $b$, but the arguments of the operation are the cosets, and a coset has many names; so we must show that replacing $a$ by any $a'$ with $H * a' = H * a$, and $b$ likewise, leaves $H * (a * b)$ unchanged. Written in terms of the equivalence relation, that means $a' * a^{-1} \in H$ and $b' * b^{-1} \in H$ should force $(a' * b') * (a * b)^{-1} \in H$, and this calculation uses normality: the two known members of $H$ are separated by $a$, and normality lets us move it past.
 
-Everything after that is inherited. Associativity, the identity law and the inverse law each reduce, through the definition of the operation, to the corresponding law in $G$ applied to representatives. That $q$ is a homomorphism is the definition of the operation read backwards, surjectivity is the definition of $G/H$, and the kernel is the set of $a$ with $H * a = H$, which is $H$.
+The rest follows from the laws in $G$. Associativity, the identity law and the inverse law each reduce, through the definition of the operation, to the corresponding law in $G$ applied to representatives. That $q$ is a homomorphism is the definition of the operation read backwards, surjectivity is the definition of $G/H$, and the kernel is the set of $a$ with $H * a = H$, which is $H$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -714,7 +714,7 @@ Finally $q(a * b) = H * (a * b) = (H * a) * (H * b) = q(a) * q(b)$, so $q$ is a 
 </ProofBlock>
 
 <RemarkBlock>
-So normal subgroups and kernels are the same thing seen twice: every kernel is normal, by the proposition, and every normal subgroup is the kernel of the map $q$ onto its own quotient. That is worth pausing on, because it means the question "which subgroups can be quotiented by?" and the question "which subgroups arise as kernels?" have one answer.
+So normal subgroups and kernels are the same thing: every kernel is normal, by the proposition, and every normal subgroup is the kernel of the map $q$ onto its own quotient. So the question "which subgroups can be quotiented by?" and the question "which subgroups arise as kernels?" have one answer.
 </RemarkBlock>
 
 <TheoremBlock title="First isomorphism theorem">
@@ -728,7 +728,7 @@ by the isomorphism sending the coset $\ker\alpha * a$ to $\alpha(a)$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement claims an isomorphism between two groups both of which are already known to exist: the quotient by the previous theorem, since the kernel is normal, and the image by the proposition on kernels and images. So the work is entirely in the named map, and it has four things to establish. That it is well defined is the same worry as before — the coset has many names — and it is settled by the observation that two representatives differ by a member of the kernel, which $\alpha$ sends to the identity. That it is a homomorphism is the definition of the quotient operation together with the homomorphism property of $\alpha$. Surjectivity onto the image is immediate. Injectivity is the triviality of the kernel of the new map, and it comes out as the statement that $\alpha(a) = e_2$ puts $a$ in $\ker\alpha$, which is to say that the coset was the identity of the quotient all along.
+The statement claims an isomorphism between two groups both of which are already known to exist: the quotient by the previous theorem, since the kernel is normal, and the image by the proposition on kernels and images. So we only need to check four things about the named map. That it is well defined is the same issue as before, since a coset has many names, and it holds because two representatives differ by a member of the kernel, which $\alpha$ sends to the identity. That it is a homomorphism is the definition of the quotient operation together with the homomorphism property of $\alpha$. Surjectivity onto the image is immediate. Injectivity is the triviality of the kernel of the new map, and it comes out as the statement that $\alpha(a) = e_2$ puts $a$ in $\ker\alpha$, so the coset is the identity of the quotient.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -984,7 +984,7 @@ Everything else in the chapter is a consequence, and the sheet asks for the cons
 
 ### Multiplying an equation through
 
-The axioms are equations, so the work is rewriting. What the paper proofs do in one line — multiply both sides by $a^{-1}$ — the checker wants said explicitly, and `congrArg` says it: from `h : x = y` it builds `f x = f y` for any `f` written out as `fun t => …`. Once the equation has the factor on it, `rw [...] at h` cancels.
+The axioms are equations, so the work is rewriting. What the paper proofs do in one line (multiply both sides by $a^{-1}$) the checker needs spelled out, and `congrArg` says it: from `h : x = y` it builds `f x = f y` for any `f` written out as `fun t => …`. Once the equation has the factor on it, `rw [...] at h` cancels.
 
 <LeanExample
   lesson={9}

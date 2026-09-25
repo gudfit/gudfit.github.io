@@ -29,7 +29,7 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Permutations
 
-A bijection from a set to itself leaves the set exactly as it found it and moves every element of it. Counting was the first thing we did with the finite sets, and the second is this: hold the set fixed and ask in how many ways its points can be shuffled among themselves. The functions that do the shuffling are objects in their own right, they multiply by composition, and the arithmetic of that multiplication is what the chapter is about.
+A bijection from a set to itself maps the set onto itself and may rearrange its elements. Counting was the first thing we did with finite sets, and the second is this: fix the set and ask in how many ways its points can be rearranged among themselves. The rearranging functions can be composed, and this chapter studies that composition.
 
 ## Two-Row Notation
 
@@ -90,9 +90,9 @@ the second table being the first with its columns shuffled. A two-row table fail
 The set of all permutations of a set $A$ is written $S_A$ and called the **symmetric group** on $A$. When $A = \langle n \rangle$ one writes $S_n$ rather than $S_{\langle n \rangle}$.
 </DefinitionBlock>
 
-The word *group* is traditional and we use it as a name only. What stands behind it is that $S_A$ carries a multiplication and is closed under everything one wants to do with it: [composition sends bijections to bijections](/courses/analysis-i/lesson-4#thm-4-2), the [identity map](/courses/analysis-i/lesson-4#def-4-7) is a bijection since it is its own inverse, and the [inverse of a bijection is a bijection](/courses/analysis-i/lesson-4#prop-4-10). No abstract definition of a group is needed below; the set $S_A$ and its composition are the whole of what we use.
+The word *group* is traditional and we use it as a name only. What stands behind it is that $S_A$ carries a multiplication and is closed under composition and inverses: [composition sends bijections to bijections](/courses/analysis-i/lesson-4#thm-4-2), the [identity map](/courses/analysis-i/lesson-4#def-4-7) is a bijection since it is its own inverse, and the [inverse of a bijection is a bijection](/courses/analysis-i/lesson-4#prop-4-10). No abstract definition of a group is needed below; we use only the set $S_A$ and its composition.
 
-Working in $S_n$ rather than in $S_A$ for an arbitrary $n$-set costs nothing. A listing of $A$ is a bijection $h : \langle n \rangle \to A$, and $\sigma \mapsto h^{-1} \circ \sigma \circ h$ carries permutations of $A$ to permutations of $\langle n \rangle$, reversibly. That is what two-row notation already does silently when it writes the points in a row.
+Working in $S_n$ rather than in $S_A$ for an arbitrary $n$-set loses nothing. A listing of $A$ is a bijection $h : \langle n \rangle \to A$, and $\sigma \mapsto h^{-1} \circ \sigma \circ h$ carries permutations of $A$ to permutations of $\langle n \rangle$, reversibly. That is what two-row notation already does silently when it writes the points in a row.
 
 <DefinitionBlock title="Product of permutations">
 Let $\sigma, \lambda \in S_A$. The **product** $\sigma\lambda$ is the [composite](/courses/analysis-i/lesson-4#def-4-14) $\sigma \circ \lambda$, so that
@@ -149,7 +149,7 @@ $$
 \end{pmatrix},
 $$
 
-the second computed the same way in the other order. So $\sigma\lambda \neq \lambda\sigma$: the multiplication is not commutative, though of course particular pairs may commute.
+the second computed the same way in the other order. So $\sigma\lambda \neq \lambda\sigma$: the multiplication is not commutative, though particular pairs may commute.
 </ExampleBlock>
 
 <RemarkBlock title="Authors who read left to right">
@@ -158,9 +158,9 @@ Some texts write the value of a function to the right of its argument, $(x)\sigm
 
 The bottom row of a two-row table for an element of $S_n$ is a rearrangement of $1, \ldots, n$, and conversely each rearrangement of $1, \ldots, n$ is the bottom row of exactly one element of $S_n$, the one whose top row runs in ascending order. So $S_n$ is matched point for point with the orderings of $\langle n \rangle$, which is why permutations are so often described as arrangements rather than as functions.
 
-Permutations are the right bookkeeping for any situation in which $n$ objects trade $n$ places, one object to a place. Number the places $1$ through $n$; a process that carries whatever sits in place $i$ to place $j$ is recorded by the permutation $\sigma$ with $\sigma(i) = j$, and performing two such processes in turn is recorded by the product.
+Permutations describe any situation in which $n$ objects trade $n$ places, one object to a place. Number the places $1$ through $n$; a process that carries whatever sits in place $i$ to place $j$ is recorded by the permutation $\sigma$ with $\sigma(i) = j$, and performing two such processes in turn is recorded by the product.
 
-Two permutations are available on any set at all, with no work. One is the identity, a bijection because it is its own inverse. The other is the [transposition](/courses/analysis-i/lesson-7#def-7-8) $\tau_{a,b}$ of the counting chapter, which exchanges $a$ and $b$ and fixes every other point; it is [its own inverse](/courses/analysis-i/lesson-7#prop-7-11), hence a permutation of whatever set it is defined on. So $S_A$ is never empty, and holds more than one element as soon as $A$ holds two distinct points.
+Every set has two permutations we already know. One is the identity, a bijection because it is its own inverse. The other is the [transposition](/courses/analysis-i/lesson-7#def-7-8) $\tau_{a,b}$ of the counting chapter, which exchanges $a$ and $b$ and fixes every other point; it is [its own inverse](/courses/analysis-i/lesson-7#prop-7-11), hence a permutation of whatever set it is defined on. So $S_A$ is never empty, and holds more than one element as soon as $A$ holds two distinct points.
 
 <ProblemBlock label="prob-8-1">
 Write out every element of $S_2$ and of $S_3$ in two-row notation, with the top row ascending, and check that you have two and six of them respectively.
@@ -176,7 +176,7 @@ Let $A$ be a set and let $h : \langle n \rangle \to A$ be a bijection. Show that
 
 ## Counting Permutations
 
-The theorem on [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6) already suggests how many bijections run between two $n$-sets: $n$ values are available for the first point, then $n - 1$ for the second once the first is spent, and so on down. The shorthand for that descending product is the factorial.
+The theorem on [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6) already suggests how many bijections run between two $n$-sets: $n$ values are available for the first point, then $n - 1$ for the second once the first is used, and so on down. The shorthand for that descending product is the factorial.
 
 <DefinitionBlock title="Factorial">
 Define $n!$ for $n \in \mathbb{N}_0$ by the recursion
@@ -197,7 +197,7 @@ Let $A$ and $B$ be $n$-sets for some $n \in \mathbb{N}_0$. Then there are exactl
 </TheoremBlock>
 
 <DiscussionBlock>
-The claim is a counting statement about a set we have not yet named: writing $J$ for the set of bijections $A \to B$, we must show $\#J = n!$. The factorial was defined by a recursion on $n$, so the proof is an induction on $n$ whose step must produce the factor $s(n)$ out of the sets themselves. At $n = 0$ both sets are empty and the empty function is the only function between them, so there is one, which is $0!$. For the step we split $J$ according to where a chosen point $a$ of $A$ goes: there are $s(n)$ possible values, the pieces of the split are pairwise disjoint and cover $J$, and each piece is matched with the bijections between two $n$-sets by [restricting](/courses/analysis-i/lesson-4#def-4-8) to what is left of $A$. The inductive hypothesis measures each piece as $n!$, and the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6) adds the pieces up as $s(n) \cdot n!$, which is the recursion clause for the factorial.
+The claim is a counting statement about a set we have not yet named: writing $J$ for the set of bijections $A \to B$, we must show $\#J = n!$. The factorial was defined by a recursion on $n$, so the proof is an induction on $n$ whose step must produce the factor $s(n)$. At $n = 0$ both sets are empty and the empty function is the only function between them, so there is one, which is $0!$. For the step we split $J$ according to where a chosen point $a$ of $A$ goes: there are $s(n)$ possible values, the pieces of the split are pairwise disjoint and cover $J$, and each piece is matched with the bijections between two $n$-sets by [restricting](/courses/analysis-i/lesson-4#def-4-8) to what is left of $A$. By the inductive hypothesis each piece has $n!$ elements, and the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6) gives the total $s(n) \cdot n!$, which is the recursion clause for the factorial.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -271,10 +271,10 @@ Let $A$ be an $n$-set. Show that the permutations of $A$ fixing a chosen point o
 
 ## Symmetries of Regular Polygons
 
-Permutations record how $n$ labelled places trade their occupants. The symmetries of a regular polygon are a geometric source of exactly that data: each rigid motion carrying the polygon onto itself shuffles the corners, and the motion is settled by the shuffle.
+Permutations record how $n$ labelled places trade their occupants. The symmetries of a regular polygon are an example: each rigid motion carrying the polygon onto itself shuffles the corners, and the motion is settled by the shuffle.
 
 <RemarkBlock title="What is borrowed from geometry">
-The plane, the length of a segment and the measure of an angle are borrowed here in the same spirit as the rules of school algebra were borrowed earlier: openly, and without being built. Two geometric facts are used and not proved — that a symmetry of a polygon carries corners to corners, and that a symmetry is settled by what it does to the corners. Everything else in this section is a statement about permutations, and is proved.
+The plane, the length of a segment and the measure of an angle are borrowed here in the same spirit as the rules of school algebra were borrowed earlier: openly, and without being built. Two geometric facts are used and not proved: that a symmetry of a polygon carries corners to corners, and that a symmetry is settled by what it does to the corners. Everything else in this section is a statement about permutations, and is proved.
 </RemarkBlock>
 
 <DefinitionBlock title="Symmetry of a figure">
@@ -304,7 +304,7 @@ $$
 The six permutations listed are distinct and $\#S_3 = 6$, so the list is complete in two senses at once: the triangle has no further symmetries, and every element of $S_3$ comes from one.
 </ExampleBlock>
 
-The triangle is as free as it can be, and larger polygons are not. For a square with corners labelled $1, 2, 3, 4$ in order round the boundary, the permutation
+For the triangle every permutation of the corners comes from a symmetry. For larger polygons this fails. For a square with corners labelled $1, 2, 3, 4$ in order round the boundary, the permutation
 
 $$
 \begin{pmatrix}
@@ -313,14 +313,14 @@ $$
 \end{pmatrix}
 $$
 
-holds position $1$ still while exchanging the two positions next to it, and no motion preserving distance can do that, since the two exchanged corners are at different distances from the first. The regular $n$-gon is stiffer still, and the count is exactly twice $n$.
+holds position $1$ still while exchanging the two positions next to it, and no motion preserving distance can do that, since the two exchanged corners are at different distances from the first. For a regular $n$-gon the count is exactly $2n$.
 
 <PropositionBlock title="Number of symmetries of a regular $n$-gon">
 A regular $n$-gon has exactly $2n$ symmetries. Equivalently, the permutations in $S_n$ determined by those symmetries form a $2n$-subset of $S_n$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is a count, and the object counted is the set of symmetries, which we have already matched injectively with a subset of $S_n$; so it is enough to count the permutations that arise. A symmetry is settled by what it does to the corners, and in fact by what it does to two neighbouring corners, so the count is a product of two choices in the manner of the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6). The first corner may go to any of the $n$ positions, which is the first factor. Its neighbour is one edge away from it, and a motion preserving distance must leave it one edge away from wherever the first corner went, so only the two positions adjacent to that one are available, which is the second factor. That those two choices settle the rest is the rigidity we have borrowed: the remaining corners are reached by stepping round the boundary, and each step is forced once the direction and the starting position are fixed.
+The claim is a count, and the object counted is the set of symmetries, which we have already matched injectively with a subset of $S_n$; so it is enough to count the permutations that arise. A symmetry is settled by what it does to the corners, and in fact by what it does to two neighbouring corners, so the count is a product of two choices in the manner of the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6). The first corner may go to any of the $n$ positions, which is the first factor. Its neighbour is one edge away from it, and a motion preserving distance must leave it one edge away from wherever the first corner went, so only the two positions adjacent to that one are available, which is the second factor. That those two choices determine the rest is the geometric fact we have assumed: the remaining corners are reached by stepping round the boundary, and each step is forced once the direction and the starting position are fixed.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -372,7 +372,7 @@ $$
 \begin{pmatrix} 1 & 2 & 3 \\ 3 & 2 & 1 \end{pmatrix}.
 $$
 
-Following $1$, $2$ and $3$ through the five factors from the right gives $1 \mapsto 3$, $2 \mapsto 2$ and $3 \mapsto 1$, so the product is $\sigma_3$ and the composite motion is the reflection $s_3$. Once the dictionary between motions and permutations is fixed, the arithmetic never consults a picture again.
+Following $1$, $2$ and $3$ through the five factors from the right gives $1 \mapsto 3$, $2 \mapsto 2$ and $3 \mapsto 1$, so the product is $\sigma_3$ and the composite motion is the reflection $s_3$. Once the dictionary between motions and permutations is fixed, the computation needs no picture.
 </ExampleBlock>
 
 <ProblemBlock label="prob-8-7">
@@ -389,13 +389,13 @@ Show that $D_n$ is closed under products and under inverses. Argue geometrically
 
 # Cycles and Parity
 
-Two-row notation is honest and bulky: it names $n$ values to describe a function that may move only two points. The remedy is to read a permutation off its own orbits, which is what cycle notation does, and the arithmetic that follows — the order of a permutation, and its parity — is read off the same decomposition.
+Two-row notation is complete but bulky: it names $n$ values to describe a function that may move only two points. Cycle notation is shorter. It records a permutation by its orbits, and the order and the parity of a permutation can both be read off the same decomposition.
 
 Throughout, $n \in \mathbb{N}$ is fixed unless said otherwise, and $\mathrm{id}$ is the identity permutation of $\langle n \rangle$.
 
 ## Inverses, Powers and Order
 
-A permutation is a bijection, so it has an [inverse](/courses/analysis-i/lesson-4#def-4-15), and that inverse is again a bijection of the same set: $\sigma \in S_n$ gives $\sigma^{-1} \in S_n$, with $\sigma^{-1}$ sending each $\sigma(i)$ back to $i$. In two-row notation this is the cheapest operation there is — exchange the rows, then reorder the columns so that the top row ascends again.
+A permutation is a bijection, so it has an [inverse](/courses/analysis-i/lesson-4#def-4-15), and that inverse is again a bijection of the same set: $\sigma \in S_n$ gives $\sigma^{-1} \in S_n$, with $\sigma^{-1}$ sending each $\sigma(i)$ back to $i$. In two-row notation this is easy: exchange the rows, then reorder the columns so that the top row ascends again.
 
 <ExampleBlock title="Computing an inverse">
 If
@@ -423,7 +423,7 @@ $$
 = \sigma^{-1}.
 $$
 
-In practice one writes a blank table and, under each $j$ along the top, records the unique $i$ with $\sigma(i) = j$; uniqueness is what bijectivity supplies.
+In practice one writes a blank table and, under each $j$ along the top, records the unique $i$ with $\sigma(i) = j$; it is unique because $\sigma$ is a bijection.
 </ExampleBlock>
 
 <DefinitionBlock title="Powers of a permutation">
@@ -489,7 +489,7 @@ Let $\sigma \in S_n$ and let $s, t \in \mathbb{N}_0$. Then
 </TheoremBlock>
 
 <DiscussionBlock>
-Three identities between permutations, each of them an equality of functions on $\langle n \rangle$. The powers were defined by a recursion on the exponent, so each part is an induction on one exponent with the other held fixed, and each inductive step is the recursion clause together with [associativity of composition](/courses/analysis-i/lesson-4#thm-4-1). For the first we fix $s$ and induct on $t$; the base is the identity law $\sigma^s \mathrm{id} = \sigma^s$, and the step moves one factor across the bracket. The second is the same induction on $t$, now using the first part at each step to add exponents. The third is an existence claim in disguise: to say that a permutation is the inverse of $\sigma^s$ is to say that it composes with $\sigma^s$ to the identity on both sides, which the first two parts deliver once $(\sigma^{-1})^s \sigma^s$ is recognised as a product that cancels from the inside out. We induct on $s$ for that too.
+Three identities between permutations, each of them an equality of functions on $\langle n \rangle$. The powers were defined by a recursion on the exponent, so each part is an induction on one exponent with the other held fixed, and each inductive step is the recursion clause together with [associativity of composition](/courses/analysis-i/lesson-4#thm-4-1). For the first we fix $s$ and induct on $t$; the base is the identity law $\sigma^s \mathrm{id} = \sigma^s$, and the step moves one factor across the bracket. The second is the same induction on $t$, now using the first part at each step to add exponents. For the third, to say that a permutation is the inverse of $\sigma^s$ is to say that it composes with $\sigma^s$ to the identity on both sides, and $(\sigma^{-1})^s \sigma^s$ cancels from the inside out. We induct on $s$ for that too.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -542,7 +542,7 @@ So $(\sigma^{-1})^s$ is a two-sided inverse of $\sigma^s$, and inverses are [uni
 </ProofBlock>
 
 <RemarkBlock>
-With the third part in hand the notation $\sigma^{-t}$ is consistent: it does not matter whether one inverts and then takes the power or takes the power and then inverts. All three laws then hold for exponents of either sign, once the statements are read with the convention $\sigma^{-t} = (\sigma^{-1})^t$; we have written them for $\mathbb{N}_0$ because that is where the arithmetic of exponents lives for us, and a negative exponent is here an abbreviation rather than a number.
+With the third part in hand the notation $\sigma^{-t}$ is consistent: it does not matter whether one inverts and then takes the power or takes the power and then inverts. All three laws then hold for exponents of either sign, once the statements are read with the convention $\sigma^{-t} = (\sigma^{-1})^t$; we have written them for $\mathbb{N}_0$ because that is where we have arithmetic, and a negative exponent is here an abbreviation rather than a number.
 </RemarkBlock>
 
 <DefinitionBlock title="Order of a permutation">
@@ -554,7 +554,7 @@ Let $\sigma \in S_n$. Then $\sigma^k = \mathrm{id}$ for some $k \in \mathbb{N}$,
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is an existence statement, and the tool for producing something out of nothing but finiteness is the [pigeonhole principle](/courses/analysis-i/lesson-7#cor-7-5). We have infinitely many powers $\sigma^0, \sigma^1, \sigma^2, \ldots$ and only $n!$ permutations for them to be, so two of the powers coincide. Cancelling the smaller from the larger — which is multiplication by an inverse, licensed by the laws of exponents — leaves a positive power equal to the identity. Once the set of positive $k$ with $\sigma^k = \mathrm{id}$ is known to be non-empty, [well-ordering](/courses/analysis-i/lesson-6#thm-6-5) supplies its least member, which is what the definition asks for.
+The claim is an existence statement, and since all we know is that $S_n$ is finite, we use the [pigeonhole principle](/courses/analysis-i/lesson-7#cor-7-5). We have infinitely many powers $\sigma^0, \sigma^1, \sigma^2, \ldots$ and only $n!$ permutations for them to be, so two of the powers coincide. Cancelling the smaller from the larger (multiplying by an inverse, using the laws of exponents) leaves a positive power equal to the identity. Once the set of positive $k$ with $\sigma^k = \mathrm{id}$ is known to be non-empty, [well-ordering](/courses/analysis-i/lesson-6#thm-6-5) supplies its least member, which is what the definition asks for.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -681,7 +681,7 @@ $$
 $$
 </ExampleBlock>
 
-Products of permutations do not commute in general, but disjoint cycles do, and the reason is local rather than clever: each of the two acts inside its own orbit and does nothing outside it, so neither ever has occasion to interfere with the other. It is worth isolating that reason, since it has nothing to do with cycles.
+Products of permutations do not commute in general, but disjoint cycles do, because each acts inside its own orbit and fixes everything outside it. The argument has nothing to do with cycles, so we state it for arbitrary maps.
 
 <TheoremBlock title="Maps with disjoint supports commute">
 Let $A$ and $B$ be sets and let $f, g : A \cup B \to A \cup B$ satisfy
@@ -693,7 +693,7 @@ Then $g \circ f = f \circ g$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The claim is an equality of two functions with domain $A \cup B$, so by [equality of functions](/courses/analysis-i/lesson-4#prop-4-4) we compare values at an arbitrary point, and the domain is a union, so the comparison splits into the two cases $x \in A$ and $x \in B$. Each case is the same short argument run with the hypotheses exchanged: one of the two maps fixes $x$, so one composite is immediately the other map's value at $x$; and that value stays in the set where the first map fixes everything, so the other composite is the same. Nothing is used except the two hypotheses, which is why the theorem is stated for arbitrary maps and not for cycles.
+The claim is an equality of two functions with domain $A \cup B$, so by [equality of functions](/courses/analysis-i/lesson-4#prop-4-4) we compare values at an arbitrary point, and the domain is a union, so the comparison splits into the two cases $x \in A$ and $x \in B$. Each case is the same short argument run with the hypotheses exchanged: one of the two maps fixes $x$, so one composite is immediately the other map's value at $x$; and that value stays in the set where the first map fixes everything, so the other composite is the same. Only the two hypotheses are used.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -730,14 +730,14 @@ $$
 Neither $4$ nor $10$ is moved by either factor, and the table records that by fixing them.
 </ExampleBlock>
 
-The structural fact of the section is that every permutation is such a product.
+Every permutation is such a product.
 
 <TheoremBlock title="Cycle decomposition">
 Every permutation in $S_n$ is a product of pairwise disjoint cycles. The identity is the empty product, or equally a product of $1$-cycles, which one omits from the written expression.
 </TheoremBlock>
 
 <DiscussionBlock>
-The claim is that a certain construction always terminates in the right thing, so the proof is the construction together with two checks. The construction follows the arrows of the picture: start at a point, apply $\sigma$ repeatedly, and see that the trail must return to its start. That it returns at all is the [pigeonhole principle](/courses/analysis-i/lesson-7#cor-7-5), since $\langle n \rangle$ is finite; that it returns to the start rather than to some later point of the trail is where injectivity enters, and we get it by taking the first repetition and cancelling. The trail is then the orbit of a cycle on which $\sigma$ agrees with that cycle. The first check is that a second trail, begun at a point not yet used, is disjoint from the first, which is again cancellation. The second is that the product of all the cycles obtained equals $\sigma$: on each orbit the product acts as the one factor that moves that orbit, by disjointness, and off all of them both sides fix every point. The process stops because each round consumes at least one new point of the finite set $\langle n \rangle$.
+The proof is a construction together with two checks. The construction follows the arrows of the picture: start at a point, apply $\sigma$ repeatedly, and see that the trail must return to its start. That it returns at all is the [pigeonhole principle](/courses/analysis-i/lesson-7#cor-7-5), since $\langle n \rangle$ is finite; that it returns to the start rather than to some later point of the trail uses injectivity, and we get it by taking the first repetition and cancelling. The trail is then the orbit of a cycle on which $\sigma$ agrees with that cycle. The first check is that a second trail, begun at a point not yet used, is disjoint from the first, which is again cancellation. The second is that the product of all the cycles obtained equals $\sigma$: on each orbit the product acts as the one factor that moves that orbit, by disjointness, and off all of them both sides fix every point. The process stops because each round uses at least one new point of the finite set $\langle n \rangle$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -805,14 +805,14 @@ Let $n \geqslant 3$ and let $\sigma \in S_n$ satisfy $\sigma\lambda = \lambda\si
 
 ## Transpositions and the Sign
 
-A $2$-cycle $(a \ b)$ exchanges $a$ and $b$ and fixes every other point of $\langle n \rangle$, which is exactly the transposition $\tau_{a,b}$ written in cycle notation. In particular $(a \ b)^2 = \mathrm{id}$ and $(a \ b)^{-1} = (a \ b)$, which is the proposition that [a transposition is its own inverse](/courses/analysis-i/lesson-7#prop-7-11) read in the new notation. Transpositions are the smallest non-trivial permutations there are, and everything is built out of them.
+A $2$-cycle $(a \ b)$ exchanges $a$ and $b$ and fixes every other point of $\langle n \rangle$, which is exactly the transposition $\tau_{a,b}$ written in cycle notation. In particular $(a \ b)^2 = \mathrm{id}$ and $(a \ b)^{-1} = (a \ b)$, which is the proposition that [a transposition is its own inverse](/courses/analysis-i/lesson-7#prop-7-11) read in the new notation. Transpositions move as few points as a permutation other than the identity can, and every permutation is a product of them.
 
 <TheoremBlock title="Factorisation into transpositions">
 Let $n \geqslant 2$. Then every permutation in $S_n$ is a product of transpositions.
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is universally quantified over $S_n$, and the cycle decomposition has already reduced any such statement to a statement about a single cycle: if each factor of a disjoint decomposition is a product of transpositions then so is the whole, by substitution. So there are two things to do. The identity is not covered by the decomposition, since its decomposition is empty, and it is handled separately by writing it as a transposition composed with itself. A cycle of length at least two is handled by exhibiting the factorisation outright, and the exhibited product is then checked point by point against the cycle, which is the only method available when a formula is produced from nowhere.
+The statement is universally quantified over $S_n$, and the cycle decomposition has already reduced any such statement to a statement about a single cycle: if each factor of a disjoint decomposition is a product of transpositions then so is the whole, by substitution. So there are two things to do. The identity is not covered by the decomposition, since its decomposition is empty, and it is handled separately by writing it as a transposition composed with itself. A cycle of length at least two is handled by exhibiting the factorisation outright, and the exhibited product is then checked point by point against the cycle.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -830,10 +830,10 @@ Substituting these factorisations into the decomposition writes $\sigma$ as a pr
 </ProofBlock>
 
 <RemarkBlock title="Non-uniqueness">
-The transposition factors are not disjoint in general, and cannot be: a $3$-cycle moves three points, while a product of disjoint transpositions moves an even number. The factorisation is not unique either, since $(1 \ 2)(1 \ 2)$ may be inserted anywhere, and the order of non-disjoint factors matters, $(1 \ 3)(1 \ 2)$ and $(1 \ 2)(1 \ 3)$ being different permutations. What is unique is the evenness or oddness of the number of factors, and the rest of this section is devoted to proving it.
+The transposition factors are not disjoint in general, and cannot be: a $3$-cycle moves three points, while a product of disjoint transpositions moves an even number. The factorisation is not unique either, since $(1 \ 2)(1 \ 2)$ may be inserted anywhere, and the order of non-disjoint factors matters, $(1 \ 3)(1 \ 2)$ and $(1 \ 2)(1 \ 3)$ being different permutations. What is unique is the evenness or oddness of the number of factors, and we prove this next.
 </RemarkBlock>
 
-The invariant that detects it counts, for a given permutation, the pairs of points whose order it disturbs.
+To prove it we count, for a given permutation, the pairs of points whose order it reverses.
 
 <DefinitionBlock title="Reversals, parity and sign">
 Let $\sigma \in S_n$ and let $\{i, j\}$ be a $2$-subset of $\langle n \rangle$, written so that $i < j$. Then $\sigma$ **reverses** $\{i, j\}$ if $\sigma(j) < \sigma(i)$. Write $r(\sigma)$ for the number of $2$-subsets of $\langle n \rangle$ reversed by $\sigma$.
@@ -849,7 +849,7 @@ $$
 $$
 </DefinitionBlock>
 
-The count $r(\sigma)$ exists because the $2$-subsets of $\langle n \rangle$ form a [finite](/courses/analysis-i/lesson-7#thm-7-2) set, and each is reversed or not by the [trichotomy](/courses/analysis-i/lesson-6#thm-6-3) of the order. The two values $1$ and $-1$ are borrowed labels and nothing more: the whole content of the sign is the parity, and the only property of the labels we shall use is that multiplying them behaves as adding parities does, with $(-1)(-1) = 1$ recording that two odd numbers add to an even one.
+The count $r(\sigma)$ exists because the $2$-subsets of $\langle n \rangle$ form a [finite](/courses/analysis-i/lesson-7#thm-7-2) set, and each is reversed or not by the [trichotomy](/courses/analysis-i/lesson-6#thm-6-3) of the order. The two values $1$ and $-1$ are just labels for the parity, and the only property of the labels we shall use is that multiplying them behaves as adding parities does, with $(-1)(-1) = 1$ recording that two odd numbers add to an even one.
 
 <ExampleBlock title="Counting reversals">
 The identity reverses nothing, so $r(\mathrm{id}) = 0$ and the identity is even. For
@@ -861,7 +861,7 @@ $$
 the three $2$-subsets are $\{1, 2\}$, with $2 < 3$, not reversed; $\{1, 3\}$, with $1 < 2$, reversed; and $\{2, 3\}$, with $1 < 3$, reversed. So $r(\sigma) = 2$ and $\sigma$ is even.
 </ExampleBlock>
 
-Two facts about $r$ do all the work: multiplying by a transposition of neighbours changes it by exactly one, and every permutation is a product of such transpositions. The second was set as a [problem](/courses/analysis-i/lesson-6#prob-6-24) in the chapter on sequences, where it licensed the claim that rearranging a sum does not change it; here it is proved, and in the language of $S_n$ rather than of rearrangements.
+The proof uses two facts about $r$: multiplying by a transposition of neighbours changes it by exactly one, and every permutation is a product of such transpositions. The second was set as a [problem](/courses/analysis-i/lesson-6#prob-6-24) in the chapter on sequences, where it justified the claim that rearranging a sum does not change it; here it is proved, and in the language of $S_n$ rather than of rearrangements.
 
 <PropositionBlock title="A neighbour swap changes one reversal">
 Let $\sigma \in S_n$, let $k \in \langle n \rangle$ with $k < n$, and put $\tau \defeq (k \ \ k+1)$. Then exactly one of
@@ -876,7 +876,7 @@ holds. In particular $r(\sigma\tau)$ and $r(\sigma)$ have different parities.
 </PropositionBlock>
 
 <DiscussionBlock>
-Both $r(\sigma)$ and $r(\sigma\tau)$ are counts over the same index set, the $2$-subsets of $\langle n \rangle$, so the claim is that the two counts differ by one, and the way to see it is to sort the $2$-subsets into three kinds and compare the counts kind by kind. The permutation $\sigma\tau$ agrees with $\sigma$ except that its values at $k$ and $k+1$ are exchanged, which is what makes the sorting possible: a $2$-subset avoiding both $k$ and $k+1$ sees the same two values in the same positions, so its status is unchanged; a $2$-subset meeting exactly one of them is paired with the $2$-subset meeting the other, and the two statuses are exchanged between the members of the pair, leaving their total unchanged; and the single $2$-subset $\{k, k+1\}$ has its status reversed, because the two values are exchanged while the two positions are not. Summing the three kinds, the totals agree except for one, and [trichotomy](/courses/analysis-i/lesson-6#thm-6-3) makes the two displayed alternatives exclusive. The last sentence is then the [remainder classes](/courses/analysis-i/lesson-6#cor-6-4) at $m = 2$: a number and its successor never have the same parity.
+Both $r(\sigma)$ and $r(\sigma\tau)$ are counts over the same index set, the $2$-subsets of $\langle n \rangle$, so the claim is that the two counts differ by one, and we sort the $2$-subsets into three kinds and compare the counts kind by kind. The permutation $\sigma\tau$ agrees with $\sigma$ except that its values at $k$ and $k+1$ are exchanged: a $2$-subset avoiding both $k$ and $k+1$ sees the same two values in the same positions, so its status is unchanged; a $2$-subset meeting exactly one of them is paired with the $2$-subset meeting the other, and the two statuses are exchanged between the members of the pair, leaving their total unchanged; and the single $2$-subset $\{k, k+1\}$ has its status reversed, because the two values are exchanged while the two positions are not. Summing the three kinds, the totals agree except for one, and [trichotomy](/courses/analysis-i/lesson-6#thm-6-3) makes the two displayed alternatives exclusive. The last sentence is then the [remainder classes](/courses/analysis-i/lesson-6#cor-6-4) at $m = 2$: a number and its successor never have the same parity.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -896,7 +896,7 @@ Let $n \geqslant 2$. Then every permutation in $S_n$ is a product of transpositi
 </PropositionBlock>
 
 <DiscussionBlock>
-By the theorem on factorisation into transpositions the claim reduces to a single transposition $(a \ b)$ with $a < b$, since substituting a factorisation of each factor factorises the product. That reduced claim is a universal statement about the pair $a, b$, and the natural parameter is the gap between them, so we induct on the number $d$ with $b = a + d$. At $d = 1$ the transposition is already a neighbour swap. For the step, the point is that conjugating a transposition by a neighbour swap moves one of its two points one place along: $(a \ b)$ is $(b-1 \ \ b)(a \ \ b-1)(b-1 \ \ b)$, whose middle factor has a smaller gap and whose outer factors are neighbour swaps. Checking that identity is a comparison of values at the three points involved, everything else being fixed by all three factors.
+By the theorem on factorisation into transpositions the claim reduces to a single transposition $(a \ b)$ with $a < b$, since substituting a factorisation of each factor factorises the product. We induct on the gap $d$ between them, where $b = a + d$. At $d = 1$ the transposition is already a neighbour swap. For the step, conjugating a transposition by a neighbour swap moves one of its two points one place along: $(a \ b)$ is $(b-1 \ \ b)(a \ \ b-1)(b-1 \ \ b)$, whose middle factor has a smaller gap and whose outer factors are neighbour swaps. Checking that identity is a comparison of values at the three points involved, everything else being fixed by all three factors.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -918,7 +918,7 @@ Let $\sigma, \lambda \in S_n$ with $n \geqslant 2$.
 </TheoremBlock>
 
 <DiscussionBlock>
-Three claims about the parity of $r$. The first says that the parity of $r(\sigma\lambda)$ is settled by the parities of $r(\sigma)$ and $r(\lambda)$, and the tool is the proposition on neighbour swaps together with the proposition that neighbour swaps suffice: writing $\lambda$ as a product of $m$ neighbour swaps and multiplying them onto $\sigma$ one at a time flips the parity $m$ times, so the parity of $r(\sigma\lambda)$ is that of $r(\sigma)$ shifted by $m$; taking $\sigma$ to be the identity, whose count is $0$, identifies the parity of $m$ with the parity of $\lambda$, and the two statements together are the claim. The second is a direct count of reversals for $(a \ b)$, sorting the $2$-subsets by whether they meet $\{a, b\}$ and where their other point lies; the answer is one more than an even number. The third is then an induction on $m$ using the first two, and it is the statement that makes the number of transposition factors detectable at all.
+Three claims about the parity of $r$. The first says that the parity of $r(\sigma\lambda)$ is settled by the parities of $r(\sigma)$ and $r(\lambda)$, and we use the proposition on neighbour swaps together with the proposition that neighbour swaps suffice: writing $\lambda$ as a product of $m$ neighbour swaps and multiplying them onto $\sigma$ one at a time flips the parity $m$ times, so the parity of $r(\sigma\lambda)$ is that of $r(\sigma)$ shifted by $m$; taking $\sigma$ to be the identity, whose count is $0$, identifies the parity of $m$ with the parity of $\lambda$, and the two statements together are the claim. The second is a direct count of reversals for $(a \ b)$, sorting the $2$-subsets by whether they meet $\{a, b\}$ and where their other point lies; the answer is one more than an even number. The third is then an induction on $m$ using the first two.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -992,7 +992,7 @@ three of the four lengths are even, namely $4$, $2$ and $2$, so three of the fou
 </ExampleBlock>
 
 <RemarkBlock title="Parity as an obstruction">
-Any sequence of exchanges of two of $n$ labelled objects is a product of transpositions in $S_n$. If the rearrangement one is aiming at is odd, then no even number of exchanges reaches it, and if it is even, no odd number does. That single invariant rules out a great many proposed schemes without any examination of the intermediate states, which is the characteristic use of a parity argument: it decides a question about all possible routes by computing one number about the destination.
+Any sequence of exchanges of two of $n$ labelled objects is a product of transpositions in $S_n$. If the rearrangement one is aiming at is odd, then no even number of exchanges reaches it, and if it is even, no odd number does. So parity rules out many proposed sequences of exchanges without examining the intermediate states: one only computes the sign of the target rearrangement.
 </RemarkBlock>
 
 <ProblemBlock label="prob-8-17">
@@ -1049,7 +1049,7 @@ $$
 
 # Binomial Coefficients
 
-Counting the permutations of an $n$-set asked in how many ways its points can be arranged. The remaining question of the chapter asks in how many ways they can be chosen: not how a set may be reordered, but how many subsets of a given size it has. The two questions are linked by a single observation — a choice followed by an arrangement is the same thing as an arrangement — and that observation is what turns the count of subsets into a quotient of factorials.
+Counting the permutations of an $n$-set asked in how many ways its points can be arranged. The remaining question of the chapter asks in how many ways they can be chosen: not how a set may be reordered, but how many subsets of a given size it has. The two questions are linked, because choosing $k$ points and then arranging them is the same as arranging $k$ of the $n$ points, and this gives the count of subsets as a quotient of factorials.
 
 ## Counting Subsets
 
@@ -1074,7 +1074,7 @@ Let $n, k \in \mathbb{N}_0$. Then
 </TheoremBlock>
 
 <DiscussionBlock>
-The first four parts are the definition read carefully, and each is settled by naming the subsets counted. For the first, the empty set is the one $0$-subset of anything and $S$ is the one $n$-subset of itself, both by [cardinality classifying finite sets](/courses/analysis-i/lesson-7#cor-7-2). The second is the theorem on [subsets of a finite set](/courses/analysis-i/lesson-7#thm-7-2), which forbids a subset larger than the whole. The third is an equality of two counts, so it asks for a bijection between the two collections, and complementation is one, being its own inverse. The fourth counts singletons and then applies the third. The fifth is different in kind: it is a statement about a sum, so we [partition](/courses/analysis-i/lesson-6#def-6-12) $\mathcal{P}(S)$ by cardinality — the classes are pairwise disjoint and cover it, since every subset of a finite set is finite with exactly one cardinality — and add the pieces up with the [cardinality of a disjoint union](/courses/analysis-i/lesson-7#thm-7-5), the total being $2^n$ by the [problem on power sets](/courses/analysis-i/lesson-7#prob-7-6).
+The first four parts follow from the definition, by naming the subsets counted. For the first, the empty set is the one $0$-subset of anything and $S$ is the one $n$-subset of itself, both by [cardinality classifying finite sets](/courses/analysis-i/lesson-7#cor-7-2). The second is the theorem on [subsets of a finite set](/courses/analysis-i/lesson-7#thm-7-2), which forbids a subset larger than the whole. The third is an equality of two counts, so it asks for a bijection between the two collections, and complementation is one, being its own inverse. The fourth counts singletons and then applies the third. The fifth is different: it is a statement about a sum, so we [partition](/courses/analysis-i/lesson-6#def-6-12) $\mathcal{P}(S)$ by cardinality — the classes are pairwise disjoint and cover it, since every subset of a finite set is finite with exactly one cardinality — and add the pieces up with the [cardinality of a disjoint union](/courses/analysis-i/lesson-7#thm-7-5), the total being $2^n$ by the [problem on power sets](/courses/analysis-i/lesson-7#prob-7-6).
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1110,7 +1110,7 @@ the product of the $k$ numbers running down from $n$.
 </PropositionBlock>
 
 <DiscussionBlock>
-A count again, and the natural parameter is the size of the domain, since an injection is built by choosing values one point at a time and each choice removes one candidate from the target. So we induct on $k$, with $n$ fixed and $B$ fixed. At $k = 0$ the domain is empty, the empty function is the only function and it is injective, and the empty product is $1$. For the step we split the injections from a $s(k)$-set according to the value taken at a chosen point $a$: the pieces are pairwise disjoint and cover, there are $n$ of them, and each is matched by restriction with the injections from a $k$-set into a set with one point removed, which the inductive hypothesis counts. Adding $n$ equal pieces is the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6), and the arithmetic then has to be checked to give the next factor down, which it does because the removed point shrinks the target from $n$ to $n - 1$ and shifts every factor.
+A count again. An injection is built by choosing values one point at a time, and each choice removes one candidate from the target, so we induct on $k$, with $n$ fixed and $B$ fixed. At $k = 0$ the domain is empty, the empty function is the only function and it is injective, and the empty product is $1$. For the step we split the injections from a $s(k)$-set according to the value taken at a chosen point $a$: the pieces are pairwise disjoint and cover, there are $n$ of them, and each is matched by restriction with the injections from a $k$-set into a set with one point removed, which the inductive hypothesis counts. Adding $n$ equal pieces is the [cardinality of a product](/courses/analysis-i/lesson-7#thm-7-6), and the arithmetic gives the next factor down because the removed point shrinks the target from $n$ to $n - 1$ and shifts every factor.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1174,7 +1174,7 @@ $$
 \binom{n}{k} = \frac{n!}{k!\,(n-k)!},
 $$
 
-and we shall write it that way below. The division is exact, and that is exactly what the theorem asserts; the licence is the one we took for subtraction, which is available whenever the answer stays in $\mathbb{N}_0$. For computing a single coefficient by hand the descending product is faster,
+and we shall write it that way below. The division is exact by the theorem, and we allow it on the same terms as subtraction: whenever the answer lies in $\mathbb{N}_0$. For computing a single coefficient by hand the descending product is faster,
 
 $$
 \binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!},
@@ -1220,7 +1220,7 @@ $$
 \end{array}
 $$
 
-Each interior entry is the sum of the two entries above it, one directly above and one to the left of that, which is the identity read as an instruction. The rows add to $1, 2, 4, 8, \ldots$, which is the fifth part of the theorem on basic properties, and each row is a palindrome, which is the third.
+Each interior entry is the sum of the two entries above it, one directly above and one to the left of that, which is Pascal's identity. The rows add to $1, 2, 4, 8, \ldots$, which is the fifth part of the theorem on basic properties, and each row is a palindrome, which is the third.
 
 <ExampleBlock title="Two small counts">
 The number of $2$-subsets of a $10$-set is
@@ -1289,7 +1289,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The left-hand side is a sum whose number of terms depends on $n$, so the proof is an induction on $n$ with $m$ held fixed. At $n = 0$ both sides are $1$, by the first part of the theorem on basic properties. The step adds one term to the sum: the inductive hypothesis replaces everything before it by a single coefficient, and what is left is a sum of two coefficients of the shape Pascal's identity collapses. So the whole argument is one application of the inductive hypothesis followed by one application of Pascal, and the only care needed is in matching the indices.
+The left-hand side is a sum whose number of terms depends on $n$, so the proof is an induction on $n$ with $m$ held fixed. At $n = 0$ both sides are $1$, by the first part of the theorem on basic properties. The step adds one term to the sum: the inductive hypothesis replaces everything before it by a single coefficient, and what is left is a sum of two coefficients to which Pascal's identity applies. So the whole argument is one application of the inductive hypothesis followed by one application of Pascal, and the only care needed is in matching the indices.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1313,7 +1313,7 @@ the second line by the inductive hypothesis and the third by Pascal's identity, 
 The name records the shape the summed entries make in Pascal's triangle: they run down one diagonal and the answer sits one place off the end, like the blade at the foot of a stick.
 </RemarkBlock>
 
-A **binomial** is a sum of two terms, and expanding a power of one produces the binomial coefficients as the coefficients of the resulting terms. That is where the name comes from, and it is the reason the numbers are worth a notation of their own.
+A **binomial** is a sum of two terms, and expanding a power of one produces the binomial coefficients as the coefficients of the resulting terms. That is where the name comes from.
 
 <TheoremBlock title="The binomial theorem">
 Let $a, b \in \mathbb{N}_0$ and let $n \in \mathbb{N}_0$. Then
@@ -1324,7 +1324,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-Behind the statement is a count: multiplying out $n$ copies of $a + b$ produces one term for each way of taking $a$ from some of the copies and $b$ from the rest, so $a^k b^{n-k}$ appears once for each $k$-subset of the copies, which is $\dbinom{n}{k}$ times. That is the reason the theorem is true, but it is not yet a proof, because "multiplying out" is not among our operations. What we have is the recursion defining powers, so the proof is an induction on $n$: multiply the inductive hypothesis by $a + b$, distribute, and reassemble. The reassembly is where the combinatorics reappears — after shifting the index of one of the two sums so that both run over the same power of $a$, the two coefficients standing in front of each term are $\dbinom{n}{k-1}$ and $\dbinom{n}{k}$, which Pascal's identity adds to the coefficient wanted at $n+1$.
+Behind the statement is a count: multiplying out $n$ copies of $a + b$ produces one term for each way of taking $a$ from some of the copies and $b$ from the rest, so $a^k b^{n-k}$ appears once for each $k$-subset of the copies, which is $\dbinom{n}{k}$ times. That is the reason the theorem is true, but it is not yet a proof, because "multiplying out" is not among our operations. What we have is the recursion defining powers, so the proof is an induction on $n$: multiply the inductive hypothesis by $a + b$, distribute, and reassemble. Pascal's identity appears in the reassembly: after shifting the index of one of the two sums so that both run over the same power of $a$, the two coefficients standing in front of each term are $\dbinom{n}{k-1}$ and $\dbinom{n}{k}$, which Pascal's identity adds to the coefficient wanted at $n+1$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1376,7 +1376,7 @@ $$
 Put $a = b = 1$ in the binomial theorem: every term $a^k b^{n-k}$ is $1$, and the left-hand side is $2^n$.
 </ProofBlock>
 
-That is the fifth part of the theorem on basic properties, proved a second time and by quite a different route: the first proof partitioned the power set, and this one multiplies out a product. It is worth noticing that the first proof and the corollary together give a proof that $\#\mathcal{P}(S) = 2^n$, running in the opposite direction to the one the problem asked for.
+That is the fifth part of the theorem on basic properties, proved a second time and by quite a different route: the first proof partitioned the power set, and this one multiplies out a product. The first proof and the corollary together give a proof that $\#\mathcal{P}(S) = 2^n$, running in the opposite direction to the one the problem asked for.
 
 <ExampleBlock title="A single coefficient">
 Working in school algebra, where the theorem applies by the remark above, the coefficient of $x^6$ in $(x - 3)^{11}$ is the coefficient of $x^6$ in
@@ -1385,7 +1385,7 @@ $$
 \sum_{k=0}^{11} \binom{11}{k} x^k (-3)^{11-k},
 $$
 
-namely $\dbinom{11}{6}(-3)^5 = 462 \cdot (-243) = -112{,}266$. Only one term of twelve is needed, which is the practical value of the theorem.
+namely $\dbinom{11}{6}(-3)^5 = 462 \cdot (-243) = -112{,}266$. Only one term of twelve is needed.
 </ExampleBlock>
 
 <ProblemBlock label="prob-8-23">
@@ -1418,7 +1418,7 @@ for every $n \in \mathbb{N}$.
 
 ## Multinomial Coefficients
 
-A binomial coefficient counts the ways of cutting an $n$-set into two labelled pieces of prescribed sizes: a $k$-subset and everything else. Nothing about the argument required there to be two pieces.
+A binomial coefficient counts the ways of cutting an $n$-set into two labelled pieces of prescribed sizes: a $k$-subset and everything else. The same works with more than two pieces.
 
 <DefinitionBlock title="Multinomial coefficient">
 Let $n \in \mathbb{N}_0$, let $t \in \mathbb{N}$, and let $r_1, \ldots, r_t \in \mathbb{N}_0$ with $r_1 + \cdots + r_t = n$. Let $S$ be an $n$-set. The **multinomial coefficient**
@@ -1506,7 +1506,7 @@ the sum running over all $t$-tuples $(r_1, \ldots, r_t)$ in $\mathbb{N}_0$ with 
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement generalises the binomial theorem from two summands to $t$, and it is proved the same way, by induction on $n$ with the recursion for powers supplying the step. The bookkeeping is heavier because the terms are indexed by tuples rather than by a single number, so it is worth saying in advance what the step does: multiplying by $x_1 + \cdots + x_t$ and distributing turns each term indexed by a tuple summing to $n$ into $t$ terms, one for each coordinate raised by one, and every tuple summing to $n+1$ arises this way from exactly the tuples obtained by lowering one of its positive coordinates. Collecting like terms, the coefficient wanted at $n+1$ is the sum of the coefficients at $n$ over those predecessors, and that sum identity is Pascal's identity in its multinomial form, which the factorial formula supplies directly.
+The statement generalises the binomial theorem from two summands to $t$, and it is proved the same way, by induction on $n$ with the recursion for powers supplying the step. The bookkeeping is heavier because the terms are indexed by tuples rather than by a single number, so we describe the step first: multiplying by $x_1 + \cdots + x_t$ and distributing turns each term indexed by a tuple summing to $n$ into $t$ terms, one for each coordinate raised by one, and every tuple summing to $n+1$ arises this way from exactly the tuples obtained by lowering one of its positive coordinates. Collecting like terms, the coefficient wanted at $n+1$ is the sum of the coefficients at $n$ over those predecessors, and that sum identity is Pascal's identity in its multinomial form, which the factorial formula supplies directly.
 </DiscussionBlock>
 
 <ProofBlock>

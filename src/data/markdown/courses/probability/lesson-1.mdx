@@ -25,11 +25,11 @@ import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
 # What is Statistics
 
-Statistics gives meaning to data, or better, it is the science of drawing conclusions from data. It earns its place in a great many parts of life:
+Statistics gives meaning to data, or better, it is the science of drawing conclusions from data. It is used in a great many parts of life:
 
 1. **Predicting.** Using what has already happened to say something about what has not: elections, weather, the price of an asset.
 2. **Contextualising.** Placing a number beside the numbers that make it meaningful, which is most of what economics, politics and business reporting consists of.
-3. **Gathering.** Designing the collection of new data so that it can support a prediction at all. Experimental design is what medicine, marketing, finance and the social sciences run on, and it is the part that decides whether the other two are worth anything.
+3. **Gathering.** Designing the collection of new data so that it can support a prediction at all. Medicine, marketing, finance and the social sciences all depend on experimental design, and without well-gathered data the other two uses are worth little.
 
 ## Scrutinising a Claim
 
@@ -44,7 +44,7 @@ The **null hypothesis** is the claim that the pattern in the data arose by chanc
 In this case the tap water used to prepare the drinks was itself already carrying a high concentration of microplastics, and tap water is used at every stage, from boiling the tapioca to making the syrup. Once that is known, the cup and the straw stop looking like the main source: the drink was made from contaminated water before it ever met a container.
 
 <RemarkBlock>
-That finding was not in the headline, nor the subheadline. It appears as a passing remark inside the article. The explanation which most changes what the result means is often not the one the piece is written around.
+That finding was not in the headline, nor the subheadline. It appears as a passing remark inside the article. Often the detail that most changes the meaning of a result is not the one the article is written around.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -58,7 +58,7 @@ How does one gather new information to answer a hard question? In medicine two d
 1. In an **observational study** the researchers watch what happens without intervening. Its aim is to find a cause and its effect as they occur naturally.
 2. In a **randomised double-blind trial** the researchers assign the treatment themselves, at random, and neither the patient nor the researcher knows who is receiving the drug and who the placebo. Its aim is to remove bias.
 
-The difference in aim matters. An observational study can tell us what happens in the world as it is; a randomised trial can tell us what the treatment does, because randomisation is what breaks the link between receiving the treatment and whatever else the patient happens to be.
+The difference in aim matters. An observational study can tell us what happens in the world as it is; a randomised trial can tell us what the treatment does, because randomisation removes the link between receiving the treatment and everything else about the patient.
 
 A third design, familiar outside medicine, is **A/B testing**: users are assigned at random to group A or group B, each group is shown a different version of something, and the versions are compared on whatever response we care about. Advertising a new phone one way or another way is decided this way.
 
@@ -77,7 +77,7 @@ Consider the polio trial described above.
 
 ## Prediction
 
-The third use is prediction. Given the data available to us, we want the likely outcome: how risky a stock is, what it is likely to be worth, how much of a portfolio to put in it. Everything later in this course is machinery for doing that honestly.
+The third use is prediction. Given the data available to us, we want the likely outcome: how risky a stock is, what it is likely to be worth, how much of a portfolio to put in it. Much of the rest of this course is about doing that carefully.
 
 ## How Statistics Goes Wrong
 
@@ -86,7 +86,7 @@ A statistic can be true and still mislead, if it answers a different question fr
 <ExampleBlock title="Two true statements">
 At the trial of O. J. Simpson the defence noted that fewer than $1$ in $2500$ women who are abused by their partner are later murdered by that partner. The number is correct, and it is an answer to the question "given that a woman is abused, how likely is she to be murdered by her abuser?"
 
-That was not the question before the court. The victim had already been murdered, and the relevant figure is that about $8$ out of $9$ abused women who are murdered are murdered by their partner. Conditioning on what is already known changes the answer completely, and we shall have the machinery to say why in a later lesson.
+That was not the question before the court. The victim had already been murdered, and the relevant figure is that about $8$ out of $9$ abused women who are murdered are murdered by their partner. Conditioning on what is already known changes the answer completely, and a later lesson explains why.
 </ExampleBlock>
 
 The second failure is one of procedure rather than arithmetic.
@@ -95,7 +95,7 @@ The second failure is one of procedure rather than arithmetic.
 **$p$-hacking** is the practice of searching a body of data for patterns and then reporting whichever pattern is found as though it had been predicted in advance. Because a large enough search finds apparent effects in data with no effect in it, the reported finding may be a false positive produced by the search itself.
 </DefinitionBlock>
 
-The order of operations is what protects us. Form the theory, then collect data to test it. Collecting data first and looking for patterns afterwards risks finding a pattern that is not there.
+The order matters. Form the theory, then collect data to test it. Collecting data first and looking for patterns afterwards risks finding a pattern that is not there.
 
 <ProblemBlock>
 What is the difference between forming a hypothesis and then collecting data, and collecting data and then forming a hypothesis? Say what goes wrong in the second order, and give an example of a claim you would distrust for this reason.
@@ -103,7 +103,7 @@ What is the difference between forming a hypothesis and then collecting data, an
 
 # Numbers in Context
 
-A number on its own is not informative. It becomes informative when we compare it with a baseline, and choosing the baseline is the work.
+A number on its own is not informative. It becomes informative when we compare it with a baseline, and choosing the baseline is the hard part.
 
 Is \$10 billion a lot of money? As a person's net worth, yes. As a country's annual output, no.
 
@@ -138,7 +138,7 @@ A widely repeated figure is that between $95\%$ and $97\%$ of day traders lose m
 
 [Source: Education Data Initiative](https://educationdata.org/student-loan-debt-by-state)
 
-*What can it be compared with?* What the money buys, what a degree costs elsewhere in the world, the salary it leads to, the salary without it, and the interest accruing on the balance. Those last are what is missing: a debt figure without the earnings it bought is half a comparison.
+*What can it be compared with?* What the money buys, what a degree costs elsewhere in the world, the salary it leads to, the salary without it, and the interest accruing on the balance. The last of these are missing, and a debt figure without the earnings it bought is only half a comparison.
 
 *Is it plausible?* Set against a well-known American university charging on the order of \$71,000 a year, a lifetime balance of \$38,375 is a good deal lower than one might expect, which is itself a hint that the average is being taken over a wider group than one first imagines: not only recent graduates of expensive private universities, but everyone still carrying a federal balance.
 </ExampleBlock>
@@ -205,7 +205,7 @@ Give a ball-park estimate for each of the following, setting out the factors you
 
 ## Cost-Benefit Analysis
 
-Ball-park estimates earn their keep when a decision hangs on them. Faced with a choice between $X$ and $Y$:
+Ball-park estimates are most useful when a decision depends on them. Faced with a choice between $X$ and $Y$:
 
 1. estimate the cost of each;
 2. estimate the benefit of each;
@@ -281,7 +281,7 @@ Or take an election with $100{,}000$ voters choosing between A and B. We cannot 
 </ExampleBlock>
 
 <RemarkBlock>
-Nothing so far guarantees that what holds in the sample holds in the population. Making that step safely is the point of the rest of the course.
+Nothing so far guarantees that what holds in the sample holds in the population. The rest of the course is about making that step safely.
 </RemarkBlock>
 
 ## Returns
@@ -303,7 +303,7 @@ Take a financial example. The monthly equity returns for Canada were recorded ov
  0.02 -0.03 -0.03  0.05  0.04  0.08  0.07 -0.03
 ```
 
-A first question worth asking of a column of numbers like this is where the middle is.
+A first question to ask of a column of numbers like this is where the middle is.
 
 Scanning it, the values look as though they tend positive, and that is what we should expect. An asset whose returns averaged zero would go nowhere over the nine years, and one whose returns averaged negative would end the period worth less than it started, which is not what these equities did. So the middle is somewhere above zero. Reading a column one entry at a time is a poor way to locate it, though, and the first thing to do with data like this is draw it.
 
@@ -420,10 +420,10 @@ Always check the axes before comparing two histograms, and if they differ, redra
   <figcaption>Figure 1.7. Japanese monthly returns, on the same scale as Figure 1.6.</figcaption>
 </figure>
 
-Read together, and only now, the two say something a single number would not. The Canadian returns run from $-9\%$ to $+9\%$; the Japanese run from $-19\%$ to $+24\%$. Japan's tails reach much further in both directions, so it offers both the larger gains and the larger losses, while Canada clusters more tightly about its centre.
+Read together, the two show something a single number would not. The Canadian returns run from $-9\%$ to $+9\%$; the Japanese run from $-19\%$ to $+24\%$. Japan's tails reach much further in both directions, so it offers both the larger gains and the larger losses, while Canada clusters more tightly about its centre.
 
 <RemarkBlock>
-Which is better depends on what is wanted, and the histograms do not answer it. A tighter distribution carries less risk and leaves the larger gains on the table. That trade is the subject of a later part of the course, and no shape of histogram settles it on its own.
+Which is better depends on what is wanted, and the histograms do not answer it. A tighter distribution carries less risk but gives up the larger gains. That trade-off is the subject of a later part of the course.
 </RemarkBlock>
 
 ## Outliers
@@ -480,10 +480,10 @@ Not every series is like that.
 Does the series in Figure 1.11 have a pattern? If it does, say what it is, at what points the series peaks and at what points it falls, and what could produce it. The data are Australian.
 </ProblemBlock>
 
-The pattern repeats once a year, and knowing it changes the question worth asking. The interesting thing about any single month is no longer how large it is, but how large it is beside the same month in other years, since comparing a peak month with a trough month tells us about the calendar rather than about the brewing.
+The pattern repeats once a year, and knowing it changes the question to ask. The interesting thing about any single month is no longer how large it is, but how large it is beside the same month in other years, since comparing a peak month with a trough month tells us about the calendar rather than about the brewing.
 
 <RemarkBlock>
-The vertical axis is doing as much work here as the data. A plot whose axis starts well above zero makes a small wobble look like a crisis, and one whose axis runs far past the data flattens a real movement into a straight line. Check the axes first, on your own plots as much as on other people's.
+The vertical axis matters here as much as the data. A plot whose axis starts well above zero makes a small wobble look like a crisis, and one whose axis runs far past the data flattens a real movement into a straight line. Check the axes first, on your own plots as much as on other people's.
 </RemarkBlock>
 
 <Exercises title="Exercises">

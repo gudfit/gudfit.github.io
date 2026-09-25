@@ -30,14 +30,14 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Vectors
 
-Algebra deals with variables and equations, geometry with points, lines, planes and solids, and the two are tied together closely enough that a statement about one is usually a statement about the other. Take the equation $y = ax + b$. On its own it is an algebraic object, a relation between two unknowns; but the collection of points whose coordinates satisfy it traces out a straight line, and the two constants appearing in it read off two features of that line. The number $a$ is the slope, the change in $y$ against the change in $x$, and $b$ is the height at which the line meets the vertical axis.
+Algebra deals with variables and equations, geometry with points, lines, planes and solids, and the two are closely linked. Take the equation $y = ax + b$. On its own it is an algebraic object, a relation between two unknowns; but the collection of points whose coordinates satisfy it traces out a straight line, and the two constants in it give two features of that line. The number $a$ is the slope, the change in $y$ against the change in $x$, and $b$ is the height at which the line meets the vertical axis.
 
 <figure class="fig">
   <svg viewBox="0 0 430 225" width="430" role="img" aria-label="A straight line crossing the vertical axis at b, with a dashed slope triangle whose horizontal leg is 1 and whose vertical leg is a."><line x1="30" y1="185" x2="405" y2="185" stroke="currentColor" stroke-width="1"/><polyline points="397,179 405,185 397,191" fill="none" stroke="currentColor" stroke-width="1"/><line x1="70" y1="205" x2="70" y2="15" stroke="currentColor" stroke-width="1"/><polyline points="64,23 70,15 76,23" fill="none" stroke="currentColor" stroke-width="1"/><text x="409" y="190" font-size="13" class="v">x</text><text x="60" y="20" text-anchor="end" font-size="13" class="v">y</text><g class="hl"><line x1="40" y1="160" x2="390" y2="45" stroke="currentColor" stroke-width="1.4"/><circle cx="70" cy="150" r="3" fill="currentColor"/></g><text x="60" y="154" text-anchor="end" font-size="13" class="v">b</text><g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"><line x1="170" y1="117" x2="270" y2="117"/><line x1="270" y1="117" x2="270" y2="84"/></g><text x="220" y="133" text-anchor="middle" font-size="13">1</text><text x="278" y="105" font-size="13" class="v">a</text><text x="70" y="203" text-anchor="middle" font-size="13">0</text></svg>
   <figcaption>Figure 1.1. The line $y = ax + b$, meeting the vertical axis at height $b$ and rising by $a$ over every unit travelled to the right.</figcaption>
 </figure>
 
-So the constants in the equation of a line, which are algebraic data, correspond to the slope and the intercept, which are geometric data. What makes the correspondence possible is a dictionary between the points of the plane and pairs of numbers, and the pair is an object [MA01](/courses/analysis-i) has already built.
+So the constants in the equation of a line, which are algebraic data, correspond to the slope and the intercept, which are geometric data. This rests on identifying the points of the plane with pairs of numbers, and pairs are objects [MA01](/courses/analysis-i) has already built.
 
 ## Coordinates
 
@@ -67,7 +67,7 @@ written $A^n$ as a [Cartesian power](/courses/analysis-i/lesson-4#def-4-18) when
 The example we care about is $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$, whose elements are the pairs of real numbers. Fixing an origin and two perpendicular axes in the plane identifies each point with exactly one such pair.
 
 <RemarkBlock title="Descartes">
-The identification of the points of the plane with $\mathbb{R}^2$ is due to René Descartes, and the product carries his name because of it. The geometry uses the whole of the ordered pair: $(a, b)$ and $(b, a)$ are different points unless $a = b$, which is exactly the property that a two-element set could not supply. Given a point $P$ of the plane matched with the pair $(a, b)$, we call $a$ the $x$-coordinate and $b$ the $y$-coordinate of $P$.
+The identification of the points of the plane with $\mathbb{R}^2$ is due to René Descartes, and the product carries his name because of it. The points $(a, b)$ and $(b, a)$ are different unless $a = b$, which is why ordered pairs are needed rather than two-element sets. Given a point $P$ of the plane matched with the pair $(a, b)$, we call $a$ the $x$-coordinate and $b$ the $y$-coordinate of $P$.
 </RemarkBlock>
 
 Once points are pairs, two different kinds of quantity are in play. A **scalar** is a quantity settled by a single number, and for us that number will be real. Temperature, mass and altitude are scalars. Force and velocity are not: a force has a direction as well as a size, and both are needed to name it.
@@ -76,7 +76,7 @@ Once points are pairs, two different kinds of quantity are in play. A **scalar**
 A vector is often introduced as a quantity carrying both a magnitude and a direction. That description says what vectors are for, but neither magnitude nor direction has been given a meaning yet, so it cannot be calculated with.
 </RemarkBlock>
 
-Take a pair $(a, b) \in \mathbb{R}^2$ and the origin $O = (0, 0)$. Instead of drawing the single point $P = (a, b)$ we may draw the arrow that runs from $O$ to $P$, reached by travelling $a$ units along the horizontal axis and $b$ units along the vertical one. The arrow carries the same information as the point, so nothing is lost.
+Take a pair $(a, b) \in \mathbb{R}^2$ and the origin $O = (0, 0)$. Instead of drawing the single point $P = (a, b)$ we may draw the arrow that runs from $O$ to $P$, reached by travelling $a$ units along the horizontal axis and $b$ units along the vertical one.
 
 <figure class="fig">
   <svg viewBox="0 0 380 225" width="380" role="img" aria-label="Axes with a point P at coordinates a and b, and an arrow drawn from the origin to P."><line x1="30" y1="180" x2="350" y2="180" stroke="currentColor" stroke-width="1"/><polyline points="342,174 350,180 342,186" fill="none" stroke="currentColor" stroke-width="1"/><line x1="60" y1="200" x2="60" y2="20" stroke="currentColor" stroke-width="1"/><polyline points="54,28 60,20 66,28" fill="none" stroke="currentColor" stroke-width="1"/><text x="356" y="185" font-size="13" class="v">x</text><text x="50" y="25" text-anchor="end" font-size="13" class="v">y</text><text x="52" y="196" text-anchor="end" font-size="13" class="v">O</text><g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"><line x1="250" y1="70" x2="250" y2="180"/><line x1="250" y1="70" x2="60" y2="70"/></g><text x="250" y="198" text-anchor="middle" font-size="13" class="v">a</text><text x="52" y="74" text-anchor="end" font-size="13" class="v">b</text><g class="hl"><line x1="60" y1="180" x2="250" y2="70" stroke="currentColor" stroke-width="1.4"/><polyline points="241.9,79.9 250,70 237.4,72.1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="250" cy="70" r="3" fill="currentColor"/></g><text x="258" y="62" font-size="13"><tspan class="v">P</tspan> = (<tspan class="v">a</tspan>, <tspan class="v">b</tspan>)</text></svg>
@@ -107,7 +107,7 @@ $$
 is the $xy$-plane; for $n = 3$ we name them $x$, $y$ and $z$, and call $\mathbb{R}^3$ the $xyz$-space.
 
 <RemarkBlock title="Notation for vectors">
-We write vectors in bold, $\mathbf{u}$ and $\mathbf{v}$, and write $\overrightarrow{OA}$ for the vector running from $O$ to $A$. Other texts write $\vec{u}$ or $\underline{u}$ for the same thing, and a vector of length one often gets a hat, as in $\hat{x}$ or $\hat{e}_1$. The multiplicity of conventions does not matter; what matters is that a scalar and a vector are never written the same way, since almost every claim below depends on knowing which of the two a symbol names.
+We write vectors in bold, $\mathbf{u}$ and $\mathbf{v}$, and write $\overrightarrow{OA}$ for the vector running from $O$ to $A$. Other texts write $\vec{u}$ or $\underline{u}$ for the same thing, and a vector of length one often gets a hat, as in $\hat{x}$ or $\hat{e}_1$. Any of these will do, provided scalars and vectors are never written the same way.
 </RemarkBlock>
 
 <ExampleBlock title="Vectors in $\mathbb{R}^2$ and $\mathbb{R}^3$">
@@ -134,7 +134,7 @@ $$
 also called the null vector. It is the vector $\overrightarrow{OO}$ representing the origin.
 </DefinitionBlock>
 
-The vectors of the form $(0, \ldots, 0, x_i, 0, \ldots, 0)$, with every component but the $i$th equal to zero, are exactly the points of the $x_i$-axis, so the $n$ axes meeting at $\mathbf{0}$ are already visible in the notation.
+The vectors of the form $(0, \ldots, 0, x_i, 0, \ldots, 0)$, with every component but the $i$th equal to zero, are exactly the points of the $x_i$-axis.
 
 ## Vector Algebra
 
@@ -168,7 +168,7 @@ Read as arrows, $\mathbf{u} + \mathbf{v}$ is what we reach by travelling along $
   <figcaption>Figure 1.3. The sum of two vectors is the diagonal of the parallelogram they span; the difference $\mathbf{v} - \mathbf{u}$ is the arrow carrying the tip of $\mathbf{u}$ to the tip of $\mathbf{v}$.</figcaption>
 </figure>
 
-The right-hand panel records the other useful reading of the definition. The vector $\mathbf{v} - \mathbf{u}$ is the one that translates the point with position vector $\mathbf{u}$ to the point with position vector $\mathbf{v}$, since adding it to $\mathbf{u}$ returns $\mathbf{v}$. For two points $P$ and $Q$ this is written
+The right-hand panel shows the difference of two vectors. The vector $\mathbf{v} - \mathbf{u}$ is the one that translates the point with position vector $\mathbf{u}$ to the point with position vector $\mathbf{v}$, since adding it to $\mathbf{u}$ returns $\mathbf{v}$. For two points $P$ and $Q$ this is written
 
 $$
 \overrightarrow{PQ} = \overrightarrow{OQ} - \overrightarrow{OP}.
@@ -274,7 +274,7 @@ This is also called the **Euclidean norm**. A vector with $\lVert \mathbf{u} \rV
 </DefinitionBlock>
 
 <RemarkBlock title="Bars and double bars">
-Many texts write $|\mathbf{u}|$ for the norm. We keep the single bars for the absolute value of a real number, which appears in the last chapter of this lesson and again throughout the course, and reserve the double bars for vectors. Nothing but legibility turns on the choice, but a formula such as $\lVert \lambda \mathbf{u} \rVert = |\lambda| \, \lVert \mathbf{u} \rVert$ is a good deal easier to read when the two are told apart.
+Many texts write $|\mathbf{u}|$ for the norm. We keep the single bars for the absolute value of a real number, which appears in the last chapter of this lesson and again throughout the course, and reserve the double bars for vectors. The choice only affects legibility, but a formula such as $\lVert \lambda \mathbf{u} \rVert = |\lambda| \, \lVert \mathbf{u} \rVert$ is a good deal easier to read when the two are told apart.
 </RemarkBlock>
 
 <ExampleBlock title="A norm in $\mathbb{R}^3$">
@@ -382,7 +382,7 @@ $$
 u_1 v_1 + \cdots + u_n v_n = \mathbf{u} \cdot \mathbf{v}.
 $$
 
-So the dot product is a matrix product in disguise, which is why the row and column shapes of the earlier remark are kept apart.
+So the dot product is the matrix product $\mathbf{u}^{\mathsf{T}} \mathbf{v}$, which is why the row and column shapes of the earlier remark are kept apart.
 </RemarkBlock>
 
 <RemarkBlock title="Inner products in general">
@@ -453,7 +453,7 @@ with equality if and only if one of $\mathbf{u}$ and $\mathbf{v}$ is a scalar mu
 </PropositionBlock>
 
 <DiscussionBlock>
-The inequality compares a quantity that may be negative with one that is not, and the way to reach it is to produce a real number that is non-negative for a reason we already have, then read the inequality off it. The reason available is part 4 of the last proposition: $\lVert \mathbf{u} + t\mathbf{v} \rVert^2 \geqslant 0$ for every real $t$. Expanding that norm with bilinearity turns it into
+The proof starts from a quantity known to be non-negative, by part 4 of the last proposition: $\lVert \mathbf{u} + t\mathbf{v} \rVert^2 \geqslant 0$ for every real $t$. Expanding that norm with bilinearity turns it into
 
 $$
 \lVert \mathbf{u} \rVert^2 + 2t \, (\mathbf{u} \cdot \mathbf{v}) + t^2 \lVert \mathbf{v} \rVert^2,
@@ -479,7 +479,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Both sides are non-negative, so it is enough to compare their squares, and squaring is what makes the statement tractable: the left-hand square is $(\mathbf{u} + \mathbf{v}) \cdot (\mathbf{u} + \mathbf{v})$, which bilinearity expands into $\lVert \mathbf{u} \rVert^2 + 2(\mathbf{u} \cdot \mathbf{v}) + \lVert \mathbf{v} \rVert^2$, while the right-hand square is $\lVert \mathbf{u} \rVert^2 + 2\lVert \mathbf{u} \rVert \lVert \mathbf{v} \rVert + \lVert \mathbf{v} \rVert^2$. The two differ only in the middle term, so the whole claim reduces to $\mathbf{u} \cdot \mathbf{v} \leqslant \lVert \mathbf{u} \rVert \lVert \mathbf{v} \rVert$, which is Cauchy–Schwarz together with the fact that a real number is at most its own absolute value.
+Both sides are non-negative, so it is enough to compare their squares: the left-hand square is $(\mathbf{u} + \mathbf{v}) \cdot (\mathbf{u} + \mathbf{v})$, which bilinearity expands into $\lVert \mathbf{u} \rVert^2 + 2(\mathbf{u} \cdot \mathbf{v}) + \lVert \mathbf{v} \rVert^2$, while the right-hand square is $\lVert \mathbf{u} \rVert^2 + 2\lVert \mathbf{u} \rVert \lVert \mathbf{v} \rVert + \lVert \mathbf{v} \rVert^2$. The two differ only in the middle term, so the claim reduces to $\mathbf{u} \cdot \mathbf{v} \leqslant \lVert \mathbf{u} \rVert \lVert \mathbf{v} \rVert$, which is Cauchy–Schwarz together with the fact that a real number is at most its own absolute value.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -562,7 +562,7 @@ The first of the six, the movement which does nothing, is the **identity** symme
 
 Six is the whole list, because a symmetry has to send corners to corners, and once we know where two of the corners go the third has nowhere left to be.
 
-What makes the six worth studying is that they combine. Performing one symmetry and then another leaves the triangle in its original position, so the result is again a symmetry.
+The six symmetries can be combined. Performing one symmetry and then another leaves the triangle in its original position, so the result is again a symmetry.
 
 <figure class="fig">
   <svg viewBox="0 0 640 155" width="640" role="img" aria-label="A numbered triangle, turned left, then flipped, producing the same arrangement as a single flip in the top axis.">
@@ -576,7 +576,7 @@ What makes the six worth studying is that they combine. Performing one symmetry 
   <figcaption>Figure 1.8. A turn followed by a flip. The arrangement at the end is the one a single flip in the left axis would have produced from the start.</figcaption>
 </figure>
 
-Combining also shows up the feature that makes this subject interesting: the order in which two symmetries are performed matters.
+Combining also shows that the order in which two symmetries are performed matters.
 
 <figure class="fig">
   <svg viewBox="0 0 640 315" width="640" role="img" aria-label="Two rows of numbered triangles showing that turning then flipping gives a different arrangement from flipping then turning.">
@@ -617,7 +617,7 @@ Let $f : A \to B$, $g : B \to C$ and $h : C \to D$ be functions.
 </PropositionBlock>
 
 <DiscussionBlock>
-The first part is an equality of two functions with the same domain and codomain, so it is proved by evaluating both at an arbitrary point and unfolding the definition of a composite twice on each side; the two unfoldings meet at $h(g(f(a)))$, and nothing about $f$, $g$ or $h$ beyond their being functions is used. The second splits along the definition of bijection: injectivity is proved by peeling the two functions off an equation of images in the order they were applied, surjectivity by producing a preimage in two steps, first under $g$ and then under $f$. The third is a construction rather than a deduction: surjectivity of $f$ says each $b \in B$ has at least one preimage and injectivity says it has at most one, so "the" preimage is a well-defined function of $b$, and the two composites collapse to the identity by construction. That $f^{-1}$ is again a bijection follows because $f$ does for $f^{-1}$ exactly what $f^{-1}$ does for $f$.
+The first part is an equality of two functions with the same domain and codomain, so it is proved by evaluating both at an arbitrary point and unfolding the definition of a composite twice on each side; the two unfoldings meet at $h(g(f(a)))$, and nothing about $f$, $g$ or $h$ beyond their being functions is used. The second splits along the definition of bijection: injectivity is proved by peeling the two functions off an equation of images in the order they were applied, surjectivity by producing a preimage in two steps, first under $g$ and then under $f$. The third is a construction rather than a deduction: surjectivity of $f$ says each $b \in B$ has at least one preimage and injectivity says it has at most one, so "the" preimage is a well-defined function of $b$, and the two composites collapse to the identity by construction. That $f^{-1}$ is again a bijection follows because $f$ is an inverse for it.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -636,7 +636,7 @@ For the third, let $f$ be a bijection and let $b \in B$. Surjectivity gives at l
 
 ## Symmetries of the Square
 
-The informal account leaves "moving without tearing or stretching" undefined. What such a movement does not change is the distance between any two points of the figure, and that is enough to pin the notion down.
+The informal account leaves "moving without tearing or stretching" undefined. Such a movement does not change the distance between any two points of the figure, and we take that as the definition.
 
 <DefinitionBlock label="def-1-11" title="Symmetry">
 Let $P \subset \mathbb{R}^2$ be a non-empty subset. A **symmetry** of $P$ is a bijection $f : P \to P$ that preserves distances, meaning
@@ -647,7 +647,7 @@ $$
 $$
 </DefinitionBlock>
 
-The distance-preserving condition is what "not tearing or stretching" amounts to, and the norm it is stated with is the one from the first chapter of this lesson. Nothing in the definition mentions turns or flips; those are conclusions, not assumptions.
+The norm in this condition is the one from the first chapter of this lesson. The definition does not mention turns or flips; those are consequences.
 
 We work with one figure throughout, the unit square centred at the origin with its edges parallel to the axes.
 
@@ -679,14 +679,14 @@ Eight symmetries of $S$ can be written down by inspection: the movement which do
 For each of the eight symmetries just listed, determine which vertex it sends $c_1$ to.
 </ProblemBlock>
 
-Whether that list is complete is not obvious. A symmetry is heavily constrained by what it does to the four vertices, so the vertices must first be made recognisable from the distance structure alone.
+To show that the list is complete, we first show that a symmetry sends vertices to vertices, using distances alone.
 
 <PropositionBlock label="prop-1-7" title="Symmetries send vertices to vertices">
 Let $f$ be a symmetry of $S$. Then $f(c)$ is a vertex of $S$ whenever $c$ is.
 </PropositionBlock>
 
 <DiscussionBlock>
-A symmetry knows nothing about corners; all it preserves is distance. So the proof has to characterise the four vertices by a distance condition, and the natural candidate is that they are the points lying furthest apart. We therefore first show that $\lVert x - y \rVert \leqslant \sqrt{2}$ for all $x, y \in S$, with equality exactly when $x$ and $y$ are diagonally opposite vertices; this is a computation on coordinates, since each coordinate of $x - y$ has absolute value at most $1$ and equality in the sum of squares forces equality in each term. That done, a point of $S$ is a vertex if and only if some point of $S$ is at distance $\sqrt{2}$ from it, a condition stated purely in distances. Applying $f$ to such a pair preserves the distance, so the image of a vertex again has a partner at distance $\sqrt{2}$ and is therefore a vertex.
+A symmetry is only known to preserve distances, so the proof describes the four vertices by distances: they are the points lying furthest apart. We therefore first show that $\lVert x - y \rVert \leqslant \sqrt{2}$ for all $x, y \in S$, with equality exactly when $x$ and $y$ are diagonally opposite vertices; this is a computation on coordinates, since each coordinate of $x - y$ has absolute value at most $1$ and equality in the sum of squares forces equality in each term. That done, a point of $S$ is a vertex if and only if some point of $S$ is at distance $\sqrt{2}$ from it, a condition stated purely in distances. Applying $f$ to such a pair preserves the distance, so the image of a vertex again has a partner at distance $\sqrt{2}$ and is therefore a vertex.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -719,7 +719,7 @@ $$
 which is the numbering running one step anticlockwise, as it should be.
 </ExampleBlock>
 
-The second constraint is that the vertices pin down every other point of the square.
+Next, the vertices determine every other point of the square.
 
 <PropositionBlock label="prop-1-8" title="Two adjacent vertices locate a point">
 Let $d$ and $d'$ be vertices of $S$ with $\lVert d - d' \rVert = 1$, and let $p, q \in S$ satisfy
@@ -734,7 +734,7 @@ Then $p = q$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is that two distances determine a point, so what we want is to recover each coordinate of $p$ from the two given numbers. Adjacent vertices agree in one coordinate and differ by $1$ in the other, which is what makes the recovery possible: subtracting the two squared distances cancels the coordinate they agree in, and what survives is a multiple of the coordinate they differ in. That coordinate is therefore determined outright. Feeding it back into either squared distance determines the square of the remaining coordinate's offset from the shared value, and a square leaves two candidates; the ambiguity is killed by the fact that $p$ lies in $S$, which forces the offset to have a known sign. Since every step determines a quantity from the two given distances alone, $q$ must produce the same values, and the two points agree.
+The claim is that two distances determine a point, so what we want is to recover each coordinate of $p$ from the two given numbers. Adjacent vertices agree in one coordinate and differ by $1$ in the other, so subtracting the two squared distances cancels the coordinate they agree in, and what survives is a multiple of the coordinate they differ in. That coordinate is therefore determined. Feeding it back into either squared distance determines the square of the remaining coordinate's offset from the shared value, and a square leaves two candidates; the ambiguity is removed by the fact that $p$ lies in $S$, which forces the offset to have a known sign. Since every step determines a quantity from the two given distances alone, $q$ must produce the same values, and the two points agree.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -779,7 +779,7 @@ Let $f$ and $g$ be symmetries of $S$ with $f(c_i) = g(c_i)$ for $i = 1, 2, 3, 4$
 </PropositionBlock>
 
 <DiscussionBlock>
-This is a uniqueness claim about functions, so we fix an arbitrary $x \in S$ and prove $f(x) = g(x)$. The tool is the proposition above, which needs two things: a pair of adjacent vertices, and the two points $f(x)$ and $g(x)$ standing at equal distances from each of them. The pair to use is $f(c_1)$ and $f(c_2)$, adjacent because $f$ preserves the distance $\lVert c_1 - c_2 \rVert = 1$ and by the previous proposition sends both to vertices. The equal distances come from distance preservation applied to each of $f$ and $g$ in turn: both $\lVert f(x) - f(c_i) \rVert$ and $\lVert g(x) - g(c_i) \rVert$ equal $\lVert x - c_i \rVert$, and the hypothesis makes $f(c_i)$ and $g(c_i)$ the same point, so the two distances are measured from the same place. That proposition then closes the argument.
+This is a uniqueness claim about functions, so we fix an arbitrary $x \in S$ and prove $f(x) = g(x)$. The tool is the proposition above, which needs two things: a pair of adjacent vertices, and the two points $f(x)$ and $g(x)$ standing at equal distances from each of them. The pair to use is $f(c_1)$ and $f(c_2)$, adjacent because $f$ preserves the distance $\lVert c_1 - c_2 \rVert = 1$ and by the previous proposition sends both to vertices. The equal distances come from distance preservation applied to each of $f$ and $g$ in turn: both $\lVert f(x) - f(c_i) \rVert$ and $\lVert g(x) - g(c_i) \rVert$ equal $\lVert x - c_i \rVert$, and the hypothesis makes $f(c_i)$ and $g(c_i)$ the same point, so the two distances are measured from the same place. That proposition then gives $f(x) = g(x)$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -819,7 +819,7 @@ There are exactly eight symmetries of $S$, namely the eight listed above.
 </PropositionBlock>
 
 <DiscussionBlock>
-The eight are known to exist, so the work is the upper bound: no ninth symmetry can hide anywhere. By the last proposition a symmetry is settled once its values on the four vertices are known, so it is enough to count the possible sets of values, and that count is made one vertex at a time. There are four choices for $f(c_1)$. Given it, $f(c_2)$ must be a vertex at distance $1$ from $f(c_1)$, and each vertex has exactly two neighbours, so two choices. The remaining two values are then forced rather than chosen, because $c_3$ is diagonally opposite $c_1$ and $c_4$ diagonally opposite $c_2$, and a symmetry preserves the distance $\sqrt{2}$ that says so. Four times two is eight, and since the eight listed symmetries are distinct, every count is attained.
+The eight are known to exist, so it remains to show that there are no others. By the last proposition a symmetry is settled once its values on the four vertices are known, so it is enough to count the possible sets of values, and that count is made one vertex at a time. There are four choices for $f(c_1)$. Given it, $f(c_2)$ must be a vertex at distance $1$ from $f(c_1)$, and each vertex has exactly two neighbours, so two choices. The remaining two values are then forced rather than chosen, because $c_3$ is diagonally opposite $c_1$ and $c_4$ diagonally opposite $c_2$, and a symmetry preserves the distance $\sqrt{2}$ that says so. Four times two is eight, and since the eight listed symmetries are distinct, every count is attained.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -901,7 +901,7 @@ $$
 On the other hand $r(c_1) = c_2$ and $s(c_2) = c_3$, so $(sr)(c_1) = c_3$. The two symmetries disagree at $c_1$, hence $rs \neq sr$.
 </ExampleBlock>
 
-That is the first operation we have met which is not commutative: the order of the two movements is part of the data, not a convention about how the formula is written.
+This is the first operation we have met which is not commutative.
 
 <ProblemBlock>
 Identify $rs$ and $sr$ among the eight symmetries listed earlier, describing each as a rotation or as a reflection in a named axis.
@@ -925,7 +925,7 @@ These are eight symmetries and they are distinct, so by the counting proposition
 
 ## Groups
 
-The symmetries of the square use four facts and nothing else: combining two of them gives a third; there is an identity; every one of them can be undone; and combining is associative. The axioms of a group are exactly those four.
+The arguments about symmetries of the square used four facts: combining two of them gives a third; there is an identity; every one of them can be undone; and combining is associative. The axioms of a group are exactly those four.
 
 <DefinitionBlock label="def-1-14" title="Binary operation">
 A **binary operation** on a set $G$ is a function $\star : G \times G \to G$. We write $a \star b$ for the value of $\star$ at the ordered pair $(a, b)$.
@@ -979,7 +979,7 @@ The integers under addition, $(\mathbb{Z}, +)$, form an infinite abelian group: 
 <RemarkBlock title="Associativity is not commutativity">
 Associativity says $(fg)h = f(gh)$ and commutativity says $fg = gf$; the two are easy to confuse and are not related. Associativity holds in every group by definition, while commutativity is an extra condition that a group may or may not satisfy.
 
-For symmetries, associativity is free. Both $(fg)h$ and $f(gh)$ mean: perform $h$, then $g$, then $f$. The brackets only divide the calculation into stages and do not touch the order in which the movements happen. Operations that are not associative do exist, subtraction on $\mathbb{R}$ being one, since $(a - b) - c$ and $a - (b - c)$ usually differ; but they cannot arise from composing functions, which is associative always.
+For symmetries, associativity holds automatically. Both $(fg)h$ and $f(gh)$ mean: perform $h$, then $g$, then $f$. The brackets only divide the calculation into stages and do not touch the order in which the movements happen. Operations that are not associative do exist, subtraction on $\mathbb{R}$ being one, since $(a - b) - c$ and $a - (b - c)$ usually differ; but they cannot arise from composing functions, which is associative always.
 </RemarkBlock>
 
 <PropositionBlock label="prop-1-12" title="The identity is unique">
@@ -987,7 +987,7 @@ Let $(G, \star)$ be a group. If $e$ and $e'$ both satisfy the condition (G2), th
 </PropositionBlock>
 
 <DiscussionBlock>
-The statement is an equality of two elements, and the only material available is that each of them is neutral. The move is to form the one product in which both hypotheses can be used, namely $e \star e'$, and evaluate it twice: treating $e$ as an identity leaves $e'$, and treating $e'$ as an identity leaves $e$. No contradiction and no case split is needed, and neither associativity nor inverses enter.
+The statement is an equality of two elements, and the only material available is that each of them is neutral. We form the product $e \star e'$, in which both hypotheses can be used, and evaluate it twice: treating $e$ as an identity leaves $e'$, and treating $e'$ as an identity leaves $e$. No contradiction and no case split is needed, and neither associativity nor inverses enter.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1007,7 +1007,7 @@ Then $g' = g''$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Again the goal is an equality of two elements and the hypotheses are two equations, so we build one expression that both can act on: the triple product $g' g g''$. Read with the brackets to the left it uses $g'g = e$ and collapses to $g''$; read with the brackets to the right it uses $gg'' = e$ and collapses to $g'$. Associativity is what says the two readings are the same element, and it is the whole content of the proof.
+Again the goal is an equality of two elements and the hypotheses are two equations, so we build one expression that both can act on: the triple product $g' g g''$. Read with the brackets to the left it uses $g'g = e$ and collapses to $g''$; read with the brackets to the right it uses $gg'' = e$ and collapses to $g'$. Associativity says that the two readings are the same element, and that is the proof.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1032,7 +1032,7 @@ Let $(G, \cdot)$ be a group and let $g, h \in G$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Each part is a biconditional between two equations, so each direction is proved by multiplying the given equation by $g^{-1}$ on the appropriate side and simplifying with the axioms. Which side matters: the first part multiplies on the left throughout, because the unknown sits to the right of $g$, and the second multiplies on the right for the mirror-image reason. There is no step where the two factors are exchanged, which is what makes the two parts genuinely different statements in a group that is not abelian.
+Each part is a biconditional between two equations, so each direction is proved by multiplying the given equation by $g^{-1}$ on the appropriate side and simplifying with the axioms. Which side matters: the first part multiplies on the left throughout, because the unknown sits to the right of $g$, and the second multiplies on the right for the mirror-image reason. No step exchanges the two factors, so in a group that is not abelian the two parts are different statements.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1048,7 +1048,7 @@ Let $(G, \cdot)$ be a group and let $g, h \in G$. Then $(gh)^{-1} = h^{-1}g^{-1}
 </PropositionBlock>
 
 <DiscussionBlock>
-By the uniqueness of inverses it is enough to check that the proposed element does what an inverse of $gh$ has to do, so the proof is a computation rather than a search: multiply $h^{-1}g^{-1}$ by $gh$ on one side and cancel from the middle outwards, then do the same on the other side. The order in which the two factors are reversed is forced by exactly this cancellation, since it is $g^{-1}$ that has to meet $g$ first.
+By the uniqueness of inverses it is enough to check that the proposed element does what an inverse of $gh$ has to do, so we multiply $h^{-1}g^{-1}$ by $gh$ on one side and cancel from the middle outwards, then do the same on the other side. The order in which the two factors are reversed is forced by exactly this cancellation, since it is $g^{-1}$ that has to meet $g$ first.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1079,7 +1079,7 @@ A group $(G, \cdot)$ is a **finite group** if the set $G$ is finite. The **order
 Not every group is finite. The unit circle in $\mathbb{R}^2$ has infinitely many symmetries, one rotation for each angle, and $(\mathbb{Z}, +)$ is infinite as well.
 </RemarkBlock>
 
-To speak of an element repeating itself we need powers, and the definition is the one arithmetic suggests.
+Powers are defined as in arithmetic.
 
 <DefinitionBlock label="def-1-18" title="Powers">
 Let $(G, \cdot)$ be a group and $g \in G$. Define $g^0 = e$ and $g^{n+1} = g^n g$ for $n \geqslant 0$, and set $g^{-n} = (g^{-1})^n$ for $n \geqslant 1$.
@@ -1096,7 +1096,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Both identities are statements about all integers, but the definition of a power is a recursion on the non-negative ones, so the natural route is induction for $m, n \geqslant 0$ followed by a reduction of the remaining sign cases to that one. The induction for the first identity runs on $n$: the base case is the definition of $g^0$, and the step is the recursion clause together with associativity. The second identity then follows from the first by a second induction on $n$. For negative exponents the key observation is that $g^{-1}$ has the same structure, and that $g^n$ and $g^{-n}$ are inverse to one another, which converts a negative exponent into a positive one on the inverse element.
+Both identities are statements about all integers, but the definition of a power is a recursion on the non-negative ones, so we use induction for $m, n \geqslant 0$ followed by a reduction of the remaining sign cases to that one. The induction for the first identity runs on $n$: the base case is the definition of $g^0$, and the step is the recursion clause together with associativity. The second identity then follows from the first by a second induction on $n$. For negative exponents we use that $g^{-1}$ has the same structure, and that $g^n$ and $g^{-n}$ are inverse to one another, which converts a negative exponent into a positive one on the inverse element.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1124,7 +1124,7 @@ Let $G$ be a finite group of order $n$. Then every element of $G$ has order at m
 </PropositionBlock>
 
 <DiscussionBlock>
-The claim is that some power of $g$ within reach is the identity, and the only resource is that $G$ has just $n$ elements. Listing $n + 1$ powers of $g$ therefore forces a repetition, and a repetition $g^a = g^b$ with $a < b$ is exactly what we want: cancelling $g^a$ from both sides, which the group allows, leaves $g^{b-a} = e$ with the exponent between $1$ and $n$. The definition of order then bounds it by that exponent.
+We need a power $g^k = e$ with $1 \leqslant k \leqslant n$, and we use only that $G$ has $n$ elements. Listing $n + 1$ powers of $g$ therefore forces a repetition, and a repetition $g^a = g^b$ with $a < b$ is exactly what we want: cancelling $g^a$ from both sides, which the group allows, leaves $g^{b-a} = e$ with the exponent between $1$ and $n$. The definition of order then bounds it by that exponent.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1166,7 +1166,7 @@ $$
 If one exists, $G$ and $G'$ are **isomorphic**, written $G \cong G'$.
 </DefinitionBlock>
 
-Two isomorphic groups may be built from entirely different material, one from movements of a figure and one from numbers, and still be the same group as far as the operation is concerned: the isomorphism is a dictionary translating products into products.
+Two isomorphic groups may be built from different objects, one from movements of a figure and one from numbers, and still have the same multiplication: the isomorphism matches their elements so that products correspond.
 
 <PropositionBlock label="prop-1-19" title="What an isomorphism preserves">
 Let $\varphi : G \to G'$ be an isomorphism, with identities $e$ and $e'$. Then $\varphi(e) = e'$, and for every $a \in G$ and every integer $n$,
@@ -1181,7 +1181,7 @@ Moreover $a$ and $\varphi(a)$ have the same order.
 </PropositionBlock>
 
 <DiscussionBlock>
-The hypothesis is a single equation, $\varphi(ab) = \varphi(a)\varphi(b)$, so each claim has to be manufactured from it by a well-chosen substitution. Taking $a = b = e$ makes the equation say $\varphi(e) = \varphi(e)\varphi(e)$, which cancels to the first claim. Taking $b = a^{-1}$ then says $e' = \varphi(a)\varphi(a^{-1})$, which identifies the second. The power law follows by induction on $n \geqslant 0$, the negative case by combining the two claims already made. The statement about orders uses bijectivity: injectivity turns $\varphi(a^n) = \varphi(e)$ back into $a^n = e$, so the positive exponents killing $a$ are exactly those killing $\varphi(a)$, and two sets of positive integers that coincide have the same least element.
+The hypothesis is a single equation, $\varphi(ab) = \varphi(a)\varphi(b)$, so each claim is obtained from it by a substitution. Taking $a = b = e$ makes the equation say $\varphi(e) = \varphi(e)\varphi(e)$, which cancels to the first claim. Taking $b = a^{-1}$ then says $e' = \varphi(a)\varphi(a^{-1})$, which identifies the second. The power law follows by induction on $n \geqslant 0$, the negative case by combining the two claims already made. The statement about orders uses bijectivity: injectivity turns $\varphi(a^n) = \varphi(e)$ back into $a^n = e$, so the positive exponents killing $a$ are exactly those killing $\varphi(a)$, and two sets of positive integers that coincide have the same least element.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1243,7 +1243,7 @@ $$
 If $f \star f = f$ then multiplying by $f^{-1}$ gives $f = e$, which is false. So $f \star f = e$, the table is forced, and $f$ has order $2$. Hence $G \cong C_2$, and $C_2$ is the only group of order $2$.
 
 <RemarkBlock title="One group, two pictures">
-This group is the symmetry group of the letter "Z", whose non-trivial element is the half-turn that carries the letter onto itself, and also of the letter "Y", whose non-trivial element is a reflection. The two figures have nothing geometric in common; as groups they are isomorphic, and that is all the group axioms can see.
+This group is the symmetry group of the letter "Z", whose non-trivial element is the half-turn that carries the letter onto itself, and also of the letter "Y", whose non-trivial element is a reflection. The two figures are different geometrically, but their symmetry groups are isomorphic.
 </RemarkBlock>
 
 **Order 3.** Let $G = \{e, f, g\}$ with $f, g \neq e$. Row $f$ of the table consists of $f \star e = f$ together with $f \star f$ and $f \star g$, and by the proposition on rows and columns those three entries are $e$, $f$ and $g$ in some order. So $\{f \star f, f \star g\} = \{e, g\}$. Were $f \star f = e$ we should have $f \star g = g$, and multiplying by $g^{-1}$ would give $f = e$. Hence $f \star f = g$ and $f \star g = e$, which fills the table:
@@ -1277,7 +1277,7 @@ h & h & g & f & e
 \end{array}
 $$
 
-This really is a group, because it occurs inside one we have already built: taking $f = r^2$, $g = s$ and $h = r^2s$ inside the symmetries of the square gives a set of four symmetries closed under composition, each equal to its own inverse, with exactly this table. It is the **Klein four-group**, written $V_4$, and it is the symmetry group of the letter "H".
+This is a group, because it sits inside one we have already built: taking $f = r^2$, $g = s$ and $h = r^2s$ inside the symmetries of the square gives a set of four symmetries closed under composition, each equal to its own inverse, with exactly this table. It is the **Klein four-group**, written $V_4$, and it is the symmetry group of the letter "H".
 
 So there are exactly two groups of order $4$ up to isomorphism, $C_4$ and $V_4$. They are not isomorphic: one has an element of order $4$ and the other does not, and an isomorphism preserves the order of an element.
 
@@ -1299,7 +1299,7 @@ $$
 r^4 = e, \qquad s^2 = e, \qquad srs = r^{-1}.
 $$
 
-These carry a surprising amount of information, because the third one lets every $s$ be pushed past every $r$. Rewriting $sr$ as $r^{-1}s$ moves the $r$'s to the left, and any product of $r$'s and $s$'s collapses to one of $e, r, r^2, r^3, s, rs, r^2s, r^3s$. For instance
+The third relation lets every $s$ be moved past every $r$. Rewriting $sr$ as $r^{-1}s$ moves the $r$'s to the left, and any product of $r$'s and $s$'s collapses to one of $e, r, r^2, r^3, s, rs, r^2s, r^3s$. For instance
 
 $$
 sr^2 = (sr)r = (r^{-1}s)r = r^{-1}(sr) = r^{-1}(r^{-1}s) = r^{-2}s = r^2 s,
@@ -1337,7 +1337,7 @@ For $n < 3$ there is no regular polygon to act on, but the three relations still
 
 ## Symmetries as Permutations
 
-A symmetry of the square is determined by where it sends the four vertices, and a symmetry of the triangle by where it sends the three. That suggests dropping the geometry and studying the rearrangements themselves.
+A symmetry of the square is determined by where it sends the four vertices, and a symmetry of the triangle by where it sends the three. So we can study the rearrangements themselves.
 
 <DefinitionBlock label="def-1-22" title="Permutation">
 Let $X$ be a non-empty set. A **permutation** of $X$ is a bijection $\alpha : X \to X$. The set of all permutations of $X$ is written $\operatorname{Sym}(X)$, and for $X = \{1, 2, \ldots, n\}$ we write $\operatorname{Sym}(n)$ or $S_n$.
@@ -1353,7 +1353,7 @@ $$
 \end{pmatrix}
 $$
 
-means $\alpha(1) = 2$, $\alpha(2) = 4$, and so on. The bottom row is a rearrangement of the top one, which is exactly the condition that $\alpha$ is a bijection.
+means $\alpha(1) = 2$, $\alpha(2) = 4$, and so on. The bottom row is a rearrangement of the top one, which is the condition that $\alpha$ is a bijection.
 
 There is a shorter notation. Take $p \in S_5$ sending $(1, 2, 3, 4, 5)$ to $(3, 5, 4, 1, 2)$. Following one point at a time, $1$ goes to $3$, which goes to $4$, which goes back to $1$; that is a cycle of length three. Separately $2$ and $5$ exchange, a cycle of length two. Writing each cycle in brackets gives the **cycle notation**
 
@@ -1477,12 +1477,12 @@ $$
 D_3 \cong S_3 .
 $$
 
-The two sides describe different things, movements of a figure on one and rearrangements of three labels on the other, and the isomorphism is the dictionary between them.
+The two sides describe different things, movements of a figure on one and rearrangements of three labels on the other, and the isomorphism matches them up.
 
 The square is different. It has eight symmetries while $S_4$ has $4! = 24$ elements, and the remark above on shuffles of the corners exhibits a rearrangement that no symmetry produces.
 
 <RemarkBlock title="Where $S_4$ does live">
-No figure in the plane has symmetry group $S_4$. In three dimensions it appears at once: $S_4$ is the group of symmetries of a regular tetrahedron, whose four vertices may be permuted in any way at all.
+No figure in the plane has symmetry group $S_4$. In three dimensions it does: $S_4$ is the group of symmetries of a regular tetrahedron, whose four vertices may be permuted in any way at all.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -1515,7 +1515,7 @@ Write out the eight symmetries of the square as permutations of $\{c_1, c_2, c_3
 
 # Fields
 
-A group carries one binary operation. The number systems we actually compute in carry two, addition and multiplication, and the two cooperate: multiplication distributes over addition, so an expression built from both can be rearranged. A set with two operations cooperating in that way is a field.
+A group carries one binary operation. The number systems we actually compute in carry two, addition and multiplication, and multiplication distributes over addition. A set with two such operations is a field if it satisfies the following.
 
 <DefinitionBlock title="Field">
 Let $F$ be a set with two binary operations $+ : F \times F \to F$ and $\cdot : F \times F \to F$. The triple $(F, +, \cdot)$ is a **field** if
@@ -1590,7 +1590,7 @@ From these one finds $ij = k$ and $ji = -k$, and similar relations among the oth
 Show that $ij = k$ and $ji = -k$ in $\mathbb{H}$. Suggestion: first check that $i^{-1} = -i$, $j^{-1} = -j$ and $k^{-1} = -k$, then read $ijk = -1$ as an equation to be solved for $ij$, and use the rule for the inverse of a product to get at $ji$.
 </ProblemBlock>
 
-A field is what a set of scalars has to be before vectors can be built over it, and the first chapter of this lesson is the case $F = \mathbb{R}$ of the following.
+Vectors are built over a field of scalars, and the first chapter of this lesson is the case $F = \mathbb{R}$ of the following.
 
 <DefinitionBlock title="Vector space">
 Let $(F, +, \cdot)$ be a field. An **$F$-vector space** is a set $V$ with an addition $V \times V \to V$ and a scalar multiplication $F \times V \to V$ such that
@@ -1618,7 +1618,7 @@ We take the reals as known from school: a field carrying an order relation $\leq
 
 The rationals are a field with an order as well, so the order alone does not separate the two. What separates them is a property of how the order behaves.
 
-For $a, b, c \in \mathbb{R}$ we write $a < b < c$ as shorthand for "$a < b$ and $b < c$". Between any two distinct reals there is a third, namely their average, so a chain like this never closes up.
+For $a, b, c \in \mathbb{R}$ we write $a < b < c$ as shorthand for "$a < b$ and $b < c$". Between any two distinct reals there is a third, namely their average.
 
 <DefinitionBlock title="Intervals">
 Let $a, b \in \mathbb{R}$ with $a \leqslant b$. The **closed interval** and the **open interval** are
@@ -1672,7 +1672,7 @@ Let $S \subset \mathbb{R}$. If $m$ and $m'$ both satisfy conditions 1 and 2, the
 </PropositionBlock>
 
 <DiscussionBlock>
-The conditions come in a pair, one saying the candidate belongs to $S$ and one saying it dominates $S$, and the proof works by crossing them over: membership of $m$ feeds into the domination property of $m'$, and membership of $m'$ feeds into that of $m$. Each crossing yields one of the two inequalities $m \leqslant m'$ and $m' \leqslant m$, and antisymmetry of the order turns the pair into an equality. Nothing about $\mathbb{R}$ beyond the order is used, so the same argument works in any ordered set.
+The conditions come in a pair, one saying the candidate belongs to $S$ and one saying it dominates $S$, and the proof combines the membership of each with the upper-bound property of the other. This gives the two inequalities $m \leqslant m'$ and $m' \leqslant m$, and antisymmetry of the order turns the pair into an equality. Nothing about $\mathbb{R}$ beyond the order is used, so the same argument works in any ordered set.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1700,7 +1700,7 @@ Show that every non-empty subset of $\mathbb{N}$ has a smallest element. (Harder
 </ProblemBlock>
 
 <RemarkBlock title="Least upper bounds">
-In the example above, $1$ clearly acts as an upper limit of $S = (-\infty, 1)$, and the reason $S$ has no largest element is that $1$ was left out. Making that precise is what the following construction does. For $S \subset \mathbb{R}$ let
+In the example above, $1$ clearly acts as an upper limit of $S = (-\infty, 1)$, and the reason $S$ has no largest element is that $1$ was left out. The following construction makes this precise. For $S \subset \mathbb{R}$ let
 
 $$
 \operatorname{UB}(S) = \{m \in \mathbb{R} \mid x \leqslant m \text{ for every } x \in S\}
@@ -1740,7 +1740,7 @@ For all $x, y \in \mathbb{R}$:
 </TheoremBlock>
 
 <DiscussionBlock>
-The first part is read straight off the definition, one case at a time. The second could also be done by cases, four of them, but there is a shorter route: both sides are non-negative by the first part, and two non-negative reals with equal squares are equal, so it is enough to check that the squares agree, which they do because $|t|^2 = t^2$ for every $t$. The third rests on the two inequalities $-|t| \leqslant t \leqslant |t|$, which hold by inspection of the definition; adding the versions for $x$ and for $y$ traps $x + y$ between $-(|x|+|y|)$ and $|x|+|y|$, and being trapped that way is exactly what $|x+y| \leqslant |x|+|y|$ says.
+The first part is read straight off the definition, one case at a time. The second could also be done by cases, four of them, but there is a shorter route: both sides are non-negative by the first part, and two non-negative reals with equal squares are equal, so it is enough to check that the squares agree, which they do because $|t|^2 = t^2$ for every $t$. The third rests on the two inequalities $-|t| \leqslant t \leqslant |t|$, which hold by inspection of the definition; adding the versions for $x$ and for $y$ traps $x + y$ between $-(|x|+|y|)$ and $|x|+|y|$, which is the inequality $|x+y| \leqslant |x|+|y|$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1792,7 +1792,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-Each claim bounds a quantity from below, and the triangle inequality bounds things from above, so the two are made to meet by writing $x$ as a sum of the pieces the statement mentions. Taking $x = (x - y) + y$ and applying the triangle inequality to that sum gives $|x| \leqslant |x-y| + |y|$, which rearranges into the first claim. The second is the same trick with $y$ replaced by $-y$, using $|-y| = |y|$, which is the homogeneity part of the previous theorem with the factor $-1$.
+Each claim bounds a quantity from below, and the triangle inequality bounds things from above, so we write $x$ as a sum of the pieces the statement mentions. Taking $x = (x - y) + y$ and applying the triangle inequality to that sum gives $|x| \leqslant |x-y| + |y|$, which rearranges into the first claim. The second is the same argument with $y$ replaced by $-y$, using $|-y| = |y|$, which is the homogeneity part of the previous theorem with the factor $-1$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1810,7 +1810,7 @@ Let $x \in \mathbb{R}$ with $x \geqslant -1$. Then $(1 + x)^n \geqslant 1 + nx$ 
 </TheoremBlock>
 
 <DiscussionBlock>
-The exponent ranges over $\mathbb{N}$ and appears on both sides, so the proof is an induction on $n$. The base case is an equality. In the step we multiply the inductive hypothesis by $1 + x$, which is legitimate precisely because $x \geqslant -1$ makes that factor non-negative and so preserves the inequality; this is the only place the hypothesis on $x$ is used, and the inequality is false without it. Expanding the product leaves an extra term $nx^2$, which is non-negative and may simply be dropped to reach the claim at $n + 1$.
+The exponent ranges over $\mathbb{N}$ and appears on both sides, so the proof is an induction on $n$. The base case is an equality. In the step we multiply the inductive hypothesis by $1 + x$, which is legitimate precisely because $x \geqslant -1$ makes that factor non-negative and so preserves the inequality; this is the only place the hypothesis on $x$ is used, and the inequality is false without it. Expanding the product leaves an extra term $nx^2$, which is non-negative and can be dropped to reach the claim at $n + 1$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1836,7 +1836,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-All three come from the same source, that a square is never negative, applied to a well-chosen difference. Expanding $(a - b)^2 \geqslant 0$ produces the first. For the second, the weights $\varepsilon$ and $1/\varepsilon$ have to appear, so the square to expand is that of $a/\sqrt{\varepsilon} - \sqrt{\varepsilon}\,b$, whose cross term is again $-2ab$ while the outer terms carry the weights. The third is the first applied twice: expanding $(a + b)^2 \geqslant 0$ instead bounds $-ab$ by the same quantity, and a number bounded above together with its negative is exactly a number whose absolute value is bounded.
+All three follow from the fact that a square is never negative. Expanding $(a - b)^2 \geqslant 0$ produces the first. For the second, the weights $\varepsilon$ and $1/\varepsilon$ have to appear, so the square to expand is that of $a/\sqrt{\varepsilon} - \sqrt{\varepsilon}\,b$, whose cross term is again $-2ab$ while the outer terms carry the weights. The third is the first applied twice: expanding $(a + b)^2 \geqslant 0$ instead bounds $-ab$ by the same quantity, and a number bounded above together with its negative is exactly a number whose absolute value is bounded.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1854,7 +1854,7 @@ Let $a, b \in \mathbb{R}$ with $a, b \geqslant 0$. Then $\sqrt{ab} \leqslant \tf
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is Young's first inequality in disguise: since $a$ and $b$ are non-negative they have square roots, and substituting $\sqrt{a}$ and $\sqrt{b}$ for the two variables there turns the product into $\sqrt{ab}$ and the squares into $a$ and $b$. Equivalently one may expand $(\sqrt{a} - \sqrt{b})^2 \geqslant 0$ directly, which is the same computation written out.
+The statement is Young's first inequality with $\sqrt{a}$ and $\sqrt{b}$ in place of $a$ and $b$: since $a$ and $b$ are non-negative they have square roots, and substituting $\sqrt{a}$ and $\sqrt{b}$ for the two variables there turns the product into $\sqrt{ab}$ and the squares into $a$ and $b$. Equivalently one may expand $(\sqrt{a} - \sqrt{b})^2 \geqslant 0$ directly, which is the same computation written out.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1967,7 +1967,7 @@ together with $\log(a^n) = n \log a$ and $\log 1 = 0$. Moreover $\log$ is differ
 </PropositionBlock>
 
 <DiscussionBlock>
-An identity about $\log$ becomes an identity about $\exp$ the moment both sides are fed to $\exp$, because $\exp$ is injective and undoes $\log$. So each rule is proved by applying $\exp$ to the proposed right-hand side and watching the addition law turn a sum into the product on the left. The value $\log 1 = 0$ is $\exp(0) = 1$ read backwards. The derivative is different in kind: differentiating the identity $\exp(\log x) = x$ by the chain rule produces $\exp(\log x)\log'(x) = 1$, and the left factor is $x$, which solves for $\log'(x)$.
+An identity about $\log$ becomes an identity about $\exp$ once $\exp$ is applied to both sides, because $\exp$ is injective and undoes $\log$. So each rule is proved by applying $\exp$ to the proposed right-hand side and using the addition law. The value $\log 1 = 0$ is $\exp(0) = 1$ read backwards. The derivative is different in kind: differentiating the identity $\exp(\log x) = x$ by the chain rule produces $\exp(\log x)\log'(x) = 1$, and the left factor is $x$, which solves for $\log'(x)$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1987,7 +1987,7 @@ In mathematics an unadorned $\log$ always means the natural logarithm, to base $
 </RemarkBlock>
 
 <RemarkBlock title="Why there is no logarithm of a negative number">
-We have not defined $\log x$ for $x \leqslant 0$, and no definition is possible. The identity $\exp(\log x) = x$ is what makes the logarithm useful, and $\exp$ takes only positive values, so no value of $\log x$ could satisfy it for $x \leqslant 0$. The same restriction is inherited by the power functions below.
+We have not defined $\log x$ for $x \leqslant 0$, and no definition is possible. The logarithm is defined by the identity $\exp(\log x) = x$, and $\exp$ takes only positive values, so no value of $\log x$ could satisfy it for $x \leqslant 0$. The same restriction is inherited by the power functions below.
 </RemarkBlock>
 
 <DefinitionBlock title="Powers and logarithms to a general base">
@@ -2023,7 +2023,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-The base-$a$ logarithm was defined as an inverse, so the way to compute it is to apply the function it inverts and read off what the exponent must have been. Writing $y = \log_a x$ means $a^y = x$, which by the definition of a power is $\exp(y \log a) = x$; taking $\log$ of both sides turns it into $y \log a = \log x$, and dividing gives the first identity. The second is then arithmetic: substituting the first identity three times, once for each of the three logarithms appearing, reduces the claim to cancelling a common factor.
+The base-$a$ logarithm was defined as an inverse, so we compute it by applying the function it inverts. Writing $y = \log_a x$ means $a^y = x$, which by the definition of a power is $\exp(y \log a) = x$; taking $\log$ of both sides turns it into $y \log a = \log x$, and dividing gives the first identity. The second is then arithmetic: substituting the first identity three times, once for each of the three logarithms appearing, reduces the claim to cancelling a common factor.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -2200,7 +2200,7 @@ if and only if $\mathbf{u} = \lambda\mathbf{v}$ for some real $\lambda \geqslant
 </PropositionBlock>
 
 <DiscussionBlock>
-The proof of the triangle inequality passed through two steps where something was given away, first replacing $\mathbf{u}\cdot\mathbf{v}$ by $|\mathbf{u}\cdot\mathbf{v}|$ and then bounding that by $\lVert\mathbf{u}\rVert\lVert\mathbf{v}\rVert$. Equality at the end forces equality at both, so the condition is that $\mathbf{u}\cdot\mathbf{v}$ is non-negative and that Cauchy–Schwarz is tight. The Cauchy–Schwarz proposition already says when the second happens, namely when one vector is a multiple of the other, and $\mathbf{v} \neq \mathbf{0}$ lets us take the multiple in the direction $\mathbf{u} = \lambda\mathbf{v}$. The sign condition then decides $\lambda$, because $\mathbf{u}\cdot\mathbf{v} = \lambda\lVert\mathbf{v}\rVert^2$ has the sign of $\lambda$. The converse is a direct computation with $\lambda \geqslant 0$, where the homogeneity of the norm produces the factor $\lambda$ without an absolute value.
+The proof of the triangle inequality used two inequalities, first replacing $\mathbf{u}\cdot\mathbf{v}$ by $|\mathbf{u}\cdot\mathbf{v}|$ and then bounding that by $\lVert\mathbf{u}\rVert\lVert\mathbf{v}\rVert$. Equality at the end forces equality at both, so the condition is that $\mathbf{u}\cdot\mathbf{v}$ is non-negative and that Cauchy–Schwarz is tight. The Cauchy–Schwarz proposition already says when the second happens, namely when one vector is a multiple of the other, and $\mathbf{v} \neq \mathbf{0}$ lets us take the multiple in the direction $\mathbf{u} = \lambda\mathbf{v}$. The sign condition then decides $\lambda$, because $\mathbf{u}\cdot\mathbf{v} = \lambda\lVert\mathbf{v}\rVert^2$ has the sign of $\lambda$. The converse is a direct computation with $\lambda \geqslant 0$, where the homogeneity of the norm produces the factor $\lambda$ without an absolute value.
 </DiscussionBlock>
 
 <ProofBlock>

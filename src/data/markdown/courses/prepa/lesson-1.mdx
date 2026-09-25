@@ -21,7 +21,7 @@ We note early that the notes below and onwards assume the basic algebra and arit
 
 # The Number Line
 
-Two ideas carry almost all of what follows: the *number line*, which is where numbers live, and the *set*, which is how we talk about a collection of them at once.
+Most of what follows rests on two ideas: the *number line*, which is where numbers live, and the *set*, which is how we talk about a collection of them at once.
 
 We start with the number line. Here is an infinite line.
 
@@ -91,7 +91,7 @@ The integers are the numbers represented by those points of the number line that
 
 ### Closure
 
-One property that ordinary arithmetic quietly assumes has not been mentioned yet.
+One property that ordinary arithmetic assumes without comment has not been mentioned yet.
 
 <DefinitionBlock title="Closure">
 A collection of numbers is closed under an operation if carrying out that operation on any two of its members again produces a member of that same collection.
@@ -107,7 +107,7 @@ Which of the four operations is the collection of negative integers closed under
 
 ## The Rational Numbers
 
-The integers were forced on us by subtraction; division forces the next enlargement. Where an integer is what we get by laying whole units end to end, a rational number is what we get by first cutting the unit into equal segments.
+Subtraction led us to the integers; division leads to the next enlargement. Where an integer is what we get by laying whole units end to end, a rational number is what we get by first cutting the unit into equal segments.
 
 <DefinitionBlock title="Rational Number">
 A rational number is a real number that can be written as a fraction whose numerator is an integer and whose denominator is a nonzero integer; that is, $x$ is rational if and only if there are integers $a$ and $b$ with $b \neq 0$ such that $x = a/b.$ The collection of all rational numbers is written $\QQ$.
@@ -160,7 +160,7 @@ Where exactly in the argument above was it used that $b$ and $d$ are nonzero? Wo
 
 # Sets
 
-The number line says what a single number is; to speak about many at once — the naturals, the integers, the solutions of an equation — we need the second idea.
+The number line says what a single number is; to speak about many at once (the naturals, the integers, the solutions of an equation) we need the second idea.
 
 <DefinitionBlock title="Set">
 A set is a collection of distinguishable objects, mathematical or otherwise.
@@ -195,7 +195,7 @@ The collections of numbers built up in the first half of this chapter now line u
 $$
 \NN \subsetneq \NN_0 \subsetneq \ZZ \subsetneq \QQ \subsetneq \RR,
 $$
-and every inclusion in it is proper: $0$ lies in $\NN_0$ but not in $\NN$, $-1$ lies in $\ZZ$ but not in $\NN_0$, $1/2$ lies in $\QQ$ but not in $\ZZ$, and $\sqrt{2}$ lies in $\RR$ but not in $\QQ$ — the last of these being a claim we do not settle here, though Exercise 1.6 does.
+and every inclusion in it is proper: $0$ lies in $\NN_0$ but not in $\NN$, $-1$ lies in $\ZZ$ but not in $\NN_0$, $1/2$ lies in $\QQ$ but not in $\ZZ$, and $\sqrt{2}$ lies in $\RR$ but not in $\QQ$; we do not prove the last of these here, but Exercise 1.6 does.
 
 <RemarkBlock title="Decorating the symbols">
 Three decorations on these symbols come up constantly. A star removes zero, so $\ZZ^{*}$, $\QQ^{*}$ and $\RR^{*}$ are the integers, rationals and reals apart from $0$. A subscript plus keeps the non-negative ones and a subscript minus the non-positive ones, giving $\ZZ_{+}$, $\QQ_{+}$, $\RR_{+}$ and $\ZZ_{-}$, $\QQ_{-}$, $\RR_{-}$. The two can be combined: $\RR_{+}^{*}$ is the set of strictly positive real numbers.
@@ -260,7 +260,7 @@ Write each of these sets both ways, as a list and by a rule: the even integers b
 
 Calling a set a collection of objects is slightly misleading, because it suggests there has to be something there. There does not.
 
-Every set carries with it a test for membership: given an object, either it belongs or it does not. Nothing in that test requires any object to pass it. Consider the set of all real numbers greater than $5$ but less than $3$. Any such number would belong to the set, and there is no such number, so the collection is empty — and it is still perfectly well defined, because we can still answer the membership question for every object we are handed.
+Every set carries with it a test for membership: given an object, either it belongs or it does not. Nothing in that test requires any object to pass it. Consider the set of all real numbers greater than $5$ but less than $3$. Any such number would belong to the set, and there is no such number, so the collection is empty, but it is still well defined, because we can still answer the membership question for every object we are handed.
 
 <DefinitionBlock title="The Empty Set">
 The set with no elements is called the empty set, written $\varnothing$.
@@ -298,7 +298,7 @@ $$
   <figcaption>Figure 1.9. A set $A$ drawn inside its universe $U$, which is the rectangle surrounding it. Here $x \in A$, while $y \in U$ but $y \notin A$.</figcaption>
 </figure>
 
-A picture of this kind, with sets drawn as regions and the universe as the rectangle around them, is called a Venn diagram. It is a way of seeing an argument about sets rather than a way of settling one, but it is a very good way of seeing one.
+A picture of this kind, with sets drawn as regions and the universe as the rectangle around them, is called a Venn diagram. A Venn diagram helps us see an argument about sets, but it does not prove one.
 
 ## The Arithmetic of Sets
 
@@ -336,7 +336,7 @@ $$
   <figcaption>Figure 1.11. The intersection $A \cap B$ is the overlap.</figcaption>
 </figure>
 
-The intersection of two sets can be empty even when neither set is. Take $I = \ZZ$, let $A$ be the even integers and $B$ the odd ones; no integer is both, so $A \cap B = \varnothing$. This is one of the reasons the empty set has to exist at all: without it, the intersection of two perfectly good sets would sometimes fail to be a set.
+The intersection of two sets can be empty even when neither set is. Take $U = \ZZ$, let $A$ be the even integers and $B$ the odd ones; no integer is both, so $A \cap B = \varnothing$. This is one of the reasons the empty set has to exist at all: without it, the intersection of two perfectly good sets would sometimes fail to be a set.
 
 ### Complement
 
@@ -352,7 +352,7 @@ $$
   <figcaption>Figure 1.12. The complement $A'$ is everything inside the universe but outside $A$.</figcaption>
 </figure>
 
-The complement depends entirely on the universe. We never speak of all the non-$A$'s in the world; only of all the elements of $U$ which are not in $A$. Since everything under discussion lies in $U$ anyway, we could equally have written $A' = U \cap A'$, and it is sometimes useful to remember that the $I$ is silently there.
+The complement depends entirely on the universe. We never speak of all the non-$A$'s in the world; only of all the elements of $U$ which are not in $A$. Since everything under discussion lies in $U$ anyway, we could equally have written $A' = U \cap A'$, and it is sometimes useful to remember that $U$ is there even when it is not written.
 
 ### Relative Complement
 
@@ -378,11 +378,11 @@ An element of $B - A$ is one that is in $B$ and is not in $A$, and "not in $A$" 
 
 Expressions can be built up out of these operations as freely as arithmetic expressions are built out of $+$ and $\cdot$, with brackets settling the order. So $A \cap (B \cup C)$ is read "$A$ intersect the union of $B$ and $C$", and moving the bracket to give $(A \cap B) \cup C$ need not leave the set alone.
 
-One combination is worth recording, because it is the picture of a union taken apart:
+One combination splits a union into three pieces:
 $$
 A \cup B = (A \cap B') \cup (A \cap B) \cup (B \cap A').
 $$
-The three pieces on the right are disjoint — no element lies in two of them — and they name the three regions of the diagram: the part of $A$ outside $B$, the overlap, and the part of $B$ outside $A$.
+The three pieces on the right are disjoint (no element lies in two of them), and they name the three regions of the diagram: the part of $A$ outside $B$, the overlap, and the part of $B$ outside $A$.
 
 <figure class="fig">
   <svg viewBox="0 0 420 236" width="420" role="img" aria-label="A Venn diagram of two overlapping circles with the three disjoint regions of the union labelled."><rect x="10" y="30" width="400" height="180" fill="none" stroke="currentColor" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="165" cy="120" r="68"/><circle cx="255" cy="120" r="68"/></g><g class="hl"><line x1="210" y1="112" x2="210" y2="22" stroke="currentColor" stroke-width="0.8"/><circle cx="210" cy="120" r="2.6" fill="currentColor"/><text x="210" y="16" text-anchor="middle" font-size="13"><tspan class="v">A</tspan> ∩ <tspan class="v">B</tspan></text></g><text x="26" y="50" font-size="14" class="v">U</text><text x="140" y="125" text-anchor="middle" font-size="13"><tspan class="v">A</tspan> ∩ <tspan class="v">B</tspan>′</text><text x="280" y="125" text-anchor="middle" font-size="13"><tspan class="v">B</tspan> ∩ <tspan class="v">A</tspan>′</text></svg>
@@ -397,7 +397,7 @@ $$
 $$
 which is one of De Morgan's laws: to be outside both $A$ and $B$ is to be outside $A$ and also outside $B$, and the union has turned into an intersection along the way.
 
-The distinction matters more than the particular formula. What we are after in this arithmetic are the statements that hold for *all* sets, not the ones that happen to come out right for a convenient choice of $A$ and $B$.
+What we want in this arithmetic are statements that hold for *all* sets, not ones that happen to come out right for a convenient choice of $A$ and $B$.
 
 <ProblemBlock>
 Draw the two-circle diagram and shade $(A \cup B)'$. Then shade $A' \cup B'$ on a fresh copy, and $A' \cap B'$ on another. Which two agree?
@@ -411,15 +411,15 @@ Take $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3\}$ and $B = \{3, 4\}$. Write out
 Is $A - B$ the same set as $B - A$? Compare with $a - b$ and $b - a$ for numbers.
 </ProblemBlock>
 
-Finally, both of the operations we started with are closed: given two sets, $A \cup B$ is a set and $A \cap B$ is a set, so the results can be combined again in their turn. That is what makes this an arithmetic rather than a collection of one-off constructions.
+Finally, both of the operations we started with are closed: given two sets, $A \cup B$ is a set and $A \cap B$ is a set, so the results can be combined again in their turn.
 
 ## The Inclusion–Exclusion Principle
 
-Write $\#(X)$ for the number of elements of a finite set $X$. The question of this section is what $N$ does to a union, and the answer is not the one most people guess.
+Write $\#(X)$ for the number of elements of a finite set $X$. The question of this section is what $\#$ does to a union, and the answer is not the one most people guess.
 
 ### Counting a Union
 
-The mistake to get out of the way first is treating $\cup$ as though it were $+$. A union does combine two sets, but it is not numerically additive unless the sets are completely separate.
+A common mistake is to treat $\cup$ as though it were $+$. A union does combine two sets, but it is not numerically additive unless the sets are completely separate.
 
 Suppose $20$ students take Math 209, making up a set $A$, and $30$ students take Bio 232, making up a set $B$. Intuition says $\#(A \cup B) = 20 + 30 = 50$, and that is right if and only if no student takes both courses. Suppose $7$ students take both. Those $7$ are among the $20$ and they are also among the $30$, so adding $20 + 30$ counts each of them twice, although each of them is one person. That leaves $13$ taking only Math 209 and $23$ taking only Bio 232.
 
@@ -438,7 +438,7 @@ and this is called the inclusion–exclusion principle.
 
 Here $20 + 30 - 7 = 43$, as counting the regions said it should be.
 
-The intersection is the controlling factor. Every element of $A \cap B$ contributes $1$ to $\#(A)$ and another $1$ to $\#(B)$ although it is only one element, so the sum $\#(A) + \#(B)$ counts the intersection exactly twice, and subtracting it once puts things right. The wrong answer $50$ minus the correct answer $43$ is $7$, which is the size of the intersection and nothing else.
+The intersection is what matters. Every element of $A \cap B$ contributes $1$ to $\#(A)$ and another $1$ to $\#(B)$ although it is only one element, so the sum $\#(A) + \#(B)$ counts the intersection exactly twice, and subtracting it once puts things right. The wrong answer $50$ minus the correct answer $43$ is $7$, which is the size of the intersection.
 
 ### What the Two Sizes Alone Will Tell You
 
@@ -454,7 +454,7 @@ Behind all of this is one rule: numbers may be added when the regions they count
 $$
 \#(A \cup B) = \#(A \cap B') + \#(A \cap B) + \#(A' \cap B),
 $$
-and this addition needs no correction, because no element has been counted twice. The subtraction in the two-set formula is the price of using $\#(A)$ and $\#(B)$, which overlap, instead of the disjoint regions.
+and this addition needs no correction, because no element has been counted twice. The subtraction in the two-set formula is needed because $\#(A)$ and $\#(B)$ count overlapping regions.
 
 <RemarkBlock title="Finite sets only">
 From here on every set is finite. The formula becomes troublesome for infinite sets, because we cannot reliably subtract one infinity from another. Take $A = \NN$. If $B$ is the set of even natural numbers then $A - B$ is the odd ones, which is infinite; but if $B$ is instead the set of natural numbers greater than $10$, then $A - B = \{1, 2, \ldots, 10\}$, which has exactly $10$ elements. In both cases $A$ and $B$ are infinite, so no arithmetic on their sizes alone can tell those two answers apart.
@@ -463,7 +463,7 @@ From here on every set is finite. The formula becomes troublesome for infinite s
 <ExampleBlock title="A Hand of Cards">
 What is the chance of drawing a card that is either a heart or a face card from a standard deck of $52$?
 
-There are $13$ hearts, making a set $H$, and $16$ face cards — aces, kings, queens and jacks — making a set $F$. The trap is to answer $13 + 16 = 29$. Four cards, the ace, king, queen and jack of hearts, lie in both sets, so $\#(H \cap F) = 4$ and
+There are $13$ hearts, making a set $H$, and $16$ face cards (aces, kings, queens and jacks), making a set $F$. The trap is to answer $13 + 16 = 29$. Four cards, the ace, king, queen and jack of hearts, lie in both sets, so $\#(H \cap F) = 4$ and
 $$
 \#(H \cup F) = 13 + 16 - 4 = 25.
 $$
@@ -558,7 +558,7 @@ We call $0$ the neutral element with respect to $+$ and $1$ the neutral element 
 
 ### What Follows from the Rules
 
-A surprising amount of ordinary algebra is nothing but these five rules used carefully. We record the pieces we shall need.
+Much of ordinary algebra follows from these five rules. We record the pieces we shall need.
 
 **If $a + b = 0$ then $b = -a$ and $a = -b$.** Adding $-a$ to both sides of $a + b = 0$ gives $-a + a + b = -a$, and the left-hand side is $0 + b = b$, so $b = -a$. Adding $-b$ to both sides instead gives $a = -b$ in the same way.
 
@@ -620,7 +620,7 @@ $$
 \qquad\text{if and only if}\qquad
 ms = rn.
 $$
-This is the rule that turns a question about two fractions into a question about two integers, and it is the one to reach for whenever two fractions have to be compared.
+This is the rule that turns a question about two fractions into a question about two integers, and we use it whenever two fractions have to be compared.
 
 The **cancellation rule** says that for a nonzero integer $a$,
 $$
@@ -678,7 +678,7 @@ Suppose three numbers are related by
 $$
 a + b = c.
 $$
-Adding $-b$ to both sides gives $a = c - b$: the $b$ has crossed the equals sign and changed sign. That single move, together with the corresponding one for multiplication, is the whole of elementary equation solving.
+Adding $-b$ to both sides gives $a = c - b$: the $b$ has crossed the equals sign and changed sign. That move, together with the corresponding one for multiplication, is most of elementary equation solving.
 
 <ExampleBlock>
 Solve $3x + 4 = 19$. Adding $-4$ to both sides gives $3x = 15$; multiplying both sides by $1/3$ gives $x = 5$.
@@ -743,7 +743,7 @@ $
 which is a statement of a different kind: the list tells us what the set contains but not the property its members share, while the rule tells us the property but not the members. Solving the equation is exactly the work of turning the second description into the first.
 </RemarkBlock>
 
-Recalling that two sets are equal when each is contained in the other, this gives a rather meaningful interpretation of what it is for two equations to be the same problem: two equations are **equivalent** when they have the same solution set. Each rearrangement above replaced an equation by an equivalent one, and that is what entitled us to read the answer off the final line.
+Recalling that two sets are equal when each is contained in the other, this tells us what it means for two equations to be the same problem: two equations are **equivalent** when they have the same solution set. Each rearrangement above replaced an equation by an equivalent one, and that is what entitled us to read the answer off the final line.
 
 <ProblemBlock>
 Are $x^2 = x$ and $x = 1$ equivalent? Compare their solution sets.
@@ -779,7 +779,7 @@ $
 $
 </DefinitionBlock>
 
-The two sides of an identity are not two things that happen to agree; they are, in fact, two forms of the same expression. We shall use the identity symbol whenever we are dealing with an identity relationship, and we strongly recommend that the reader does the same.
+The two sides of an identity are two forms of the same expression. We shall use the identity symbol whenever we are dealing with an identity relationship, and we strongly recommend that the reader does the same.
 
 <ProblemBlock>
 State which of the following are equations and which are identities.
@@ -829,11 +829,11 @@ Find the range of values of $x$ for which the following inequalities are true, a
 
 ### Expressions
 
-The fourth of the four, $(x + 2)^2$, differs from the other three in the simplest possible way: it asserts nothing. It is a term, not a relationship, so there is nothing to solve and nothing to check. It has a value once $x$ is given, and that is all.
+The fourth of the four, $(x + 2)^2$, differs from the other three: it asserts nothing. It is a term, not a relationship, so there is nothing to solve and nothing to check. It has a value once $x$ is given, and that is all.
 
 ## Powers
 
-We have been writing $x^2$ and $(x + 2)^2$ without comment, on the strength of school algebra. The notation is worth setting down properly, because we are about to push it a long way past whole-number exponents.
+We have been writing $x^2$ and $(x + 2)^2$ without comment, on the strength of school algebra. We set the notation down properly, because we are about to extend it beyond whole-number exponents.
 
 <DefinitionBlock title="Powers with Natural Exponents">
 Let $a \in \RR$ and $n \in \NN$. Then "$a$ raised to the power of $n$" is defined as
@@ -908,7 +908,7 @@ For $a \geqslant 0$, the square root of $a$, written $\sqrt{a}$ or $a^{1/2}$, is
 </DefinitionBlock>
 
 <RemarkBlock>
-Every word of that definition is doing work, in particular the condition $a \geqslant 0$ and the word *non-negative*. Both $2$ and $-2$ square to $4$; only $2$ is $\sqrt{4}$.
+Each part of that definition matters, in particular the condition $a \geqslant 0$ and the word *non-negative*. Both $2$ and $-2$ square to $4$; only $2$ is $\sqrt{4}$.
 </RemarkBlock>
 
 <DefinitionBlock title="$n$-th Root">
@@ -1037,7 +1037,7 @@ $$
 $$
 </ExampleBlock>
 
-The expansion of $(5 - 2\sqrt{7})(5 + 2\sqrt{7})$ above is the one to remember, because it is what makes this work in general: a bracket of the form $(a + b)(a - b)$ gives $a^2 - b^2$, and squaring kills any surd in $a$ or in $b$. So a denominator $a + b$ is rationalised by multiplying above and below by $a - b$.
+The expansion of $(5 - 2\sqrt{7})(5 + 2\sqrt{7})$ above shows how this works in general: a bracket of the form $(a + b)(a - b)$ gives $a^2 - b^2$, and squaring removes a square-root surd in $a$ or in $b$. So a denominator $a + b$ is rationalised by multiplying above and below by $a - b$.
 
 <ExampleBlock>
 Simplify $\dfrac{3 - \sqrt{5}}{1 + 3\sqrt{5}}$.
@@ -1065,7 +1065,7 @@ Rationalise the denominator.
 
 ## Even and Odd
 
-The last idea of the chapter costs nothing new and will be used constantly. It is a way of splitting the integers in two.
+The last idea of the chapter needs nothing new and will be used constantly: splitting the integers in two.
 
 <DefinitionBlock title="Even and Odd">
 An integer is even if it is twice an integer, and odd if it is one more than twice an integer. In set notation, the even integers and the odd integers are
@@ -1103,7 +1103,7 @@ a^2 = (2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1,
 $$
 which is one more than twice an integer, and so odd.
 
-This can also be read backwards: **if $a^2$ is even then $a$ is even.** Every integer is either even or odd, and not both. If $a$ were odd, what we have just shown would make $a^2$ odd; but $a^2$ is even, so the odd case is ruled out, and $a$ must be even. This is the step Exercise 1.6 turns on.
+This can also be read backwards: **if $a^2$ is even then $a$ is even.** Every integer is either even or odd, and not both. If $a$ were odd, what we have just shown would make $a^2$ odd; but $a^2$ is even, so the odd case is ruled out, and $a$ must be even. Exercise 1.6 uses this step.
 
 <ProblemBlock>
 Show the three remaining parts of the parity-of-a-sum result.

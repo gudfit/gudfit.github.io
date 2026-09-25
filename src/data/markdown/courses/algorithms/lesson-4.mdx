@@ -1,0 +1,1971 @@
+---
+title: "Data Structures and Graphs"
+date: 2026-09-04
+description: ""
+tags: ["Python", "Algorithms"]
+kind: "lesson"
+tutorial: "algorithms"
+lesson: 4
+---
+
+import Answer from "../../../../components/mdx/Answer.astro";
+import AnswerExercise from "../../../../components/mdx/AnswerExercise.astro";
+import CounterInit from "../../../../components/mdx/CounterInit.astro";
+import ExerciseBlock from "../../../../components/mdx/ExerciseBlock.astro";
+import Exercises from "../../../../components/mdx/Exercises.astro";
+import LeanExample from "../../../../components/mdx/LeanExample.astro";
+import LeanExercise from "../../../../components/mdx/LeanExercise.astro";
+import ProofBlock from "../../../../components/mdx/ProofBlock.astro";
+import TheoremBlock from "../../../../components/mdx/TheoremBlock.astro";
+import CorollaryBlock from "../../../../components/mdx/CorollaryBlock.astro";
+import PropositionBlock from "../../../../components/mdx/PropositionBlock.astro";
+import DiscussionBlock from "../../../../components/mdx/DiscussionBlock.astro";
+import AxiomBlock from "../../../../components/mdx/AxiomBlock.astro";
+import DefinitionBlock from "../../../../components/mdx/DefinitionBlock.astro";
+import ExampleBlock from "../../../../components/mdx/ExampleBlock.astro";
+import ProblemBlock from "../../../../components/mdx/ProblemBlock.astro";
+import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
+import NoteBlock from "../../../../components/mdx/NoteBlock.astro";
+import Ref from "../../../../components/mdx/Ref.astro";
+
+
+# Data Structures
+
+Every program of the last lesson held a bounded number of values at once: a guess, a counter, a running total, the string being built up. A program that has to keep many values, for example to sort a list of numbers or to remember which candidates have been ruled out, needs somewhere to store them and a way to reach any one of them. A **data structure** is such a place together with the operations for using it.
+
+We compare algorithms by explicit models of cost, and refine an implementation only once the broad algorithmic choice has been made. For every algorithm there are two things to prove: that it **terminates**, and that it is **correct**, meaning that the output it returns is a correct output for its input in the sense of a [computational problem](/courses/algorithms/lesson-3#def-3-3).
+
+## Functions
+
+From here on an algorithm is usually written as a **function**: a named piece of code that takes inputs, called its **arguments**, and returns an output.
+
+```python
+def square(x):
+    return x * x
+
+print(square(7))       # 49
+print(square(-3) + 1)  # 10
+```
+
+The line `def square(x):` names the function and its **parameter** `x`; the indented body is its code. A **call** `square(7)` binds the parameter `x` to the argument `7`, runs the body, and evaluates to the value named by `return`, which ends the call at once. A function whose body finishes without reaching a `return` returns `None`. Names bound inside the body are **local**: they exist only while that call runs and do not disturb names of the same spelling elsewhere.
+
+```python
+def smallest(a, b, c):
+    target = a
+    if b < target:
+        target = b
+    if c < target:
+        target = c
+    return target
+
+target = 100
+print(smallest(4, -2, 9))   # -2
+print(target)              # 100, untouched by the call
+```
+
+A function may return several values at once as a tuple, and the caller may unpack them by [multiple assignment](/courses/algorithms/lesson-3#3-multiple-assignment): `return p, q` and then `p, q = f(p, q)`.
+
+In pseudocode we give a function a name and write its arguments in brackets, as in `Fact(n)`, and `return` has its Python meaning.
+
+### Recursion
+
+A function may call itself. The call `f(n)` then waits while `f(n - 1)` runs, and that call has its own local names, separate from those of the call that made it. The part of memory that keeps track of this is organised as a **stack**: each call places a **frame** holding its local names on top, and returning removes the top frame, so the most recent call is always the first to finish. The number of frames present at once is the **depth** of the recursion.
+
+Recursion needs a case that does not call the function again, reached after finitely many calls; otherwise the stack grows until Python stops the program with a `RecursionError`.
+
+```python
+def count_down(n):
+    if n == 0:
+        print('done')
+    else:
+        print(n)
+        count_down(n - 1)
+
+count_down(3)   # 3, 2, 1, done
+```
+
+<ProblemBlock>
+Write a function `digit_sum(n)` that returns the sum of the decimal digits of a positive integer $n$, once with a `while` loop and once recursively, using `//` and `%` only. State the depth of the recursion in terms of $n$.
+</ProblemBlock>
+
+## Induction and Loop Invariants
+
+For a statement $P(n)$ about every nonnegative integer, **proof by induction** has two parts: prove $P(0)$, then assume $P(n)$ for an arbitrary $n$ and use that assumption to prove $P(n+1)$. If the statement begins at $n = 1$, start with $P(1)$. The base case gives $P(0)$, and the step then gives $P(1)$, $P(2)$ and so on. The last lesson used this pattern for the closed forms of recurrences; we now use it for recursive algorithms and for loops.
+
+<DefinitionBlock title="Loop invariant">
+A **loop invariant** is a statement about the program state that
+
+1. holds before the first iteration (**initialisation**),
+2. is preserved by every iteration (**maintenance**), and
+3. gives the desired conclusion when the loop stops (**use at termination**).
+</DefinitionBlock>
+
+An invariant plays the part of the induction hypothesis: initialisation is the base case, and maintenance is the step. It says nothing about whether the loop stops. That is proved separately by a [decrementing function](/courses/algorithms/lesson-3#def-3-10), often called a **variant** in this context.
+
+<TheoremBlock title="Chocolate-bar strategy">
+A rectangular chocolate bar has a marked corner square. A move removes a nonempty strip by one horizontal or vertical cut, retaining the piece containing the marked square. The player who receives the $1 \times 1$ bar loses. The first player has a winning strategy exactly when the starting rectangle is not a square.
+</TheoremBlock>
+
+<DiscussionBlock>
+Write $(p, q)$ for the current numbers of rows and columns. The strategy is to hand the opponent a square every time: from a nonsquare, cut the longer side down to the shorter. The invariant is the pair of facts that the strategy user always receives a nonsquare and always hands over a square; initialisation is the starting position, and maintenance holds because every legal move from a square produces a nonsquare. The product $pq$ falls with every move, so it serves as the variant and play reaches $(1, 1)$. Since $(1, 1)$ is a square, the strategy user never receives it. The two cases of the statement say which player can use the strategy.
+</DiscussionBlock>
+
+<ProofBlock>
+Write $(p, q)$ for the current positive numbers of rows and columns. If $p \neq q$, the player to move can cut the larger coordinate down to the smaller one and hand the other player a square. Every legal move from a square changes exactly one coordinate, so it makes the coordinates unequal; the next player can therefore make a square again. The invariant is that the player using this strategy always receives a nonsquare rectangle and always hands over a square.
+
+Every move strictly reduces the positive integer $pq$, so play eventually reaches $(1, 1)$. The strategy user cannot receive $(1, 1)$, since that state is square. If the initial rectangle is nonsquare, Player One uses the strategy; if it is square, Player Two uses it after Player One's first cut.
+</ProofBlock>
+
+<ExampleBlock title="A game from $(5, 3)$">
+Starting from $(5, 3)$, Player One cuts to $(3, 3)$. If the opponent cuts to $(3, 1)$, Player One cuts to $(1, 1)$ and the opponent loses.
+</ExampleBlock>
+
+One full round can be implemented as a loop: check whether Player One has received $(1, 1)$, let Player One move, check whether the opponent has received $(1, 1)$, then let the opponent move. Player One's move is the square-producing cut:
+
+```
+Player One's Move
+Input:  the numbers p, q of rows and columns of the retained rectangle.
+Output: the rectangle after the move.
+
+    if p > q then p ≝ q
+    else if q > p then q ≝ p
+    else p ≝ p − 1
+    return p, q
+```
+
+```python
+def player(p, q):
+    if p > q:
+        p = q
+    elif q > p:
+        q = p
+    else:
+        p = p - 1   # reached only from a square
+    return p, q
+```
+
+For a nonsquare starting position, the last branch is never reached under the winning strategy. The opponent may choose any legal cut; the proof above covers all such choices.
+
+### Recursive and Iterative Factorials
+
+Recursive and iterative factorial functions show the connection between induction and invariants. Define $0! = 1$ and $n! = n \cdot (n-1)!$ for $n > 0$.
+
+```
+Recursive Factorial                    Iterative Factorial
+Input:  n ∈ N₀.                        Input:  n ∈ N₀.
+Output: n!.                            Output: n!.
+
+    Fact(n):                               r ≝ 1
+        if n = 0 then return 1             for j ≝ 1 to n do r ≝ r · j
+        else return n · Fact(n − 1)        return r
+```
+
+The recursive version returns $1$ at $n = 0$ and otherwise returns $n \cdot \mathrm{Fact}(n-1)$; induction on $n$ proves it correct, the base case being the first branch and the step the second. The iterative version begins with $r = 1$ and multiplies $r$ by $j$ for $j = 1, \ldots, n$. Before iteration $j$ the invariant is $r = (j-1)!$; after the multiplication it becomes $r = j!$, so at exit $r = n!$. The variant $n - j + 1$ decreases to zero.
+
+```python
+def fact_recursive(n):
+    if n == 0:
+        return 1
+    return n * fact_recursive(n - 1)
+
+def fact_iterative(n):
+    r = 1
+    for j in range(1, n + 1):
+        r = r * j
+    return r
+
+print(fact_recursive(10), fact_iterative(10))   # 3628800 3628800
+```
+
+The recursive version has depth $n + 1$: the call for $n$ waits on the call for $n - 1$, down to $0$. The iterative version uses a single frame. Python integers have no fixed size, so both return $n!$ exactly however large it is. A product of large integers is then not an elementary operation, and costs what the [schoolbook bound](/courses/algorithms/lesson-3#prop-3-5) says.
+
+<ProblemBlock>
+The loop below is meant to compute $a^n$ for an integer $a$ and $n \in \mathbb{N}_0$ with about $\log_2 n$ multiplications.
+
+```python
+def power(a, n):
+    result, base, e = 1, a, n
+    while e > 0:
+        if e % 2 == 1:
+            result = result * base
+        base = base * base
+        e = e // 2
+    return result
+```
+
+Show that $\text{result} \cdot \text{base}^{\,e} = a^n$ is a loop invariant, give a variant, and deduce that `power` is correct. How many multiplications does it perform, in terms of the binary expansion of $n$?
+</ProblemBlock>
+
+<ProblemBlock>
+In the chocolate-bar game a move may instead remove a strip of width one or two only. Decide, for each starting rectangle $(p, q)$ with $1 \leqslant p, q \leqslant 4$, which player has a winning strategy, and state and prove a rule covering every $(p, q)$.
+</ProblemBlock>
+
+## Measuring Cost
+
+A program can spend most of its running time in a small part of its code. Choosing a better algorithm for that part usually does more than rewriting individual instructions, and much of the low-level rewriting is done automatically in any case by the software that translates a program into machine instructions. Costs other than time and memory can matter too, energy and money among them. For example, a "Penny Sort" measure asks how many externally stored records can be sorted for a US cent, after the purchase cost of a fixed machine is spread over an assumed working life. That measure combines hardware cost and algorithm throughput.
+
+<ExampleBlock title="Which method is faster depends on $n$">
+Suppose method A uses exactly $100n$ operations on an input of size $n$, while method B uses exactly $n^2$. At $n = 10$, A uses $1000$ operations and B uses $100$; at $n = 1000$, A uses $100{,}000$ and B uses $1{,}000{,}000$. The method with fewer operations depends on the input size, and the two cross at $n = 100$.
+</ExampleBlock>
+
+The [running time](/courses/algorithms/lesson-3#def-3-8) of the last lesson counted elementary operations. We also measure memory.
+
+<DefinitionBlock title="Time cost and auxiliary space">
+The **time cost** of an algorithm counts operations in a stated model. Its **auxiliary space**, or **memory footprint**, is the maximum amount of extra storage present at any instant of a run, excluding the input.
+</DefinitionBlock>
+
+Storage may be released and reused later, which is why the footprint is a maximum and not a cumulative total. In a conventional model allocating or touching a memory cell costs at least one operation, so an algorithm's footprint cannot exceed a constant multiple of its running time. This claim depends on the model, and it does not say that every algorithm uses as much space as time.
+
+The unit-cost assumption has to be stated with care. A comparison of two strings is not necessarily a single operation: it may inspect many characters. A comparison of two integers of bounded size is commonly counted as one operation, but for arbitrarily large integers or variable-length records the cost must be stated.
+
+### Lower and Two-Sided Bounds
+
+Landau's $O$ from the [last lesson](/courses/algorithms/lesson-3#def-3-9) is an upper bound. It has a lower counterpart, and the two together give a two-sided bound.
+
+<DefinitionBlock title="$\Omega$ and $\Theta$">
+Let $f, g : \mathbb{N} \to \mathbb{R}_{\geqslant 0}$. We write
+
+$$
+\begin{aligned}
+f &= \Omega(g) &&\text{if there are } c > 0 \text{ and } n_0 \text{ with } c\,g(n) \leqslant f(n) \text{ for all } n \geqslant n_0, \\
+f &= \Theta(g) &&\text{if } f = O(g) \text{ and } f = \Omega(g).
+\end{aligned}
+$$
+</DefinitionBlock>
+
+As with $O$, the equals sign is shorthand for membership of a set of functions, not equality of functions. The last lesson wrote $f = o(g)$, read "$f$ grows strictly more slowly than $g$", when $f(n)/g(n)$ tends to zero. Written out without limits: $g(n) > 0$ from some point on, and for every $\varepsilon > 0$ there is an $n_0$ with $f(n) \leqslant \varepsilon\, g(n)$ for every $n \geqslant n_0$. This is stronger than $f = O(g)$, since the constant multiplier can be made as small as we wish by taking $n$ large enough.
+
+The growth rates met most often are, from slowest to fastest,
+
+$$
+\log n, \quad n, \quad n \log n, \quad n^{3/2}, \quad n^2, \quad n^3, \quad 2^n .
+$$
+
+Logarithm bases differ only by a constant factor, since $\log_a n = \log_b n / \log_b a$ by the [change of base](/courses/algorithms/lesson-1#prop-1-24); so $\Theta(\log_2 n)$ and $\Theta(\log_{10} n)$ are the same class and the base is usually left off.
+
+<ProblemBlock>
+Show that $\tfrac12 n^2 - 3n = \Theta(n^2)$ by exhibiting the constants, and that $n \log_2 n = o(n^2)$.
+</ProblemBlock>
+
+## Lower Bounds
+
+The **comparison model** of computation acts on a set of comparable objects. The objects are treated as black boxes supporting only binary tests called **comparisons**, namely $<$, $\leqslant$, $>$, $\geqslant$, $=$ and $\neq$: each takes two objects and returns `True` or `False` according to their relative order. Nothing else about the objects may be inspected, so an algorithm in this model learns about its input only through the answers to comparisons, and its cost is counted as the number of comparisons it makes.
+
+<DefinitionBlock title="Problem lower bound and optimality">
+A **problem lower bound** is a bound that applies to every algorithm solving the problem in a specified model. An algorithm is **asymptotically optimal** for a cost measure when its upper bound matches the problem's lower bound up to constants.
+</DefinitionBlock>
+
+An upper bound is about one algorithm, and a lower bound is about every algorithm for the problem. A lower bound therefore has to fix a model, which lists the operations an algorithm may use.
+
+<PropositionBlock title="Finding a maximum">
+Finding the position of the maximum among $n$ pairwise distinct, otherwise unordered comparable elements requires at least $n - 1$ comparisons in the comparison model, and $n - 1$ comparisons suffice.
+</PropositionBlock>
+
+<DiscussionBlock>
+For the lower bound we count losses: an element can be ruled out as the maximum only once it has been seen to be smaller than something, and one comparison produces exactly one loser. All $n - 1$ non-maximal elements must be ruled out, so at least $n - 1$ comparisons are needed. For the upper bound a single left-to-right scan with a running maximum makes one comparison per element after the first, and its invariant says that the stored index is maximal in the prefix scanned so far.
+</DiscussionBlock>
+
+<ProofBlock>
+Before an element can be ruled out as the maximum, it must lose a comparison against a larger element. One comparison can give a first loss to at most one candidate. All but the true maximum, namely $n - 1$ candidates, must be ruled out, so at least $n - 1$ comparisons are necessary.
+
+A scan keeps the index of the largest element seen and compares each of the remaining $n - 1$ elements with it once; its invariant is that the stored index is maximal in the scanned prefix. Thus it meets the lower bound.
+</ProofBlock>
+
+A second proof uses an **adversary**, an imagined opponent who may change the input as long as every answer already given stays true.
+
+<ProofBlock>
+Fix an input of distinct values $T[0], \ldots, T[n-1]$ and a nonmaximum element $T[j]$. Suppose $T[j]$ is never compared with an element larger than itself. Change only its value, to one larger than every original value. Every comparison involving $T[j]$ previously had a smaller other operand, so its outcome stays the same; all other comparisons are unchanged. A deterministic comparison algorithm therefore follows the same sequence of branches and returns the same index. But $j$ is now the true maximum, a contradiction. Thus each nonmaximum element must lose a comparison, which gives $n - 1$ losses.
+</ProofBlock>
+
+The scan in pseudocode and in Python:
+
+```
+Position of the Maximum
+Input:  a sequence T[0], …, T[n − 1] of comparable elements, n ⩾ 1.
+Output: an index k with T[k] maximal.
+
+    k ≝ 0
+    for i ≝ 1 to n − 1 do
+        if T[i] > T[k] then k ≝ i
+    return k
+```
+
+```python
+def arg_max(T):
+    k = 0
+    for i in range(1, len(T)):
+        if T[i] > T[k]:
+            k = i
+    return k
+
+print(arg_max((3, 9, 2, 9, 4)))   # 1
+```
+
+Python's `len(T)` gives the length of a tuple, as it does for a string, and `T[i]` its entry at position `i`.
+
+<ProblemBlock>
+Give an algorithm that finds both the maximum and the minimum of $n$ distinct elements with at most $\lceil 3n/2 \rceil - 2$ comparisons. Then use an adversary to show that at least $\lceil 3n/2 \rceil - 2$ comparisons are necessary.
+</ProblemBlock>
+
+## The Word-RAM Model
+
+To calculate the resources an algorithm uses we need to say how long a computer takes to perform basic operations. Fixing such a set of operations gives a **model of computation**, on which the analysis is then based. We use the $w$-bit **Word-RAM** model, which treats a computer as a random-access array of machine words called **memory**, together with a **processor** that performs operations on that memory.
+
+<DefinitionBlock title="Word-RAM">
+A **machine word** is a sequence of $w$ bits, read as an integer in $\{0, \ldots, 2^w - 1\}$. A **Word-RAM** processor performs each of the following in constant time:
+
+1. addition, subtraction, multiplication, integer division, remainder, bitwise operations and comparisons of two machine words;
+2. given a word $a$, reading or writing the word stored in memory at address $a$.
+</DefinitionBlock>
+
+A machine word of $w$ bits can name at most $2^w$ addresses, so the processor can read and write at most $2^w$ locations of memory. When a problem's input occupies $n$ machine words we therefore always assume a word size of $w > \log_2 n$ bits, or the machine could not reach all of its input. For comparison, a Word-RAM model of a byte-addressable $64$-bit machine allows inputs of up to about $10^{10}$ gigabytes.
+
+## Arrays
+
+An **array** is a fixed number of storage slots in a row, numbered from $0$, any of which may be read or written in a single elementary operation. The $i$th slot of an array $p$ is written $p[i]$. In the Word-RAM an array of $n$ words is a block of $n$ consecutive addresses, and reaching $p[i]$ means reading the address of $p[0]$ plus $i$: one addition and one read, whatever $i$ is and whatever the length of $p$.
+
+### Python Lists
+
+Python's counterpart of an array is a **list**, written in square brackets. A list is a sequence like a tuple, but its entries may be changed.
+
+```python
+p = [3, 1, 4, 1, 5]
+print(len(p), p[0], p[4])   # 5 3 5
+p[1] = 9
+print(p)                    # [3, 9, 4, 1, 5]
+
+q = [True] * 4              # [True, True, True, True]
+r = [None] * 3              # [None, None, None]
+```
+
+Positions are numbered from $0$, as they are for strings, and `p[i] = x` writes to position `i`. The expression `[x] * n` builds a list of `n` copies of `x`. Several further operations will be used below.
+
+1. `p.append(x)` adds `x` at the end, and `p.pop()` removes the last entry and returns it; `p.pop(i)` removes and returns the entry at position `i`.
+2. The **slice** `p[i:j]` is a new list holding the entries at positions `i` up to but not including `j`, with the same convention as for strings; `p[i:]` runs to the end and `p[:j]` starts at the beginning. Building a slice copies its $j - i$ entries.
+3. `p + q` is a new list holding the entries of `p` followed by those of `q`.
+4. The **comprehension** `[f(a) for a in X]` builds the list of values `f(a)` as `a` runs through `X`.
+5. `x is None` tests whether `x` is the object `None`.
+
+Unlike a tuple, a list can grow and shrink; how Python does this is described under dynamic arrays below. Used with a fixed length it behaves as an array.
+
+### Listing the Primes
+
+Deciding whether one number is prime was a [decision problem](/courses/algorithms/lesson-3#def-3-3); listing the primes up to a bound is a general discrete computational problem. It is the first problem here whose best algorithm uses an array, and it has a much faster algorithm than testing each number for primality.
+
+```
+List of Prime Numbers
+Input: n ∈ N.
+Task:  compute all prime numbers p with p ⩽ n.
+```
+
+Running the [trial-division test](/courses/algorithms/lesson-3#prop-3-6) on each of $2, \ldots, n$ in turn settles it in $O(n\sqrt{n})$ operations. The **sieve of Eratosthenes** does better by never testing divisibility at all: it writes down every candidate, then crosses out the multiples of each survivor in turn. It uses an array $p$ indexed by $0, \ldots, n$.
+
+<ExampleBlock title="The sieve of Eratosthenes">
+The algorithm marks every index as a candidate and then strikes out the multiples of each index that is still marked.
+
+```
+The Sieve of Eratosthenes
+Input:  n ∈ N.
+Output: all prime numbers less than or equal to n.
+
+    for i ≝ 2 to n do p[i] ≝ "yes"
+    for i ≝ 2 to n do
+        if p[i] = "yes" then
+            output i
+            for j ≝ i to ⌊n / i⌋ do p[i · j] ≝ "no"
+```
+
+The inner loop starts at $j = i$ rather than at $j = 2$: the multiples $i \cdot 2, \ldots, i \cdot (i-1)$ have a factor smaller than $i$ and were struck out already.
+</ExampleBlock>
+
+The running time depends on the total work of the inner loops, which is a sum of [harmonic numbers](/courses/algorithms/lesson-2#def-2-11), which have no closed form. What we need instead is a bound on them. The lower bound is not needed for the sieve; it is used for [quicksort](/courses/algorithms/lesson-5#5-quicksort) in the next lesson.
+
+<PropositionBlock title="Bounds on the harmonic numbers">
+For every $n \in \mathbb{N}$,
+
+$$
+\tfrac12 \lfloor \log_2 n \rfloor \;\leqslant\; H_n \;\leqslant\; 1 + \log_2 n .
+$$
+</PropositionBlock>
+
+<DiscussionBlock>
+We group the terms into blocks between consecutive powers of two. The block running from $k = 2^t$ to $k = 2^{t+1}-1$ has $2^t$ terms, each at most $1/2^t$ and more than $1/2^{t+1}$, so the block contributes between $\tfrac12$ and $1$ whatever $t$ is. The number of blocks needed to cover $1, \ldots, n$ is about $\log_2 n$, and both bounds follow. At the top the last block may be incomplete: for the upper bound we enlarge the sum to the end of that block, and for the lower bound we drop it.
+</DiscussionBlock>
+
+<ProofBlock>
+Let $m = \lfloor \log_2 n \rfloor$, so that $2^m \leqslant n < 2^{m+1}$. For $t \geqslant 0$ the block of indices $2^t \leqslant k \leqslant 2^{t+1} - 1$ has $2^{t+1} - 2^t = 2^t$ terms, and each has $2^t \leqslant k < 2^{t+1}$, so
+
+$$
+\frac12 = 2^t \cdot \frac{1}{2^{t+1}} \;\leqslant\; \sum_{k=2^{t}}^{2^{t+1}-1} \frac{1}{k} \;\leqslant\; 2^t \cdot \frac{1}{2^t} = 1 .
+$$
+
+Every term is positive, so enlarging the range of summation increases the sum and shrinking it decreases the sum. The blocks $t = 0, \ldots, m$ cover $1, \ldots, 2^{m+1} - 1 \geqslant n$, and the blocks $t = 0, \ldots, m - 1$ cover $1, \ldots, 2^m - 1 \leqslant n$. Hence
+
+$$
+H_n \;\leqslant\; H_{2^{m+1}-1} = \sum_{t=0}^{m} \; \sum_{k=2^{t}}^{2^{t+1}-1} \frac{1}{k} \;\leqslant\; m + 1 \;\leqslant\; \log_2 n + 1,
+\qquad
+H_n \;\geqslant\; H_{2^{m}-1} = \sum_{t=0}^{m-1} \; \sum_{k=2^{t}}^{2^{t+1}-1} \frac{1}{k} \;\geqslant\; \frac{m}{2} .
+$$
+</ProofBlock>
+
+<TheoremBlock title="The sieve is correct and runs in $O(n \log n)$">
+The sieve of Eratosthenes outputs exactly the primes less than or equal to $n$, and performs $O(n \log n)$ elementary operations.
+</TheoremBlock>
+
+<DiscussionBlock>
+Correctness and running time are proved separately.
+
+Correctness has two directions. No prime is ever struck out, because an entry is written to only as $p[i \cdot j]$ with both $i$ and $j$ at least $2$, and such an index is composite by definition. In the other direction every composite $k$ must be struck before the outer loop reaches it, and the index that strikes it is its least divisor above $1$: that divisor is itself prime, so it still carries "yes" when the outer loop arrives at it, and its partner $k$ divided by it is large enough to fall in the range the inner loop covers. That the partner is at least the divisor is [Proposition 3.14](/courses/algorithms/lesson-3#prop-3-1), which is why the inner loop may start at $j = i$.
+
+For the running time, the outer loop costs $O(n)$ by itself, and the inner loop belonging to $i$ runs at most $n/i$ times. Summing $n/i$ over $i$ gives $n$ times a harmonic sum, and the upper bound just proved turns that into $n\log_2 n$.
+</DiscussionBlock>
+
+<ProofBlock>
+**Correctness.** An entry of $p$ is set to "no" only in the inner loop, where the index written to is $i \cdot j$ with $i \geqslant 2$ and $j \geqslant i \geqslant 2$. Such an index is a product of two integers greater than $1$ and so is composite; hence no prime is ever struck out, and every prime $\leqslant n$ still carries "yes" when the outer loop reaches it and is output.
+
+Conversely let $k \leqslant n$ be composite, and let $i$ be its least divisor with $i \geqslant 2$. Then $i$ is prime: a divisor $d$ of $i$ with $1 < d < i$ would divide $k$ as well and contradict minimality. By [Proposition 3.14](/courses/algorithms/lesson-3#prop-3-1), $i \leqslant \sqrt{k}$, so writing $j = k / i$ we have
+
+$$
+j = \frac{k}{i} \;\geqslant\; \frac{k}{\sqrt{k}} = \sqrt{k} \;\geqslant\; i,
+\qquad
+j = \frac{k}{i} \leqslant \frac{n}{i},
+$$
+
+and $j$ is an integer, so $i \leqslant j \leqslant \lfloor n/i \rfloor$. Since $i$ is prime it is not struck out, so when the outer loop reaches $i$ the test succeeds and the inner loop runs, setting $p[i \cdot j] = p[k]$ to "no". Finally $i \leqslant \sqrt{k} < k$, so this happens before the outer loop reaches $k$, and $k$ is not output. The algorithm therefore outputs the primes and nothing else.
+
+**Running time.** The first loop performs $n - 1$ assignments. In the second loop, each of the $n-1$ values of $i$ costs a bounded amount for the test and the output, contributing $O(n)$ in total. The inner loop belonging to $i$ runs only when $p[i]$ is "yes", and then makes at most $\lfloor n/i \rfloor - i + 1 \leqslant n/i$ passes, each of bounded cost. Summing over $i$,
+
+$$
+\sum_{i=2}^{n} \frac{n}{i} = n\left(H_n - 1\right) \leqslant n \log_2 n
+$$
+
+by the previous proposition. Adding the three contributions, the running time is $O(n) + O(n\log_2 n) = O(n \log n)$.
+</ProofBlock>
+
+In Python the array $p$ is a list of `n + 1` entries, `True` for "yes" and `False` for "no"; positions $0$ and $1$ are never read.
+
+```python
+def sieve(n):
+    p = [True] * (n + 1)
+    primes = []
+    for i in range(2, n + 1):
+        if p[i]:
+            primes.append(i)
+            for j in range(i, n // i + 1):
+                p[i * j] = False
+    return primes
+
+print(sieve(50))
+# [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+```
+
+<ProblemBlock>
+Count the assignments `p[i * j] = False` performed by the sieve for $n = 50$, and compare the count with the bound $n\log_2 n$ of the theorem. Then count how many of them write "no" to an entry that was already "no", and say which composite numbers are struck more than once.
+</ProblemBlock>
+
+<ProblemBlock>
+Modify the sieve so that the inner loop starts at $j = 2$ rather than $j = i$. Show that the output is unchanged, and say how the count of assignments changes for $n = 50$.
+</ProblemBlock>
+
+<ProblemBlock>
+Show that the sieve may stop its outer loop at $i = \lfloor \sqrt{n} \rfloor$ provided the surviving indices above that point are output afterwards. Which part of the proof of the theorem does this rely on?
+</ProblemBlock>
+
+## Data Structures and Interfaces
+
+A **data structure** is a way to store a non-constant amount of data, supporting a set of operations to interact with that data. The set of operations a data structure supports is its **interface**. Many data structures may support the same interface and differ in the cost of each operation, and many problems become easy once the data are stored in a suitable structure.
+
+The most primitive data structure native to the Word-RAM is the **static array**: a contiguous sequence of words reserved in memory, supporting the **static sequence interface**.
+
+1. `StaticArray(n)`: allocate a new static array of size $n$, every entry initialised to $0$, in $\Theta(n)$ time.
+2. `get_at(i)`: return the word stored at index $i$, in $\Theta(1)$ time.
+3. `set_at(i, x)`: write the word $x$ to index $i$, in $\Theta(1)$ time.
+
+The operations `get_at(i)` and `set_at(i, x)` run in constant time because every item of the array has the same size, one machine word. To store a larger object at an index, the machine word there is read as the memory address of a larger piece of memory holding the object. A Python tuple is like a static array without `set_at(i, x)`.
+
+### Classes
+
+Python writes a data structure as a **class**: a bundle of stored values, called **attributes**, together with the functions that act on them, called **methods**.
+
+```python
+class Counter:
+    def __init__(self, start):
+        self.value = start
+
+    def increment(self):
+        self.value = self.value + 1
+
+    def __len__(self):
+        return self.value
+
+c = Counter(5)
+c.increment()
+print(c.value, len(c))   # 6 6
+```
+
+Calling `Counter(5)` creates a new object of the class and runs `__init__` on it, with `self` bound to the new object and `start` to `5`; the assignment `self.value = start` creates the attribute `value`. A call `c.increment()` runs the method with `self` bound to `c`. A few method names are special: `len(c)` calls `c.__len__()`, and a `for` loop over `c` calls `c.__iter__()`.
+
+Inside a method, `yield x` hands `x` to the `for` loop that is running over the object, then carries on from the same point when the loop asks for the next value; `yield from X` hands on every value of `X` in turn. This is how `range` produces its entries one at a time. The statement `raise IndexError` stops the program with an error naming a bad index, and `assert test` stops it with an error if `test` is `False`.
+
+A class may be built on another: `class B(A):` gives `B` every method of `A`, and any method `B` defines with the same name replaces the one from `A`. Inside `B`, `super().__init__()` runs the `__init__` of `A`.
+
+### A Static Array in Python
+
+Python has no static array, so we imitate one with a list whose length we never change.
+
+```python
+class StaticArray:
+    def __init__(self, n):
+        self.data = [None] * n
+
+    def get_at(self, i):
+        if not (0 <= i < len(self.data)): raise IndexError
+        return self.data[i]
+
+    def set_at(self, i, x):
+        if not (0 <= i < len(self.data)): raise IndexError
+        self.data[i] = x
+```
+
+### Birthday Matching
+
+Given the students of a class, each with a name and a birthday, we want two students who share a birthday, or a report that there are none. The algorithm keeps a record of the students seen so far, and checks each new student against it before adding them.
+
+```
+Birthday Match
+Input:  n students, each a pair (name, birthday).
+Output: the names of two students with the same birthday, or None.
+
+    record ≝ a static array of length n
+    for k ≝ 0 to n − 1 do
+        (name₁, bday₁) ≝ student k
+        for i ≝ 0 to k − 1 do
+            (name₂, bday₂) ≝ record[i]
+            if bday₁ = bday₂ then return (name₁, name₂)
+        record[k] ≝ (name₁, bday₁)
+    return None
+```
+
+```python
+def birthday_match(students):
+    # students: tuple of (name, bday) tuples
+    n = len(students)                          # O(1)
+    record = StaticArray(n)                    # O(n)
+    for k in range(n):                         # n passes
+        (name1, bday1) = students[k]           # O(1)
+        for i in range(k):                     # k passes: check the record
+            (name2, bday2) = record.get_at(i)  # O(1)
+            if bday1 == bday2:                 # O(1)
+                return (name1, name2)          # O(1)
+        record.set_at(k, (name1, bday1))       # O(1)
+    return None                                # O(1)
+
+print(birthday_match((('Ada', 'Dec 10'), ('Alan', 'Jun 23'), ('Emmy', 'Mar 23'), ('Kurt', 'Jun 23'))))
+# ('Kurt', 'Alan')
+```
+
+We assume that each name and each birthday fits into a constant number of machine words, so that one student's information can be read and compared in constant time. This allows names and birthdays of $O(w)$ characters from a fixed alphabet, and since $w > \log_2 n$ it still allows every student's information to be distinct.
+
+Every line then takes constant time except three. Building `record` takes $\Theta(n)$ time; the outer loop makes at most $n$ passes; and the inner loop on pass $k$ runs through the $k$ entries already in the record. The running time is therefore at most
+
+$$
+O(n) + \sum_{k=0}^{n-1} \bigl( O(1) + k \cdot O(1) \bigr) = O(n) + O(n) + O\!\left(\frac{n(n-1)}{2}\right) = O(n^2),
+$$
+
+using the [sum of an arithmetic progression](/courses/algorithms/lesson-2#ex-2-9). This is quadratic in $n$. A different data structure for the record does better, and the hashing section at the end of this chapter gives one.
+
+<ProblemBlock>
+Suppose birthdays are given as integers $0, \ldots, 365$ (with $365$ for 29 February). Rewrite `birthday_match` so that it runs in $O(n)$ time, using a static array of length $366$ indexed by birthday. Where does your running-time argument use the fact that the number of possible birthdays does not grow with $n$?
+</ProblemBlock>
+
+## Sequences and Sets
+
+We use two interfaces, which differ in what decides the order of the stored items.
+
+**Sequences** maintain a collection of items in an **extrinsic** order: each stored item has a **rank** in the sequence, including a first item and a last item. Extrinsic means that the first item is first not because of what the item is, but because some external party put it there. An **iterable** below is anything a `for` loop can run over, such as a tuple, a string, a list or a `range`.
+
+| | Operation | Meaning |
+| --- | --- | --- |
+| Container | `build(X)` | given an iterable `X`, build a sequence from the items of `X` |
+| | `len()` | return the number of stored items |
+| Static | `iter_seq()` | return the stored items one by one in sequence order |
+| | `get_at(i)` | return the item of rank `i` |
+| | `set_at(i, x)` | replace the item of rank `i` with `x` |
+| Dynamic | `insert_at(i, x)` | add `x` as the item of rank `i` |
+| | `delete_at(i)` | remove and return the item of rank `i` |
+| | `insert_first(x)` | add `x` as the first item |
+| | `delete_first()` | remove and return the first item |
+| | `insert_last(x)` | add `x` as the last item |
+| | `delete_last()` | remove and return the last item |
+
+The insert and delete operations change the rank of every item after the one inserted or deleted. Two restricted forms of a sequence have names of their own.
+
+<DefinitionBlock title="Stack and queue">
+A **stack** is a sequence used only through `insert_last` and `delete_last`: the item removed is always the one most recently added, "last in, first out". A **queue** is a sequence used only through `insert_last` and `delete_first`: the item removed is always the one added longest ago, "first in, first out".
+</DefinitionBlock>
+
+The call stack of the functions section is a stack in this sense. With a Python list, `append` and `pop()` are `insert_last` and `delete_last`.
+
+**Sets**, by contrast, maintain a collection of items based on an **intrinsic** property of what the items are, usually a unique **key** `x.key` attached to each item `x`. Sets generalise dictionaries and other databases queried by content.
+
+| | Operation | Meaning |
+| --- | --- | --- |
+| Container | `build(X)` | given an iterable `X`, build a set from the items of `X` |
+| | `len()` | return the number of stored items |
+| Static | `find(k)` | return the stored item with key `k` |
+| Dynamic | `insert(x)` | add `x` to the set, replacing the item with key `x.key` if there is one |
+| | `delete(k)` | remove and return the stored item with key `k` |
+| Order | `iter_ord()` | return the stored items one by one in key order |
+| | `find_min()` | return the stored item with smallest key |
+| | `find_max()` | return the stored item with largest key |
+| | `find_next(k)` | return the stored item with smallest key larger than `k` |
+| | `find_prev(k)` | return the stored item with largest key smaller than `k` |
+
+The find operations return `None` if no qualifying item exists. In Python an item with a key can be an object of a small class:
+
+```python
+class Item:
+    def __init__(self, key, value):
+        self.key = key
+        self.value = value
+```
+
+We now give three data structures for the sequence interface. None of them supports insertion or deletion at an arbitrary rank in less than linear time.
+
+## Array Sequences
+
+Computer memory is a finite resource. On a modern computer many running programs share the same main memory, so the operating system assigns a fixed range of memory addresses to each of them. When a program asks to store a variable it must say how much memory, how many bits, the variable needs; the operating system finds that much free memory in the program's assigned range and reserves it, or **allocates** it, until it is no longer needed. Python hides memory management from the programmer, but whenever Python is asked to store something it makes such a request, for a fixed amount of memory, behind the scenes.
+
+Now suppose a program wants to store two arrays, each of ten $64$-bit words. It makes two requests, for $640$ bits each, and the operating system might reserve the first ten words of the program's range for the first array $A$ and the next ten for the second array $B$. Later an eleventh word $w$ has to be added to $A$, and there is no room next to $A$: the start of the range is to its left, and $B$ is to its right. One could shift $B$ right to make room, but much other data may already be reserved beyond $B$ and would have to move too. It is better to request eleven new words, copy $A$ into the start of the new allocation, store $w$ at the end, and release the old ten words for later requests.
+
+Memory itself is one large fixed-length array, from which the operating system allocates. Implementing a sequence with an array, so that index $i$ of the array holds the item of rank $i$, makes `get_at` and `set_at` take $O(1)$ time by random access. Inserting or deleting, however, means moving items and resizing the array, and these operations take linear time in the worst case.
+
+```python
+class Array_Seq:
+    def __init__(self):                     # O(1)
+        self.A = []
+        self.size = 0
+
+    def __len__(self): return self.size     # O(1)
+    def __iter__(self): yield from self.A   # O(n) iter_seq
+
+    def build(self, X):                     # O(n)
+        self.A = [a for a in X]             # stands in for a static array
+        self.size = len(self.A)
+
+    def get_at(self, i): return self.A[i]   # O(1)
+    def set_at(self, i, x): self.A[i] = x   # O(1)
+
+    def _copy_forward(self, i, n, A, j):    # O(n)
+        for k in range(n):
+            A[j + k] = self.A[i + k]
+
+    def _copy_backward(self, i, n, A, j):   # O(n)
+        for k in range(n - 1, -1, -1):
+            A[j + k] = self.A[i + k]
+
+    def insert_at(self, i, x):              # O(n)
+        n = len(self)
+        A = [None] * (n + 1)
+        self._copy_forward(0, i, A, 0)
+        A[i] = x
+        self._copy_forward(i, n - i, A, i + 1)
+        self.build(A)
+
+    def delete_at(self, i):                 # O(n)
+        n = len(self)
+        A = [None] * (n - 1)
+        self._copy_forward(0, i, A, 0)
+        x = self.A[i]
+        self._copy_forward(i + 1, n - i - 1, A, i)
+        self.build(A)
+        return x
+
+    def insert_first(self, x): self.insert_at(0, x)             # O(n)
+    def delete_first(self): return self.delete_at(0)            # O(n)
+    def insert_last(self, x): self.insert_at(len(self), x)      # O(n)
+    def delete_last(self): return self.delete_at(len(self) - 1) # O(n)
+```
+
+`_copy_forward(i, n, A, j)` copies the $n$ items starting at index $i$ into the array `A` starting at index $j$, from left to right; `_copy_backward` copies the same items from right to left, which matters when source and destination overlap. A method name starting with an underscore is a convention for "used only inside the class".
+
+In a sorted array, whose items are arranged in the order of their keys, an item can be found far faster than by scanning, by the bisection of the last lesson; [binary search](/courses/algorithms/lesson-5#5-binary-search) in the next lesson makes this precise. Inserting an object while preserving the order is then harder, and costs $O(n)$ time. Deleting an element, even when its index is known, also costs $O(n)$ time if the array is to have no gaps and keep the order of the remaining elements.
+
+<ProblemBlock>
+Trace `Array_Seq` on `build((5, 7, 9))`, then `insert_at(1, 6)`, then `delete_at(0)`, giving the list `self.A` after each operation. Count the item copies each of the two dynamic operations makes, and give that count for `insert_at(i, x)` on a sequence of length $n$.
+</ProblemBlock>
+
+## Linked Lists
+
+In a **linked list**, inserting or deleting an item does not move the others. Its items are kept in a certain order, as in an array, but they can be stored anywhere in memory, in places independent of one another. With each item we store a reference to the place of the next item, its **successor**; for the last item this reference is `None`, which marks the end of the list. One further reference to the first item, the **head**, is needed to reach the list at all.
+
+Linked lists can be **singly** or **doubly** linked. In a doubly linked list each item also stores a reference to its predecessor, and the list keeps a reference to its last item, the **tail**. This allows an item whose place is known to be deleted with a number of steps bounded by a constant independent of the length of the list: the running time is $O(1)$.
+
+<figure class="fig">
+  <svg viewBox="0 0 580 150" width="580" role="img" aria-label="A doubly linked list of three items. Each item is a box of three cells, prev, data and next. Arrows run from each next cell to the following item and from each prev cell back to the preceding one; the first and last names point at the two ends."><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="40" y="90" width="138" height="30"/><line x1="86" y1="90" x2="86" y2="120"/><line x1="132" y1="90" x2="132" y2="120"/><rect x="230" y="90" width="138" height="30"/><line x1="276" y1="90" x2="276" y2="120"/><line x1="322" y1="90" x2="322" y2="120"/><rect x="420" y="90" width="138" height="30"/><line x1="466" y1="90" x2="466" y2="120"/><line x1="512" y1="90" x2="512" y2="120"/><circle cx="155.0" cy="100" r="2.4" fill="currentColor"/><line x1="155.0" y1="100" x2="229" y2="100"/><polyline points="221,104.2 229,100 221,95.8"/><circle cx="345.0" cy="100" r="2.4" fill="currentColor"/><line x1="345.0" y1="100" x2="419" y2="100"/><polyline points="411,104.2 419,100 411,95.8"/><circle cx="535.0" cy="100" r="2.4"/><line x1="109.0" y1="30" x2="109.0" y2="88"/><polyline points="104.8,80 109,88 113.2,80"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" class="hl"><circle cx="253.0" cy="110" r="2.4" fill="currentColor"/><line x1="253.0" y1="110" x2="179" y2="110"/><polyline points="187,105.8 179,110 187,114.2"/><circle cx="443.0" cy="110" r="2.4" fill="currentColor"/><line x1="443.0" y1="110" x2="369" y2="110"/><polyline points="377,105.8 369,110 377,114.2"/><circle cx="63.0" cy="110" r="2.4"/><line x1="489.0" y1="30" x2="489.0" y2="88"/><polyline points="484.8,80 489,88 493.2,80"/></g><g font-size="13" text-anchor="middle"><text x="63" y="136" font-size="11" text-anchor="middle" class="hl">prev</text><text x="109" y="136" font-size="11" text-anchor="middle">data</text><text x="155" y="136" font-size="11" text-anchor="middle">next</text><text x="109" y="110" font-size="12" text-anchor="middle">item 1</text><text x="253" y="136" font-size="11" text-anchor="middle" class="hl">prev</text><text x="299" y="136" font-size="11" text-anchor="middle">data</text><text x="345" y="136" font-size="11" text-anchor="middle">next</text><text x="299" y="110" font-size="12" text-anchor="middle">item 2</text><text x="443" y="136" font-size="11" text-anchor="middle" class="hl">prev</text><text x="489" y="136" font-size="11" text-anchor="middle">data</text><text x="535" y="136" font-size="11" text-anchor="middle">next</text><text x="489" y="110" font-size="12" text-anchor="middle">item 3</text><text x="109" y="22" font-size="13" text-anchor="middle">first</text><text x="489.0" y="22" class="hl">last</text></g></svg>
+  <figcaption>Figure 4.1. A doubly linked list with three items. Every item holds a data entry, a reference to the previous item and a reference to the next; a small open circle is <code>None</code>. The names <code>first</code> and <code>last</code> refer to the two ends. Deleting the accented parts leaves a singly linked list.</figcaption>
+</figure>
+
+The Python below is a singly linked list. A node holds an item and a reference `next`; `later_node(i)` walks $i$ steps along the list.
+
+```python
+class Linked_List_Node:
+    def __init__(self, x):                  # O(1)
+        self.item = x
+        self.next = None
+
+    def later_node(self, i):                # O(i)
+        if i == 0: return self
+        assert self.next
+        return self.next.later_node(i - 1)
+
+class Linked_List_Seq:
+    def __init__(self):                     # O(1)
+        self.head = None
+        self.size = 0
+
+    def __len__(self): return self.size     # O(1)
+
+    def __iter__(self):                     # O(n) iter_seq
+        node = self.head
+        while node:
+            yield node.item
+            node = node.next
+
+    def build(self, X):                     # O(n)
+        for a in reversed(X):
+            self.insert_first(a)
+
+    def get_at(self, i):                    # O(i)
+        node = self.head.later_node(i)
+        return node.item
+
+    def set_at(self, i, x):                 # O(i)
+        node = self.head.later_node(i)
+        node.item = x
+
+    def insert_first(self, x):              # O(1)
+        new_node = Linked_List_Node(x)
+        new_node.next = self.head
+        self.head = new_node
+        self.size += 1
+
+    def delete_first(self):                 # O(1)
+        x = self.head.item
+        self.head = self.head.next
+        self.size -= 1
+        return x
+
+    def insert_at(self, i, x):              # O(i)
+        if i == 0:
+            self.insert_first(x)
+            return
+        new_node = Linked_List_Node(x)
+        node = self.head.later_node(i - 1)
+        new_node.next = node.next
+        node.next = new_node
+        self.size += 1
+
+    def delete_at(self, i):                 # O(i)
+        if i == 0:
+            return self.delete_first()
+        node = self.head.later_node(i - 1)
+        x = node.next.item
+        node.next = node.next.next
+        self.size -= 1
+        return x
+
+    def insert_last(self, x): self.insert_at(len(self), x)       # O(n)
+    def delete_last(self): return self.delete_at(len(self) - 1)  # O(n)
+```
+
+`reversed(X)` runs through `X` from its last entry to its first, so that inserting each at the front leaves them in their original order; a test `while node:` holds as long as `node` is not `None`.
+
+Linked lists have a disadvantage: bisection cannot be applied to them, since reaching the middle item means walking to it. Scanning a linked list is also slower than scanning an array, by a constant factor only, because today's computers reach consecutive storage places substantially faster than places far apart.
+
+<ProblemBlock>
+Add a method `reverse()` to `Linked_List_Seq` that reverses the order of the items in $O(n)$ time and $O(1)$ auxiliary space, by changing the `next` references rather than the items. State the invariant your loop maintains.
+</ProblemBlock>
+
+## Dynamic Arrays
+
+The array sequence's dynamic operations take time linear in the length of the array. One way to add items without paying a linear transfer cost every time is to **over-allocate**: request more space than the array currently needs, so that inserting an item means writing it into the next empty slot. This trades a little extra space for constant-time insertion. Any extra allocation is bounded, however; repeated insertions eventually fill it, and the array must be reallocated and copied again. Extra space reserved also means less space for the rest of the program.
+
+Python does not append to the end of a list in worst-case $O(1)$ time. Sometimes appending to a Python list requires $O(n)$ time to transfer the array to a larger allocation, so sometimes appending takes linear time. Allocating extra space in the right way guarantees that any sequence of $n$ insertions takes $O(n)$ time in total, because the linear-time transfers happen rarely, so insertion takes $O(1)$ time per insertion on average over the sequence.
+
+<DefinitionBlock title="Amortized cost">
+An operation has **amortized** cost $T(n)$ if every sequence of $k$ operations, starting from an empty data structure, takes at most $k \cdot T(n)$ time in total, where $n$ is the largest size the structure reaches.
+</DefinitionBlock>
+
+The cost of an expensive operation is **amortized**, that is spread, across the many cheap ones. To achieve amortized constant-time insertion at the end of an array, the strategy is to allocate extra space in proportion to the size of the array stored. Allocating $\Theta(n)$ extra space ensures that a linear number of insertions must occur before an insertion overflows the allocation. A typical implementation allocates double the space needed for the current array, which is called **table doubling**; any constant fraction of extra space achieves the same bound. The list implementation of CPython, the standard Python interpreter, has used the rule
+
+```python
+new_allocated = newsize // 8 + (3 if newsize < 9 else 6)   # extra slots
+```
+
+when a list must grow to `newsize` items, translated here from C; recent versions use a rule of the same shape. The extra allocation is modest, about one eighth of the size of the array, but it is still linear in that size, so on average $n/8$ insertions are performed for every linear-time reallocation: amortized constant time.
+
+Now consider removing items from the end. Popping the last item can be done in constant time by decrementing a stored length, which Python does. But if many items are removed from a large list, the unused allocation can hold a large amount of memory that is not available for other purposes. Once the array is small enough we transfer its contents to a smaller allocation and release the larger one. The new allocation cannot be exactly the size of the array, since an immediate insertion would then trigger another reallocation. For constant amortized time over any sequence of appends and pops, there must remain a linear fraction of unused space whenever we rebuild into a smaller array, which guarantees that $\Omega(n)$ further operations must occur before the next reallocation.
+
+The implementation below does both with table-doubling proportions. When an append would pass the end of the allocation, the contents move to an allocation twice as large. When removals bring the array down to a quarter of its allocation, the contents move to an allocation half as large. Python lists already work this way; the code shows how amortized constant-time append and pop can be implemented.
+
+```python
+class Dynamic_Array_Seq(Array_Seq):
+    def __init__(self, r = 2):              # O(1)
+        super().__init__()
+        self.size = 0
+        self.r = r
+        self._compute_bounds()
+        self._resize(0)
+
+    def __len__(self): return self.size     # O(1)
+
+    def __iter__(self):                     # O(n)
+        for i in range(len(self)): yield self.A[i]
+
+    def build(self, X):                     # O(n)
+        for a in X: self.insert_last(a)
+
+    def _compute_bounds(self):              # O(1)
+        self.upper = len(self.A)
+        self.lower = len(self.A) // (self.r * self.r)
+
+    def _resize(self, n):                   # O(1) or O(n)
+        if (self.lower < n < self.upper): return
+        m = max(n, 1) * self.r
+        A = [None] * m
+        self._copy_forward(0, self.size, A, 0)
+        self.A = A
+        self._compute_bounds()
+
+    def insert_last(self, x):               # O(1) amortized
+        self._resize(self.size + 1)
+        self.A[self.size] = x
+        self.size += 1
+
+    def delete_last(self):                  # O(1) amortized
+        self.A[self.size - 1] = None
+        self.size -= 1
+        self._resize(self.size)
+
+    def insert_at(self, i, x):              # O(n)
+        self.insert_last(None)
+        self._copy_backward(i, self.size - (i + 1), self.A, i + 1)
+        self.A[i] = x
+
+    def delete_at(self, i):                 # O(n)
+        x = self.A[i]
+        self._copy_forward(i + 1, self.size - (i + 1), self.A, i)
+        self.delete_last()
+        return x
+
+    def insert_first(self, x): self.insert_at(0, x)       # O(n)
+    def delete_first(self): return self.delete_at(0)      # O(n)
+```
+
+`def __init__(self, r = 2)` gives the parameter `r` a **default value**: `Dynamic_Array_Seq()` uses `r = 2`, and `Dynamic_Array_Seq(3)` uses `r = 3`. The class inherits `get_at`, `set_at` and the two copying methods from `Array_Seq`.
+
+<PropositionBlock title="Appending is amortized constant time">
+Starting from an empty `Dynamic_Array_Seq` with $r = 2$, any sequence of $n$ calls of `insert_last` takes $O(n)$ time in total.
+</PropositionBlock>
+
+<DiscussionBlock>
+Each call does a constant amount of work apart from reallocations, so we bound the total cost of the reallocations. A reallocation at size $s$ allocates about $2s$ slots and copies $s$ items, so it costs $O(s)$. The sizes at which reallocations happen are the points where the allocation fills up, and because the allocation doubles each time these sizes grow geometrically. Their sum is therefore dominated by the last one, which is less than $n$, and a [geometric sum](/courses/algorithms/lesson-2#prop-2-10) bounds the total by a constant times $n$.
+</DiscussionBlock>
+
+<ProofBlock>
+Without removals `lower` never exceeds a quarter of the allocation, so `_resize(s + 1)` reallocates exactly when $s + 1$ reaches the current allocation `upper`. The initial call `_resize(0)` allocates $2$ slots. After a reallocation triggered at size $s + 1 = m$ the allocation becomes $2m$. So the allocations are $2, 4, 8, \ldots$, and the insertions that reallocate are those that bring the size to $2, 4, 8, \ldots$; the one bringing the size to $2^t$ copies $2^t - 1$ items and allocates $2^{t+1}$ slots, at cost at most $C\,2^{t+1}$ for a constant $C$.
+
+Over $n$ insertions these are the $t$ with $2^t \leqslant n$, that is $1 \leqslant t \leqslant m$ with $m = \lfloor \log_2 n \rfloor$. Their total cost is at most
+
+$$
+\sum_{t=1}^{m} C\, 2^{t+1} = 4C\,(2^m - 1) < 4C\,n
+$$
+
+by the geometric sum. Every other part of every call costs $O(1)$, contributing $O(n)$. The total is $O(n)$.
+</ProofBlock>
+
+The worst-case costs of the three sequence structures are collected below, with (a) marking an amortized bound.
+
+| Data structure | `build(X)` | `get_at(i)`, `set_at(i, x)` | `insert_first(x)`, `delete_first()` | `insert_last(x)`, `delete_last()` | `insert_at(i, x)`, `delete_at(i)` |
+| --- | --- | --- | --- | --- | --- |
+| Array | $n$ | $1$ | $n$ | $n$ | $n$ |
+| Linked list | $n$ | $n$ | $1$ | $n$ | $n$ |
+| Dynamic array | $n$ | $1$ | $n$ | $1$ (a) | $n$ |
+
+Each entry is the $O(\cdot)$ bound as a function of the number $n$ of stored items.
+
+<ProblemBlock>
+Take $r = 2$ and start from an empty `Dynamic_Array_Seq`. Show that any sequence of $n$ operations, each an `insert_last` or a `delete_last` on a nonempty array, takes $O(n)$ time in total. Then show that if the array were halved as soon as it fell to half full, rather than a quarter, some sequence of $n$ operations would take $\Theta(n^2)$ time.
+</ProblemBlock>
+
+<ProblemBlock>
+Extend `Linked_List_Seq` with a reference to its last node so that `insert_last` takes $O(1)$ time, and extend `Dynamic_Array_Seq` so that `insert_first` and `delete_first` take $O(1)$ amortized time. Which operation cannot be made $O(1)$ in a singly linked list with a tail reference, and why?
+</ProblemBlock>
+
+## Hashing
+
+The set interface asks for `find(k)`. Stored in an array in no particular order, a set answers `find(k)` by scanning, in $O(n)$ time. With comparisons alone we cannot do much better: the [lower bound for searching](/courses/algorithms/lesson-5#5-a-lower-bound-for-searching) in the next lesson shows that $\Omega(\log n)$ comparisons are needed for a search among $n$ items. Reading memory at an address computed from the key is not a comparison, and it reaches any memory cell in one step. Hashing uses this.
+
+### Direct Access Arrays
+
+A **direct access array** is a static array with a meaning attached to each index: an item $x$ with key $k$ is stored at index $k$. This makes sense only when keys are integers. Anything stored in a computer can be associated with an integer, for example its sequence of bits read as a binary number, or its address in memory, so from now on keys are integers.
+
+Suppose we want to store a set of $n$ items whose unique integer keys lie in the range $0, \ldots, u - 1$. We store them in a direct access array of length $u$, whose slot $i$ holds the item with key $i$ if there is one. To find the item with key $i$, look in slot $i$: worst-case constant time. The order operations are slow: the first, last or next item could be in any slot, so they may take $u$ time.
+
+```python
+class DirectAccessArray:
+    def __init__(self, u): self.A = [None] * u   # O(u)
+    def find(self, k): return self.A[k]          # O(1)
+    def insert(self, x): self.A[x.key] = x       # O(1)
+    def delete(self, k): self.A[k] = None        # O(1)
+
+    def find_next(self, k):                      # O(u)
+        for i in range(k + 1, len(self.A)):
+            if self.A[i] is not None:
+                return self.A[i]
+
+    def find_max(self):                          # O(u)
+        for i in range(len(self.A) - 1, -1, -1):
+            if self.A[i] is not None:
+                return self.A[i]
+
+    def delete_max(self):                        # O(u)
+        for i in range(len(self.A) - 1, -1, -1):
+            x = self.A[i]
+            if x is not None:
+                self.A[i] = None
+                return x
+```
+
+A direct access array needs a slot for every possible key in the range. When $u$ is very large compared with the number of items stored, the array is wasteful, or impossible to store at all. Suppose we wanted `find(k)` on ten-letter names with a direct access array. There are $u = 26^{10} \approx 1.4 \times 10^{14}$ possible names, and even an array of one bit per name would need $17.6$ terabytes.
+
+The following counting principle is used below to show that collisions cannot be avoided.
+
+<PropositionBlock title="The pigeonhole principle">
+If $N$ objects are placed in $r$ boxes, some box contains at least $\lceil N/r \rceil$ objects.
+</PropositionBlock>
+
+<DiscussionBlock>
+The argument is by contradiction on the total. If every box held fewer than $\lceil N/r \rceil$ objects, each would hold at most $\lceil N/r \rceil - 1$, and the $r$ boxes together would hold fewer than $N$. It remains to check the arithmetic step that $\lceil N/r \rceil - 1 < N/r$, which is the defining property of the ceiling.
+</DiscussionBlock>
+
+<ProofBlock>
+Suppose every box contains at most $\lceil N/r \rceil - 1$ objects. By the definition of the [ceiling](/courses/algorithms/lesson-2#def-2-3), $\lceil N/r \rceil - 1 < N/r$, so the total number of objects is at most $r\bigl(\lceil N/r \rceil - 1\bigr) < r \cdot N/r = N$, a contradiction.
+</ProofBlock>
+
+### Hash Functions
+
+To keep fast search while using only $O(n)$ space when $n$ is much smaller than $u$, we store the items in a smaller direct access array of $m = O(n)$ slots, growing and shrinking it like a dynamic array according to the number of items stored. This needs a way to send each key to one of the $m$ slots.
+
+<DefinitionBlock title="Hash function and hash table">
+A **hash function** is a function
+
+$$
+h : \{0, \ldots, u - 1\} \to \{0, \ldots, m - 1\} ,
+$$
+
+and $h(k)$ is the **hash** of the key $k$. The smaller direct access array of $m$ slots in which an item with key $k$ is stored at slot $h(k)$ is a **hash table**. Two keys $k_1 \neq k_2$ **collide** if $h(k_1) = h(k_2)$.
+</DefinitionBlock>
+
+If $h$ happens to be injective on the $n$ keys being stored, so that no two of them collide, the hash table acts as a direct access array over the smaller range $\{0, \ldots, m-1\}$ and supports worst-case constant-time search. When $m < u$, however, the pigeonhole principle puts at least two of the $u$ possible keys in some slot, and when the keys to be stored are not known in advance it is very unlikely that a chosen hash function avoids collisions among them. (If all the keys are known in advance, a scheme called **perfect hashing** can be designed to avoid collisions between them.)
+
+A slot can hold one item, so colliding items must be stored somewhere. Either they are stored elsewhere in the same array, which is called **open addressing** and is how most hash tables are implemented in practice, though it is harder to analyse; or they are stored in a separate structure, which is called **chaining** and is the strategy we adopt.
+
+### Chaining
+
+In **chaining** each slot of the hash table holds a reference to a **chain**, a separate data structure supporting the dynamic set operations `find(k)`, `insert(x)` and `delete(k)`. A chain is usually a linked list or a dynamic array, and any implementation will do provided each operation takes at most linear time in the length of the chain. To insert an item $x$, insert it into the chain at slot $h(x.\mathrm{key})$; to find or delete a key $k$, find or delete it in the chain at slot $h(k)$.
+
+<figure class="fig">
+  <svg viewBox="0 0 520 215" width="520" role="img" aria-label="A hash table of five slots drawn as a column of boxes. Slot 2 holds a chain of two keys, slot 3 a chain of three, and the other slots are empty."><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="60" y="20" width="40" height="30"/><rect x="60" y="54" width="40" height="30"/><rect x="60" y="88" width="40" height="30"/><circle cx="90" cy="103.0" r="2.4" fill="currentColor"/><line x1="90" y1="103.0" x2="149" y2="103.0"/><polyline points="141,107.2 149,103 141,98.8"/><line x1="209" y1="103.0" x2="259" y2="103.0"/><polyline points="251,107.2 259,103 251,98.8"/><rect x="60" y="122" width="40" height="30"/><circle cx="90" cy="137.0" r="2.4" fill="currentColor"/><line x1="90" y1="137.0" x2="149" y2="137.0"/><polyline points="141,141.2 149,137 141,132.8"/><line x1="209" y1="137.0" x2="259" y2="137.0"/><polyline points="251,141.2 259,137 251,132.8"/><line x1="319" y1="137.0" x2="369" y2="137.0"/><polyline points="361,141.2 369,137 361,132.8"/><rect x="60" y="156" width="40" height="30"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" class="hl"><rect x="150" y="90" width="70" height="26" rx="3"/><line x1="198" y1="90" x2="198" y2="116"/><circle cx="209" cy="103.0" r="2.4" fill="currentColor"/><rect x="260" y="90" width="70" height="26" rx="3"/><line x1="308" y1="90" x2="308" y2="116"/><circle cx="319" cy="103.0" r="2.4" fill="currentColor"/><circle cx="341" cy="103.0" r="2.4"/><line x1="319" y1="103.0" x2="338.6" y2="103.0"/><rect x="150" y="124" width="70" height="26" rx="3"/><line x1="198" y1="124" x2="198" y2="150"/><circle cx="209" cy="137.0" r="2.4" fill="currentColor"/><rect x="260" y="124" width="70" height="26" rx="3"/><line x1="308" y1="124" x2="308" y2="150"/><circle cx="319" cy="137.0" r="2.4" fill="currentColor"/><rect x="370" y="124" width="70" height="26" rx="3"/><line x1="418" y1="124" x2="418" y2="150"/><circle cx="429" cy="137.0" r="2.4" fill="currentColor"/><circle cx="451" cy="137.0" r="2.4"/><line x1="429" y1="137.0" x2="448.6" y2="137.0"/></g><g font-size="13" text-anchor="middle"><text x="48" y="40" font-size="12" text-anchor="middle">0</text><text x="48" y="74" font-size="12" text-anchor="middle">1</text><text x="48" y="108" font-size="12" text-anchor="middle">2</text><text x="174" y="108" class="hl">12</text><text x="284" y="108" class="hl">47</text><text x="48" y="142" font-size="12" text-anchor="middle">3</text><text x="174" y="142" class="hl">8</text><text x="284" y="142" class="hl">23</text><text x="394" y="142" class="hl">63</text><text x="48" y="176" font-size="12" text-anchor="middle">4</text><text x="80" y="202" font-size="12" text-anchor="middle">table</text></g></svg>
+  <figcaption>Figure 4.2. Chaining with $m = 5$ slots and $h(k) = k \bmod 5$. The keys $12$ and $47$ collide in slot $2$, and $8$, $23$ and $63$ in slot $3$; each slot refers to a chain holding the items that hash to it.</figcaption>
+</figure>
+
+A chain in Python can be a list of items searched from the front:
+
+```python
+class Chain:
+    def __init__(self): self.items = []          # O(1)
+    def __iter__(self): yield from self.items    # O(length)
+
+    def find(self, k):                           # O(length)
+        for x in self.items:
+            if x.key == k: return x
+        return None
+
+    def insert(self, x):                         # O(length)
+        for i in range(len(self.items)):
+            if self.items[i].key == x.key:
+                self.items[i] = x                # replace, nothing added
+                return False
+        self.items.append(x)
+        return True
+
+    def delete(self, k):                         # O(length)
+        for i in range(len(self.items)):
+            if self.items[i].key == k:
+                return self.items.pop(i)
+        return None
+```
+
+We want chains to be short: if every chain holds a constant number of items, the dynamic set operations run in constant time. If instead the hash function sends every stored key to the same slot, one chain has linear length and the operations can take linear time. A good hash function keeps collisions rare, so that no chain grows long.
+
+### Choosing a Hash Function
+
+The simplest map from keys in $\{0, \ldots, u-1\}$ to $\{0, \ldots, m-1\}$ is the **division method**: $h(k) = k \bmod m$, in Python `k % m`. If the keys stored are spread evenly over the range, it spreads them roughly evenly among the slots and the chains stay short. But if all of them happen to leave the same remainder on division by $m$, every one lands in one chain. We want performance that does not depend on which keys are stored, and no single hash function gives that.
+
+<RemarkBlock title="Every fixed hash function has bad inputs">
+If $u > nm$, then every hash function $h$ from $\{0, \ldots, u-1\}$ to $\{0, \ldots, m-1\}$ sends some $n$ keys to the same slot. By the pigeonhole principle some slot receives at least $\lceil u/m \rceil$ keys, and $u/m > n$.
+</RemarkBlock>
+
+Instead we choose the hash function at random, from a large family, after the keys are fixed. Then no set of keys is bad for most of the family, and we can bound the cost on average over the choice of function. The averages we need are over a finite set of equally likely choices.
+
+<DefinitionBlock title="Uniform choice from a finite family">
+Let $\mathcal{H}$ be a finite nonempty set, and let $h$ be chosen from $\mathcal{H}$ with every member equally likely. For a property $P$ of members of $\mathcal{H}$, and a function $X : \mathcal{H} \to \mathbb{R}$, the **probability** of $P$ and the **expectation** of $X$ are
+
+$$
+\Pr_{h \in \mathcal{H}}\bigl[P(h)\bigr] = \frac{\#\{h \in \mathcal{H} : P(h)\}}{\#\mathcal{H}},
+\qquad
+\mathbb{E}_{h \in \mathcal{H}}\bigl[X(h)\bigr] = \frac{1}{\#\mathcal{H}} \sum_{h \in \mathcal{H}} X(h) .
+$$
+</DefinitionBlock>
+
+Two facts follow from the [laws of summation](/courses/algorithms/lesson-2#prop-2-8). Expectation is **linear**: $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ and $\mathbb{E}[cX] = c\,\mathbb{E}[X]$, because the sum defining the left side splits into the sums defining the right. And the expectation of an [Iverson bracket](/courses/algorithms/lesson-2#def-2-9) is a probability: $\mathbb{E}\bigl[[P(h)]\bigr] = \Pr[P(h)]$, since the bracket contributes $1$ for each $h$ with $P(h)$ and $0$ otherwise. The expectation here is over the choice of hash function, which is made independently of the input. It is not an average over possible input keys.
+
+<DefinitionBlock title="Universal family">
+A finite family $\mathcal{H}$ of hash functions from $\{0, \ldots, u-1\}$ to $\{0, \ldots, m-1\}$ is **universal** if for any two keys $k_i \neq k_j$ in $\{0, \ldots, u-1\}$,
+
+$$
+\Pr_{h \in \mathcal{H}}\bigl[h(k_i) = h(k_j)\bigr] \leqslant \frac{1}{m} .
+$$
+</DefinitionBlock>
+
+A family that performs well is
+
+$$
+\mathcal{H}(m, p) = \bigl\{\, h_{ab}(k) = \bigl((ak + b) \bmod p\bigr) \bmod m \;\bigm|\; a, b \in \{0, \ldots, p-1\},\ a \neq 0 \,\bigr\},
+$$
+
+where $p$ is a prime larger than $u$. A single function of the family is specified by choosing concrete values of $a$ and $b$. This family is universal. The proof uses arithmetic modulo a prime, which these notes have not developed, and we take it as given.
+
+<PropositionBlock title="Expected chain length">
+Let $\mathcal{H}$ be a universal family, and let $n$ distinct keys $k_0, \ldots, k_{n-1}$ be stored in a hash table of $m$ slots with chaining, using $h$ chosen uniformly from $\mathcal{H}$. For each $i$, the expected number of stored keys in the chain at slot $h(k_i)$ is at most $1 + (n-1)/m$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The chain holding $k_i$ contains exactly the stored keys that collide with $k_i$, together with $k_i$ itself. So its length is a sum of Iverson brackets, one for each stored key, and linearity turns the expectation of the sum into a sum of expectations. Each bracket's expectation is a collision probability: the one for $j = i$ is $1$, and each of the $n - 1$ others is at most $1/m$ by universality.
+</DiscussionBlock>
+
+<ProofBlock>
+For each $j$ let $X_{ij}(h) = [\,h(k_i) = h(k_j)\,]$, which is $1$ if $k_i$ and $k_j$ collide under $h$ and $0$ otherwise. The number of stored keys in the chain at slot $h(k_i)$ is $X_i = \sum_{j} X_{ij}$, and $X_{ii} = 1$ for every $h$. By linearity and universality,
+
+$$
+\mathbb{E}_{h \in \mathcal{H}}[X_i]
+= \sum_{j} \mathbb{E}[X_{ij}]
+= 1 + \sum_{j \neq i} \Pr_{h \in \mathcal{H}}\bigl[h(k_i) = h(k_j)\bigr]
+\leqslant 1 + \sum_{j \neq i} \frac{1}{m}
+= 1 + \frac{n-1}{m} .
+$$
+</ProofBlock>
+
+If the table is at least linear in the number of items stored, $m = \Omega(n)$, the expected length of any chain is $1 + (n-1)/\Omega(n) = O(1)$. A hash table with chaining and a hash function chosen at random from a universal family therefore performs the dynamic set operations in **expected** constant time, the expectation being over the choice of hash function and not over the input keys. To keep $m = \Theta(n)$, insertions and deletions may have to rebuild the table at a different size and reinsert every item, as a dynamic array does; this makes the bounds for the dynamic operations amortized as well.
+
+### A Hash Table in Python
+
+The statement `from random import randint` makes the function `randint` available: `randint(a, b)` returns an integer chosen uniformly from $a, a+1, \ldots, b$. The keys are assumed to be integers below the prime $p = 2^{31} - 1$. In `[Chain() for _ in range(m)]` the name `_` is the usual name for a loop variable whose value is not used.
+
+```python
+from random import randint
+
+class Hash_Table_Set:
+    def __init__(self):                          # O(1)
+        self.A = []
+        self.size = 0
+        self.p = 2**31 - 1                       # a prime larger than every key
+        self.a = randint(1, self.p - 1)
+        self.b = randint(0, self.p - 1)
+        self._compute_bounds()
+        self._resize(0)
+
+    def __len__(self): return self.size          # O(1)
+
+    def __iter__(self):                          # O(n)
+        for chain in self.A:
+            yield from chain
+
+    def build(self, X):                          # O(n) expected
+        for x in X: self.insert(x)
+
+    def _hash(self, k, m):                       # O(1)
+        return ((self.a * k + self.b) % self.p) % m
+
+    def _compute_bounds(self):                   # O(1)
+        self.upper = len(self.A)
+        self.lower = len(self.A) // 4
+
+    def _resize(self, n):                        # O(n)
+        if self.lower < n < self.upper: return
+        m = max(n, 1) * 2
+        A = [Chain() for _ in range(m)]
+        for x in self:
+            A[self._hash(x.key, m)].insert(x)
+        self.A = A
+        self._compute_bounds()
+
+    def find(self, k):                           # O(1) expected
+        h = self._hash(k, len(self.A))
+        return self.A[h].find(k)
+
+    def insert(self, x):                         # O(1) amortized expected
+        self._resize(self.size + 1)
+        h = self._hash(x.key, len(self.A))
+        added = self.A[h].insert(x)
+        if added: self.size += 1
+        return added
+
+    def delete(self, k):                         # O(1) amortized expected
+        assert len(self) > 0
+        h = self._hash(k, len(self.A))
+        x = self.A[h].delete(k)
+        if x is not None:
+            self.size -= 1
+            self._resize(self.size)
+        return x
+
+    def find_min(self):                          # O(n)
+        out = None
+        for x in self:
+            if (out is None) or (x.key < out.key):
+                out = x
+        return out
+
+    def find_max(self):                          # O(n)
+        out = None
+        for x in self:
+            if (out is None) or (x.key > out.key):
+                out = x
+        return out
+
+    def find_next(self, k):                      # O(n)
+        out = None
+        for x in self:
+            if x.key > k:
+                if (out is None) or (x.key < out.key):
+                    out = x
+        return out
+
+    def find_prev(self, k):                      # O(n)
+        out = None
+        for x in self:
+            if x.key < k:
+                if (out is None) or (x.key > out.key):
+                    out = x
+        return out
+
+    def iter_ord(self):                          # O(n^2)
+        x = self.find_min()
+        while x:
+            yield x
+            x = self.find_next(x.key)
+```
+
+The number of items stays strictly between a quarter of the number of slots and the number of slots; when it leaves that range the table is rebuilt with twice as many slots as items, which is the rule of `Dynamic_Array_Seq` with $r = 2$. So $m = \Theta(n)$ throughout, and by the proposition every chain has expected constant length.
+
+<ProblemBlock>
+Insert the keys $3, 13, 23, 33, 8, 18$ in that order into a hash table of $m = 10$ slots with chaining and the division method $h(k) = k \bmod 10$, and draw the table. Then do the same with $m = 7$. Describe every set of keys that makes the division method with $m = 10$ put all keys into one chain.
+</ProblemBlock>
+
+<ProblemBlock>
+Rewrite `birthday_match` using a `Hash_Table_Set` keyed by birthday, with birthdays given as integers, so that it runs in expected $O(n)$ time. Explain why the $O(n)$ bound is an expectation and what it is taken over.
+</ProblemBlock>
+
+# Graphs
+
+A graph records which pairs of objects are related: towns joined by roads, people who know each other, states of a computation that lead to one another. The objects are the vertices and the related pairs are the edges.
+
+## Undirected Graphs
+
+<DefinitionBlock title="Undirected graph">
+An **undirected graph** is a pair $G = (S, A)$, where $S$ is a finite set of **vertices** and $A$ is a set of unordered pairs $\{s_i, s_j\}$ of vertices. Such a pair is an **edge**. Unless stated otherwise, the two vertices of an edge are distinct.
+</DefinitionBlock>
+
+The vertices $s_i, s_j$ joined by an edge are **adjacent**, and we write
+
+$$
+\operatorname{Adj}(s_i) = \bigl\{\, s_j \in S : \{s_i, s_j\} \in A \,\bigr\}
+$$
+
+for the set of vertices adjacent to $s_i$. We draw an edge as a line between its endpoints.
+
+<figure class="fig">
+  <svg viewBox="0 0 260 130" width="260" role="img" aria-label="An undirected graph on six vertices: 1, 2 and 5 form a triangle, 3 and 6 are joined, and 4 is isolated."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="50" cy="30" r="13"/><circle cx="130" cy="30" r="13"/><circle cx="210" cy="30" r="13"/><circle cx="50" cy="100" r="13"/><circle cx="130" cy="100" r="13"/><circle cx="210" cy="100" r="13"/><line x1="63" y1="30" x2="117" y2="30"/><line x1="50" y1="43" x2="50" y2="87"/><line x1="59.8" y1="91.4" x2="120.2" y2="38.6"/><line x1="210" y1="43" x2="210" y2="87"/></g><g font-size="13" text-anchor="middle"><text x="50" y="34.5">1</text><text x="130" y="34.5">5</text><text x="210" y="34.5">6</text><text x="50" y="104.5">2</text><text x="130" y="104.5">4</text><text x="210" y="104.5">3</text></g></svg>
+  <figcaption>Figure 4.3. A graph with $S = \{1, \ldots, 6\}$ and four edges. Vertex $4$ lies on no edge.</figcaption>
+</figure>
+
+Here $S = \{1, 2, 3, 4, 5, 6\}$ and $A = \bigl\{\{1, 2\}, \{1, 5\}, \{2, 5\}, \{3, 6\}\bigr\}$. Vertex $4$ is **isolated**: it belongs to $S$ but to no edge. For example, $\operatorname{Adj}(2) = \{1, 5\}$ and $\operatorname{Adj}(4) = \varnothing$.
+
+<DefinitionBlock title="Loops, simple graphs and multigraphs">
+A **loop** joins a vertex to itself. A graph is **simple** if it has no loops and at most one edge between any two vertices. If repeated edges are allowed, the edge collection is a multiset and the graph is a **multigraph**. We normally work with simple graphs.
+</DefinitionBlock>
+
+<DefinitionBlock title="Order and size">
+The **order** of a graph is its number $|S|$ of vertices. Its **size** is its number $|A|$ of edges, counted with multiplicity for a multigraph.
+</DefinitionBlock>
+
+The graph of Figure 4.3 has order $6$ and size $4$, even though one vertex is isolated. The pair $\{1, 5\}$ is the same unordered edge as $\{5, 1\}$; listing both would not add an edge to a simple graph.
+
+Running times of graph algorithms are functions of the graph, not of a single number, and the notation of the last chapter is extended to cover them. For a graph $G$ we write $S(G)$ and $A(G)$ for its vertex set and edge set.
+
+<DefinitionBlock title="Landau notation on graphs">
+Let $\mathcal{G}$ be the set of all graphs, and let $f, g : \mathcal{G} \to \mathbb{R}_{\geqslant 0}$. We say that $f = O(g)$ if there exist $\alpha > 0$ and $n_0 \in \mathbb{N}$ such that
+
+$$
+f(G) \leqslant \alpha \cdot g(G) \qquad \text{for all } G \in \mathcal{G} \text{ with } |S(G)| + |A(G)| \geqslant n_0 .
+$$
+
+The notations $\Omega$ and $\Theta$ are extended in the same way.
+</DefinitionBlock>
+
+In other words, if $f$ is greater than $g$, then by at most a constant factor, with exceptions allowed only among graphs with fewer than $n_0$ vertices and edges together. The same definition can be made on any [countable](/courses/algorithms/lesson-2#def-2-5) set of inputs, with a measure of size in place of $|S(G)| + |A(G)|$. The function $f$ usually describes the running time of an algorithm or some memory requirement, and $g$ often depends only on the numbers of vertices and edges, which we write $n = |S(G)|$ and $m = |A(G)|$ throughout. Thus $O(n + m)$ means at most a constant times the number of vertices plus edges.
+
+## Directed Graphs
+
+<DefinitionBlock title="Directed graph">
+A **directed graph** is a pair $G = (S, A)$ with finite vertex set $S$ and **arc** set $A \subseteq S \times S$. An arc $(s_i, s_j)$ starts at $s_i$ and ends at $s_j$, and is drawn $s_i \to s_j$. The vertex $s_j$ is a **successor** of $s_i$, and $s_i$ a **predecessor** of $s_j$.
+</DefinitionBlock>
+
+We write
+
+$$
+\operatorname{Succ}(s_i) = \{\, s_j : (s_i, s_j) \in A \,\},
+\qquad
+\operatorname{Pred}(s_i) = \{\, s_j : (s_j, s_i) \in A \,\}.
+$$
+
+<figure class="fig">
+  <svg viewBox="0 0 330 200" width="330" role="img" aria-label="A directed graph on six vertices with arcs 1 to 2, 2 to 4, 2 to 5, 4 to 1, 6 to 3, a loop at 4, and a pair of opposite curved arcs between 4 and 5."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="125" cy="30" r="13"/><circle cx="50" cy="100" r="13"/><circle cx="200" cy="100" r="13"/><circle cx="125" cy="170" r="13"/><circle cx="305" cy="30" r="13"/><circle cx="305" cy="170" r="13"/><line x1="115.5" y1="38.9" x2="59.5" y2="91.1"/><polyline points="62.5,82.6 59.5,91.1 68.2,88.7"/><line x1="63" y1="100" x2="187" y2="100"/><polyline points="179,104.2 187,100 179,95.8"/><line x1="59.5" y1="108.9" x2="115.5" y2="161.1"/><polyline points="106.8,158.7 115.5,161.1 112.5,152.6"/><line x1="190.5" y1="91.1" x2="134.5" y2="38.9"/><polyline points="143.2,41.3 134.5,38.9 137.5,47.4"/><line x1="305" y1="43" x2="305" y2="157"/><polyline points="300.8,149 305,157 309.2,149"/><path d="M210.8,92.7 C230.6,65.6 230.6,134.4 210.8,107.3"/><polyline points="218.9,111.2 210.8,107.3 212.1,116.2"/><polyline points="186.4,105.5 184.8,106.3 183.2,107.1 181.6,107.9 180.1,108.7 178.5,109.6 177,110.4 175.5,111.3 174,112.2 172.5,113.1 171,114.1 169.6,115 168.2,116 166.7,117 165.3,118 164,119 162.6,120.1 161.3,121.1 159.9,122.2 158.6,123.3 157.3,124.5 156.1,125.6 154.8,126.8 153.6,127.9 152.3,129.1 151.1,130.3 149.9,131.6 148.8,132.8 147.6,134.1 146.5,135.4 145.3,136.7 144.2,138 143.2,139.3 142.1,140.7 141,142.1 140,143.5 139,144.9 138,146.3 137,147.8 136,149.2 135.1,150.7 134.1,152.2 133.2,153.8 132.3,155.3 131.4,156.9"/><polyline points="131.8,147.8 131.4,156.9 139.1,152.1"/><polyline points="138.6,164.5 140.2,163.7 141.8,162.9 143.4,162.1 144.9,161.3 146.5,160.4 148,159.6 149.5,158.7 151,157.8 152.5,156.9 154,155.9 155.4,155 156.8,154 158.3,153 159.7,152 161,151 162.4,149.9 163.7,148.9 165.1,147.8 166.4,146.7 167.7,145.5 168.9,144.4 170.2,143.2 171.4,142.1 172.7,140.9 173.9,139.7 175.1,138.4 176.2,137.2 177.4,135.9 178.5,134.6 179.7,133.3 180.8,132 181.8,130.7 182.9,129.3 184,127.9 185,126.5 186,125.1 187,123.7 188,122.2 189,120.8 189.9,119.3 190.9,117.8 191.8,116.2 192.7,114.7 193.6,113.1"/><polyline points="193.2,122.2 193.6,113.1 185.9,117.9"/></g><g font-size="13" text-anchor="middle"><text x="125" y="34.5">1</text><text x="50" y="104.5">2</text><text x="200" y="104.5">4</text><text x="125" y="174.5">5</text><text x="305" y="34.5">6</text><text x="305" y="174.5">3</text></g></svg>
+  <figcaption>Figure 4.4. A directed graph. The two curved arcs between $4$ and $5$ point in opposite directions, and $4$ carries a loop.</figcaption>
+</figure>
+
+In Figure 4.4,
+
+$$
+A = \{(1, 2), (2, 4), (2, 5), (4, 1), (4, 4), (4, 5), (5, 4), (6, 3)\},
+$$
+
+so for example $\operatorname{Succ}(4) = \{1, 4, 5\}$ and $\operatorname{Pred}(4) = \{2, 4, 5\}$.
+
+<DefinitionBlock title="Directed loops and $p$-graphs">
+A **directed loop** is an arc $(v, v)$. A directed graph without loops is sometimes called **elementary**. A **directed $p$-graph** permits at most $p$ parallel arcs with any given ordered endpoints; in a $1$-graph the arcs form a set, not a multiset.
+</DefinitionBlock>
+
+The pair $(4, 5)$ and the pair $(5, 4)$ are different arcs, and removing one changes the graph. Reversing every arc of a drawing exchanges each successor set with the corresponding predecessor set.
+
+<ProblemBlock>
+Let $S = \{1, \ldots, 12\}$ and put an arc $(a, b)$ whenever $a \neq b$ and $a$ divides $b$. List $\operatorname{Succ}(2)$, $\operatorname{Pred}(12)$ and every vertex with no successors, and count the arcs.
+</ProblemBlock>
+
+## Degree
+
+<DefinitionBlock title="Degree">
+In an undirected graph, the **degree** $d(v)$ of a vertex $v$ is the number of edge-ends at $v$, a loop counting twice. In a directed graph, the **out-degree** $d^+(v)$ counts the arcs beginning at $v$, the **in-degree** $d^-(v)$ counts the arcs ending at $v$, and $d(v) = d^+(v) + d^-(v)$. A directed loop contributes one to each of $d^+(v)$ and $d^-(v)$.
+
+We write $\delta(v)$ for the set of edges with an end at $v$ in an undirected graph, and $\delta^+(v)$ and $\delta^-(v)$ for the sets of arcs beginning and ending at $v$ in a directed graph.
+</DefinitionBlock>
+
+In a graph without loops $d(v) = |\delta(v)|$, and in a directed graph $d^+(v) = |\delta^+(v)|$ and $d^-(v) = |\delta^-(v)|$, counting parallel arcs separately. In a simple graph $d(v) = |\operatorname{Adj}(v)|$, and in a directed $1$-graph $d^+(v) = |\operatorname{Succ}(v)|$ and $d^-(v) = |\operatorname{Pred}(v)|$. For multigraphs, arcs are counted with multiplicity rather than by taking the sizes of these sets.
+
+In Figure 4.3 the degrees of the vertices $1, 2, 3, 4, 5, 6$ are $2, 2, 1, 0, 2, 1$. Their sum is $8 = 2|A|$. In Figure 4.4, $d^+(4) = 3$ and $d^-(4) = 3$: the loop counts once in each.
+
+<PropositionBlock title="Counting edge-ends">
+For an undirected graph and for a directed graph respectively,
+
+$$
+\sum_{v \in S} d(v) = 2|A|,
+\qquad
+\sum_{v \in S} d^+(v) = \sum_{v \in S} d^-(v) = |A| .
+$$
+</PropositionBlock>
+
+<DiscussionBlock>
+Both sides of each identity count the same thing in two ways. The left side of the first sums, vertex by vertex, the edge-ends at that vertex; the right side counts the same edge-ends edge by edge, and every edge has exactly two ends, a loop included. For a directed graph every arc has one tail and one head, so summing out-degrees counts each arc once by its tail, and summing in-degrees counts it once by its head.
+</DiscussionBlock>
+
+<ProofBlock>
+Count the pairs $(v, e)$ in which $v$ is an end of the edge $e$, a loop at $v$ giving two such pairs. Grouping by $v$ gives $\sum_{v} d(v)$, by the definition of degree. Grouping by $e$ gives $2$ for every edge, so $2|A|$. For a directed graph, count the pairs $(v, a)$ in which the arc $a$ begins at $v$: grouping by $v$ gives $\sum_v d^+(v)$, and grouping by $a$ gives $1$ for every arc, so $|A|$. Counting the pairs in which $a$ ends at $v$ gives $\sum_v d^-(v) = |A|$ in the same way.
+</ProofBlock>
+
+<ExampleBlock title="Odd degrees and repeated degrees">
+The degree sum of an undirected graph is $2m$, an even number. A sum of integers is even exactly when it contains an even number of odd terms: each even degree contributes zero modulo $2$, and each odd degree contributes one. Thus the number of vertices of odd degree is even.
+
+Also, among $n \geqslant 2$ vertices of a simple graph, two have the same degree. Every degree lies in $\{0, 1, \ldots, n-1\}$. However, degree $n - 1$ means a vertex is adjacent to every other vertex, so no vertex can have degree $0$ at the same time. At most $n - 1$ of the $n$ listed values can occur, and putting $n$ vertices into at most $n - 1$ degree classes forces two into one class by the pigeonhole principle, <Ref to="prop-4-4" />.
+</ExampleBlock>
+
+## Kinds of Graphs
+
+We may attach numbers to edges or arcs, to express distance, cost or capacity.
+
+<DefinitionBlock title="Weighted graph">
+A **weighted graph** $G = (S, A, \nu)$ is a graph together with a function $\nu : A \to \mathbb{R}$, the **weight**. An undirected weight belongs to the unordered edge $\{u, v\}$.
+</DefinitionBlock>
+
+<DefinitionBlock title="Complete graph">
+A simple undirected graph is **complete** if every pair of distinct vertices is joined; it is written $K_n$ when it has $n$ vertices. A loop-free directed $1$-graph is **complete** when both $(u, v)$ and $(v, u)$ are arcs for every $u \neq v$.
+</DefinitionBlock>
+
+<figure class="fig">
+  <svg viewBox="0 0 420 170" width="420" role="img" aria-label="The complete graphs K3, a triangle, and K5, a pentagon with all its diagonals."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="80" cy="50" r="13"/><circle cx="80" cy="130" r="13"/><circle cx="150" cy="90" r="13"/><line x1="80" y1="63" x2="80" y2="117"/><line x1="91.3" y1="123.6" x2="138.7" y2="96.4"/><line x1="138.7" y1="83.6" x2="91.3" y2="56.4"/><circle cx="320" cy="28" r="13"/><circle cx="379" cy="70.8" r="13"/><circle cx="356.4" cy="140.2" r="13"/><circle cx="283.6" cy="140.2" r="13"/><circle cx="261" cy="70.8" r="13"/><line x1="330.5" y1="35.6" x2="368.4" y2="63.2"/><line x1="324" y1="40.4" x2="352.4" y2="127.8"/><line x1="316" y1="40.4" x2="287.6" y2="127.8"/><line x1="309.5" y1="35.6" x2="271.6" y2="63.2"/><line x1="374.9" y1="83.2" x2="360.5" y2="127.8"/><line x1="368.4" y1="78.5" x2="294.1" y2="132.5"/><line x1="366" y1="70.8" x2="274" y2="70.8"/><line x1="343.4" y1="140.2" x2="296.6" y2="140.2"/><line x1="345.9" y1="132.5" x2="271.6" y2="78.5"/><line x1="279.5" y1="127.8" x2="265.1" y2="83.2"/></g><g font-size="13" text-anchor="middle"><text x="30" y="95" font-size="14" text-anchor="middle"><tspan class="v">K</tspan><tspan font-size="10" dy="4">3</tspan></text><text x="80" y="54.5">1</text><text x="80" y="134.5">2</text><text x="150" y="94.5">3</text><text x="215" y="95" font-size="14" text-anchor="middle"><tspan class="v">K</tspan><tspan font-size="10" dy="4">5</tspan></text><text x="320" y="32.5">1</text><text x="379" y="75.3">2</text><text x="356.4" y="144.7">3</text><text x="283.6" y="144.7">4</text><text x="261" y="75.3">5</text></g></svg>
+  <figcaption>Figure 4.5. The complete graphs $K_3$ and $K_5$, with $3$ and $10$ edges.</figcaption>
+</figure>
+
+To count the edges of $K_n$, choose two distinct vertices without regard to order. There are $n$ choices for the first vertex and $n - 1$ for the second. This counts each unordered pair twice, once in each order, so $K_n$ has $n(n-1)/2$ edges. We write
+
+$$
+\binom{n}{2} = \frac{n(n-1)}{2},
+$$
+
+read "$n$ choose $2$", for this number of unordered pairs among $n$ objects. In the complete directed graph both directions are arcs, so it has $n(n-1)$ arcs.
+
+<DefinitionBlock title="Subgraphs">
+Let $G = (S, A)$ be a directed or undirected graph. For $S' \subseteq S$, the **induced subgraph** $G[S']$ has vertex set $S'$ and contains *all* edges or arcs of $G$ whose endpoints lie in $S'$. A **subgraph** $(S', A')$ may keep only some of these: $A' \subseteq A \cap (S' \times S')$ in the directed case, with the analogous rule for unordered edges. A **spanning subgraph**, also called a **partial subgraph**, keeps every vertex but possibly deletes edges.
+</DefinitionBlock>
+
+For a simple undirected graph, the possible edges of a subgraph on $S'$ are the unordered pairs of distinct vertices of $S'$ that were already edges of $G$. Figure 4.6 shows both operations on a four-vertex directed graph.
+
+<figure class="fig">
+  <svg viewBox="0 0 560 262" width="560" role="img" aria-label="Left, a directed graph G on vertices 1 to 4 with nine arcs including loops at 2 and 3. Middle, the spanning subgraph obtained by deleting three arcs. Right, the subgraph induced by vertices 1, 2 and 4."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="50" cy="123" r="13"/><circle cx="112" cy="61" r="13"/><circle cx="112" cy="185" r="13"/><circle cx="174" cy="123" r="13"/><line x1="102.8" y1="70.2" x2="59.2" y2="113.8"/><polyline points="61.9,105.2 59.2,113.8 67.8,111.1"/><line x1="102.8" y1="175.8" x2="59.2" y2="132.2"/><polyline points="67.8,134.9 59.2,132.2 61.9,140.8"/><line x1="161" y1="123" x2="63" y2="123"/><polyline points="71,118.8 63,123 71,127.2"/><line x1="164.8" y1="113.8" x2="121.2" y2="70.2"/><polyline points="129.8,72.9 121.2,70.2 123.9,78.8"/><line x1="112" y1="172" x2="112" y2="74"/><polyline points="116.2,82 112,74 107.8,82"/><polyline points="167.5,135.1 166.8,136.4 166,137.7 165.2,139 164.4,140.2 163.5,141.5 162.7,142.7 161.8,143.9 161,145.1 160.1,146.3 159.2,147.5 158.3,148.6 157.4,149.8 156.4,150.9 155.5,152 154.6,153.2 153.6,154.3 152.6,155.3 151.6,156.4 150.6,157.5 149.6,158.5 148.6,159.6 147.5,160.6 146.5,161.6 145.4,162.6 144.3,163.6 143.3,164.6 142.2,165.6 141,166.5 139.9,167.4 138.8,168.4 137.6,169.3 136.5,170.2 135.3,171.1 134.1,172 132.9,172.8 131.7,173.7 130.5,174.5 129.2,175.4 128,176.2 126.7,177 125.4,177.8 124.1,178.5"/><polyline points="128.7,170.8 124.1,178.5 133.2,177.9"/><polyline points="118.5,172.9 119.2,171.6 120,170.3 120.8,169 121.6,167.8 122.5,166.5 123.3,165.3 124.2,164.1 125,162.9 125.9,161.7 126.8,160.5 127.7,159.4 128.6,158.2 129.6,157.1 130.5,156 131.4,154.8 132.4,153.7 133.4,152.7 134.4,151.6 135.4,150.5 136.4,149.5 137.4,148.4 138.5,147.4 139.5,146.4 140.6,145.4 141.7,144.4 142.7,143.4 143.8,142.4 145,141.5 146.1,140.6 147.2,139.6 148.4,138.7 149.5,137.8 150.7,136.9 151.9,136 153.1,135.2 154.3,134.3 155.5,133.5 156.8,132.6 158,131.8 159.3,131 160.6,130.2 161.9,129.5"/><polyline points="157.3,137.2 161.9,129.5 152.8,130.1"/><path d="M104.7,50.2 C77.6,30.4 146.4,30.4 119.3,50.2"/><polyline points="123.2,42.1 119.3,50.2 128.2,48.9"/><path d="M119.3,195.8 C146.4,215.6 77.6,215.6 104.7,195.8"/><polyline points="100.8,203.9 104.7,195.8 95.8,197.1"/><circle cx="240" cy="123" r="13"/><circle cx="302" cy="61" r="13"/><circle cx="302" cy="185" r="13"/><circle cx="364" cy="123" r="13"/><line x1="292.8" y1="70.2" x2="249.2" y2="113.8"/><polyline points="251.9,105.2 249.2,113.8 257.8,111.1"/><line x1="292.8" y1="175.8" x2="249.2" y2="132.2"/><polyline points="257.8,134.9 249.2,132.2 251.9,140.8"/><line x1="351" y1="123" x2="253" y2="123"/><polyline points="261,118.8 253,123 261,127.2"/><line x1="354.8" y1="113.8" x2="311.2" y2="70.2"/><polyline points="319.8,72.9 311.2,70.2 313.9,78.8"/><line x1="354.8" y1="132.2" x2="311.2" y2="175.8"/><polyline points="313.9,167.2 311.2,175.8 319.8,173.1"/><path d="M309.3,195.8 C336.4,215.6 267.6,215.6 294.7,195.8"/><polyline points="290.8,203.9 294.7,195.8 285.8,197.1"/><circle cx="410" cy="123" r="13"/><circle cx="472" cy="61" r="13"/><circle cx="534" cy="123" r="13"/><line x1="462.8" y1="70.2" x2="419.2" y2="113.8"/><polyline points="421.9,105.2 419.2,113.8 427.8,111.1"/><line x1="521" y1="123" x2="423" y2="123"/><polyline points="431,118.8 423,123 431,127.2"/><line x1="524.8" y1="113.8" x2="481.2" y2="70.2"/><polyline points="489.8,72.9 481.2,70.2 483.9,78.8"/><path d="M464.7,50.2 C437.6,30.4 506.4,30.4 479.3,50.2"/><polyline points="483.2,42.1 479.3,50.2 488.2,48.9"/></g><g font-size="13" text-anchor="middle"><text x="112" y="256" font-size="14" text-anchor="middle"><tspan class="v">G</tspan></text><text x="50" y="127.5">1</text><text x="112" y="65.5">2</text><text x="112" y="189.5">3</text><text x="174" y="127.5">4</text><text x="302" y="256" font-size="14" text-anchor="middle"><tspan class="v">G</tspan>′</text><text x="240" y="127.5">1</text><text x="302" y="65.5">2</text><text x="302" y="189.5">3</text><text x="364" y="127.5">4</text><text x="472" y="256" font-size="13" text-anchor="middle"><tspan class="v">G</tspan>[{"{"}1, 2, 4{"}"}]</text><text x="410" y="127.5">1</text><text x="472" y="65.5">2</text><text x="534" y="127.5">4</text></g></svg>
+  <figcaption>Figure 4.6. A directed graph $G$ (left), the spanning subgraph $G'$ obtained by deleting $(2, 2)$, $(3, 2)$ and $(3, 4)$ (middle), and the induced subgraph $G[\{1, 2, 4\}]$ (right).</figcaption>
+</figure>
+
+Here $G'$ is the spanning subgraph obtained by deleting $(2, 2)$, $(3, 2)$ and $(3, 4)$. In contrast, the induced subgraph $G[\{1, 2, 4\}]$ retains the arcs $(2, 1)$, $(4, 1)$, $(4, 2)$ and $(2, 2)$: vertex $3$ disappears, while every arc of $G$ joining the remaining vertices stays. An arc between retained vertices cannot be omitted from an induced subgraph.
+
+<DefinitionBlock title="Clique and independent set">
+In a simple undirected graph, a **clique** is a vertex set $C$ for which $G[C]$ is complete, and an **independent set**, also called a **stable set**, is a vertex set $I$ for which $G[I]$ has no edges. For a loop-free directed $1$-graph, a **directed clique** contains both arcs between each pair of its vertices, while a **directed stable set** has no arcs at all.
+</DefinitionBlock>
+
+<figure class="fig">
+  <svg viewBox="0 0 260 190" width="260" role="img" aria-label="A graph on eight vertices arranged in three rows; the triangle 1, 5, 7 is accented as a clique and vertices 2, 4, 5 are marked as an independent set."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="130" cy="25" r="13"/><circle cx="210" cy="25" r="13"/><circle cx="210" cy="165" r="13"/><circle cx="130" cy="95" r="13"/><circle cx="210" cy="95" r="13"/><line x1="63" y1="25" x2="117" y2="25"/><line x1="143" y1="25" x2="197" y2="25"/><line x1="210" y1="38" x2="210" y2="82"/><line x1="210" y1="108" x2="210" y2="152"/><line x1="197" y1="165" x2="143" y2="165"/><line x1="59.8" y1="33.6" x2="120.2" y2="86.4"/><line x1="130" y1="38" x2="130" y2="82"/><line x1="200.2" y1="33.6" x2="139.8" y2="86.4"/><line x1="143" y1="95" x2="197" y2="95"/><line x1="139.8" y1="103.6" x2="200.2" y2="156.4"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" class="hl"><circle cx="50" cy="25" r="13"/><circle cx="50" cy="165" r="13"/><circle cx="130" cy="165" r="13"/><line x1="117" y1="165" x2="63" y2="165"/><line x1="50" y1="152" x2="50" y2="38"/><line x1="56.4" y1="36.3" x2="123.6" y2="153.7"/></g><g font-size="13" text-anchor="middle"><text x="50" y="29.5" class="hl">7</text><text x="130" y="29.5">2</text><text x="210" y="29.5">8</text><text x="50" y="169.5" class="hl">5</text><text x="130" y="169.5" class="hl">1</text><text x="210" y="169.5">6</text><text x="130" y="99.5">3</text><text x="210" y="99.5">4</text></g></svg>
+  <figcaption>Figure 4.7. The accented triangle $\{1, 5, 7\}$ is a clique of maximum size; $\{2, 4, 5\}$ is an independent set of maximum size.</figcaption>
+</figure>
+
+In Figure 4.7, $\{1, 5, 7\}$ is a clique of maximum size and $\{2, 4, 5\}$ is an independent set of maximum size. To test whether $\{1, 5, 7\}$ is a clique, check the three pairs $\{1, 5\}$, $\{1, 7\}$, $\{5, 7\}$; to test whether $\{2, 4, 5\}$ is independent, check that none of its three pairs is an edge. Checking a particular set requires only pairwise tests. Proving that it is of *maximum* size also requires ruling out every larger set, and finding maximum cliques in arbitrary graphs is much harder than checking whether a proposed set is a clique.
+
+<DefinitionBlock title="Bipartite and regular graphs">
+An undirected graph is **bipartite** if its vertices can be divided into disjoint sets $S_1, S_2$ so that every edge has one endpoint in each. It is **complete bipartite**, written $K_{n_1, n_2}$, if $|S_i| = n_i$ and every pair with one vertex in each set is an edge. A graph is **$k$-regular** if every vertex has degree $k$.
+</DefinitionBlock>
+
+<ExampleBlock title="$K_{2,3}$ and the four-cycle">
+In $K_{2,3}$, each of the two vertices of $S_1$ is joined to each of the three vertices of $S_2$, giving $2 \cdot 3 = 6$ edges. Its degrees are $3$ on $S_1$ and $2$ on $S_2$, so it is not regular. The graph with vertices $1, 2, 3, 4$ and edges $\{1,2\}, \{2,3\}, \{3,4\}, \{4,1\}$, the cycle on four vertices, is $2$-regular and bipartite, with classes $\{1, 3\}$ and $\{2, 4\}$.
+</ExampleBlock>
+
+In general $K_{n_1, n_2}$ has $n_1 n_2$ edges. Fix a vertex of $S_1$; it is joined to each of the $n_2$ vertices of $S_2$. There are $n_1$ such vertices, and every edge has exactly one endpoint in $S_1$, so this counts each edge exactly once.
+
+<ExampleBlock title="Counting the same thing twice">
+Let a bipartite graph with parts $S_1, S_2$ be $k$-regular, where $k > 0$, and let it have $m$ edges. Sum the degrees of the vertices in $S_1$. Every edge has exactly one endpoint there, so this sum counts every edge once and equals $m$. Each of the $|S_1|$ vertices has degree $k$, so the same sum is $k|S_1|$. Therefore $m = k|S_1|$. Repeating the count over $S_2$ gives $m = k|S_2|$. The two expressions for $m$ are equal, and dividing by the positive number $k$ gives $|S_1| = |S_2|$.
+</ExampleBlock>
+
+<ExampleBlock title="A monochromatic triangle">
+Colour each edge of $K_6$ red or blue. Then there is a triangle whose three edges have the same colour. Pick a vertex $x$. Five edges leave $x$, so by the pigeonhole principle at least $\lceil 5/2 \rceil = 3$ of them, say $xy_1, xy_2, xy_3$, share a colour; suppose it is red. If any edge among $y_1, y_2, y_3$ is red, that edge and the two red edges to $x$ make a red triangle. If none is red, all three edges among $y_1, y_2, y_3$ are blue, making a blue triangle. These cases cover every colouring, so the argument works for all of them.
+</ExampleBlock>
+
+<ProblemBlock>
+Show that $K_5$ has a red and blue colouring of its edges with no triangle all of one colour, so that $6$ in the last example cannot be replaced by $5$.
+</ProblemBlock>
+
+<ProblemBlock>
+Show that a graph is bipartite if it has no cycle of odd length, in the sense of the next section, by colouring each vertex according to the parity of its distance from a fixed vertex in its component. Show conversely that a bipartite graph has no cycle of odd length.
+</ProblemBlock>
+
+## Walks, Paths, Cycles and Distance
+
+<DefinitionBlock title="Walks and paths in a directed graph">
+In a directed graph, a **walk** from $u$ to $v$ is a sequence $\langle s_0, s_1, \ldots, s_k \rangle$ of vertices with $s_0 = u$, $s_k = v$ and $(s_{i-1}, s_i) \in A$ for every $1 \leqslant i \leqslant k$. Its **length** is $k$. The vertex $v$ is **reachable** from $u$ if such a walk exists. A **simple path** is a walk with no repeated vertex. A **closed walk** has $s_0 = s_k$ and $k \geqslant 1$; a **simple directed cycle** is a closed walk with no further repeated vertices. A loop is a cycle of length one.
+</DefinitionBlock>
+
+A walk may repeat vertices; a simple path may not. We allow the walk $\langle u \rangle$ of length zero from $u$ to itself, so that every vertex is reachable from itself. This convention is used for matrix powers below. When a positive number of arcs is required we say **positive-length reachability** explicitly.
+
+<figure class="fig">
+  <svg viewBox="0 0 300 170" width="300" role="img" aria-label="A directed graph on six vertices used for walks, paths and cycles; the cycle 1, 2, 5, 4, 1 is accented."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="60" cy="50" r="13"/><circle cx="150" cy="50" r="13"/><circle cx="240" cy="50" r="13"/><circle cx="60" cy="140" r="13"/><circle cx="150" cy="140" r="13"/><circle cx="240" cy="140" r="13"/><line x1="69.2" y1="130.8" x2="140.8" y2="59.2"/><polyline points="138.1,67.8 140.8,59.2 132.2,61.9"/><line x1="230.8" y1="59.2" x2="159.2" y2="130.8"/><polyline points="161.9,122.2 159.2,130.8 167.8,128.1"/><line x1="240" y1="63" x2="240" y2="127"/><polyline points="235.8,119 240,127 244.2,119"/><polyline points="64.1,63.5 64.5,65 64.9,66.5 65.2,68 65.5,69.5 65.8,71 66.1,72.5 66.3,74 66.6,75.5 66.8,77 67,78.5 67.2,80 67.4,81.5 67.5,83 67.7,84.5 67.8,86 67.9,87.5 68,89 68,90.5 68.1,92 68.1,93.5 68.1,95 68.1,96.5 68.1,98 68,99.5 68,101 67.9,102.5 67.8,104 67.7,105.5 67.5,107 67.4,108.5 67.2,110 67,111.5 66.8,113 66.6,114.5 66.3,116 66.1,117.5 65.8,119 65.5,120.5 65.2,122 64.9,123.5 64.5,125 64.1,126.5"/><polyline points="61.9,117.8 64.1,126.5 70,119.7"/><path d="M250.8,132.7 C270.6,105.6 270.6,174.4 250.8,147.3"/><polyline points="258.9,151.2 250.8,147.3 252.1,156.2"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" class="hl"><line x1="73" y1="50" x2="137" y2="50"/><polyline points="129,54.2 137,50 129,45.8"/><line x1="150" y1="63" x2="150" y2="127"/><polyline points="145.8,119 150,127 154.2,119"/><line x1="137" y1="140" x2="73" y2="140"/><polyline points="81,135.8 73,140 81,144.2"/><polyline points="55.9,126.5 55.5,125 55.1,123.5 54.8,122 54.5,120.5 54.2,119 53.9,117.5 53.7,116 53.4,114.5 53.2,113 53,111.5 52.8,110 52.6,108.5 52.5,107 52.3,105.5 52.2,104 52.1,102.5 52,101 52,99.5 51.9,98 51.9,96.5 51.9,95 51.9,93.5 51.9,92 52,90.5 52,89 52.1,87.5 52.2,86 52.3,84.5 52.5,83 52.6,81.5 52.8,80 53,78.5 53.2,77 53.4,75.5 53.7,74 53.9,72.5 54.2,71 54.5,69.5 54.8,68 55.1,66.5 55.5,65 55.9,63.5"/><polyline points="58.1,72.2 55.9,63.5 50,70.3"/></g><g font-size="13" text-anchor="middle"><text x="60" y="54.5">1</text><text x="150" y="54.5">2</text><text x="240" y="54.5">3</text><text x="60" y="144.5">4</text><text x="150" y="144.5">5</text><text x="240" y="144.5">6</text></g></svg>
+  <figcaption>Figure 4.8. The accented arcs form the simple directed cycle $\langle 1, 2, 5, 4, 1 \rangle$.</figcaption>
+</figure>
+
+In Figure 4.8, $\langle 1, 4, 2, 5 \rangle$ is a simple path, $\langle 3, 6, 6, 6 \rangle$ is a walk with the repeated vertex $6$, $\langle 1, 2, 5, 4, 1 \rangle$ is a simple directed cycle, and $\langle 1, 2, 5, 4, 2, 5, 4, 1 \rangle$ is a closed walk that is not a simple cycle.
+
+<DefinitionBlock title="Walks, trails and cycles in an undirected graph">
+In an undirected graph, consecutive vertices of a **walk** are joined by an edge, and walks, length, reachability and simple paths are as in the directed case. A **trail** is a walk that uses no edge twice. A **cycle** is a closed trail of positive length; a **simple cycle** additionally has no repeated vertices except its first and last. A graph with no cycles is **acyclic**. In a simple undirected graph a simple cycle has length at least three.
+</DefinitionBlock>
+
+<PropositionBlock title="A walk contains a simple path">
+If there is a walk from $u$ to $v$, there is a simple path from $u$ to $v$.
+</PropositionBlock>
+
+<DiscussionBlock>
+If a walk visits some vertex twice, the part between the two visits can be cut out, leaving a shorter walk between the same endpoints. So a walk with the fewest edges can have no repeated vertex. The proof takes such a shortest walk, which exists because walk lengths are nonnegative integers and at least one walk exists.
+</DiscussionBlock>
+
+<ProofBlock>
+Among all walks from $u$ to $v$, choose one, $\langle s_0, \ldots, s_k \rangle$, with the fewest edges. If it repeated a vertex, say $s_i = s_j$ with $i < j$, then $\langle s_0, \ldots, s_i, s_{j+1}, \ldots, s_k \rangle$ would be a walk from $u$ to $v$ with $k - (j - i) < k$ edges, since $(s_i, s_{j+1}) = (s_j, s_{j+1})$ is an arc, or edge, of the graph. Hence no vertex repeats.
+</ProofBlock>
+
+<DefinitionBlock title="Distance and diameter">
+The **distance** $d(u, v)$ is the length of a shortest walk from $u$ to $v$, or $+\infty$ if $v$ is not reachable from $u$. The **diameter** of a nonempty graph is $\max_{u, v \in S} d(u, v)$, which may be $+\infty$. In directed graphs, $d(u, v)$ and $d(v, u)$ may differ.
+</DefinitionBlock>
+
+The two-argument $d(u, v)$ is a distance and the one-argument $d(v)$ a degree; the number of arguments tells them apart. A shortest walk to a different vertex is a simple path, by the proof of the last proposition, so it has at most $n - 1$ arcs.
+
+In Figure 4.8, $d(1, 5) = 2$ via $1 \to 2 \to 5$, and $d(5, 1) = 2$ via $5 \to 4 \to 1$. The arc $3 \to 6$ gives $d(3, 6) = 1$, but there is no directed route from $6$ to $3$, so $d(6, 3) = \infty$.
+
+<ProblemBlock>
+Give the distance $d(u, v)$ for every ordered pair of vertices of Figure 4.8, as a $6 \times 6$ table, and find the diameter. Which vertices can reach every other vertex?
+</ProblemBlock>
+
+## Representing a Graph
+
+To run an algorithm on a graph we must store it. Let $G = (S, A)$ have its vertices numbered $1, \ldots, n$.
+
+### Adjacency Lists
+
+An **adjacency list** $T[i]$ lists the vertices $j$ for which $(i, j)$ is an arc, or $\{i, j\}$ is an edge. For an undirected edge $\{i, j\}$ with $i \neq j$, $j$ appears in $T[i]$ and $i$ appears in $T[j]$. The order within a list is arbitrary.
+
+More generally, an adjacency list representation keeps for every vertex $v$ a list of all the edges incident with it, the set $\delta(v)$; for simple graphs a list of the adjacent vertices, as above, is often enough. For a directed graph one keeps two lists for each vertex, one of the outgoing arcs $\delta^+(v)$ and one of the incoming arcs $\delta^-(v)$.
+
+<ExampleBlock title="Adjacency lists of a directed graph">
+The directed graph $G$ of Figure 4.6 has
+
+$$
+T[1] = (), \qquad T[2] = (2, 1), \qquad T[3] = (1, 4, 3, 2), \qquad T[4] = (1, 2, 3).
+$$
+
+Its arc set is exactly the nine ordered pairs described by these lists. The loop at $2$ contributes the entry $2$ to $T[2]$, and the loop at $3$ contributes the entry $3$ to $T[3]$. There are $0 + 2 + 4 + 3 = 9$ entries, hence nine arcs; counting list entries is a direct way to check the arc count.
+</ExampleBlock>
+
+**Storage.** There are $n$ list headers. The total number of entries is $m$ for a directed graph with $m$ arcs and $2m$ for an undirected graph with $m$ edges, a loop also taking two entries if loops are allowed. Thus storage is $O(n + m)$.
+
+**Operations.** Reading $T[i]$ gives the successors and the out-degree of $i$ quickly. Testing for one particular arc $(i, j)$ may require scanning $T[i]$. Finding all predecessors of $j$ requires scanning all the lists, unless reverse lists are stored as well. Visiting all arcs takes $O(n + m)$ time, not merely $O(m)$, when isolated vertices must also be visited.
+
+### Adjacency Lists in Two Arrays
+
+We can store the adjacency lists one after another in a single array $\mathrm{Succ}[1..m]$. A second array $\mathrm{Head}[1..n]$ gives the final position of each list, and $\mathrm{Head}[0] = 0$ gives the starting boundary of the first. The successors of $v$ then occupy
+
+$$
+\mathrm{Succ}\bigl[\mathrm{Head}[v-1] + 1\bigr], \ldots, \mathrm{Succ}\bigl[\mathrm{Head}[v]\bigr],
+$$
+
+and an empty list has equal consecutive boundaries. For the graph of the last example,
+
+$$
+\bigl(\mathrm{Head}[1], \ldots, \mathrm{Head}[4]\bigr) = (0, 2, 6, 9),
+\qquad
+\mathrm{Succ} = (2, 1, 1, 4, 3, 2, 1, 2, 3).
+$$
+
+The empty first list is encoded by $\mathrm{Head}[1] = 0$; the second list ends at position $2$, and so on. These boundaries are **cumulative counts**: if $d^+(v)$ is the length of list $v$, then $\mathrm{Head}[v] = d^+(1) + \cdots + d^+(v)$.
+
+To find the predecessors of $2$, scan each list and record its owner $v$ whenever an entry equals $2$; the result is $2, 3, 4$. This costs $O(n + m)$ even though only three names are recorded. The same cumulative-count idea produces *all* the predecessor lists in $O(n + m)$: count how many times each vertex occurs in $\mathrm{Succ}$, which gives the in-degrees; take cumulative sums to allocate a contiguous block to each vertex; then scan the arcs once more to fill the blocks.
+
+```
+Predecessor Lists
+Input:  n, and the arrays Head[0..n] and Succ[1..m] of a directed graph.
+Output: arrays PHead[0..n] and Pred[1..m] storing the predecessor lists
+        in the same way.
+
+    for v ≝ 1 to n do c[v] ≝ 0
+    for i ≝ 1 to m do c[Succ[i]] ≝ c[Succ[i]] + 1
+    PHead[0] ≝ 0
+    for v ≝ 1 to n do
+        PHead[v] ≝ PHead[v − 1] + c[v]
+        free[v] ≝ PHead[v − 1] + 1
+    for u ≝ 1 to n do
+        for i ≝ Head[u − 1] + 1 to Head[u] do
+            w ≝ Succ[i]
+            Pred[free[w]] ≝ u
+            free[w] ≝ free[w] + 1
+```
+
+Python numbers list positions from $0$, so the successors of $v$ are the slice `Succ[Head[v - 1]:Head[v]]` and the positions of the blocks shift down by one.
+
+```python
+def predecessor_lists(n, Head, Succ):
+    count = [0] * (n + 1)
+    for w in Succ:
+        count[w] += 1
+    PHead = [0] * (n + 1)
+    free = [0] * (n + 1)
+    for v in range(1, n + 1):
+        PHead[v] = PHead[v - 1] + count[v]
+        free[v] = PHead[v - 1]
+    Pred = [None] * len(Succ)
+    for u in range(1, n + 1):
+        for w in Succ[Head[u - 1]:Head[u]]:
+            Pred[free[w]] = u
+            free[w] += 1
+    return PHead, Pred
+
+PHead, Pred = predecessor_lists(4, [0, 0, 2, 6, 9], [2, 1, 1, 4, 3, 2, 1, 2, 3])
+print(PHead, Pred)           # [0, 3, 6, 8, 9] [2, 3, 4, 2, 3, 4, 3, 4, 3]
+print(Pred[PHead[1]:PHead[2]])   # [2, 3, 4], the predecessors of 2
+```
+
+Each of the loops runs over the vertices or over the arcs once, so the running time is $O(n + m)$.
+
+### Matrices
+
+<DefinitionBlock title="Matrix">
+An $r \times s$ **matrix** is a table of numbers with $r$ rows and $s$ columns. Its entry in row $i$ and column $j$ is written $M_{ij}$; rows run across and columns down. An $n \times n$ matrix is **square**, and the **identity matrix** $I_n$ is the square matrix with $1$ on its diagonal and $0$ elsewhere.
+</DefinitionBlock>
+
+Two matrices of the same shape are added entry by entry. If $B$ is $r \times s$ and $C$ is $s \times t$, their **product** $BC$ is the $r \times t$ matrix with
+
+$$
+(BC)_{ij} = \sum_{\ell=1}^{s} B_{i\ell}\, C_{\ell j},
+$$
+
+and the powers of a square matrix are $M^0 = I_n$ and $M^{k+1} = M^k M$. This is a definition, not ordinary entrywise multiplication. For example,
+
+$$
+\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
+\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
+=
+\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix},
+$$
+
+because the top-right entry is $1 \cdot 1 + 1 \cdot 1 = 2$. We use only this rule and ordinary arithmetic below. Computing one entry of the product of two $n \times n$ matrices takes $n$ multiplications, so the whole product takes $O(n^3)$ arithmetic operations.
+
+### Adjacency Matrices
+
+For a directed $1$-graph with vertices $1, \ldots, n$, the **adjacency matrix** $M$ is the $n \times n$ matrix with
+
+$$
+M_{ij} =
+\begin{cases}
+1, & (i, j) \in A, \\
+0, & (i, j) \notin A .
+\end{cases}
+$$
+
+For a simple undirected graph we put $M_{ij} = 1$ when $\{i, j\}$ is an edge. Then $M_{ij} = M_{ji}$, so $M$ is **symmetric**, and one can store only the entries on and above the diagonal and recover the rest by reflection; this uses about half as many entries, but still $\Theta(n^2)$ space. For a directed multigraph one may instead put the number of parallel arcs into $M_{ij}$.
+
+<ExampleBlock title="An adjacency matrix">
+The graph $G$ of Figure 4.6 has
+
+$$
+M = \begin{pmatrix}
+0 & 0 & 0 & 0 \\
+1 & 1 & 0 & 0 \\
+1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 0
+\end{pmatrix}.
+$$
+
+The rows match the adjacency lists: the third row has four ones, one for each successor of $3$.
+</ExampleBlock>
+
+A matrix stores $n^2$ entries. Testing whether an arc exists takes one entry lookup; scanning the successors of a vertex takes a row scan of $n$ entries; and scanning all arcs takes $O(n^2)$ time, however few arcs there are.
+
+A second matrix records which vertices lie on which edges.
+
+<DefinitionBlock title="Incidence matrix">
+Let $G$ be a graph without loops, with vertices $1, \ldots, n$ and edges $e_1, \ldots, e_m$. Its **incidence matrix** is the $n \times m$ matrix $N$ with, for an undirected graph,
+
+$$
+N_{ij} =
+\begin{cases}
+1, & i \text{ is an end of } e_j, \\
+0, & \text{otherwise},
+\end{cases}
+$$
+
+and for a directed graph $N_{ij} = -1$ if the arc $e_j$ begins at $i$, $N_{ij} = 1$ if it ends at $i$, and $N_{ij} = 0$ otherwise.
+</DefinitionBlock>
+
+<ExampleBlock title="An incidence matrix">
+Number the edges of the graph of Figure 4.3 as $e_1 = \{1, 2\}$, $e_2 = \{1, 5\}$, $e_3 = \{2, 5\}$, $e_4 = \{3, 6\}$. Its incidence matrix, with rows for the vertices $1, \ldots, 6$, is
+
+$$
+N = \begin{pmatrix}
+1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 \\
+0 & 1 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{pmatrix}.
+$$
+
+Every column has exactly two ones, the two ends of its edge, and the sum of the entries of row $i$ is the degree $d(i)$. Adding all the entries both ways is the count of edge-ends.
+</ExampleBlock>
+
+The memory requirements of the adjacency matrix and the incidence matrix are therefore $\Theta(n^2)$ and $\Theta(nm)$. For graphs with $\Theta(n)$ edges, which is often the case, this is far more than required: adjacency lists need memory proportional to $n + m$.
+
+For most purposes an adjacency list is the preferred data structure. It allows $\delta(v)$, or $\delta^+(v)$ and $\delta^-(v)$, to be scanned for every vertex $v$ in time linear in their size, and its memory requirement is proportional to the number of vertices and edges, if we assume, as usual, that references, vertex numbers and edge numbers each need only a constant amount of memory. In the Word-RAM this is the assumption that one machine word holds any of them, which $w > \log_2 n$ allows for vertex numbers. Graph algorithms are therefore stated for this representation, and moving to the next edge in a list of edges, or reading an endpoint of an edge, is counted as an elementary operation. An adjacency matrix remains the better choice for a graph with very many edges, or when many single-arc tests are needed.
+
+<PropositionBlock title="Powers of the adjacency matrix count walks">
+Let $M$ be the adjacency matrix of a directed $1$-graph, and $k \in \mathbb{N}_0$. Then $(M^k)_{ij}$ is the number of walks of length $k$ from $i$ to $j$.
+</PropositionBlock>
+
+<DiscussionBlock>
+The definition of the power is a recursion on $k$, so the proof is an induction on $k$. For the step, a walk of length $k+1$ from $i$ to $j$ is a walk of length $k$ from $i$ to some vertex $\ell$ followed by one arc from $\ell$ to $j$, and $\ell$, the second-to-last vertex, is determined by the walk. So the walks can be sorted by $\ell$, and the number through $\ell$ is the number of $k$-walks from $i$ to $\ell$ times $M_{\ell j}$, which is $1$ or $0$ according as the last arc exists. Summing over $\ell$ is exactly the formula for the entry of $M^k M$. Walks, not paths, are counted: vertices may repeat.
+</DiscussionBlock>
+
+<ProofBlock>
+For $k = 0$, $I_n$ has $1$ in position $(i, i)$ and $0$ elsewhere, and there is exactly one walk of length $0$ from each vertex to itself and none to any other vertex.
+
+Suppose the claim holds for $k$. Every walk $\langle i = v_0, \ldots, v_k, v_{k+1} = j \rangle$ of length $k + 1$ has a unique second-to-last vertex $\ell = v_k$, and consists of a walk of length $k$ from $i$ to $\ell$ followed by the arc $(\ell, j)$. For fixed $\ell$ there are $(M^k)_{i\ell}$ choices of the first part, by the hypothesis, and $M_{\ell j}$ choices of the last arc, so $(M^k)_{i\ell} M_{\ell j}$ walks pass through $\ell$ last. Summing over $\ell$,
+
+$$
+\#\{\text{walks of length } k+1 \text{ from } i \text{ to } j\} = \sum_{\ell=1}^{n} (M^k)_{i\ell}\, M_{\ell j} = (M^k M)_{ij} = (M^{k+1})_{ij} .
+$$
+</ProofBlock>
+
+The directed graph $1 \to 2 \to 1$ has adjacency matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Its square is $I_2$: there is one walk of length two from each vertex back to itself, and none to the other vertex.
+
+### Reachability from Matrix Powers
+
+To turn walk counts into yes-or-no answers, let $\operatorname{sgn}(x) = 0$ when $x = 0$ and $1$ when $x > 0$, applied to every entry of a matrix.
+
+<DefinitionBlock title="Transitive closure">
+For a directed graph on $n$ vertices with adjacency matrix $M$, the **reflexive transitive closure** is
+
+$$
+R = \operatorname{sgn}\bigl(I + M + M^2 + \cdots + M^{n-1}\bigr),
+$$
+
+and the **transitive closure** is
+
+$$
+T = \operatorname{sgn}\bigl(M + M^2 + \cdots + M^{n}\bigr).
+$$
+</DefinitionBlock>
+
+By the proposition, $R_{ij} = 1$ exactly when $j$ is reachable from $i$, the walk of length zero included: a shortest walk to a different vertex is a simple path and uses at most $n - 1$ arcs. Likewise $T_{ij} = 1$ exactly when there is a walk of *positive* length from $i$ to $j$, and $T = \operatorname{sgn}(MR)$. The power $M^n$ matters on the diagonal, since a shortest closed walk of positive length may be a cycle of length $n$. Thus $T_{ii}$ need not be $1$, while $R_{ii} = 1$ always.
+
+In the two-vertex graph $1 \to 2$ with no return arc,
+
+$$
+M = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad
+R = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+T = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix},
+$$
+
+and the difference on the diagonal is exactly the zero-length walk.
+
+Computing $R$ from its definition takes $n - 2$ matrix products; repeated squaring needs far fewer.
+
+<PropositionBlock title="Closure by repeated squaring">
+For every $q \in \mathbb{N}$,
+
+$$
+\prod_{j=0}^{q-1} \bigl(I + M^{2^j}\bigr) = I + M + M^2 + \cdots + M^{2^q - 1} .
+$$
+</PropositionBlock>
+
+<DiscussionBlock>
+Multiplying out the product, each term chooses from every factor either $I$ or $M^{2^j}$, and the chosen powers multiply to $M$ raised to a sum of distinct powers of two. The claim is that every exponent $0, \ldots, 2^q - 1$ arises exactly once, which is the existence and uniqueness of the binary expansion of a number below $2^q$. The proof is an induction on $q$: multiplying the sum up to $M^{2^q - 1}$ by $I + M^{2^q}$ keeps the sum and adds a copy shifted up by $2^q$, which fills in the exponents $2^q, \ldots, 2^{q+1} - 1$.
+</DiscussionBlock>
+
+<ProofBlock>
+For $q = 1$ both sides are $I + M$. Suppose the identity holds for $q$. Since powers of $M$ commute with one another,
+
+$$
+\prod_{j=0}^{q} \bigl(I + M^{2^j}\bigr)
+= \Bigl(\sum_{e=0}^{2^q - 1} M^{e}\Bigr)\bigl(I + M^{2^q}\bigr)
+= \sum_{e=0}^{2^q - 1} M^{e} + \sum_{e=0}^{2^q - 1} M^{e + 2^q}
+= \sum_{e=0}^{2^{q+1} - 1} M^{e} .
+$$
+</ProofBlock>
+
+Let $q = \lceil \log_2 n \rceil$, so that $2^q - 1 \geqslant n - 1$. Powers beyond $M^{n-1}$ reveal no new reachable vertex, so $R = \operatorname{sgn}\bigl(\prod_{j<q}(I + M^{2^j})\bigr)$, and we may replace every positive entry by $1$ after each product. The same result follows by working throughout with Boolean matrix addition (OR) and multiplication (AND followed by OR). For $n \geqslant 2$ there are $q - 1$ squarings to form $M^2, M^4, \ldots, M^{2^{q-1}}$ and $q - 1$ products to combine the $q$ factors: at most $2q - 2$ matrix products in total. One more multiplication by $M$ gives $T$. For $n = 1$, $R = I$ and no product is needed. For comparison, $M^K$ takes $K - 1$ products by repeated multiplication when $K \geqslant 1$, and at most $\lfloor \log_2 K \rfloor + \operatorname{popcount}(K) - 1$ by squaring, where $\operatorname{popcount}(K)$ is the number of digits $1$ in the binary expansion of $K$. These counts are of matrix products; each product of two $n \times n$ matrices takes $O(n^3)$ arithmetic operations.
+
+```
+Reflexive Transitive Closure
+Input:  the adjacency matrix M of a directed graph on n vertices.
+Output: the matrix R with R[i][j] = 1 exactly when j is reachable from i.
+
+    R ≝ sgn(I + M);  P ≝ M;  k ≝ 2
+    while k < n do
+        P ≝ sgn(P · P)
+        R ≝ sgn(R · (I + P))
+        k ≝ 2k
+    return R
+```
+
+At each test of the loop, $P = \operatorname{sgn}(M^{k/2})$ and $R = \operatorname{sgn}(I + M + \cdots + M^{k-1})$, by the proposition; the loop stops once $k \geqslant n$, when $R$ covers every power up to $M^{n-1}$. In Python a matrix is a list of rows, each row a list, and `M[i][j]` is the entry in row `i` and column `j`, numbered from $0$.
+
+```python
+def product(X, Y):              # Boolean product, O(n^3)
+    n = len(X)
+    Z = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            for l in range(n):
+                if X[i][l] == 1 and Y[l][j] == 1:
+                    Z[i][j] = 1
+    return Z
+
+def plus_identity(X):           # sgn(I + X)
+    n = len(X)
+    return [[1 if i == j else X[i][j] for j in range(n)] for i in range(n)]
+
+def closure(M):
+    n = len(M)
+    R = plus_identity(M)
+    P = M
+    k = 2
+    while k < n:
+        P = product(P, P)
+        R = product(R, plus_identity(P))
+        k = 2 * k
+    return R
+
+M = [[0, 1, 0], [0, 0, 1], [0, 0, 0]]   # 1 -> 2 -> 3, numbered 0, 1, 2
+print(closure(M))                       # [[1, 1, 1], [0, 1, 1], [0, 0, 1]]
+```
+
+The inner `[0] * n` must be built afresh for each row, which is what the comprehension does: `[[0] * n] * n` would make $n$ references to one and the same row.
+
+### Weight Matrices
+
+For a weighted directed graph $G = (S, A, \nu)$ with vertices $s_1, \ldots, s_n$, the **weight matrix** is
+
+$$
+W_{ij} =
+\begin{cases}
+\nu(s_i, s_j), & (s_i, s_j) \in A, \\
++\infty, & (s_i, s_j) \notin A .
+\end{cases}
+$$
+
+The value $+\infty$ means that there is no direct arc; it is a convention of computation, not an arc of the graph, and $W$ has entries in $\mathbb{R} \cup \{+\infty\}$. A zero-weight arc is present and must not be confused with an absent arc.
+
+<figure class="fig">
+  <svg viewBox="0 0 300 210" width="300" role="img" aria-label="A weighted directed graph on six vertices A, B, C, E, F, G with nine weighted arcs."><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="70" cy="35" r="13"/><circle cx="230" cy="35" r="13"/><circle cx="70" cy="110" r="13"/><circle cx="230" cy="110" r="13"/><circle cx="70" cy="185" r="13"/><circle cx="230" cy="185" r="13"/><line x1="83" y1="35" x2="217" y2="35"/><polyline points="209,39.2 217,35 209,30.8"/><line x1="70" y1="48" x2="70" y2="97"/><polyline points="65.8,89 70,97 74.2,89"/><line x1="81.8" y1="104.5" x2="218.2" y2="40.5"/><polyline points="212.8,47.7 218.2,40.5 209.2,40.1"/><line x1="230" y1="48" x2="230" y2="97"/><polyline points="225.8,89 230,97 234.2,89"/><line x1="217" y1="110" x2="83" y2="110"/><polyline points="91,105.8 83,110 91,114.2"/><line x1="230" y1="123" x2="230" y2="172"/><polyline points="225.8,164 230,172 234.2,164"/><line x1="70" y1="172" x2="70" y2="123"/><polyline points="74.2,131 70,123 65.8,131"/><line x1="81.8" y1="179.5" x2="218.2" y2="115.5"/><polyline points="212.8,122.7 218.2,115.5 209.2,115.1"/><line x1="83" y1="185" x2="217" y2="185"/><polyline points="209,189.2 217,185 209,180.8"/></g><g font-size="13" text-anchor="middle"><text x="70" y="39.5" class="v">A</text><text x="230" y="39.5" class="v">G</text><text x="70" y="114.5" class="v">B</text><text x="230" y="114.5" class="v">C</text><text x="70" y="189.5" class="v">E</text><text x="230" y="189.5" class="v">F</text><text x="150" y="29" font-size="12">−2</text><text x="58" y="76.5" font-size="12">6</text><text x="142" y="66.5" font-size="12">2</text><text x="244" y="76.5" font-size="12">−3</text><text x="150" y="105" font-size="12">4</text><text x="244" y="151.5" font-size="12">−1</text><text x="58" y="151.5" font-size="12">2</text><text x="158" y="161.5" font-size="12">8</text><text x="150" y="201" font-size="12">9</text></g></svg>
+  <figcaption>Figure 4.9. A weighted directed graph. Each arc carries its weight.</figcaption>
+</figure>
+
+The graph of Figure 4.9 has, with rows and columns in the order $A, B, C, E, F, G$,
+
+$$
+W =
+\begin{array}{c|rrrrrr}
+ & A & B & C & E & F & G \\ \hline
+A & \infty & 6 & \infty & \infty & \infty & -2 \\
+B & \infty & \infty & \infty & \infty & \infty & 2 \\
+C & \infty & 4 & \infty & \infty & -1 & \infty \\
+E & \infty & 2 & 8 & \infty & 9 & \infty \\
+F & \infty & \infty & \infty & \infty & \infty & \infty \\
+G & \infty & \infty & -3 & \infty & \infty & \infty
+\end{array}
+$$
+
+Reading row $E$: the arcs $E \to B$, $E \to C$ and $E \to F$ have weights $2$, $8$ and $9$. The entry $W_{EA} = \infty$ says that there is no arc $E \to A$; it says nothing about longer routes. For an undirected weighted graph the weight matrix is symmetric. A diagonal entry is $\infty$ unless a loop is present; a **distance matrix**, which puts $0$ on the diagonal, is a different object.
+
+<ProblemBlock>
+For the graph of Figure 4.8, write down the adjacency lists, the arrays $\mathrm{Head}$ and $\mathrm{Succ}$, and the adjacency matrix $M$. Compute $M^2$ and $M^3$, and check the entries $(M^2)_{15}$ and $(M^3)_{11}$ against walks you can list.
+</ProblemBlock>
+
+<ProblemBlock>
+In a directed graph a **universal sink** is a vertex of in-degree $n - 1$ and out-degree $0$. Give an algorithm that decides whether a graph given by its adjacency matrix has a universal sink, using $O(n)$ matrix lookups.
+</ProblemBlock>
+
+<Exercises title="Exercises on Data Structures">
+
+<ExerciseBlock>
+An **increasing subarray** of an array of integers is a run of consecutive entries whose values strictly increase. Write a Python function `count_long_subarrays(A)` which takes a tuple $A = (a_0, a_1, \ldots, a_{n-1})$ of $n > 0$ positive integers and returns the number of longest increasing subarrays of $A$, that is, the number of increasing subarrays whose length is at least that of every other. For $A = (1, 3, 4, 2, 7, 5, 6, 9, 8)$ it should return $2$, since the longest increasing subarrays have length three and there are two of them, $(1, 3, 4)$ and $(5, 6, 9)$. Your function should run in $O(n)$ time.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Order the following functions so that if $f_a$ appears before $f_b$ then $f_a = O(f_b)$, and indicate which pairs satisfy both $f_a = O(f_b)$ and $f_b = O(f_a)$. Here $\log$ means $\log_2$.
+
+$$
+f_1 = \log(n^n), \qquad f_2 = (\log n)^n, \qquad f_3 = \log(n^{6006}), \qquad f_4 = (\log n)^{6006}, \qquad f_5 = \log\log(6006n).
+$$
+</ExerciseBlock>
+
+<ExerciseBlock>
+Let $f$ and $g$ be functions $\mathbb{N} \to \mathbb{R}_{\geqslant 0}$. Using the definition of $\Theta$, prove that $\max\bigl(f(n), g(n)\bigr) = \Theta\bigl(f(n) + g(n)\bigr)$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A data structure $D$ supports the sequence operations `D.build(X)` in $O(n)$ time, and `D.insert_at(i, x)` and `D.delete_at(i)` each in $O(\log n)$ time, where $n$ is the number of items stored at the time of the operation. Using only these operations, describe algorithms for the following, each running in $O(k \log n)$ time. Recall that `delete_at` returns the deleted item.
+
+1. `reverse(D, i, k)`: reverse the order of the $k$ items of $D$ starting at index $i$, that is, those at indices $i$ to $i + k - 1$.
+2. `move(D, i, k, j)`: move the $k$ items of $D$ starting at index $i$, in order, to be in front of the item at index $j$, where $i \leqslant j < i + k$ is false.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Each node `x` of a doubly linked list keeps a reference `x.prev` to the node before it as well as `x.next` to the node after it, and the list `L` keeps `L.head` and `L.tail`, its first and last nodes. The list does not store its length.
+
+1. Describe algorithms for `insert_first(x)`, `insert_last(x)`, `delete_first()` and `delete_last()`, each in $O(1)$ time.
+2. Given two nodes `x1` and `x2` of a list `L`, with `x1` before `x2`, describe a constant-time algorithm that removes all nodes from `x1` to `x2` inclusive from `L` and returns them as a new doubly linked list.
+3. Given a node `x` of a list `L1` and a second list `L2`, describe a constant-time algorithm that splices `L2` into `L1` after `x`, leaving `L2` empty.
+4. Implement these operations in Python, in a class built like `Linked_List_Seq`.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A student keeps $n$ pages of notes in a binder, the first at index $0$ and the last at index $n - 1$, and has two bookmarks $A$ and $B$. Describe a data structure supporting the following operations, where $n$ is the number of pages at the time of the operation. Assume both bookmarks are placed before any shift or move, and that $A$ is always at a lower index than $B$. For each operation, say whether your running time is worst-case or amortized.
+
+| Operation | Effect | Time |
+| --- | --- | --- |
+| `build(X)` | initialise with the pages of the iterable `X` | $O(\lvert X \rvert)$ |
+| `place_mark(i, m)` | place bookmark $m \in \{A, B\}$ between the pages at indices $i$ and $i+1$ | $O(n)$ |
+| `read_page(i)` | return the page at index $i$ | $O(1)$ |
+| `shift_mark(m, d)` | move bookmark $m$, in front of the page at index $i$, to be in front of the page at index $i + d$, for $d \in \{-1, 1\}$ | $O(1)$ |
+| `move_page(m)` | move the page in front of bookmark $m$ to be in front of the other bookmark | $O(1)$ |
+</ExerciseBlock>
+
+<ExerciseBlock>
+1. Insert the integer keys $47, 61, 36, 52, 56, 33, 92$ in this order into a hash table of size $7$ using the hash function $h(k) = (10k + 4) \bmod 7$. Each slot stores a linked list of the keys hashing to it, later insertions being appended at the end. Draw the table after all keys have been inserted.
+2. Suppose instead $h(k) = \bigl((10k + 4) \bmod c\bigr) \bmod 7$ for a positive integer $c$. Find the smallest $c$ for which no collisions occur when inserting these keys.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A university assigns $2n$ new students to $n$ rooms, numbered $0$ to $n - 1$, by hashing their IDs. Each ID is a positive integer less than $u$, with $u$ much larger than $2n$; no two students have the same ID, and students choose their own IDs. The university publishes a family $\mathcal{H}$ of hash functions before IDs are chosen, and afterwards chooses the rooming function uniformly from $\mathcal{H}$. Two students want to be roommates. For each family below, either show that they can choose IDs $k_1, k_2$ that guarantee it, or prove that no choice guarantees it and find the highest probability of being roommates they can achieve.
+
+1. $\mathcal{H} = \bigl\{\, h_{ab}(k) = (ak + b) \bmod n \;:\; a, b \in \{0, \ldots, n-1\},\ a \neq 0 \,\bigr\}$.
+2. $\mathcal{H} = \bigl\{\, h_{a}(k) = \bigl(\lfloor kn/u \rfloor + a\bigr) \bmod n \;:\; a \in \{0, \ldots, u-1\} \,\bigr\}$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+A wall is lined with $n$ boxes of paper, box $i$ standing $i$ feet from the left end and containing $b_i$ reams, where the $b_i$ are distinct positive integers. A pair of boxes $(b_i, b_j)$ is **close** if $\lvert i - j \rvert < n/10$, and it **fulfils** an order of $r$ reams if $b_i + b_j = r$. Given $B = (b_0, \ldots, b_{n-1})$ and $r$, describe an algorithm running in expected $O(n)$ time that decides whether $B$ contains a close pair fulfilling the order.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Imagine inserting the keys $0, 1, 2, \ldots, n$, in that order, into a hash table of size $7$ that resolves collisions by chaining, with $h(k) = k \bmod 7$. Draw the table after the insertion of the keys up to $n = 9$. Explain how the table evolves for arbitrary $n$, and derive the worst-case time for the whole operation of inserting the $n + 1$ keys.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises title="Exercises on Graphs">
+
+<ExerciseBlock>
+Construct a $3$-regular graph on $8$ vertices. Is there a $3$-regular graph on $9$ vertices?
+</ExerciseBlock>
+
+<ExerciseBlock>
+Show that every graph whose average degree is $d$ has a subgraph in which every vertex has degree at least $d/2$.
+</ExerciseBlock>
+
+<ExerciseBlock>
+Let $G$ be a graph with no loops in which every vertex has the same odd degree $k$. Show that the number of edges is a multiple of $k$ and that the number of vertices is even.
+</ExerciseBlock>
+
+<ExerciseBlock>
+1. Can $7$ line segments be drawn in the plane so that each intersects exactly $5$ others? Prove your answer.
+2. Suppose a simple graph has exactly two vertices of odd degree. Prove that there is a path between them.
+</ExerciseBlock>
+
+</Exercises>
+
+<Exercises kind="answers" lesson={4} title="Check Yourself" note="Fresh questions on the whole lesson — none of them is worked out above. Work each one out on paper before opening Python; the box only tells you whether you got there.">
+
+<AnswerExercise>
+Which class contains $3n^2 + 10\, n \log_2 n$?
+
+<Answer
+  kind="choice"
+  options={["$\\Theta(n^2)$", "$\\Theta(n \\log n)$", "$\\Theta(n^3)$", "$\\Theta(n)$"]}
+  answer={"$\\Theta(n^2)$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the least number of comparisons that finds the maximum of $10$ distinct numbers in the worst case?
+
+<Answer
+  kind="choice"
+  options={["$9$", "$10$", "$4$", "$45$"]}
+  answer={"$9$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+How many numbers does the sieve of Eratosthenes output for $n = 30$?
+
+<Answer
+  kind="choice"
+  options={["$10$", "$11$", "$9$", "$15$"]}
+  answer={"$10$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Starting from an empty `Dynamic_Array_Seq` with $r = 2$, how many slots are allocated after $17$ calls of `insert_last`?
+
+<Answer
+  kind="choice"
+  options={["$32$", "$17$", "$34$", "$64$"]}
+  answer={"$32$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+What is the worst-case cost of `get_at(i)` in `Linked_List_Seq` with $n$ items?
+
+<Answer
+  kind="choice"
+  options={["$\\Theta(n)$", "$\\Theta(1)$", "$\\Theta(\\log n)$", "$\\Theta(n^2)$"]}
+  answer={"$\\Theta(n)$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Twenty-five objects are placed in seven boxes. What is the largest number that is certain to be in some single box?
+
+<Answer
+  kind="choice"
+  options={["$4$", "$3$", "$5$", "$7$"]}
+  answer={"$4$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+Ten distinct keys are stored with chaining in a table of $5$ slots, the hash function drawn from a universal family. What bound does the proposition on chain length give for the expected length of the chain holding a given stored key?
+
+<Answer
+  kind="choice"
+  options={["$2.8$", "$2$", "$3$", "$1.8$"]}
+  answer={"$2.8$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+A simple graph has $12$ edges. What is the sum of its vertex degrees?
+
+<Answer
+  kind="choice"
+  options={["$24$", "$12$", "$6$", "$36$"]}
+  answer={"$24$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+How many edges does $K_7$ have?
+
+<Answer
+  kind="choice"
+  options={["$21$", "$42$", "$28$", "$49$"]}
+  answer={"$21$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+How many edges does $K_{3,4}$ have?
+
+<Answer
+  kind="choice"
+  options={["$12$", "$7$", "$21$", "$6$"]}
+  answer={"$12$"}
+/>
+</AnswerExercise>
+
+<AnswerExercise>
+For the directed graph with arcs $1 \to 2$ and $2 \to 1$ and adjacency matrix $M$, what is the entry $(M^3)_{12}$?
+
+<Answer
+  kind="choice"
+  options={["$1$", "$0$", "$3$", "$2$"]}
+  answer={"$1$"}
+/>
+</AnswerExercise>
+
+</Exercises>

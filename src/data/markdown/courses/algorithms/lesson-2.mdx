@@ -30,7 +30,7 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Recurrences
 
-A recurrence defines a quantity at one value of $n$ in terms of its values at smaller ones, together with enough starting values to get the definition off the ground. Counting problems produce recurrences readily, because the natural way to attack a problem of size $n$ is often to remove one piece and be left with a problem of the same kind and smaller size. What a recurrence does not do is answer a question quickly: getting at the millionth term by following the definition means computing the first million, and the work of this chapter is to replace such a definition by a formula that can be evaluated in one step.
+A recurrence defines a quantity at one value of $n$ in terms of its values at smaller ones, together with enough starting values. Counting problems often lead to recurrences: removing one piece from a problem of size $n$ leaves a problem of the same kind and smaller size. Computing the millionth term from a recurrence means computing the first million, and in this chapter we replace such definitions by formulas that can be evaluated directly.
 
 ## The Tower of Hanoi
 
@@ -63,7 +63,7 @@ and $T_0 = 0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-An equality between two counts is two inequalities, and each is argued differently. For $T_n \leqslant 2T_{n-1} + 1$ we exhibit a strategy costing that many moves and appeal to $T_n$ being the least cost: shift the top $n-1$ discs to the spare peg, move the largest, shift the $n-1$ back on top of it. The two shifts are legal because the largest disc is out of the way in the first and sits below everything in the second, so neither is obstructed. For $T_n \geqslant 2T_{n-1} + 1$ we argue about an arbitrary solution rather than a chosen one, and the pivot is the largest disc: it has to move at some point, and at the first moment it moves, the other $n-1$ discs are on one peg and not on either of the two the largest disc occupies, since none of them may sit on top of it or under it in the destination. Reaching that position costs at least $T_{n-1}$, the move itself costs one, and rebuilding the stack afterwards costs at least $T_{n-1}$ again.
+An equality between two counts is two inequalities, and each is argued differently. For $T_n \leqslant 2T_{n-1} + 1$ we exhibit a strategy costing that many moves and appeal to $T_n$ being the least cost: shift the top $n-1$ discs to the spare peg, move the largest, shift the $n-1$ back on top of it. The two shifts are legal because the largest disc is out of the way in the first and sits below everything in the second, so neither is obstructed. For $T_n \geqslant 2T_{n-1} + 1$ we argue about an arbitrary solution rather than a chosen one, and look at the largest disc: it has to move at some point, and at the first moment it moves, the other $n-1$ discs are on one peg and not on either of the two the largest disc occupies, since none of them may sit on top of it or under it in the destination. Reaching that position costs at least $T_{n-1}$, the move itself costs one, and rebuilding the stack afterwards costs at least $T_{n-1}$ again.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -83,7 +83,7 @@ For every $n \in \mathbb{N}_0$ we have $T_n = 2^n - 1$.
 </PropositionBlock>
 
 <DiscussionBlock>
-The recurrence defines $T_n$ from $T_{n-1}$, so a claim about all $n$ is proved by induction, and the induction has exactly the shape of the recurrence: one base case at $n = 0$, and a step that rewrites $T_n$ as $2T_{n-1} + 1$, replaces $T_{n-1}$ by the inductive hypothesis, and simplifies. Nothing has to be discovered during the proof; the formula was guessed from the first few terms, and induction only certifies it.
+The recurrence defines $T_n$ from $T_{n-1}$, so a claim about all $n$ is proved by induction, and the induction has exactly the shape of the recurrence: one base case at $n = 0$, and a step that rewrites $T_n$ as $2T_{n-1} + 1$, replaces $T_{n-1}$ by the inductive hypothesis, and simplifies. The formula was guessed from the first few terms, and the induction checks it.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -98,9 +98,9 @@ $$
 which is the claim at $n$.
 </ProofBlock>
 
-Induction certifies a formula but does not produce one, and guessing from a handful of terms is not a method. Two techniques that do produce the formula follow.
+Induction proves a formula but does not find one, and guessing from a few terms does not always work. Two ways of finding the formula follow.
 
-**Unrolling.** Apply the recurrence to itself repeatedly and watch what accumulates:
+**Unrolling.** Apply the recurrence to itself repeatedly:
 
 $$
 \begin{aligned}
@@ -129,7 +129,7 @@ T_n = 2^n T_0 + 2^n - 1 = 2^n - 1 .
 $$
 
 <RemarkBlock title="The geometric sum">
-The step from $2^{k-1} + \cdots + 2 + 1$ to $2^k - 1$ is worth doing once. Writing $S = 2^{k-1} + \cdots + 2 + 1$ and doubling gives $2S = 2^k + 2^{k-1} + \cdots + 2$, so $2S - S = 2^k - 1$, that is $S = 2^k - 1$. The same trick evaluates $1 + q + \cdots + q^{k-1}$ as $(q^k - 1)/(q - 1)$ for any $q \neq 1$.
+For the step from $2^{k-1} + \cdots + 2 + 1$ to $2^k - 1$, write $S = 2^{k-1} + \cdots + 2 + 1$ and doubling gives $2S = 2^k + 2^{k-1} + \cdots + 2$, so $2S - S = 2^k - 1$, that is $S = 2^k - 1$. The same trick evaluates $1 + q + \cdots + q^{k-1}$ as $(q^k - 1)/(q - 1)$ for any $q \neq 1$.
 </RemarkBlock>
 
 **Substitution.** Rather than solve the recurrence, change the unknown so that the recurrence becomes one we can already solve. Adding $1$ to both sides of $T_n = 2T_{n-1} + 1$ gives
@@ -210,7 +210,7 @@ A **zig** is a bent line, made of two rays issuing from a common point. Find and
 
 ## Linear Recurrences
 
-Guessing and unrolling both depend on the recurrence being simple enough to see through. A large family of recurrences can be solved by a recipe that needs no insight at all, and this section develops it.
+Guessing and unrolling only work when the recurrence is simple. The linear recurrences below can all be solved by one fixed method.
 
 How many ways are there to climb a staircase of $n$ steps, if each stride goes up either one step or two? For four steps there are five ways:
 
@@ -246,7 +246,7 @@ Let $f$ and $g$ both satisfy the homogeneous linear recurrence with coefficients
 </TheoremBlock>
 
 <DiscussionBlock>
-The recurrence is an identity that must hold at every $n$, so the proof evaluates the right-hand side of the recurrence at $h$ and pushes it back to $h(n)$. Two facts do all the work, and both are about arithmetic rather than about recurrences: the right-hand side is a sum of terms each of which is a constant times a value of the function, so it distributes over the combination $sf + tg$; and the hypotheses on $f$ and $g$ let each of the two resulting sums collapse to $f(n)$ and $g(n)$. Regrouping the terms is the whole argument, and it is why the solution set behaves like a plane through the origin rather than a scattered collection.
+The recurrence is an identity that must hold at every $n$, so the proof evaluates the right-hand side of the recurrence at $h$ and pushes it back to $h(n)$. Two facts are used, both about arithmetic rather than about recurrences: the right-hand side is a sum of terms each of which is a constant times a value of the function, so it distributes over the combination $sf + tg$; and the hypotheses on $f$ and $g$ let each of the two resulting sums collapse to $f(n)$ and $g(n)$. Regrouping the terms is the argument.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -262,7 +262,7 @@ a_1 h(n-1) + \cdots + a_d h(n-d)
 $$
 </ProofBlock>
 
-Linear recurrences tend to have exponential solutions, so we look for one of the form $f(n) = x^n$ and let the recurrence decide which $x$ will serve. Substituting into $f(n) = f(n-1) + f(n-2)$ gives $x^n = x^{n-1} + x^{n-2}$, and dividing by $x^{n-2}$, which is legitimate since $x = 0$ does not satisfy the boundary conditions, leaves
+Linear recurrences tend to have exponential solutions, so we look for one of the form $f(n) = x^n$ and find which $x$ work. Substituting into $f(n) = f(n-1) + f(n-2)$ gives $x^n = x^{n-1} + x^{n-2}$, and dividing by $x^{n-2}$, which is legitimate since $x = 0$ does not satisfy the boundary conditions, leaves
 
 $$
 x^2 = x + 1 .
@@ -276,7 +276,7 @@ $$
 \hat{\varphi} = \frac{1 - \sqrt{5}}{2} = -0.618\ldots,
 $$
 
-so $\varphi^n$ and $\hat{\varphi}^n$ both satisfy the recurrence, and by the theorem above so does $s\varphi^n + t\hat{\varphi}^n$ for every $s$ and $t$. Two constants are exactly what two boundary conditions can pin down.
+so $\varphi^n$ and $\hat{\varphi}^n$ both satisfy the recurrence, and by the theorem above so does $s\varphi^n + t\hat{\varphi}^n$ for every $s$ and $t$. The two boundary conditions determine the two constants.
 
 <DefinitionBlock title="Characteristic equation">
 The **characteristic equation** of the homogeneous linear recurrence $f(n) = a_1f(n-1) + \cdots + a_df(n-d)$ is
@@ -299,7 +299,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The two exponentials $\varphi^n$ and $\hat\varphi^n$ satisfy the recurrence because $\varphi$ and $\hat\varphi$ solve the characteristic equation, and the previous theorem then makes every combination $s\varphi^n + t\hat\varphi^n$ a solution as well. What remains is to choose $s$ and $t$ so that the combination also meets the two boundary conditions, and each condition is one linear equation in the two unknowns. Solving the pair is routine once one notices that $\varphi - \hat\varphi = \sqrt5$ and $1 - \hat\varphi = \varphi$, which is what turns the answer into a single difference of powers. Since the recurrence and the two boundary conditions determine $f$ at every point, a function meeting all three is the function.
+The two exponentials $\varphi^n$ and $\hat\varphi^n$ satisfy the recurrence because $\varphi$ and $\hat\varphi$ solve the characteristic equation, and the previous theorem then makes every combination $s\varphi^n + t\hat\varphi^n$ a solution as well. What remains is to choose $s$ and $t$ so that the combination also meets the two boundary conditions, and each condition is one linear equation in the two unknowns. Solving the pair uses $\varphi - \hat\varphi = \sqrt5$ and $1 - \hat\varphi = \varphi$. Since the recurrence and the two boundary conditions determine $f$ at every point, the combination found is $f$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -337,7 +337,7 @@ Let $r \neq 0$ be a root of multiplicity at least $2$ of the characteristic equa
 </PropositionBlock>
 
 <DiscussionBlock>
-Saying that $r$ is a root of multiplicity at least two means that the characteristic polynomial and its derivative both vanish at $r$, and the factor of $n$ in the claimed solution is exactly what a derivative produces from a power. So the proof multiplies the characteristic polynomial by $x^{n-d}$ to obtain a polynomial whose vanishing at $r$ is the statement that $r^n$ solves the recurrence, differentiates it, and multiplies by $x$; the result, evaluated at $r$, is precisely the statement that $nr^n$ solves the recurrence. The hypothesis $r \neq 0$ is what lets the multiplicity survive the multiplication by $x^{n-d}$.
+Saying that $r$ is a root of multiplicity at least two means that the characteristic polynomial and its derivative both vanish at $r$, and differentiating a power $x^n$ produces the factor $n$ in the claimed solution. So the proof multiplies the characteristic polynomial by $x^{n-d}$ to obtain a polynomial whose vanishing at $r$ is the statement that $r^n$ solves the recurrence, differentiates it, and multiplies by $x$; the result, evaluated at $r$, is the statement that $nr^n$ solves the recurrence. The hypothesis $r \neq 0$ ensures that $r$ is still a root of multiplicity at least $2$ after multiplying by $x^{n-d}$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -464,7 +464,7 @@ and $J(1) = 1$.
 </PropositionBlock>
 
 <DiscussionBlock>
-One person survives trivially. For the rest, the point is that after one lap of the circle exactly the even-numbered people have gone, and what is left is a circle of half the size with the same rule about to be applied to it. So the problem of size $n$ reduces to the problem of size $\lfloor n/2 \rfloor$, and all that is needed is the dictionary between the numbering of the survivors and their original numbers. The two cases differ only in where the second lap starts. If $n$ is even the lap ends by killing person $n$ and the next to die is the second of the survivors; if $n$ is odd the lap ends by killing person $n-1$, then person $1$ dies immediately, and the survivors start from person $3$. Reading off the $k$th survivor's original number in each case, $2k-1$ and $2k+1$, converts $J(\ell)$ into $J(n)$.
+With one person, that person survives. Otherwise, after one lap of the circle exactly the even-numbered people have gone, and what is left is a circle of half the size with the same rule about to be applied to it. So the problem of size $n$ reduces to the problem of size $\lfloor n/2 \rfloor$, and it remains to translate the numbering of the survivors back into their original numbers. The two cases differ only in where the second lap starts. If $n$ is even the lap ends by killing person $n$ and the next to die is the second of the survivors; if $n$ is odd the lap ends by killing person $n-1$, then person $1$ dies immediately, and the survivors start from person $3$. Reading off the $k$th survivor's original number in each case, $2k-1$ and $2k+1$, converts $J(\ell)$ into $J(n)$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -495,7 +495,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The recurrence takes $n$ to $\lfloor n/2 \rfloor$, so the proof is an induction in which the inductive hypothesis is applied at a smaller value rather than at the immediate predecessor; strong induction on $n$ is what fits. Everything then turns on how the decomposition $n = 2^m + r$ behaves under halving. If $n$ is even then $r$ is even too, since $r = n - 2^m$ and $m \geqslant 1$, and halving $n$ gives $2^{m-1} + r/2$ with the remainder still in range. If $n$ is odd then $r$ is odd, and $\lfloor n/2 \rfloor = 2^{m-1} + (r-1)/2$, again in range. In both cases the hypothesis supplies the survivor for the halved circle, and the two clauses of the recurrence turn it into $2r+1$; the arithmetic works out to the same answer either way, which is why the formula has no cases in it.
+The recurrence takes $n$ to $\lfloor n/2 \rfloor$, so the induction hypothesis is needed at a smaller value than $n - 1$, and we use strong induction on $n$. The proof follows how the decomposition $n = 2^m + r$ changes under halving. If $n$ is even then $r$ is even too, since $r = n - 2^m$ and $m \geqslant 1$, and halving $n$ gives $2^{m-1} + r/2$ with the remainder still in range. If $n$ is odd then $r$ is odd, and $\lfloor n/2 \rfloor = 2^{m-1} + (r-1)/2$, again in range. In both cases the hypothesis supplies the survivor for the halved circle, and the two clauses of the recurrence turn it into $2r+1$; both cases give the same answer.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -534,7 +534,7 @@ $$
 
 ### Reading the Answer in Binary
 
-The decomposition $n = 2^m + r$ is exactly what binary notation records. Writing
+The decomposition $n = 2^m + r$ can be read off from the binary expansion of $n$. Writing
 
 $$
 n = (1\,b_{m-1}\,b_{m-2}\cdots b_1\,b_0)_2
@@ -553,7 +553,7 @@ Take $n = 100 = (1100100)_2$. Shifting the leading digit round to the end gives 
 </ExampleBlock>
 
 <RemarkBlock title="Iterating the shift">
-Applying $J$ repeatedly does not cycle back to $n$ after $m+1$ shifts, because $J(n) \leqslant n$ always, and once a value drops it can never climb again. What happens instead is that whenever the leading digit is a $0$ it is simply dropped, so each application deletes a zero. After enough applications only the ones remain, and the value settles at
+Applying $J$ repeatedly does not cycle back to $n$ after $m+1$ shifts, because $J(n) \leqslant n$ always, and once a value drops it can never climb again. What happens instead is that whenever the leading digit is a $0$ it is dropped, so each application deletes a zero. After enough applications only the ones remain, and the value settles at
 
 $$
 (\underbrace{11\cdots1}_{\nu(n)})_2 = 2^{\nu(n)} - 1,
@@ -567,7 +567,7 @@ Let $n = 2^m + r$ with $0 \leqslant r < 2^m$. Then $J(n) = n/2$ if and only if $
 </PropositionBlock>
 
 <DiscussionBlock>
-Substituting the closed form turns the condition $J(n) = n/2$ into a linear equation in $r$ and $2^m$, and solving it gives $r = (2^m-2)/3$ outright, so the only question left is for which $m$ that number is an integer lying below $2^m$. The bound is immediate. Integrality is a statement about $2^m$ modulo $3$, and the powers of two alternate between $1$ and $2$ there, since doubling exchanges the two; so $2^m - 2$ is divisible by $3$ exactly for odd $m$.
+Substituting the closed form turns the condition $J(n) = n/2$ into a linear equation in $r$ and $2^m$, and solving it gives $r = (2^m-2)/3$; it remains to find the $m$ for which that number is an integer lying below $2^m$. The bound is immediate. Integrality is a statement about $2^m$ modulo $3$, and the powers of two alternate between $1$ and $2$ there, since doubling exchanges the two; so $2^m - 2$ is divisible by $3$ exactly for odd $m$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -598,7 +598,7 @@ These are the $n$ for which shifting the leading bit to the end has the same eff
 
 ## The Repertoire Method
 
-Guessing worked for the Josephus recurrence because its answers were small numbers with a visible pattern. When a guess is not available, the following method manufactures one. Consider the recurrence with three undetermined constants,
+Guessing worked for the Josephus recurrence because its answers were small numbers with a visible pattern. When no guess is available, the following method finds the formula. Consider the recurrence with three undetermined constants,
 
 $$
 f(n) =
@@ -773,7 +773,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The second clause consumes exactly one base-$d$ digit of its argument, because writing $n = dn' + j$ with $0 \leqslant j < d$ is the same as splitting off the last digit $b_0 = j$ and leaving $n' = (b_m \cdots b_1)_d$. So each application of the clause peels a digit and multiplies what has accumulated by $c$, and after $m$ applications the argument has been reduced to its leading digit $b_m$, which lies between $1$ and $d-1$ and is therefore covered by the first clause. The proof is an induction on the number of digits, and the only thing to check carefully is that the split of $n$ into $dn' + j$ really does correspond to the split of the digit string, which is where the uniqueness of base-$d$ representation is used.
+The second clause removes exactly one base-$d$ digit of its argument, because writing $n = dn' + j$ with $0 \leqslant j < d$ is the same as splitting off the last digit $b_0 = j$ and leaving $n' = (b_m \cdots b_1)_d$. So each application of the clause removes a digit and multiplies what has accumulated by $c$, and after $m$ applications the argument has been reduced to its leading digit $b_m$, which lies between $1$ and $d-1$ and is therefore covered by the first clause. The proof is an induction on the number of digits, and the point to check is that the split of $n$ into $dn' + j$ corresponds to the split of the digit string, which is where the uniqueness of base-$d$ representation is used.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -851,7 +851,7 @@ There are two claims, and they are proved by different means.
 
 Existence is an induction on the number of digits $n$, and the step is division by $b$. Given $z$ below $b^{n+1}$, split it as $z = b\hat{z} + z_0$ with $z_0 = z \bmod b$ the last digit and $\hat{z} = \lfloor z/b \rfloor$ what remains. The point to check is that $\hat{z}$ falls in the range the inductive hypothesis covers, namely below $b^n$, and it does because dividing by $b$ shrinks the bound by a factor of $b$. The hypothesis then supplies $n$ digits for $\hat{z}$, and multiplying the whole expansion by $b$ shifts every digit up one place, leaving room at the bottom for $z_0$.
 
-Uniqueness is an argument by contradiction that needs no induction. Suppose two different digit strings give the same value, and look at the highest place $m$ where they disagree. Above $m$ the terms are equal and cancel, so the difference of the two sums is a single term $(z_m - \hat{z}_m)b^m$, which is at least $b^m$, plus lower terms, each of which is at least $-(b-1)b^i$. Summing those lower bounds telescopes to $1 - b^m$, so the total is at least $b^m + 1 - b^m = 1$; but the total is $0$. The heart of it is that one unit in a place outweighs everything below it, which is what makes positional notation work at all.
+Uniqueness is an argument by contradiction that needs no induction. Suppose two different digit strings give the same value, and look at the highest place $m$ where they disagree. Above $m$ the terms are equal and cancel, so the difference of the two sums is a single term $(z_m - \hat{z}_m)b^m$, which is at least $b^m$, plus lower terms, each of which is at least $-(b-1)b^i$. Summing those lower bounds telescopes to $1 - b^m$, so the total is at least $b^m + 1 - b^m = 1$; but the total is $0$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -978,7 +978,7 @@ Let $b > 1$ and $k \in \mathbb{N}$. Show that the last $k$ digits of $z \in \mat
 
 # Sums
 
-A recurrence adds one term to what came before, so every recurrence of the form $S_n = S_{n-1} + a_n$ is a sum in disguise and every sum is such a recurrence. This chapter sets up the notation for sums, establishes the laws that let them be rearranged, and turns the correspondence with recurrences into a method that evaluates sums the previous chapter could not touch.
+A recurrence adds one term to what came before, so every recurrence of the form $S_n = S_{n-1} + a_n$ is a sum, and every sum is such a recurrence. We set up the notation for sums and the laws for rearranging them, and use the correspondence with recurrences to evaluate sums.
 
 ## Sequences
 
@@ -991,7 +991,7 @@ $$
 $$
 </DefinitionBlock>
 
-The function and the list of its values are the same object seen two ways. Defining $f : \mathbb{N}_0 \to \mathbb{R}$ by $f(n) = n + \sqrt{n}$ is the same as writing $a_n = n + \sqrt{n}$, and the same again as writing out
+A sequence can be given either as a function or as the list of its values. Defining $f : \mathbb{N}_0 \to \mathbb{R}$ by $f(n) = n + \sqrt{n}$ is the same as writing $a_n = n + \sqrt{n}$, and the same again as writing out
 
 $$
 0, \quad 2, \quad 2 + \sqrt{2}, \quad 3 + \sqrt{3}, \quad \ldots, \quad n + \sqrt{n}, \quad \ldots
@@ -1008,7 +1008,7 @@ Removing finitely many elements from $\mathbb{N}_0$ leaves a countably infinite 
 <ExampleBlock title="Indexing by another set">
 The even numbers $E = \{0, 2, 4, \ldots\}$ are countably infinite, since $n \mapsto 2n$ is a bijection $\mathbb{N}_0 \to E$. So $\{a_k\}_{k \in E}$ is a sequence, with terms $a_0, a_2, a_4, \ldots$ listed in that order.
 
-A formula may exclude some indices of its own accord. For
+A formula may be undefined at some indices. For
 
 $$
 a_n = \frac{n}{(n-2)(n-5)}
@@ -1056,7 +1056,7 @@ $$
 
 whose delimited form needs a function counting the primes before it can even be written down.
 
-The general form also survives a change of index more transparently. Replacing $k$ by $k+1$ turns
+The general form also makes a change of index easier. Replacing $k$ by $k+1$ turns
 
 $$
 \sum_{1 \leqslant k \leqslant n} a_k
@@ -1064,7 +1064,7 @@ $$
 \sum_{1 \leqslant k+1 \leqslant n} a_{k+1} ,
 $$
 
-where the substitution can be made without thought, while in delimited form the same change reads
+where the substitution is made directly, while in delimited form the same change reads
 
 $$
 \sum_{k=1}^{n} a_k = \sum_{k=0}^{n-1} a_{k+1} ,
@@ -1104,13 +1104,13 @@ $$
 </ExampleBlock>
 
 <RemarkBlock title="Keeping limits simple">
-Terms equal to zero do no harm, and excluding them usually costs more than it saves. In
+Terms equal to zero do no harm, and it is usually simpler to leave them in. In
 
 $$
 \sum_{k=0}^{n} k(k-1)(n-k)
 $$
 
-the terms at $k = 0$, $k = 1$ and $k = n$ all vanish, and one is tempted to write $\sum_{k=2}^{n-1}$ instead. That form is worse: it is harder to manipulate, and its meaning is unclear when $n = 0$ or $n = 1$. Simple limits are worth more than a short list of terms.
+the terms at $k = 0$, $k = 1$ and $k = n$ all vanish, and one is tempted to write $\sum_{k=2}^{n-1}$ instead. That form is worse: it is harder to manipulate, and its meaning is unclear when $n = 0$ or $n = 1$.
 </RemarkBlock>
 
 <RemarkBlock title="Two conventions for empty sums">
@@ -1155,7 +1155,7 @@ $$
 \sum_{P(k)} a_k = \sum_{k} a_k\,[P(k)] ,
 $$
 
-since the terms failing $P$ contribute nothing. The index may then be manipulated freely, with no boundary conditions to fuss over. The reciprocals of the primes up to $N$ become
+since the terms failing $P$ contribute nothing. The index may then be changed freely, without keeping track of the limits. The reciprocals of the primes up to $N$ become
 
 $$
 \sum_{p} \frac{[\,p \text{ prime}\,]\,[\,p \leqslant N\,]}{p} ,
@@ -1172,7 +1172,7 @@ Let $K$ be a finite set of integers, let $\{a_k\}$ and $\{b_k\}$ be sequences of
 </PropositionBlock>
 
 <DiscussionBlock>
-Each law is a property of addition of reals lifted to a finite list of terms, so each is proved by induction on the size of $K$, peeling off one element at a time. The first is distributivity, the second is associativity and commutativity used together to interleave two lists, and the third is commutativity alone: reordering the terms of a finite sum does not change it, and a bijection of the index set with itself is exactly a reordering. The third is the one that needs the index set to be finite, since rearranging infinitely many terms can change a sum.
+Each law is a property of addition of reals lifted to a finite list of terms, so each is proved by induction on the size of $K$, removing one element at a time. The first is distributivity, the second is associativity and commutativity used together to interleave two lists, and the third is commutativity alone: reordering the terms of a finite sum does not change it, and a bijection of the index set with itself is exactly a reordering. The third is the one that needs the index set to be finite, since rearranging infinitely many terms can change a sum.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1199,7 +1199,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Counting elements suggests the shape of the answer, since $\#K + \#K' = \#(K \cup K') + \#(K \cap K')$: an element of both sets is counted twice on each side. Iverson brackets turn that count into a proof, because they replace membership by a number that can be added. The identity to establish is then $[k \in K] + [k \in K'] = [k \in K \cap K'] + [k \in K \cup K']$ for each single $k$, which is checked by looking at the four possible cases; summing it over all $k$ and using the law for sums of sequences gives the claim.
+Counting elements suggests the shape of the answer, since $\#K + \#K' = \#(K \cup K') + \#(K \cap K')$: an element of both sets is counted twice on each side. Iverson brackets turn membership into numbers that can be added, and the proof adds them. The identity to establish is then $[k \in K] + [k \in K'] = [k \in K \cap K'] + [k \in K \cup K']$ for each single $k$, which is checked by looking at the four possible cases; summing it over all $k$ and using the law for sums of sequences gives the claim.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1245,7 +1245,7 @@ $$
 </PropositionBlock>
 
 <DiscussionBlock>
-Multiplying the sum by $q$ shifts every term one place along, so the product and the original share all their terms but two: the original has $a_0$ where the product has nothing, and the product has $a_0q^{n+1}$ where the original has nothing. Subtracting therefore cancels everything in the middle and leaves those two terms, which is a linear equation for the sum. The hypothesis $q \neq 1$ is what allows the division at the end, and it is needed: at $q = 1$ every term is $a_0$ and the sum is $(n+1)a_0$.
+Multiplying the sum by $q$ shifts every term one place along, so the product and the original share all their terms but two: the original has $a_0$ where the product has nothing, and the product has $a_0q^{n+1}$ where the original has nothing. Subtracting therefore cancels everything in the middle and leaves those two terms, which is a linear equation for the sum. The hypothesis $q \neq 1$ is needed to divide at the end: at $q = 1$ every term is $a_0$ and the sum is $(n+1)a_0$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1279,12 +1279,12 @@ $$
 \sum_{k=1}^{n} \left(\tfrac{1}{2}\right)^{k} = 1 - \left(\tfrac{1}{2}\right)^{n},
 $$
 
-which is what one expects: halving repeatedly closes all but the last gap.
+that is, repeatedly halving what remains of $1$ leaves a gap of $2^{-n}$.
 </ExampleBlock>
 
 ## Sums and Recurrences
 
-Writing $S_n = \sum_{k=0}^{n} a_k$ and splitting off the last term gives $S_n = S_{n-1} + a_n$, so a sum is a recurrence and the methods of the previous chapter apply to it. The correspondence runs both ways, and this section uses it in each direction.
+Writing $S_n = \sum_{k=0}^{n} a_k$ and splitting off the last term gives $S_n = S_{n-1} + a_n$, so a sum is a recurrence and the methods of the previous chapter apply to it. The correspondence runs both ways.
 
 <PropositionBlock title="A sum is a recurrence">
 Let $\{a_k\}$ be a sequence of reals and put $S_n = \sum_{k=0}^{n}a_k$. Then $S$ is the unique function $\mathbb{N}_0 \to \mathbb{R}$ with
@@ -1299,7 +1299,7 @@ and conversely any function satisfying those two conditions is given by that sum
 </PropositionBlock>
 
 <DiscussionBlock>
-Both halves come from the splitting rule for sums, which is where the convention that an empty sum is $0$ earns its place: it makes $S_0$ come out as $a_0$ with no separate argument. For the forward direction, split the last term off the sum defining $S_n$. For the converse, the two conditions determine the value at every $n$ from the value below it, so at most one function satisfies them, and the sum has just been shown to be one.
+Both halves come from the splitting rule for sums, and the convention that an empty sum is $0$ makes $S_0$ come out as $a_0$ with no separate argument. For the forward direction, split the last term off the sum defining $S_n$. For the converse, the two conditions determine the value at every $n$ from the value below it, so at most one function satisfies them, and the sum has just been shown to be one.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1312,7 +1312,7 @@ $$
 Conversely, suppose $R : \mathbb{N}_0 \to \mathbb{R}$ satisfies $R_0 = a_0$ and $R_n = R_{n-1} + a_n$ for $n \geqslant 1$. Then $R_0 = S_0$, and if $R_{n-1} = S_{n-1}$ then $R_n = R_{n-1} + a_n = S_{n-1} + a_n = S_n$. By induction $R = S$.
 </ProofBlock>
 
-Used from left to right, this turns a sum into a recurrence to be solved by the techniques already available. The repertoire method of the previous chapter applies without change, and the recurrence to feed it is the general first-order one with a linear term.
+Used from left to right, this turns a sum into a recurrence to be solved by the techniques already available. The repertoire method of the previous chapter applies without change, and the recurrence to use is the general first-order one with a linear term.
 
 <TheoremBlock title="A linear sum-recurrence">
 Let $\alpha, \beta, \gamma \in \mathbb{R}$ and let $R$ satisfy
@@ -1331,7 +1331,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-Computing $R_1 = \alpha + \beta + \gamma$, $R_2 = \alpha + 2\beta + 3\gamma$ and $R_3 = \alpha + 3\beta + 6\gamma$ shows every value to be a combination $A(n)\alpha + B(n)\beta + C(n)\gamma$ whose coefficients do not depend on the three constants, so the repertoire method applies: choose functions $R$ that satisfy the recurrence for some values of $\alpha, \beta, \gamma$, and read off one equation in $A$, $B$, $C$ from each. The constant function $1$ forces $\beta = \gamma = 0$ and gives $A$ outright; the function $n$ forces $\beta = 1$, $\gamma = 0$ and gives $B$; and the function $n^2$ forces $\beta = -1$, $\gamma = 2$, which involves $B$ and $C$ together and so needs the previous two results to finish. Three substitutions give three equations, and the system is triangular.
+Computing $R_1 = \alpha + \beta + \gamma$, $R_2 = \alpha + 2\beta + 3\gamma$ and $R_3 = \alpha + 3\beta + 6\gamma$ shows every value to be a combination $A(n)\alpha + B(n)\beta + C(n)\gamma$ whose coefficients do not depend on the three constants, so the repertoire method applies: choose functions $R$ that satisfy the recurrence for some values of $\alpha, \beta, \gamma$, and read off one equation in $A$, $B$, $C$ from each. The constant function $1$ forces $\beta = \gamma = 0$ and gives $A$; the function $n$ forces $\beta = 1$, $\gamma = 0$ and gives $B$; and the function $n^2$ forces $\beta = -1$, $\gamma = 2$, which involves $B$ and $C$ together and so needs the previous two results to finish. Three substitutions give three equations, and the system is triangular.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1379,12 +1379,12 @@ $$
 \sum_{k=0}^{n}(a + bk) = \sum_{k=0}^{n}a + b\sum_{k=0}^{n}k = (n+1)a + b\,\frac{n(n+1)}{2},
 $$
 
-since a sum of $n+1$ copies of $a$ is $(n+1)a$. The repertoire method earns its keep on recurrences that are not sums of anything recognisable.
+since a sum of $n+1$ copies of $a$ is $(n+1)a$. The repertoire method is needed for recurrences that are not sums of anything recognisable.
 </ExampleBlock>
 
 ## The Summation Factor
 
-Used from right to left, the correspondence turns a recurrence into a sum. A recurrence of the form $S_n = S_{n-1} + c_n$ is immediately a sum, so the problem is to bring a given recurrence into that shape, and multiplying through by a well-chosen factor does it.
+Used from right to left, the correspondence turns a recurrence into a sum. A recurrence of the form $S_n = S_{n-1} + c_n$ is already a sum, so the problem is to bring a given recurrence into that shape, which is done by multiplying through by a suitable factor.
 
 <TheoremBlock title="Summation factor">
 Let $\{a_n\}$, $\{b_n\}$, $\{c_n\}$ be sequences of reals with $a_n \neq 0$ and $b_n \neq 0$ for every $n \geqslant 1$, and let $T$ satisfy
@@ -1407,7 +1407,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The obstruction to reading the recurrence as a sum is that $T_n$ and $T_{n-1}$ carry different coefficients. Multiplying the whole equation by a factor $s_n$ removes the obstruction provided the new coefficient of $T_{n-1}$, namely $s_nb_n$, equals the coefficient that $T_{n-1}$ had at the previous step, namely $s_{n-1}a_{n-1}$; that condition is a recurrence for $s_n$ itself, and unrolling it gives the stated product. With the factor in hand, $S_n = s_na_nT_n$ satisfies $S_n = S_{n-1} + s_nc_n$, which the previous proposition evaluates as a sum. Dividing by $s_na_n$ at the end is legitimate because both factors are non-zero, which is exactly what the hypotheses on $a_n$ and $b_n$ guarantee.
+The obstruction to reading the recurrence as a sum is that $T_n$ and $T_{n-1}$ carry different coefficients. Multiplying the whole equation by a factor $s_n$ removes the obstruction provided the new coefficient of $T_{n-1}$, namely $s_nb_n$, equals the coefficient that $T_{n-1}$ had at the previous step, namely $s_{n-1}a_{n-1}$; that condition is a recurrence for $s_n$ itself, and unrolling it gives the stated product. With this factor, $S_n = s_na_nT_n$ satisfies $S_n = S_{n-1} + s_nc_n$, which the previous proposition evaluates as a sum. Dividing by $s_na_n$ at the end is legitimate because both factors are non-zero, which the hypotheses on $a_n$ and $b_n$ guarantee.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1464,7 +1464,7 @@ $$
 so that $H_0 = 0$. The name comes from music: the $k$th harmonic of a vibrating string is the tone produced by a string $1/k$ times as long.
 </DefinitionBlock>
 
-Harmonic numbers have no closed form in the sense of this chapter, and they are what a summation factor produces as soon as the coefficients of a recurrence vary with $n$.
+Harmonic numbers have no closed form in the sense of this chapter, and they appear when a summation factor is used on a recurrence whose coefficients vary with $n$.
 
 <ExampleBlock title="A recurrence with variable coefficients">
 The Hanoi recurrence had constant $a_n$ and $b_n$, so the factor was a constant power. Consider instead
@@ -1491,7 +1491,7 @@ $$
 T_n = 2(n+1)\sum_{k=1}^{n}\frac{1}{k+1} .
 $$
 
-The remaining sum is a harmonic number in disguise. Shifting the index by one,
+The remaining sum is a harmonic number with its index shifted. Shifting the index by one,
 
 $$
 \sum_{k=1}^{n}\frac{1}{k+1}

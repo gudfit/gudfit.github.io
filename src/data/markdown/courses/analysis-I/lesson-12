@@ -29,7 +29,7 @@ import Ref from "../../../../components/mdx/Ref.astro";
 
 # Dedekind Cuts
 
-Every construction in this book has manufactured the numbers it wanted out of the ones already built, and each time the new numbers were classes of pairs of old ones. That will not work here. The gap $\mathbb{Q}$ has is not an algebraic one — no equation with rational coefficients is going to produce $\sqrt 2$, since [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8) — but a gap in the *order*: among the rationals lying above every rational whose square is below $2$, there is no smallest one. So the object we build a real number out of is not a pair of rationals but a *place where the order could be cut*.
+Every construction so far built the new numbers out of the ones already built, and each time the new numbers were classes of pairs of old ones. That will not work here. The gap $\mathbb{Q}$ has is not an algebraic one (no equation with rational coefficients is going to produce $\sqrt 2$, since [two is not a ratio of squares](/courses/analysis-i/lesson-6#thm-6-8)) but a gap in the *order*: among the rationals lying above every rational whose square is below $2$, there is no smallest one. So the object we build a real number out of is not a pair of rationals but a *place where the order could be cut*.
 
 ## Cuts
 
@@ -46,9 +46,9 @@ Let $(A, B)$ be a Dedekind cut. Then $B = \mathbb{Q} \setminus A$, and $A$ is **
 </PropositionBlock>
 
 <DiscussionBlock>
-The first claim is the first clause of the definition read as a statement about complements: two sets that are disjoint and cover $\mathbb{Q}$ are each the complement of the other. The second is where the second clause is spent, and it is a contradiction argument: if $q < a$ with $a \in A$ but $q \notin A$, then $q \in B$, and the clause insists $a < q$, which [trichotomy](/courses/analysis-i/lesson-11#thm-11-9) forbids. The converse is the same two observations run backwards, with downward closure supplying clause two.
+The first claim is the first clause of the definition read as a statement about complements: two sets that are disjoint and cover $\mathbb{Q}$ are each the complement of the other. The second uses the second clause, by contradiction: if $q < a$ with $a \in A$ but $q \notin A$, then $q \in B$, and the clause gives $a < q$, which [trichotomy](/courses/analysis-i/lesson-11#thm-11-9) forbids. The converse is the same two observations run backwards, with downward closure supplying clause two.
 
-The point of the proposition is economy. From here on a cut is named by its lower half alone, and every verification below checks three things about one set rather than three about a pair.
+So a cut is determined by its lower half. From here on we name a cut by its lower half alone, and each verification below checks properties of one set rather than of a pair.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -64,7 +64,7 @@ A **real number** is a Dedekind cut. The set of real numbers is written $\mathbb
 </DefinitionBlock>
 
 <ExampleBlock title="Two cuts">
-Let $A \defeq \{q \in \mathbb{Q} \mid q < 0\}$ and $B \defeq \{q \in \mathbb{Q} \mid q \geqslant 0\}$. Both are non-empty, they partition $\mathbb{Q}$, every member of $A$ is below every member of $B$, and $A$ has no greatest element because $q < q/2 < 0$ for negative $q$. So $(A,B)$ is a cut, and $B$ has least element $0$, so it is a rational real number — the one we shall call $0$.
+Let $A \defeq \{q \in \mathbb{Q} \mid q < 0\}$ and $B \defeq \{q \in \mathbb{Q} \mid q \geqslant 0\}$. Both are non-empty, they partition $\mathbb{Q}$, every member of $A$ is below every member of $B$, and $A$ has no greatest element because $q < q/2 < 0$ for negative $q$. So $(A,B)$ is a cut, and $B$ has least element $0$, so it is a rational real number, the one we shall call $0$.
 
 Now let
 
@@ -116,7 +116,7 @@ The relation $<$ is a [strict linear order](/courses/analysis-i/lesson-6#def-6-4
 </TheoremBlock>
 
 <DiscussionBlock>
-Transitivity is transitivity of inclusion together with the observation that a chain of inclusions, one of them proper, is proper. Trichotomy is the substantial half, and it says something not true of subsets in general: any two lower halves are comparable. The reason is downward closure. If $A$ is not contained in $C$, pick a witness $a \in A \setminus C$; then every $c \in C$ is below $a$, since $a$ lies outside $C$ and hence above all of it, and downward closure of $A$ then drags every such $c$ into $A$. So $C \subset A$. Comparability of the two sets is therefore forced, and trichotomy follows by asking whether the inclusion is proper.
+Transitivity is transitivity of inclusion together with the observation that a chain of inclusions, one of them proper, is proper. Trichotomy is the main part, and it says something not true of subsets in general: any two lower halves are comparable. The reason is downward closure. If $A$ is not contained in $C$, pick a witness $a \in A \setminus C$; then every $c \in C$ is below $a$, since $a$ lies outside $C$ and hence above all of it, and downward closure of $A$ then puts every such $c$ in $A$. So $C \subset A$. The two sets are therefore comparable, and trichotomy follows by asking whether the inclusion is proper.
 
 Order-preservation for the embedding is the observation that $A_q \subset A_r$ exactly when $q \leqslant r$, both directions being one application of transitivity.
 </DiscussionBlock>
@@ -124,7 +124,7 @@ Order-preservation for the embedding is the observation that $A_q \subset A_r$ e
 <ProofBlock>
 For transitivity, let $x < y < z$ with lower halves $A \subsetneq C \subsetneq E$. Then $A \subset E$, and the inclusion is proper since a point of $C \setminus A$ lies in $E \setminus A$.
 
-For trichotomy, let $x = (A,B)$ and $y = (C,D)$ and suppose $A \not\subset C$. Choose $a \in A$ with $a \notin C$, so $a \in D$. For any $c \in C$ we then have $c < a$, and $A$ is downward closed, so $c \in A$. Hence $C \subset A$. So of any two cuts one lower half contains the other, and exactly one of $A \subsetneq C$, $A = C$, $C \subsetneq A$ holds — that is, exactly one of $x < y$, $x = y$, $y < x$.
+For trichotomy, let $x = (A,B)$ and $y = (C,D)$ and suppose $A \not\subset C$. Choose $a \in A$ with $a \notin C$, so $a \in D$. For any $c \in C$ we then have $c < a$, and $A$ is downward closed, so $c \in A$. Hence $C \subset A$. So of any two cuts one lower half contains the other, and exactly one of $A \subsetneq C$, $A = C$, $C \subsetneq A$ holds; that is, exactly one of $x < y$, $x = y$, $y < x$.
 
 Finally $A_q \subset A_r$ holds exactly when $q \leqslant r$: if $q \leqslant r$ then $p < q$ gives $p < r$; and if $r < q$ then $r \in A_q \setminus A_r$.
 </ProofBlock>
@@ -144,7 +144,7 @@ If $A$ and $C$ are lower halves of cuts, then so is $A + C$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Three conditions to check, and each is short once one remembers what the complement looks like. Non-emptiness is immediate. That $A + C$ is not all of $\mathbb{Q}$ needs a rational left outside, and $b + d$ serves for any $b$ above $A$ and $d$ above $C$, since every $a + c$ is strictly below it. Downward closure is the observation that lowering the sum can be done by lowering one summand, which $A$ absorbs. And a greatest element of $A + C$ would force a greatest element of $A$, since $a$ may always be replaced by something larger.
+Three conditions to check, and each is short once one remembers what the complement looks like. Non-emptiness is immediate. That $A + C$ is not all of $\mathbb{Q}$ needs a rational left outside, and $b + d$ serves for any $b$ above $A$ and $d$ above $C$, since every $a + c$ is strictly below it. Downward closure is the observation that lowering the sum can be done by lowering one summand, and $A$ is downward closed. And a greatest element of $A + C$ would force a greatest element of $A$, since $a$ may always be replaced by something larger.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -166,9 +166,9 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-Associativity and commutativity are inherited from $\mathbb{Q}$, both sides of each law being the same set of sums. The identity is the cut of $0$, whose lower half is the negative rationals: adding a negative to a member of $A$ keeps it in $A$, and conversely every $a \in A$ is a member of $A$ plus a negative, because $A$ has no greatest element — which is the first place that clause pays for itself.
+Associativity and commutativity are inherited from $\mathbb{Q}$, both sides of each law being the same set of sums. The identity is the cut of $0$, whose lower half is the negative rationals: adding a negative to a member of $A$ keeps it in $A$, and conversely every $a \in A$ is a member of $A$ plus a negative, because $A$ has no greatest element; this is the first place that clause is used.
 
-The inverse is the only delicate construction in the chapter, and the delicacy is exactly the third clause again. One wants the negatives of the rationals *above* $A$, but that set has a greatest element when $A$'s complement has a least one, so it is not a lower half; the phrase "for some $r > 0$" trims that single point away. Showing $A + A' = A_0$ then has two halves. One is a direct comparison. The other must, given a negative rational $s$, produce a decomposition $s = a + q$, and it does so by walking in steps of $-s/2$ until one leaves $A$ — a walk that terminates because [the rationals are Archimedean](/courses/analysis-i/lesson-11#thm-11-11) and $A$ is bounded above.
+The inverse is the only delicate construction in the chapter, and the difficulty is the third clause again. We want the negatives of the rationals *above* $A$, but that set has a greatest element when $A$'s complement has a least one, so it is not a lower half; the phrase "for some $r > 0$" trims that single point away. Showing $A + A' = A_0$ then has two halves. One is a direct comparison. The other must, given a negative rational $s$, produce a decomposition $s = a + q$, and it does so by walking in steps of $-s/2$ until one leaves $A$; the walk ends because [the rationals are Archimedean](/courses/analysis-i/lesson-11#thm-11-11) and $A$ is bounded above.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -176,7 +176,7 @@ Associativity and commutativity hold because $(A + C) + E$ and $A + (C + E)$ are
 
 For the identity, let $A_0$ be the negative rationals. If $a \in A$ and $q < 0$ then $a + q < a$, so $a + q \in A$; hence $A + A_0 \subset A$. Conversely, given $a \in A$ choose $a' \in A$ with $a < a'$; then $a = a' + (a - a')$ with $a - a' < 0$, so $a \in A + A_0$. Thus $A + A_0 = A$.
 
-For the inverse, first note $A'$ is a lower half. It is non-empty: taking $b \notin A$ gives $-b-1 \in A'$. It is proper: if $a \in A$ then $-a \notin A'$, since $a + r \in A$ would contradict $a$ being... more directly, $-(-a) - r = a - r \in A$ for every $r > 0$ by downward closure, so no $r$ witnesses membership. It is downward closed, since lowering $q$ raises $-q$ and $-q - r \notin A$ persists. And it has no greatest element: if $-q - r \notin A$ then $q + r/2$ is larger than $q$ and $-(q + r/2) - r/2 = -q-r \notin A$.
+For the inverse, first note $A'$ is a lower half. It is non-empty: taking $b \notin A$ gives $-b-1 \in A'$. It is proper: if $a \in A$ then $-a \notin A'$, since $-(-a) - r = a - r \in A$ for every $r > 0$ by downward closure, so no $r$ witnesses membership. It is downward closed, since lowering $q$ raises $-q$ and $-q - r \notin A$ persists. And it has no greatest element: if $-q - r \notin A$ then $q + r/2$ is larger than $q$ and $-(q + r/2) - r/2 = -q-r \notin A$.
 
 Now $A + A' \subset A_0$: if $a \in A$ and $q \in A'$ with $-q - r \notin A$, then $a < -q-r$, so $a + q < -r < 0$.
 
@@ -200,9 +200,9 @@ With these operations $\mathbb{R}$ is an [ordered field](/courses/analysis-i/les
 </TheoremBlock>
 
 <DiscussionBlock>
-The additive half is the previous theorem. The multiplicative half is a long verification with no idea in it: one checks associativity, commutativity, the identity $1^{*}$, distributivity and the existence of reciprocals for the non-negative case by the same style of double inclusion used for addition, and then extends each law to the remaining sign patterns by the definition, which turns every such case into the non-negative one with signs pulled out. That extension is where the length comes from — there are eight sign patterns for a law with three variables — and it is why the verification is usually omitted, as it is in most accounts. The problems below carry the pieces worth doing by hand.
+The additive half is the previous theorem. The multiplicative half is a long but routine verification: one checks associativity, commutativity, the identity $1^{*}$, distributivity and the existence of reciprocals for the non-negative case by the same style of double inclusion used for addition, and then extends each law to the remaining sign patterns by the definition, which turns every such case into the non-negative one with signs pulled out. That extension is where the length comes from (there are eight sign patterns for a law with three variables), and it is why most accounts omit the verification. The problems below ask for the parts worth doing by hand.
 
-What deserves emphasis instead is what the theorem does *not* say. It gives an ordered field containing $\mathbb{Q}$, and the chapter on the rationals showed that every ordered field contains $\mathbb{Q}$, so nothing here distinguishes $\mathbb{R}$ from $\mathbb{Q}$ itself. The distinguishing property is the next theorem, and it is the whole reason for the construction.
+Note what the theorem does *not* say. It gives an ordered field containing $\mathbb{Q}$, and the chapter on the rationals showed that every ordered field contains $\mathbb{Q}$, so nothing here distinguishes $\mathbb{R}$ from $\mathbb{Q}$ itself. The property that distinguishes them is the next theorem, and it is the reason for the construction.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -214,7 +214,7 @@ Compatibility of the order with multiplication by a positive is immediate from t
 </ProofBlock>
 
 <RemarkBlock title="What has been checked and what has been asserted">
-The additive structure above is proved in full, because its one delicate step — the construction of $-x$ — is exactly the step where the "no greatest element" clause earns its place, and skipping it would hide the only subtlety in the definition of a cut. The multiplicative laws are asserted with their method indicated, and that is the standard practice: they are a case analysis over signs in which each case is the non-negative case with a sign extracted, and writing all of them out teaches nothing that the non-negative case has not already taught. The problems below ask for the pieces that do teach something.
+The additive structure above is proved in full, because its one delicate step, the construction of $-x$, is where the "no greatest element" clause is needed. The multiplicative laws are asserted with their method indicated, and that is the standard practice: they are a case analysis over signs in which each case is the non-negative case with a sign extracted, and writing all of them out adds nothing to the non-negative case. The problems below ask for the parts worth doing.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -231,7 +231,7 @@ Let $x > 0^{*}$ have lower half $A$. Show that the set given in the proof is a l
 
 # Completeness
 
-Everything so far would be equally true of $\mathbb{Q}$. One property is not, and it is the reason the construction was made.
+Everything so far is also true of $\mathbb{Q}$. The next property is not.
 
 <DefinitionBlock title="Supremum and infimum">
 Let $S$ be a subset of a totally ordered set $M$. A **supremum**, or least upper bound, of $S$ is an [upper bound](/courses/analysis-i/lesson-6#def-6-11) $\beta$ such that $\beta \leqslant \beta'$ for every upper bound $\beta'$; an **infimum**, or greatest lower bound, is defined dually. A supremum is unique when it exists, being a minimum of the set of upper bounds, and is written $\sup S$.
@@ -242,7 +242,7 @@ Let $E \subset \mathbb{R}$ be non-empty and bounded above. Then $E$ has a suprem
 </TheoremBlock>
 
 <DiscussionBlock>
-The supremum has to be produced, and there is only one thing in sight to build it from: the cuts belonging to the members of $E$. Taking their union is the obvious move, and it is the right one — the union of the lower halves is again a lower half, and its cut sits above every member of $E$ by construction, since each lower half is contained in the union.
+We build the supremum from the cuts of the members of $E$, by taking the union of their lower halves. The union is again a lower half, and its cut sits above every member of $E$ by construction, since each lower half is contained in the union.
 
 So the work is in two checks. That the union is a cut needs four conditions; three are immediate from any single member of $E$, and the one that needs the hypothesis is properness, where an upper bound of $E$ supplies a rational outside every lower half and hence outside the union. That the cut is *least* is a contradiction: a strictly smaller cut has a rational in the union but not in itself, and that rational belongs to the lower half of some member of $E$, which is therefore strictly above the candidate. So nothing below the union is an upper bound.
 </DiscussionBlock>
@@ -260,17 +260,17 @@ $$
 
 *$\gamma$ is an upper bound.* Each $L_\alpha \subset L$, so $\alpha \leqslant \gamma$ for every $\alpha \in E$.
 
-*$\gamma$ is least.* Let $\delta < \gamma$ have lower half $C$, so $C \subsetneq L$. Choose $s \in L \setminus C$. Then $s \in L_\alpha$ for some $\alpha \in E$, and $C \subset L_\alpha$ would follow if $C$ were contained in every $L_\alpha$ — it is enough that $C \subsetneq L_\alpha$, which holds because $s \in L_\alpha \setminus C$ and the two lower halves are comparable by the trichotomy argument. Hence $\delta < \alpha$, and $\delta$ is not an upper bound of $E$.
+*$\gamma$ is least.* Let $\delta < \gamma$ have lower half $C$, so $C \subsetneq L$. Choose $s \in L \setminus C$. Then $s \in L_\alpha$ for some $\alpha \in E$, and $C \subsetneq L_\alpha$, because $s \in L_\alpha \setminus C$ and the two lower halves are comparable by the trichotomy argument. Hence $\delta < \alpha$, and $\delta$ is not an upper bound of $E$.
 
 So $\gamma = \sup E$.
 </ProofBlock>
 
 <ExampleBlock title="A supremum computed">
-Let $E \defeq \{-1, -\tfrac12, -\tfrac13, \ldots\}$, the reals $(-1/n)^{*}$ for $n \in \mathbb{N}$. The lower half of $(-1/n)^{*}$ is $\{q \in \mathbb{Q} \mid q < -1/n\}$, and a rational lies in the union of these exactly when it is below $-1/n$ for some $n$ — which, by the Archimedean property of $\mathbb{Q}$, is exactly when it is negative. So the union is the set of negative rationals and $\sup E = 0$, which is what one would want and which is not a member of $E$.
+Let $E \defeq \{-1, -\tfrac12, -\tfrac13, \ldots\}$, the reals $(-1/n)^{*}$ for $n \in \mathbb{N}$. The lower half of $(-1/n)^{*}$ is $\{q \in \mathbb{Q} \mid q < -1/n\}$, and a rational lies in the union of these exactly when it is below $-1/n$ for some $n$, which by the Archimedean property of $\mathbb{Q}$ happens exactly when it is negative. So the union is the set of negative rationals and $\sup E = 0$, which is not a member of $E$.
 </ExampleBlock>
 
 <RemarkBlock title="Completeness">
-The property just proved is what is meant by calling $\mathbb{R}$ **complete**: the order has no gaps. $\mathbb{Q}$ fails it, and the failure is exactly the one the chapter opened with — the set of rationals with square below $2$ is non-empty and bounded above, and its least upper bound in $\mathbb{R}$ is the irrational cut $\sqrt 2$, so no rational can serve. Every later theorem in analysis rests on this one, directly or through something that does.
+The property just proved is what is meant by calling $\mathbb{R}$ **complete**: the order has no gaps. $\mathbb{Q}$ fails it, and the failure is the one the chapter opened with: the set of rationals with square below $2$ is non-empty and bounded above, and its least upper bound in $\mathbb{R}$ is the irrational cut $\sqrt 2$, so no rational can serve. The rest of analysis depends on this property.
 </RemarkBlock>
 
 <TheoremBlock title="Positive reals have square roots">
@@ -280,7 +280,7 @@ Let $y \in \mathbb{R}$ with $y > 0$ and let $n \in \mathbb{N}$. Then there is ex
 <DiscussionBlock>
 Uniqueness is the order alone: if $0 < x_1 < x_2$ then $x_1^n < x_2^n$, by multiplying the inequality by itself $n$ times, so distinct positive reals have distinct $n$-th powers.
 
-Existence is the least-upper-bound property doing the only thing it can do: name the set of candidates that fall short, and take its supremum. Put $E \defeq \{t > 0 \mid t^n < y\}$. It is non-empty and bounded above, so $x \defeq \sup E$ exists, and the claim is that $x^n = y$. Trichotomy leaves two ways to fail, and each is ruled out by moving a little: if $x^n < y$ then some $x + h$ with small positive $h$ still has $(x+h)^n < y$, putting a member of $E$ above the supremum; if $x^n > y$ then some $x - h$ is still an upper bound, contradicting leastness. Both estimates come from the same algebraic inequality, and this is the argument in which completeness first produces a number that no earlier chapter could name.
+For existence, take the supremum of the set of candidates that fall short. Put $E \defeq \{t > 0 \mid t^n < y\}$. It is non-empty and bounded above, so $x \defeq \sup E$ exists, and the claim is that $x^n = y$. Trichotomy leaves two ways to fail, and each is ruled out by moving a little: if $x^n < y$ then some $x + h$ with small positive $h$ still has $(x+h)^n < y$, putting a member of $E$ above the supremum; if $x^n > y$ then some $x - h$ is still an upper bound, contradicting leastness. Both estimates come from the same algebraic inequality, and here completeness first produces a number that no earlier chapter could.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -296,7 +296,7 @@ Trichotomy leaves $x^n = y$.
 </ProofBlock>
 
 <RemarkBlock title="Square roots at last">
-Taking $n = 2$ and $y = 2$ gives a real number whose square is $2$, and the cut named $\sqrt 2$ at the start of the chapter is it. That quantity is no longer a mysterious solution to an equation with no solution; it is a set of rationals, and the theorem that produced it used nothing but the order.
+Taking $n = 2$ and $y = 2$ gives a real number whose square is $2$, and the cut named $\sqrt 2$ at the start of the chapter is it. It is a set of rationals.
 </RemarkBlock>
 
 <TheoremBlock title="The reals are Archimedean">
@@ -304,7 +304,7 @@ Let $x, y \in \mathbb{R}$ with $x > 0$. Then there is $n \in \mathbb{N}$ with $n
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is an existence claim, and the way to get a natural number out of nothing is to suppose none exists and let completeness manufacture a contradiction. If no $n$ works then $y$ bounds the set $\{nx \mid n \in \mathbb{N}\}$ above, so that set has a supremum $\alpha$. Now $\alpha - x$ is strictly below $\alpha$, since $x$ is positive, so it fails to be an upper bound: some $mx$ exceeds it. But then $(m+1)x$ exceeds $\alpha$, and $(m+1)x$ is a member of the set — which no upper bound permits. The whole argument is that a supremum cannot be beaten by a single step of size $x$.
+The statement is an existence claim, so we suppose none exists and use completeness to get a contradiction. If no $n$ works then $y$ bounds the set $\{nx \mid n \in \mathbb{N}\}$ above, so that set has a supremum $\alpha$. Now $\alpha - x$ is strictly below $\alpha$, since $x$ is positive, so it fails to be an upper bound: some $mx$ exceeds it. But then $(m+1)x$ exceeds $\alpha$, and $(m+1)x$ is a member of the set, which no upper bound allows.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -318,7 +318,7 @@ Let $x, y \in \mathbb{R}$ with $x < y$. Then there is $p \in \mathbb{Q}$ with $x
 </TheoremBlock>
 
 <DiscussionBlock>
-We must land a fraction $m/n$ strictly inside the interval, and there are two things to choose. The denominator is chosen first and is chosen large: the Archimedean property gives $n$ with $n(y-x) > 1$, which says the gap between $nx$ and $ny$ exceeds $1$ — wide enough that an integer must fall inside it. The numerator is then the first integer above $nx$, which exists because the Archimedean property bounds $nx$ on both sides and the integers between those bounds are finite in number. That $m$ is above $nx$ by construction and below $ny$ because $m - 1 \leqslant nx$ and the gap exceeds $1$. Dividing by the positive $n$ finishes.
+We need a fraction $m/n$ strictly inside the interval, and there are two things to choose. The denominator is chosen first and is chosen large: the Archimedean property gives $n$ with $n(y-x) > 1$, which says the gap between $nx$ and $ny$ exceeds $1$, so an integer must lie inside it. The numerator is then the first integer above $nx$, which exists because the Archimedean property bounds $nx$ on both sides and the integers between those bounds are finite in number. That $m$ is above $nx$ by construction and below $ny$ because $m - 1 \leqslant nx$ and the gap exceeds $1$. Dividing by the positive $n$ finishes.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -338,13 +338,13 @@ Combining, $nx < m \leqslant 1 + nx < ny$, the last step because $ny - nx > 1$. 
 </ProofBlock>
 
 <RemarkBlock title="What density is for">
-Every real number has rationals arbitrarily close to it: given $x$ and a positive $\varepsilon$, the theorem applied to $x - \varepsilon < x$ produces a rational within $\varepsilon$ of $x$ below it. So $\mathbb{R}$ is not a wilderness with $\mathbb{Q}$ scattered thinly through it; the rationals reach everywhere, and every real number is approximated as closely as one likes by a quantity one can write down. That is what makes computing with real numbers possible at all.
+Every real number has rationals arbitrarily close to it: given $x$ and a positive $\varepsilon$, the theorem applied to $x - \varepsilon < x$ produces a rational within $\varepsilon$ of $x$ below it. So every real number can be approximated as closely as we like by rationals, which is what makes computing with real numbers possible.
 </RemarkBlock>
 
 ## Intervals and the Extended Reals
 
 <RemarkBlock title="Intervals">
-The [intervals](/courses/analysis-i/lesson-11#def-11-12) of the previous chapter were defined in an arbitrary ordered field, so they are already defined in $\mathbb{R}$ and need no restating: $(a,b)$, $[a,b]$, $[a,b)$ and $(a,b]$ are the sets cut out by the corresponding pair of inequalities, and the unbounded ones by a single inequality. The one thing worth adding is that in $\mathbb{R}$ they are never empty when $a < b$, which the proposition that [between any two elements lies a third](/courses/analysis-i/lesson-11#prop-11-20) already gives for every ordered field.
+The [intervals](/courses/analysis-i/lesson-11#def-11-12) of the previous chapter were defined in an arbitrary ordered field, so they are already defined in $\mathbb{R}$ and need no restating: $(a,b)$, $[a,b]$, $[a,b)$ and $(a,b]$ are the sets cut out by the corresponding pair of inequalities, and the unbounded ones by a single inequality. They are non-empty when $a < b$, by the proposition that [between any two elements lies a third](/courses/analysis-i/lesson-11#prop-11-20) in any ordered field.
 </RemarkBlock>
 
 <DefinitionBlock title="The extended real numbers">
@@ -359,13 +359,13 @@ with the order on $\mathbb{R}$ unchanged. One adopts the conventions $x + \infty
 </DefinitionBlock>
 
 <RemarkBlock title="Why the extension is not a field">
-No assignment of values to $\infty - \infty$ or $0 \cdot \infty$ makes $\overline{\mathbb{R}}$ a field, and the conventions above deliberately leave both undefined: $\infty$ has no additive inverse, so the group axioms fail at the first hurdle. What the extension buys is uniformity of statement. In $\overline{\mathbb{R}}$ *every* subset has a supremum, bounded or not — an unbounded set has supremum $\infty$ and the empty set has supremum $-\infty$ — so the least-upper-bound theorem loses its hypotheses. That is a convenience of language, not a strengthening: the theorem with hypotheses is what is being used underneath.
+No assignment of values to $\infty - \infty$ or $0 \cdot \infty$ makes $\overline{\mathbb{R}}$ a field, and the conventions above deliberately leave both undefined: $\infty$ has no additive inverse, so the group axioms fail. The extension makes some statements uniform. In $\overline{\mathbb{R}}$ *every* subset has a supremum, bounded or not (an unbounded set has supremum $\infty$ and the empty set has supremum $-\infty$), so the least-upper-bound theorem needs no hypotheses. This is only a convenience: the theorem with hypotheses is still what is used.
 </RemarkBlock>
 
 <RemarkBlock title="Where this leaves the book">
-Every object the course set out to build now exists. The empty set gave the natural numbers, cancellation gave the integers, the absence of zero divisors gave the rationals, and the gaps in the order of $\mathbb{Q}$ have now given $\mathbb{R}$ — a complete ordered field, in which every positive element has roots of every order. The construction that the [chapter on the rationals](/courses/analysis-i/lesson-11#def-11-16) could only apply to $\mathbb{Q}$, adjoining a square root of $-1$, may now be applied to $\mathbb{R}$: since $a^2 + b^2 = 0$ forces $a = b = 0$ in an ordered field, the theorem there gives the field $\mathbb{C}$ of complex numbers, with $|c| \defeq \sqrt{c\overline{c}}$ a genuine valuation because square roots now exist. What comes next — limits, continuity, differentiation — uses the least-upper-bound property and almost nothing else about how $\mathbb{R}$ was made.
+All the number systems the course set out to build now exist. The empty set gave the natural numbers, cancellation gave the integers, the absence of zero divisors gave the rationals, and the gaps in the order of $\mathbb{Q}$ have now given $\mathbb{R}$, a complete ordered field, in which every positive element has roots of every order. The construction that the [chapter on the rationals](/courses/analysis-i/lesson-11#def-11-16) could only apply to $\mathbb{Q}$, adjoining a square root of $-1$, may now be applied to $\mathbb{R}$: since $a^2 + b^2 = 0$ forces $a = b = 0$ in an ordered field, the theorem there gives the field $\mathbb{C}$ of complex numbers, with $|c| \defeq \sqrt{c\overline{c}}$ a valuation because square roots now exist. What comes next (limits, continuity, differentiation) uses the least-upper-bound property and almost nothing else about how $\mathbb{R}$ was made.
 
-That last point is worth taking seriously, because cuts are not the only route. The other standard construction defines a real number as a Cauchy sequence of rationals, with two sequences identified when their difference tends to zero — the same quotient-by-an-equivalence move used for the integers and the rationals, rather than the order-theoretic move used here. It produces a complete ordered field too, and any two complete ordered fields are isomorphic, so the two constructions give the same object under different descriptions. The analysis course builds it the second way; this chapter builds it the first, because cuts need nothing but the order and so can be given before limits exist.
+Cuts are not the only construction. The other standard construction defines a real number as a Cauchy sequence of rationals, with two sequences identified when their difference tends to zero. This is the same quotient construction used for the integers and the rationals, rather than the order-theoretic one used here. It produces a complete ordered field too, and any two complete ordered fields are isomorphic, so the two constructions give the same object under different descriptions. The analysis course builds it the second way; this chapter builds it the first, because cuts need nothing but the order and so can be given before limits exist.
 </RemarkBlock>
 
 <ProblemBlock>
@@ -391,7 +391,7 @@ Show that a descending chain of closed bounded intervals $I_1 \supset I_2 \supse
 
 ## Problems
 
-The induction of the [chapter on the natural numbers](/courses/analysis-i/lesson-5) could only be set on the objects that chapter had built. The problems below are the ones it had to leave until now.
+The induction of the [chapter on the natural numbers](/courses/analysis-i/lesson-5) could only be applied to the objects that chapter had built. The problems below needed the real numbers.
 
 <ProblemBlock>
 Let $a_1, a_2, a_3, \ldots$ be positive reals with $a_n \leqslant c\,a_{n-1}$ for every $n \geqslant 2$, where $c$ is a fixed positive number. With $c^0 \defeq 1$ and $c^{r+1} \defeq c^r \cdot c$, prove that $a_n \leqslant a_1 c^{\,n-1}$ for every $n \in \mathbb{N}$.

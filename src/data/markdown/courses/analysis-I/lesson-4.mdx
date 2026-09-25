@@ -118,7 +118,7 @@ For objects $a$ and $b$, $(a, b) = (b, a)$ if and only if $a = b$.
 If $(a, b) = (b, a)$, then <Ref to="prop-4-1" /> gives $a = b$ by comparing first coordinates. Conversely, if $a = b$, then $(a, b) = (a, a) = (b, a)$.
 </ProofBlock>
 
-Kuratowski's is not the only set that will serve. A shorter candidate suggests itself, and the next problem asks what it costs.
+Kuratowski's is not the only possible choice, and the next problem looks at a shorter one.
 
 <ProblemBlock>
 Some authors define the ordered pair by the shorter set
@@ -158,7 +158,7 @@ Let $A$ and $B$ be sets, let $a \in A$ and $b \in B$. Then $(a, b) \in \mathcal{
 </PropositionBlock>
 
 <DiscussionBlock>
-An ordered pair is a set of two sets, so it sits two power sets up from whatever holds its coordinates, and the set holding both coordinates is $A \cup B$. The work is to climb that ladder one rung at a time: show each of $\{a\}$ and $\{a, b\}$ is a subset of $A \cup B$, which puts both in $\mathcal{P}(A \cup B)$, and then that having both as elements makes $(a, b)$ a subset of $\mathcal{P}(A \cup B)$, which is what membership in the next power set asks for.
+An ordered pair is a set of two sets, so it sits two power sets up from whatever holds its coordinates, and the set holding both coordinates is $A \cup B$. We go up one power set at a time: show each of $\{a\}$ and $\{a, b\}$ is a subset of $A \cup B$, which puts both in $\mathcal{P}(A \cup B)$, and then that having both as elements makes $(a, b)$ a subset of $\mathcal{P}(A \cup B)$, which is what membership in the next power set asks for.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -202,7 +202,7 @@ Order matters, and in general $S \times T \neq T \times S$. With $S = \{1, 2\}$ 
 For any set $S$, both $S \times \emptyset$ and $\emptyset \times S$ are empty. A pair in $S \times \emptyset$ would need its second coordinate from $\emptyset$, which has nothing to give; through the dictionary, $\bigl((s, t) \in S \times \emptyset\bigr) \equiv (s \in S) \land \bot \equiv \bot$.
 </ExampleBlock>
 
-Products of three or more sets work the same way, $S \times T \times R$ collecting the triples $(s, t, r)$ with $s \in S$, $t \in T$ and $r \in R$, and so on upwards. There is a wrinkle in that, and it is worth seeing before we lean on the notation.
+Products of three or more sets work the same way, $S \times T \times R$ collecting the triples $(s, t, r)$ with $s \in S$, $t \in T$ and $r \in R$, and so on upwards. There is a subtlety here.
 
 <RemarkBlock title="Order of operations">
 The definition takes two sets at a time, so for three sets there are two readings, and they are not the same set. Applying it twice, the elements of $A \times (B \times C)$ are the pairs $\bigl(x, (y, z)\bigr)$, which unfold to
@@ -232,14 +232,14 @@ We said that $S \times T \neq T \times S$ in general. Find every case in which t
 
 ## Indexed Families
 
-A bag of sets is awkward to work with, since we keep having to point at its members. Giving each set a label fixes that: every member becomes addressable, and the labels do the organising from then on.
+It is often convenient to give each set in a collection a label.
 
 <DefinitionBlock title="Indexed family">
 Let $I$ be a set. An **indexed family** consists of one object $x_i$ for each $i \in I$, and is written $\{x_i\}_{i \in I}$. The set $I$ is the **index set** and $i$ is an **index**. Different indices may label the same object.
 </DefinitionBlock>
 
 <ExampleBlock>
-Let $A$, $C$ and $D$ be sets, take $I = \{1, 2, 3, 4\}$, and declare $B_1 \defeq A$, $B_2 \defeq C$, $B_3 \defeq A$ and $B_4 \defeq D$. The family $\{B_i\}_{i \in I}$ has four entries, and the coincidence $B_1 = B_3$ erases neither of them: the labels $1$ and $3$ know themselves apart even when the objects they carry do not. The braces in the notation are a convention, since what we are holding is an assignment of an object to each index, and that assignment remembers what the plain set of members, $\{A, C, D\}$, has already forgotten.
+Let $A$, $C$ and $D$ be sets, take $I = \{1, 2, 3, 4\}$, and declare $B_1 \defeq A$, $B_2 \defeq C$, $B_3 \defeq A$ and $B_4 \defeq D$. The family $\{B_i\}_{i \in I}$ has four entries, and the equality $B_1 = B_3$ removes neither of them: the labels $1$ and $3$ are different even though the sets they label are equal. The braces in the notation are a convention, since what we are holding is an assignment of an object to each index, and that assignment records more than the plain set of members $\{A, C, D\}$, which does not record that $A$ occurs twice.
 </ExampleBlock>
 
 <DefinitionBlock title="Indexed unions and intersections">
@@ -266,7 +266,7 @@ x \notin \bigcap_{i \in I} A_i \iff \exists i \in I\,(x \notin A_i),
 x \notin \bigcup_{i \in I} A_i \iff \forall i \in I\,(x \notin A_i).
 $$
 
-An $x$ is kept out of the intersection by a single refusing set, but kept out of the union only when every set refuses it.
+So $x$ is outside the intersection if it misses a single $A_i$, but outside the union only if it misses every $A_i$.
 
 <ProblemBlock title="Informal">
 Let $I = \{1, 2, 3, 4\}$ and let $A_i$ be the set of whole numbers $m$ with $i \leqslant m \leqslant 2i$. Determine $\bigcup_{i \in I} A_i$ and $\bigcap_{i \in I} A_i$.
@@ -292,7 +292,7 @@ Let $A$ be a set and let $\{B_i\}_{i \in I}$ be an indexed family of sets with $
 </PropositionBlock>
 
 <DiscussionBlock>
-Both are equalities of sets, so we compare membership on the two sides, and each comparison admits two readings. Elementwise, an element of $A \setminus \bigcap_{i \in I} B_i$ sits in $A$ and misses some $B_j$, so it sits in $A \setminus B_j$ and hence in the union of the differences; conversely, belonging to one difference $A \setminus B_j$ already keeps the element out of the intersection. The second identity is the same pair of thoughts with "some" replaced by "every". The logical route says this through the dictionary: the definition turns membership in the intersection into a universal quantifier and membership in the union into an existential one, the negation rules swap $\forall$ for $\exists$ and back, and the exchange laws of the problem above push the fixed condition $x \in A$ through the quantifier.
+Both are equalities of sets, so we compare membership on the two sides, and each comparison admits two readings. Elementwise, an element of $A \setminus \bigcap_{i \in I} B_i$ sits in $A$ and misses some $B_j$, so it sits in $A \setminus B_j$ and hence in the union of the differences; conversely, belonging to one difference $A \setminus B_j$ already keeps the element out of the intersection. The second identity is the same argument with "some" replaced by "every". The logical route says this through the dictionary: the definition turns membership in the intersection into a universal quantifier and membership in the union into an existential one, the negation rules swap $\forall$ for $\exists$ and back, and the exchange laws of the problem above push the fixed condition $x \in A$ through the quantifier.
 </DiscussionBlock>
 
 <ProofBlock title="Proof (element style)">
@@ -404,10 +404,10 @@ Let $S \subset T$. The **inclusion map** $\iota : S \to T$ is defined by $\iota(
 </DefinitionBlock>
 
 <ExampleBlock>
-There is a function from $\emptyset$ to any set $B$, namely the empty set of pairs. Neither requirement can find an element of $\emptyset$ on which to fail, so both hold vacuously. It is a dull function, but a function all the same, and we shall see below that it is the only one from $\emptyset$ to $B$.
+There is a function from $\emptyset$ to any set $B$, namely the empty set of pairs. Neither requirement can find an element of $\emptyset$ on which to fail, so both hold vacuously. We shall see below that it is the only one from $\emptyset$ to $B$.
 </ExampleBlock>
 
-When the domain and codomain are sets of real numbers we can plot the pairs of $f \subset A \times B$ in the Cartesian plane to draw its graph; for $q(x) = x^2$ this yields the familiar parabola. An arbitrary domain might admit no geometric picture, but the underlying set of pairs remains. Read this way the three named maps become shapes: the identity on $S$ is the diagonal, since it pairs each $x$ with itself, and a constant map is a horizontal line.
+When the domain and codomain are sets of real numbers we can plot the pairs of $f \subset A \times B$ in the Cartesian plane to draw its graph; for $q(x) = x^2$ this yields the familiar parabola. An arbitrary domain might admit no geometric picture, but the underlying set of pairs remains. Drawn this way, the identity on $S$ is the diagonal, since it pairs each $x$ with itself, and a constant map is a horizontal line.
 
 <PropositionBlock title="Equality of functions">
 Functions $f$ and $g$ are equal if and only if they have the same domain and $f(x) = g(x)$ for every $x$ in it.
@@ -897,14 +897,14 @@ Let $f : A \to B$ and $g : B \to A$. Prove that $g \circ f = \mathrm{id}_A$ forc
 Let $f : A \to B$ and $g : B \to A$ be functions. The function $g$ is a **left inverse** of $f$ if $g \circ f = \mathrm{id}_A$, and a **right inverse** of $f$ if $f \circ g = \mathrm{id}_B$. When it is both, it is an inverse in the earlier sense.
 </DefinitionBlock>
 
-The names record the side on which $g$ sits in the composite. The last problem above gave the two implications that come for free: a left inverse makes $f$ injective, and a right inverse makes $f$ surjective. What the two halves achieve together is the next theorem.
+The names record the side on which $g$ sits in the composite. The last problem above gave two implications: a left inverse makes $f$ injective, and a right inverse makes $f$ surjective. The next theorem combines them.
 
 <TheoremBlock title="Bijections via one-sided inverses">
 Let $f : A \to B$ be a function. Then $f$ is bijective if and only if it has both a left inverse and a right inverse; when both exist they coincide, and their common value is $f^{-1}$.
 </TheoremBlock>
 
 <DiscussionBlock>
-One direction is free: a bijection has $f^{-1}$, which is a left and a right inverse by definition. For the other, the left inverse gives injectivity and the right inverse gives surjectivity, so $f$ is bijective and $f^{-1}$ exists. To identify the one-sided inverses with each other we evaluate the triple composite $g_l \circ f \circ g_r$ in its two groupings: associativity and the identity laws collapse the middle pair either way, leaving $g_l = g_r$. The same calculation with $f^{-1}$ in place of either names their common value.
+One direction is immediate: a bijection has $f^{-1}$, which is a left and a right inverse by definition. For the other, the left inverse gives injectivity and the right inverse gives surjectivity, so $f$ is bijective and $f^{-1}$ exists. To identify the one-sided inverses with each other we evaluate the triple composite $g_l \circ f \circ g_r$ in its two groupings: associativity and the identity laws collapse the middle pair either way, leaving $g_l = g_r$. The same calculation with $f^{-1}$ in place of either names their common value.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -936,7 +936,7 @@ Suppose first that $g \circ f = \mathrm{id}_A$. If $f(x_1) = f(x_2)$, then $x_1 
 Conversely, assume $f$ is injective. By <Ref to="prop-4-8" /> the function from $A$ to $f(A)$ with the same pairs is bijective; let $h : f(A) \to A$ be its inverse, which exists by <Ref to="thm-4-3" />. Fix $x_0 \in A$, which we may do since $A$ is non-empty, and define $g : B \to A$ by $g(y) \defeq h(y)$ for $y \in f(A)$ and $g(y) \defeq x_0$ for $y \in B \setminus f(A)$. For every $x \in A$ the point $f(x)$ lies in $f(A)$ and $h(f(x)) = x$, so $g(f(x)) = x$ and $g \circ f = \mathrm{id}_A$.
 </ProofBlock>
 
-Surjections sit at the other end, and their story is not symmetric. A right inverse forces surjectivity, as we have seen; the converse, that every surjection has a right inverse, is a claim of a different kind. A right inverse must choose, for every $y \in B$ at once, one element of $f^{-1}(\{y\})$, and when $B$ is infinite nothing among our axioms says such a simultaneous choice can be made. That missing licence is the axiom of choice.
+For surjections the situation is different. A right inverse forces surjectivity, as we have seen; the converse, that every surjection has a right inverse, is a claim of a different kind. A right inverse must choose, for every $y \in B$ at once, one element of $f^{-1}(\{y\})$, and when $B$ is infinite nothing among our axioms says such a simultaneous choice can be made. That is what the axiom of choice provides.
 
 <ProblemBlock>
 Let $A$ be non-empty and $f : A \to B$ injective. Show that any two left inverses of $f$ agree on $f(A)$. For the inclusion map from $\{1, 2\}$ to $\{1, 2, 3\}$, exhibit two left inverses and say where they differ.
@@ -947,7 +947,7 @@ Let $A$ be non-empty and $f : A \to B$ injective. Show that any two left inverse
 With functions in hand we can take the product of an arbitrary collection of sets, not just two. First, the informal indexed family of the earlier section can now be said properly.
 
 <RemarkBlock>
-An indexed family $\{A_\alpha\}_{\alpha \in I}$ of subsets of a set $A$ is formally a function $\varphi : I \to \mathcal{P}(A)$, with $A_\alpha \defeq \varphi(\alpha)$. It is the function itself, not its range: the range is the plain set of members, which is what the earlier example saw forgetting the labels, while $\varphi$ remembers which member sits at which index. Since $\varphi$ is a subset of $I \times \mathcal{P}(A)$, it is a set by the axioms of the last chapter, and that is why we ask that all the $A_\alpha$ be subsets of one set $A$.
+An indexed family $\{A_\alpha\}_{\alpha \in I}$ of subsets of a set $A$ is formally a function $\varphi : I \to \mathcal{P}(A)$, with $A_\alpha \defeq \varphi(\alpha)$. It is the function itself, not its range: the range is the plain set of members, which forgets the labels, as in the earlier example, while $\varphi$ remembers which member sits at which index. Since $\varphi$ is a subset of $I \times \mathcal{P}(A)$, it is a set by the axioms of the last chapter, and that is why we ask that all the $A_\alpha$ be subsets of one set $A$.
 </RemarkBlock>
 
 <DefinitionBlock title="General Cartesian product">
@@ -1004,7 +1004,7 @@ Let $S$ be a set.
 2. Deduce that there is no bijection from $S$ to $\mathcal{P}(S)$, and decide whether there can be a surjection from $\mathcal{P}(S)$ to $S$.
 </ProblemBlock>
 
-The product of two non-empty sets is non-empty, witnessed by any pair $(x, y)$ with $x \in A$ and $y \in B$, and the same argument covers three sets, four, and any collection we can write out in full. A perplexing issue arises once $I$ is infinite, where the argument fails for the reason we met in the last chapter: we have no way to string an unspecified number of such choices together. Closing that gap takes another axiom.
+The product of two non-empty sets is non-empty, witnessed by any pair $(x, y)$ with $x \in A$ and $y \in B$, and the same argument covers three sets, four, and any collection we can write out in full. Once $I$ is infinite the argument fails for the reason we met in the last chapter: we have no way to string an unspecified number of such choices together. Closing that gap takes another axiom.
 
 ### The Axiom of Choice
 
@@ -1012,7 +1012,7 @@ The product of two non-empty sets is non-empty, witnessed by any pair $(x, y)$ w
 Let $I$ be a non-empty set and let $\{A_\alpha\}_{\alpha \in I}$ be an indexed family of sets with $A_\alpha \neq \emptyset$ for every $\alpha \in I$. Then there exists a function $f : I \to \bigcup_{\alpha \in I} A_\alpha$ with $\operatorname{dom} f = I$ and $f(\alpha) \in A_\alpha$ for every $\alpha \in I$. Equivalently, a non-empty family of non-empty sets has non-empty product.
 </AxiomBlock>
 
-Such an $f$ is a **choice function** for the family. The quantifier order is the whole content: the hypothesis grants each set an element of its own, while the conclusion assembles one selection from every set into a single function.
+Such an $f$ is a **choice function** for the family. The point is the order of the quantifiers: the hypothesis grants each set an element of its own, while the conclusion assembles one selection from every set into a single function.
 
 <RemarkBlock>
 The axiom is independent of the others, in the sense that neither it nor its negation follows from them. In sets carrying some structure a distinguished element can often be picked out constructively, and no axiom is needed; the axiom supplies one in full generality, where no rule for choosing is available. Mathematicians find it rather less comfortable than the rest, so it is good practice, which we will follow, to say plainly whenever it is used.
@@ -1023,7 +1023,7 @@ Let $f : A \to B$ be surjective. Then $f$ has a right inverse $g : B \to A$.
 </TheoremBlock>
 
 <DiscussionBlock>
-Surjectivity says, through <Ref to="prop-4-6" />, that every point preimage $f^{-1}(\{y\})$ is non-empty. That is exactly the hypothesis of the axiom of choice applied to the family of point preimages indexed by $B$, and what the axiom returns is a function $\varphi$ picking one element out of each. The union of the point preimages is $A$, and $\varphi(y) \in f^{-1}(\{y\})$ says precisely that $f(\varphi(y)) = y$, which is the right-inverse identity. The axiom is doing real work: each preimage alone has an element, and the theorem needs one choice per preimage assembled into a single map.
+Surjectivity says, through <Ref to="prop-4-6" />, that every point preimage $f^{-1}(\{y\})$ is non-empty. That is exactly the hypothesis of the axiom of choice applied to the family of point preimages indexed by $B$, and what the axiom returns is a function $\varphi$ picking one element out of each. The union of the point preimages is $A$, and $\varphi(y) \in f^{-1}(\{y\})$ says precisely that $f(\varphi(y)) = y$, which is the right-inverse identity. The axiom is needed here: each preimage alone has an element, and the theorem needs one choice per preimage assembled into a single map.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1573,14 +1573,14 @@ The intersection applied at one index.
 `use` supplies the index; what remains is that the index is one of ours and that $x$ lies in its set.
 </LeanExample>
 
-An object kept out of an intersection is refused by some one set, but the index doing the refusing is not handed to us: all we hold is that no index can be a witness. Getting the index out is the classical step, and `by_contra` twice is what does it.
+An object outside an intersection misses some set, but we are not given its index: all we hold is that no index can be a witness. Getting the index out is the classical step, and `by_contra` twice is what does it.
 
 <LeanExample
   lesson={4}
   statement={`example (I x : Obj) (B : Obj → Obj) (h : x ∉ ⋂ i ∈ I, B i) :\n    ∃ i : Obj, i ∈ I ∧ x ∉ B i := by`}
   template={`  by_contra hc\n  apply h\n  intro i hi\n  by_contra hb\n  apply hc\n  use i\n  exact ⟨hi, hb⟩`}
 >
-The first `by_contra` denies the index we want; the second turns that denial into membership at every index, which is what the hypothesis refuses.
+The first `by_contra` denies the index we want; the second turns that denial into membership at every index, which contradicts the hypothesis.
 </LeanExample>
 
 <LeanExercise lesson={4} statement={`example (I A : Obj) (B : Obj → Obj) :\n    A ⊆ (⋂ i ∈ I, B i) ↔ ∀ i : Obj, i ∈ I → A ⊆ B i := by`}>
@@ -1615,14 +1615,14 @@ For a map `f : Obj → Obj`, the image and preimage of a set are `f '' S` and `f
 The witness is the point itself, and the equation it has to satisfy is an identity.
 </LeanExample>
 
-The preimage passes membership straight through to $f x$, and that is the whole of why it preserves the operations: both sides of each law are the same statement about $f x$.
+The preimage passes membership straight through to $f x$, which is why it preserves the operations: both sides of each law are the same statement about $f x$.
 
 <LeanExample
   lesson={4}
   statement={`example (f : Obj → Obj) (U V : Obj) : f ⁻¹' (U ∩ V) = f ⁻¹' U ∩ f ⁻¹' V := by`}
   template={`  apply Set.ext\n  intro x\n  exact Iff.rfl`}
 >
-Part three of <Ref to="prop-4-5" />, which the criterion settles outright.
+Part three of <Ref to="prop-4-5" />, which follows from the criterion.
 </LeanExample>
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) (S T : Obj) : f '' (S ∪ T) = f '' S ∪ f '' T := by`}>
@@ -1662,7 +1662,7 @@ A right inverse makes it surjective.
 </LeanExercise>
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) (S T : Obj) :\n    Injective f → f '' (S ∩ T) = f '' S ∩ f '' T := by`}>
-Images preserve intersections when, and only when, nothing is glued together on the way.
+Images preserve intersections exactly when the map is injective.
 </LeanExercise>
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) (S : Obj) : Injective f → f ⁻¹' (f '' S) = S := by`}>
@@ -1682,7 +1682,7 @@ Injectivity closes the gap.
 </LeanExercise>
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) : (∀ S : Obj, f ⁻¹' (f '' S) = S) → Injective f := by`}>
-The converse of the exercise three above: nothing but an injection returns every set unchanged.
+The converse of the exercise three above: only an injection returns every set unchanged.
 </LeanExercise>
 
 <LeanExercise lesson={4} statement={`example (f : Obj → Obj) : (∀ U : Obj, f '' (f ⁻¹' U) = U) → Surjective f := by`}>

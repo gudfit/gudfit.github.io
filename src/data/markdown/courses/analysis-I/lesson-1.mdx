@@ -26,14 +26,14 @@ import RemarkBlock from "../../../../components/mdx/RemarkBlock.astro";
 
 # Symbols, Logic and Language
 
-Logic is the language of mathematics. It restricts our focus to statements that are definitively true or false, thereby making human language precise. This formalisation resolves inherent ambiguities when interpreting natural expressions such as "if ... then," "or," and "and."
+Logic is the language of mathematics. It deals with statements that are either true or false, and it fixes the meaning of expressions that are ambiguous in ordinary language, such as "if ... then," "or," and "and."
 
-Early Greek philosophers, notably Aristotle and Chrysippus, laid the initial formal foundations but frequently struggled with the precise boundaries of semantics. It was not until the work of modern mathematicians such as Leibniz (1666), Boole (1847) and De Morgan (1847) that propositional logic was formalised.
+Early Greek philosophers, notably Aristotle and Chrysippus, laid the initial formal foundations but did not make its semantics precise. It was not until the work of modern mathematicians such as Leibniz (1666), Boole (1847) and De Morgan (1847) that propositional logic was formalised.
 
-This development introduced the core architecture of modern mathematics: formal languages, variables, operators, axioms, logical inference and proof. 
+This work introduced formal languages, variables, operators, axioms, logical inference and proof in the form used today. 
 ## Syntax and Semantics
 
-Because logic is the formal language of mathematics, it possesses two fundamental aspects. The grammatical rules governing how symbols may be validly composed dictate its **syntax**, while the meaning behind a particular arrangement of those symbols is its **semantics**.
+Because logic is the formal language of mathematics, it has two aspects. The rules for how symbols may be combined are its **syntax**, while the meaning behind a particular arrangement of those symbols is its **semantics**.
 
 In mathematics, we refer to objects by giving them names. A variable is a symbol that stands in for an object that has not yet been specified. We assign a name to a particular object using the assignment operator $\defeq$. For example, writing $x \defeq 5$ assigns the value $5$ to the variable $x$. We can similarly define the golden ratio as 
 $$
@@ -137,13 +137,13 @@ For example, "5 is a prime number" is an atomic statement. Conversely, "5 is a p
 We traditionally express these base components using propositional variables, denoted by lowercase letters such as $p, q, r, s$.
 </RemarkBlock>
 
-By combining atomic statements into more complex structures, we can construct rigorous arguments in which certain statements support another, leading to the core mechanism of mathematics: proof.
+By combining atomic statements into more complex structures, we can construct arguments in which some statements support another. Such an argument is a proof.
 
 <DefinitionBlock title="Proof">
 A proof of a proposition is a verified logical argument demonstrating its truth. It must begin from known or assumed truths, proceed via agreed-upon valid logical steps, and be entirely verifiable by a knowledgeable reader.
 </DefinitionBlock>
 
-As we build this mathematical architecture, the results we prove will be categorised by their structural role and intended usage:
+The results we prove are labelled by their role:
 * *Proposition:* In addition to its logical meaning above, "proposition" is also commonly used as a label for a proved result, usually one of lesser or supporting importance than a theorem.
 * *Theorem:* A significant mathematical result.
 * *Corollary:* A result that follows as an immediate logical consequence of a theorem or proposition.
@@ -313,7 +313,6 @@ Consider the unparenthesised propositional formula $\neg p \lor q \to r \land p$
 
 # The Structure of Proof Systems
 
-Having established a language of propositions, connectives, and truth tables, the natural question is: what can we actually *do* with all of this?
 
 Although truth tables answer individual questions, they have several problems, one being that brute-force enumeration of every possible assignment scales poorly: a formula with $n$ atomic variables needs $2^n$ rows (quite obvious to see). Another, more fundamental, problem is that a truth table tells us *that* something is true without revealing *why* it is true, or how its truth connects to anything else. To patch this, we build what is called a *proof system*. 
 
@@ -323,10 +322,10 @@ To achieve this, the system operates on two fundamental objects: statements (fin
 1. *Semantics (Truth):* A rule determining whether a given statement is true or false (the previous section used truth tables).
 2. *Verification (Syntax):* A procedure that decides if a specific string constitutes a valid proof for a given statement. This verification must be **efficiently** computable; a proof whose validity cannot be checked in reasonable time is useless.
 
-The ultimate goal of a proof system is to align these two sides -- ensuring that syntactic provability mirrors semantic truth. We measure this alignment through two key properties: *Soundness:*  If a statement has a valid proof, it is true (no false statement possesses a valid proof) and *Completeness:*  If a statement is true, a valid proof for it exists.
+A proof system should make the provable statements and the true statements coincide, which is expressed by two properties: *Soundness:*  If a statement has a valid proof, it is true (no false statement possesses a valid proof) and *Completeness:*  If a statement is true, a valid proof for it exists.
 
 <RemarkBlock title="On Computational Efficiency">
-In contrast to truth tables, verifying a formal proof requires only line-by-line pattern matching against inference rules, taking time proportional to the length of the proof itself. This fundamental asymmetry (that verifying a proof is computationally cheap even if finding one is hard) is the cornerstone of modern logic and computational complexity theory.
+In contrast to truth tables, verifying a formal proof requires only line-by-line pattern matching against inference rules, taking time proportional to the length of the proof itself. Verifying a proof is cheap even when finding one is hard, and this asymmetry is central to computational complexity theory.
 </RemarkBlock>
 <ExampleBlock title="Primality">
 Consider statements of the form "The integer $n$ is composite."
@@ -360,7 +359,7 @@ A proposition is **satisfiable** if there exists at least one assignment under w
 The proposition $p \lor \neg p$ is a tautology (by the principle of bivalence, one of $p$ or $\neg p$ must hold). The proposition $p \land \neg p$ is a contradiction. The bare variable $p$ is a contingency.
 </ExampleBlock>
 
-To establish that a proposition is satisfiable, a single witness assignment suffices. To establish that it is unsatisfiable, one must check every assignment, which is precisely the expensive enumeration that motivates the algebraic approach developed below.
+To establish that a proposition is satisfiable, a single witness assignment suffices. To establish that it is unsatisfiable, one must check every assignment, which is the expensive enumeration that the algebraic approach below avoids.
 
 <ProblemBlock>
 Determine the satisfiability of $(p \lor q \lor r) \land (\neg p \lor \neg q \lor \neg r)$. If satisfiable, provide a witness assignment. If unsatisfiable, justify your answer.
@@ -388,7 +387,7 @@ p & q & r & \neg(p \land q) \lor \neg(p \land r) \lor \neg(q \land r) & \neg(p \
 \end{array}
 $$
 
-The two formulas agree on every row. This phenomenon deserves a name.
+The two formulas agree on every row.
 
 <DefinitionBlock title="Logical Equivalence">
 Let $p$ and $q$ be statements built from the same simpler statements using $\neg$, $\land$ and $\lor$. They are **logically equivalent**, written $p \equiv q$, if every assignment of truth values to those simpler statements gives $p$ and $q$ the same value.
@@ -478,7 +477,7 @@ The final column is $\top$ in every row, so the formula is a tautology. Similarl
 
 $$\begin{array}{ccc|cc|c|c|c} p & q & r & p \leftrightarrow q & q \leftrightarrow r & (p \leftrightarrow q) \land (q \leftrightarrow r) & p \leftrightarrow r & \bigl((p \leftrightarrow q) \land (q \leftrightarrow r)\bigr) \to (p \leftrightarrow r) \\ \hline \top & \top & \top & \top & \top & \top & \top & \top \\ \top & \top & \bot & \top & \bot & \bot & \bot & \top \\ \top & \bot & \top & \bot & \bot & \bot & \top & \top \\ \top & \bot & \bot & \bot & \top & \bot & \bot & \top \\ \bot & \top & \top & \bot & \top & \bot & \bot & \top \\ \bot & \top & \bot & \bot & \bot & \bot & \top & \top \\ \bot & \bot & \top & \top & \bot & \bot & \bot & \top \\ \bot & \bot & \bot & \top & \top & \top & \top & \top \end{array}$$
 
-By the truth table, the transitivity of equivalence is likewise a tautology, fully justifying the chain-of-equivalences method. This method is vastly more efficient than truth tables for complex formulas (as we see below), though it requires algebraic ingenuity rather than mechanical enumeration.
+By the truth table, the transitivity of equivalence is likewise a tautology, fully justifying the chain-of-equivalences method. For complex formulas this is much shorter than a truth table (as we see below), though it needs some ingenuity rather than mechanical enumeration.
 
 ### Fundamental Theorems
 
@@ -487,7 +486,7 @@ For any propositions $p$ and $q$, if $p \land q \equiv \bot$ and $p \lor q \equi
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is a conditional whose hypothesis is a pair of equivalences and whose conclusion is a third, so we assume both hypotheses and must produce $\neg p \equiv q$. Two expressions are shown equivalent by reducing each to a common third, and the expression to aim at is forced by what the hypotheses can be used on: each is an equivalence with $\top$ or $\bot$ on one side, so each is usable only where a $\top$ or a $\bot$ has first been manufactured. Identity manufactures the $\top$, Complement manufactures the $\bot$, and Distributivity is what brings $p$ and $q$ into contact so that the hypotheses can be applied at all. Both reductions land on $\neg p \land q$, and transitivity of equivalence closes the argument.
+The statement is a conditional whose hypothesis is a pair of equivalences and whose conclusion is a third, so we assume both hypotheses and show that $\neg p$ and $q$ both reduce to $\neg p \land q$. Each hypothesis is an equivalence with $\top$ or $\bot$ on one side, so it can be used only after a $\top$ or a $\bot$ has been introduced: Identity introduces the $\top$, Complement the $\bot$, and Distributivity combines $p$ and $q$ so that the hypotheses apply. Transitivity of equivalence then gives $\neg p \equiv q$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -527,7 +526,7 @@ Both $\neg p$ and $q$ equal $\neg p \land q$, hence $\neg p \equiv q$.
 The symbol $\blacksquare$ at the end of a proof is a modern substitute for the traditional Q.E.D., an initialism for the Latin phrase *quod erat demonstrandum*, meaning "what was to be shown."
 </RemarkBlock>
 
-This theorem is the engine behind nearly every derivation that follows. It tells us that if something behaves like a complement (annihilates under $\land$, completes under $\lor$), then it *is* the complement. We now put it to work.
+The theorem says that anything that behaves like a complement, giving $\bot$ under $\land$ and $\top$ under $\lor$, is the complement. Most of the derivations below use it.
 
 <CorollaryBlock>
 $\top \equiv \neg \bot$ and $\bot \equiv \neg \top$.
@@ -571,7 +570,7 @@ For any proposition $p$, $p \equiv \neg \neg p$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The claim is that $p$ is the complement of $\neg p$, and uniqueness of complements is exactly the tool for such a claim: it says that anything behaving like a complement is one. So rather than manipulating $\neg\neg p$ at all, we check the two behavioural conditions for the pair $\neg p$ and $p$ — that they meet in $\bot$ and cover in $\top$ — and let the theorem name the result. Both conditions are the Complement axiom with its two sides commuted.
+The claim is that $p$ is the complement of $\neg p$, so we use uniqueness of complements: we check that $\neg p \land p \equiv \bot$ and $\neg p \lor p \equiv \top$, and the theorem gives the result. Both conditions are the Complement axiom with its two sides commuted.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -583,7 +582,7 @@ For any proposition $p$, $p \land p \equiv p$ and $p \lor p \equiv p$.
 </TheoremBlock>
 
 <DiscussionBlock>
-Two equivalences of the same shape, each proved by a chain of rewritings from the left side down to $p$. Neither can start by simplifying, since $p \land p$ offers nothing to simplify; so each begins by *complicating*, adjoining a $\bot$ or a $\top$ by Identity, which is the standard opening when the axioms available all describe how $\top$ and $\bot$ behave. Complement then turns that constant into $p \land \neg p$ or $p \lor \neg p$, Distributivity factors the repeated $p$ out, and Complement and Identity clear the debris. The second case is the first with $\land$ and $\lor$ exchanged throughout, which the duality of the axioms permits.
+Each equivalence is proved by a chain of rewritings from the left side down to $p$. Since $p \land p$ cannot be simplified directly, the chain begins by adjoining a $\bot$ or a $\top$ by Identity. Complement turns that constant into $p \land \neg p$ or $p \lor \neg p$, Distributivity factors out the repeated $p$, and Complement and Identity remove the rest. The second case is the first with $\land$ and $\lor$ exchanged throughout, which the duality of the axioms permits.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -619,7 +618,7 @@ For any proposition $p$, $\top \lor p \equiv \top$ and $\bot \land p \equiv \bot
 </TheoremBlock>
 
 <DiscussionBlock>
-Again two dual equivalences, and again each is a chain. This time the opening move is to replace the constant by something with structure: Complement rewrites $\top$ as $\neg p \lor p$, chosen with the same $p$ that already appears so that Associativity can bring the two copies of $p$ together. Idempotence, just proved, collapses them, and Complement rebuilds the constant. Notice the dependency — this proof uses the previous theorem and could not have been given before it.
+Again two dual equivalences, each proved by a chain. Complement rewrites $\top$ as $\neg p \lor p$, with the same $p$ that already appears, so that Associativity brings the two copies of $p$ together. Idempotence, just proved, merges them, and Complement gives $\top$ again. The proof uses the previous theorem.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -653,7 +652,7 @@ For any propositions $p$ and $q$, $p \lor (p \land q) \equiv p$ and $p \land (p 
 </TheoremBlock>
 
 <DiscussionBlock>
-The content of both statements is that $q$ disappears, so the plan is to isolate $q$ inside a bracket that a previous theorem can annihilate. Identity supplies the missing $\top$ next to the first $p$, Distributivity then factors $p$ out and leaves $\top \lor q$ standing alone, and Domination flattens that to $\top$ — which is where $q$ goes. The conjunctive case is the dual, with $\bot$ in place of $\top$.
+In both statements $q$ disappears, so we isolate $q$ in a bracket that Domination removes. Identity supplies a $\top$ next to the first $p$, Distributivity factors $p$ out and leaves $\top \lor q$, and Domination reduces that to $\top$. The conjunctive case is the dual, with $\bot$ in place of $\top$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -687,7 +686,7 @@ For any propositions $p$ and $q$, $\neg(p \land q) \equiv \neg p \lor \neg q$ an
 </TheoremBlock>
 
 <DiscussionBlock>
-Each statement asserts that a particular compound is the complement of another, which is once more the shape uniqueness of complements handles: we never touch the outer negation, and instead verify that $p \land q$ and $\neg p \lor \neg q$ meet in $\bot$ and cover in $\top$. The first of those is the branch with work in it, and the work is Distributivity twice over — pushing the disjunction inside so that $q$ meets $\neg q$ and $p$ meets $\neg p$, each pairing collapsing by Complement, with Domination clearing what is left. The second law is the first with the two connectives exchanged, and the second branch is the dual of the first.
+Each statement asserts that a particular compound is the complement of another, so we use uniqueness of complements again and verify that $p \land q$ and $\neg p \lor \neg q$ give $\bot$ under $\land$ and $\top$ under $\lor$. The first of these uses Distributivity twice, so that $q$ meets $\neg q$ and $p$ meets $\neg p$; each pair collapses by Complement, and Domination removes what is left. The second law is the first with the two connectives exchanged, and the second condition is the dual of the first.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -717,7 +716,7 @@ By <Ref to="thm-1-1" />, $\neg(p \land q) \equiv \neg p \lor \neg q$. The proof 
 Prove by equivalence proof that $\neg(p \lor q) \equiv \neg p \land \neg q$ (the second De Morgan's Law). 
 </ProblemBlock>
 
-Of course De Morgan's Laws are not isolated identities; they are the first manifestation of a much broader symmetry between conjunction and disjunction. This relationship is captured by the notion of logical duality.
+De Morgan's Laws are an instance of a general symmetry between conjunction and disjunction, called duality.
 
 <DefinitionBlock title="Logical Duality">
 Two binary logical connectives are *dual* when negating a compound expression built from one connective yields a formula that is logically equivalent to the compound expression built from the other connective, but with the inputs themselves negated.
@@ -798,7 +797,7 @@ p \leftrightarrow q &\equiv (p \land q) \lor (\neg p \land \neg q) \\
 \end{aligned}
 $$
 
-Notice the pattern in the implication equivalences: when implications share the *same premise*, the conclusions combine with the *same connective* ($\land$ or $\lor$). When they share the *same conclusion*, the premises combine with the *opposite connective*. This "flip" from $\land$ to $\lor$ (and vice versa) is a direct consequence of the hidden negation in the definition of $\to$: the antecedent of an implication sits behind a $\neg$, so De Morgan's Laws invert the connective when premises are merged.
+Notice the pattern in the implication equivalences: when implications share the *same premise*, the conclusions combine with the *same connective* ($\land$ or $\lor$). When they share the *same conclusion*, the premises combine with the *opposite connective*. This "flip" from $\land$ to $\lor$ (and vice versa) comes from the negation in the definition of $\to$: the antecedent of an implication sits behind a $\neg$, so De Morgan's Laws invert the connective when premises are merged.
 
 ### Contrapositive, Converse, and Inverse
 
@@ -828,7 +827,7 @@ For any propositions $p$ and $q$, $\neg(p \to q) \equiv p \land \neg q.$
 </TheoremBlock>
 
 <DiscussionBlock>
-A single equivalence, and unlike the theorems above it needs no cleverness, because every step is already available. The conditional is not an axiom but an abbreviation, so the first move is to expand it into $\neg p \lor q$; the negation then sits outside a disjunction, which is exactly what De Morgan's laws consume; and the double negation left behind on $p$ is removed by the theorem of that name. Three rewritings, each quoting a named result, and no case analysis.
+The proof is three rewritings. The conditional is an abbreviation, so first expand it into $\neg p \lor q$; De Morgan's laws then move the negation inside the disjunction; and Double Negation removes the $\neg\neg$ on $p$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -855,7 +854,7 @@ For any propositions $p$ and $q$, $\neg(p \leftrightarrow q)\equiv(p \land \neg 
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement is one equivalence, and its left side is a negation sitting outside an abbreviation, so it will be attacked as the previous theorem was: expand the biconditional into the conjunction of its two conditionals, expand each conditional into a disjunction, and let De Morgan's laws carry the negation inwards. What is then reached is a conjunction of two disjunctions, and Distributivity multiplies it out into four terms, two of which Complement kills. The proof is left as the problem below; the plan above is the whole of it.
+The proof follows the previous one: expand the biconditional into the conjunction of its two conditionals, expand each conditional into a disjunction, and move the negation inside with De Morgan's laws. This gives a conjunction of two disjunctions, which Distributivity expands into four terms, two of which vanish by Complement. The proof is left as the problem below.
 </DiscussionBlock>
 
 <ProblemBlock>
@@ -864,7 +863,7 @@ Prove the above theorem.
 Thus, a biconditional is false exactly when $p$ and $q$ have different truth values; this is precisely the exclusive-or, relationship.
 ## Equivalence Proofs in Practice
 
-We now work through several examples that demonstrate the method and, simultaneously, show how Python can serve as a rapid sanity check.
+The following examples use the method, with Python as a check.
 
 <ExampleBlock>
 Show that $\neg(p \lor (\neg p \land q)) \equiv \neg p \land \neg q$.
@@ -904,7 +903,7 @@ Show that $(p \to r) \land (q \to r) \equiv (p \lor q) \to r$.
 Prove the above result.
 </ProblemBlock>
 
-This result captures a natural proof strategy: to show that a disjunction implies something, it suffices to show that each disjunct separately implies it.
+This is the usual proof strategy for a disjunction: to show that a disjunction implies something, it suffices to show that each disjunct separately implies it.
 
 <ExampleBlock title="Negation of an Implication">
 The negation of "If I think, then I am" ($p \to q$) is: $\neg(p \to q) \equiv \neg(\neg p \lor q) \equiv p \land \neg q$
@@ -1138,7 +1137,7 @@ Method 2 produced $(p \lor \neg r)$, while Method 1 produced $(p \lor \neg r) \l
 
 ### The Cost of Canonicality
 
-Normal forms guarantee a canonical structure, but this guarantee comes at a price. Converting between normal forms can cause an exponential blowup in the number of clauses.
+Converting between normal forms can cause an exponential blowup in the number of clauses.
 
 Consider a formula already in DNF with $n$ terms:
 
@@ -1154,7 +1153,7 @@ $$
 
 Two terms in DNF produce four clauses in CNF. Adjoining a third term $(p_3 \land q_3)$ via disjunction and distributing again doubles to eight clauses. After $n$ terms, the CNF may contain up to $2^n$ clauses. The symmetric explosion occurs when converting CNF to DNF.
 
-This exponential blowup is an intrinsic property of the normal forms themselves. It is also the reason why the satisfiability of CNF formulas (the SAT problem) occupies a central position in complexity theory: determining whether a CNF formula has a satisfying assignment is the canonical NP-complete problem, meaning that no known algorithm solves it efficiently in all cases.
+The blowup comes from the normal forms themselves, not from the method of conversion. It is also the reason why the satisfiability of CNF formulas (the SAT problem) occupies a central position in complexity theory: determining whether a CNF formula has a satisfying assignment is the canonical NP-complete problem, meaning that no known algorithm solves it efficiently in all cases.
 
 <ProblemBlock>
 Find the DNF of $p \to (q \land r)$ using the truth table method. Simplify the result.
@@ -1170,7 +1169,7 @@ Find the CNF of $(p \land q) \lor (\neg p \land r)$ using both methods (algebrai
 
 ### Application: Knights and Knaves
 
-Normal forms and propositional reasoning converge naturally in logic puzzles, where the challenge is to deduce facts from constrained declarations. Consider the following scenario.
+Logic puzzles can be solved with these methods.
 
 On an island, every inhabitant is either a **knight** (who always tells the truth) or a **knave** (who always lies). You encounter two inhabitants, $A$ and $B$.
 
@@ -1448,7 +1447,7 @@ The hypothesis plays no part. Nothing is needed to prove $\top$.
 
 #### `exfalso`
 
-Since $\bot$ implies everything, a proof of $\bot$ is a proof of anything, and `exfalso` replaces the goal, whatever it was, with `⊢ False`. It is the move to make when the hypotheses already contradict each other, because the contradiction is then the whole of what remains.
+Since $\bot$ implies everything, a proof of $\bot$ is a proof of anything, and `exfalso` replaces the goal, whatever it was, with `⊢ False`. It is the move to make when the hypotheses already contradict each other, because nothing else is needed.
 
 <LeanExample
   lesson={1}

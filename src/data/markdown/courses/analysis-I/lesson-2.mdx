@@ -123,7 +123,7 @@ Either way, to combat this we normally restrict ourselves to what is called a we
 
 # Quantifiers
 
-The natural next step is to make claims about *all* values in a domain, or to assert that *at least one* satisfying value exists. These are the universal and existential quantifiers, the final logical apparatus for formal mathematical reasoning.
+Next we make claims about *all* values in a domain, or assert that *at least one* satisfying value exists. These are the universal and existential quantifiers.
 
 ## The Universal Quantifier
 
@@ -191,7 +191,7 @@ The following table summarises the two quantifiers:
 | $\exists x\,(P(x))$ | There exists a witness: some $a$ with $P(a) = \top$ | $P(x)$ is $\bot$ for every $x \in U$ |
 
 <RemarkBlock title="Quantifiers and Finite Domains">
-If the domain is finite, quantifiers are technically unnecessary: $\forall x\,(P(x))$ is a conjunction and $\exists x\,(P(x))$ is a disjunction, both expressible in propositional logic. The power of quantifiers lies in their ability to make claims about infinite domains, where no finite conjunction or disjunction suffices.
+If the domain is finite, quantifiers are technically unnecessary: $\forall x\,(P(x))$ is a conjunction and $\exists x\,(P(x))$ is a disjunction, both expressible in propositional logic. Quantifiers are needed for infinite domains, where no finite conjunction or disjunction suffices.
 </RemarkBlock>
 
 ## Scope and Variable Binding
@@ -207,7 +207,7 @@ $$
 
 This expression has a free variable $x$ in $Q(x)$ and is therefore a predicate. The two $x$'s are in fact independent: the expression could equivalently be written $\bigl(\forall y\,(P(y))\bigr) \lor Q(x)$. By contrast, $\forall x\,(P(x) \lor Q(x))$ has both occurrences of $x$ inside the brackets, so both are bound, and the result is a proposition.
 
-Earlier it was shown that a quantifier always comes with a set attached, either named outright or fixed in advance as the universe of discourse. Writing that set into the quantifier itself is common enough to earn its own notation.
+Earlier it was shown that a quantifier always comes with a set attached, either named outright or fixed in advance as the universe of discourse. Writing that set into the quantifier itself is common, and has its own notation.
 
 <DefinitionBlock title="Bounded Quantifiers">
 Let $A$ be a set and let $P(x)$ be a predicate. The **bounded quantifiers** are defined by
@@ -280,7 +280,7 @@ For any predicate $\varphi(x)$ with universe $U$:
 </TheoremBlock>
 
 <DiscussionBlock>
-Two equivalences, and neither can be attacked directly, because the propositional laws of the last chapter say nothing about quantifiers. The move that makes them applicable is to read each quantifier as what it abbreviates: a universal statement is a conjunction taken over the whole universe, an existential one a disjunction. Once both sides are written that way, each claim is an instance of the generalised De Morgan law — the negation of a long conjunction is the long disjunction of the negations, and conversely — and the last step reads the answer back as a quantifier. So the pattern is expand, apply a propositional law, contract; the second part is the first with the two connectives exchanged.
+The propositional laws of the last chapter say nothing about quantifiers, so we read each quantifier as what it abbreviates: a universal statement is a conjunction over the whole universe, an existential one a disjunction. Written that way, each claim is an instance of the generalised De Morgan law (the negation of a long conjunction is the long disjunction of the negations, and conversely), and the last step reads the answer back as a quantifier. The second part is the first with the two connectives exchanged.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -520,7 +520,7 @@ $$
 \forall b, s \in L\, \exists n \in N\,(p(b, s, n))
 $$
 
-The two say the same thing, and the second is the reason the abbreviation is worth having.
+The two say the same thing, and the second is shorter.
 </ExampleBlock>
 
 <ExampleBlock title="Translating Natural Language">
@@ -652,7 +652,7 @@ The notation $p_1, p_2, \ldots, p_n \vdash q$ (read "$p_1, \ldots, p_n$ entail $
 We start off with the most famous.
 ### Modus Ponens
 
-The cornerstone of deductive reasoning is **Modus Ponens** (from the Latin *modus ponendo ponens*, "the method of affirming by affirming"):
+The basic rule of deduction is **Modus Ponens** (from the Latin *modus ponendo ponens*, "the method of affirming by affirming"):
 
 $$
 \frac{p \to q \quad p}{q}
@@ -685,7 +685,7 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-The claim is that a rule of inference is valid: granted the two premises, the conclusion follows. We already have one such rule, Modus Ponens, so rather than argue from truth values we rewrite the premises until that rule applies. The premise $p \to q$ is equivalent to its contrapositive $\neg q \to \neg p$, and the second premise $\neg q$ is precisely the antecedent of that conditional; Modus Ponens then delivers $\neg p$. The whole content is the contrapositive equivalence, and everything after it is one application of a rule already in hand.
+The claim is that a rule of inference is valid: granted the two premises, the conclusion follows. We already have one such rule, Modus Ponens, so rather than argue from truth values we rewrite the premises until that rule applies. The premise $p \to q$ is equivalent to its contrapositive $\neg q \to \neg p$, and the second premise $\neg q$ is precisely the antecedent of that conditional; Modus Ponens then delivers $\neg p$. So the proof is the contrapositive equivalence followed by one application of Modus Ponens.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -709,14 +709,14 @@ $$
 </TheoremBlock>
 
 <DiscussionBlock>
-Again a rule of inference, but the conclusion is itself a conditional, and a conditional is established by assuming its antecedent and deriving its consequent. So there are three assumptions in play: the two premises, and $p$ taken on for the sake of the argument. From $p$ and the first premise Modus Ponens gives $q$; from $q$ and the second premise it gives $r$. Having derived $r$ from $p$, we discharge the assumption and conclude $p \to r$. Note that Modus Ponens is used twice and nothing else is used at all.
+Again a rule of inference, but the conclusion is itself a conditional, and a conditional is established by assuming its antecedent and deriving its consequent. So there are three assumptions in play: the two premises, and $p$ taken on for the sake of the argument. From $p$ and the first premise Modus Ponens gives $q$; from $q$ and the second premise it gives $r$. Having derived $r$ from $p$, we discharge the assumption and conclude $p \to r$. Modus Ponens is used twice, and nothing else.
 </DiscussionBlock>
 
 <ProofBlock>
 Assume $p \to q$ and $q \to r$. We wish to show $p \to r$. Assume $p$. From $p$ and $p \to q$, Modus Ponens gives $q$. From $q$ and $q \to r$, a second application of Modus Ponens gives $r$. Since assuming $p$ led to $r$, we conclude $p \to r$.
 </ProofBlock>
 
-This inference is also called the *chain rule* or the *transitivity of implication*. Every multi-step mathematical deduction is, at its core, a sequence of hypothetical syllogisms. For instance, suppose we know "if $n$ is divisible by $4$, then $n$ is even" and "if $n$ is even, then $n^2$ is even." Hypothetical Syllogism yields: "if $n$ is divisible by $4$, then $n^2$ is even."
+This inference is also called the *chain rule* or the *transitivity of implication*. A multi-step deduction is a chain of hypothetical syllogisms. For instance, suppose we know "if $n$ is divisible by $4$, then $n$ is even" and "if $n$ is even, then $n^2$ is even." Hypothetical Syllogism yields: "if $n$ is divisible by $4$, then $n^2$ is even."
 
 ### Implication Elimination
 
@@ -725,7 +725,7 @@ For any propositions $p$ and $q$, $(p \to q) \vdash (p \vdash q)$.
 </TheoremBlock>
 
 <DiscussionBlock>
-The statement relates the two arrows: the connective $\to$, which lives inside a proposition, and the turnstile $\vdash$, which lives between propositions and asserts derivability. It says that owning the connective licenses the derivation. So we assume $p \to q$ and must establish the derivability claim $p \vdash q$, which by definition means deriving $q$ from the assumption $p$ — and that assumption together with the hypothesis is exactly what Modus Ponens consumes. The converse direction, that a derivation licenses the connective, is the discharge step used in the previous theorem.
+The statement relates the two arrows: the connective $\to$, which lives inside a proposition, and the turnstile $\vdash$, which lives between propositions and asserts derivability. It says that from $p \to q$ we may derive $q$ from $p$. So we assume $p \to q$ and must show $p \vdash q$, that is, derive $q$ from the assumption $p$; Modus Ponens applied to the assumption and the hypothesis does this. The converse direction is the discharge step used in the previous theorem.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -786,7 +786,7 @@ Prove that all of these are tautologies.
 Notice the relationships among these rules. Disjunctive Syllogism is a special case of Resolution (set $r = \bot$ and apply the Identity axiom). Addition is dual to Conjunction, and Simplification is a special case of Modus Ponens (since $(p \land q) \to p$ is a tautology).
 
 <RemarkBlock title="Resolution Subsumes Other Rules">
-Resolution is remarkably powerful: It can recover Hypothetical Syllogism: rewrite $p \to q$ as $\neg p \lor q$ and $q \to r$ as $\neg q \lor r$ (by the Conditional axiom), then a single resolution step on $q$ yields $\neg p \lor r$, which is $p \to r$. It can also recover Modus Ponens: express $p$ as $p \lor \bot$ and $p \to q$ as $\neg p \lor q$, and resolution gives $q \lor \bot \equiv q$ by the Identity axiom. This universality makes Resolution the basis of automated theorem proving in computer science.
+Resolution can recover other rules. It gives Hypothetical Syllogism: rewrite $p \to q$ as $\neg p \lor q$ and $q \to r$ as $\neg q \lor r$ (by the Conditional axiom), then a single resolution step on $q$ yields $\neg p \lor r$, which is $p \to r$. It can also recover Modus Ponens: express $p$ as $p \lor \bot$ and $p \to q$ as $\neg p \lor q$, and resolution gives $q \lor \bot \equiv q$ by the Identity axiom. For this reason Resolution is the basis of automated theorem proving in computer science.
 </RemarkBlock>
 
 The following table collects the propositional inference rules for reference.
@@ -819,7 +819,7 @@ Identify the inference rule applied in each step of the following argument. Prem
 
 ### Building Complex Arguments
 
-The power of inference rules lies in chaining them. A valid argument is a sequence of steps in which each step is either a premise or follows from earlier steps by a single inference rule.
+Inference rules are used in chains. A valid argument is a sequence of steps in which each step is either a premise or follows from earlier steps by a single inference rule.
 
 <ExampleBlock>
 We show the following argument is valid. Premises: (1) $p \land (p \to q)$, (2) $q \to r$. Conclusion: $r$.
@@ -872,7 +872,7 @@ $$
 \frac{P(c)}{\exists x\, P(x)}
 $$
 
-**Universal Modus Ponens (UMP).** Combining Universal Instantiation with Modus Ponens yields perhaps the most frequently used quantifier rule in practice:
+**Universal Modus Ponens (UMP).** Combining Universal Instantiation with Modus Ponens gives the quantifier rule used most often:
 
 $$
 \frac{\forall x\,(P(x) \to Q(x)) \quad P(c)}{Q(c)}
@@ -938,7 +938,7 @@ Identify the fallacy in each argument and provide a counterexample (an assignmen
 
 ## Proof Techniques
 
-With inference rules in hand, we turn to the practical matter of constructing proofs. A proof is a finite sequence of statements, each of which is an axiom, a premise, or a consequence of earlier statements by an inference rule. What dictates the strategy is the *shape* of the claim: whether it asserts a conditional, a biconditional, a conjunction, a disjunction, or a quantification. Each shape comes with a direct method that builds the claim up from its parts, and an indirect method that assumes the negation and hunts for an absurdity.
+With inference rules in hand, we turn to the practical matter of constructing proofs. A proof is a finite sequence of statements, each of which is an axiom, a premise, or a consequence of earlier statements by an inference rule. What dictates the strategy is the *shape* of the claim: whether it asserts a conditional, a biconditional, a conjunction, a disjunction, or a quantification. Each shape comes with a direct method that builds the claim up from its parts, and an indirect method that assumes the negation and derives a contradiction.
 
 Since these notes are about writing proofs, not merely admiring them, we will not simply state a result and prove it. Each proof comes with a **Discussion**, where we plan the argument and air the thought process, followed by the **Proof** itself, written in full English sentences with proper syntax and grammar. The two are kept apart on purpose. A discussion names the form of the statement, says which pieces have to be proved and by what method, and points to the definition or rule each piece will use; the proof then carries that plan out.
 
@@ -981,7 +981,7 @@ The first two are degenerate, and they are worth naming only so that they are re
 A **direct proof** of a conditional statement $p \to q$ proceeds by assuming $p$ and deriving $q$ through a sequence of valid inferences. The assumption of $p$ is not asserted as fact; it is a hypothesis under which the argument operates.
 </DefinitionBlock>
 
-This strategy reflects the *Deduction Rule*, a meta-logical principle: if assuming $p$ allows us to derive $q$ using valid inferences, then the conditional $p \to q$ is established. The Deduction Rule is the bridge between the turnstile ($\vdash$) and the conditional ($\to$): the statement $p \vdash q$ (a syntactic derivation) becomes $p \to q$ (a logical truth).
+This strategy reflects the *Deduction Rule*, a meta-logical principle: if assuming $p$ allows us to derive $q$ using valid inferences, then the conditional $p \to q$ is established. The Deduction Rule connects the turnstile ($\vdash$) and the conditional ($\to$): the statement $p \vdash q$ (a syntactic derivation) becomes $p \to q$ (a logical truth).
 
 <StrategyBlock title="Direct proof of a conditional">
 **Claim:** $p \to q$
@@ -1021,7 +1021,7 @@ If $x^3 < 0$, then $x < 0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Here $p$ is "$x^3 < 0$" and $q$ is "$x < 0$". Proving this directly is awkward, since we would begin knowing a fact about $x^3$ and have to dig our way down to a fact about $x$. The contrapositive turns the tables. Since $\neg q$ is "$x \geqslant 0$" and $\neg p$ is "$x^3 \geqslant 0$", the contrapositive $\neg q \to \neg p$ reads "if $x \geqslant 0$, then $x^3 \geqslant 0$", where we start from $x$ and build up to $x^3$; that direction is straightforward. So we will assume $x \geqslant 0$ and show $x^3 \geqslant 0$, announcing at the outset that we are proving the contrapositive.
+Here $p$ is "$x^3 < 0$" and $q$ is "$x < 0$". Proving this directly is awkward, since we would begin knowing a fact about $x^3$ and have to dig our way down to a fact about $x$. The contrapositive reverses this. Since $\neg q$ is "$x \geqslant 0$" and $\neg p$ is "$x^3 \geqslant 0$", the contrapositive $\neg q \to \neg p$ reads "if $x \geqslant 0$, then $x^3 \geqslant 0$", where we start from $x$ and build up to $x^3$; that direction is straightforward. So we will assume $x \geqslant 0$ and show $x^3 \geqslant 0$, announcing at the outset that we are proving the contrapositive.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1030,7 +1030,7 @@ We prove the contrapositive: if $x \geqslant 0$, then $x^3 \geqslant 0$. Assume 
 
 ### Indirect proofs
 
-Every indirect method below will lean on the same piece of apparatus.
+Every indirect method below uses proof by contradiction.
 
 <DefinitionBlock title="Proof by Contradiction">
 A **proof by contradiction** (Latin: *reductio ad absurdum*) establishes a proposition $p$ by assuming $\neg p$ and deriving a contradiction, that is, a statement of the form $q \land \neg q$ for some proposition $q$. Since a sound proof system cannot derive a false conclusion from true premises, the assumption $\neg p$ must be false, so $p$ is true.
@@ -1115,14 +1115,14 @@ and since $2k^2 + 2k$ is a whole number, $n^2$ is odd. The contrapositive holds,
 3. In the second case, $q \land \neg p$ holds. Find a contradiction.
 </StrategyBlock>
 
-Whether this route is worth taking depends entirely on what $p$ and $q$ are, and the direct one usually wins; but it earns its keep when both directions resist a straight argument: the two negations $p \land \neg q$ and $q \land \neg p$ each hand us two facts to work with where the direct proof gets one.
+Whether this route is worth taking depends entirely on what $p$ and $q$ are, and the direct one usually wins; but it helps when both directions are hard to prove directly: the negations $p \land \neg q$ and $q \land \neg p$ each give two facts to work with, where the direct proof has one.
 
 <PropositionBlock>
 Let $x$ be a real number. Then $x = 0$ if and only if no real number $y$ satisfies $xy = 1$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Our statement is the biconditional $p \leftrightarrow q$, where $p$ is "$x = 0$" and $q$ is "no real number $y$ satisfies $xy = 1$". Both directions resist a direct argument for the same reason, which is that $q$ is itself a denial: proving it outright would mean ruling out every candidate $y$ one at a time, thus negating gets round both problems. In the first case we hold $p$ along with $\neg q$, and $\neg q$ produces an actual $y$ with $xy = 1$, into which we may substitute $x = 0$. In the second we hold $q$ along with $\neg p$, and $x \neq 0$ is exactly the condition under which we may divide by $x$, which builds the very $y$ that $q$ says is not there.
+Our statement is the biconditional $p \leftrightarrow q$, where $p$ is "$x = 0$" and $q$ is "no real number $y$ satisfies $xy = 1$". Both directions are hard to prove directly for the same reason, which is that $q$ is itself a denial: proving it outright would mean ruling out every candidate $y$ one at a time, thus negating gets round both problems. In the first case we hold $p$ along with $\neg q$, and $\neg q$ produces an actual $y$ with $xy = 1$, into which we may substitute $x = 0$. In the second we hold $q$ along with $\neg p$, and $x \neq 0$ is exactly the condition under which we may divide by $x$, which gives a $y$ that $q$ says does not exist.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1159,7 +1159,7 @@ Take $r$ to be the statement "$x(x - 1) = 0$".
 ($x^2 = x \leftrightarrow r$) Subtracting $x$ from both sides of $x^2 = x$ gives $x^2 - x = 0$, and $x^2 - x = x(x - 1)$, so $r$ holds. Adding $x$ to both sides of $x(x-1) = 0$ reverses the step, so the two conditions imply one another.
 
 ($r \leftrightarrow x = 0$ or $x = 1$) We borrow the zero product rule: a product of two real numbers is zero exactly when one of the factors is zero. (It is proved below, in the section on disjunctions.) So $x(x - 1) = 0$ holds exactly when $x = 0$ or $x - 1 = 0$, and the latter says $x = 1$.
-The chain of equivalences carries the truth value from the first condition to the third, so all three stand or fall together.
+The chain of equivalences carries the truth value from the first condition to the third, so the three are either all true or all false.
 </ProofBlock>
 
 <RemarkBlock title="Always Check the Converse">
@@ -1215,7 +1215,7 @@ Prove the proposition above a second time by the indirect method, assuming that 
 
 ### Proving Disjunctions
 
-A disjunction asserts that at least one of two statements holds. If we can tell in advance which one it is, there is nothing to discuss: prove that one and ignore the other. That is the direct method, and it is a strategy in name only.
+A disjunction asserts that at least one of two statements holds. If we can tell in advance which one it is, there is nothing to discuss: prove that one and ignore the other. That is the direct method.
 
 <StrategyBlock title="Direct proof of a disjunction">
 **Claim:** $p \lor q$
@@ -1275,7 +1275,7 @@ Prove the proposition about $x \leqslant 1$ and $x^2 > x$ a second time, by the 
 
 ### Proving Universal Claims
 
-To prove $\forall x \in S,\, p(x)$ we take an arbitrary element of $S$ and show that $p$ holds of it. Nothing may be assumed about that element beyond its membership in $S$: it stands for every element at once, and Universal Generalisation is what licenses the step from it to the whole of $S$.
+To prove $\forall x \in S,\, p(x)$ we take an arbitrary element of $S$ and show that $p$ holds of it. Nothing may be assumed about that element beyond its membership in $S$, and Universal Generalisation then gives the claim for every element of $S$.
 
 <StrategyBlock title="Direct proof of a universal claim">
 **Claim:** $\forall x \in S,\; p(x)$
@@ -1378,7 +1378,7 @@ $$
 So the pair $x, y$ satisfies both equations, and such a pair exists.
 </ProofBlock>
 
-In a **non-constructive** existence proof we establish that a witness must exist without identifying it. The indirect method is of this kind: it never produces the object, it only rules out a world in which the object is missing.
+In a **non-constructive** existence proof we establish that a witness must exist without identifying it. The indirect method is of this kind: it never produces the object; it only shows that its absence leads to a contradiction.
 
 <StrategyBlock title="Indirect proof of an existential claim">
 **Claim:** $\exists x \in S,\; p(x)$
@@ -1403,7 +1403,7 @@ $$
 But $(ab)(bc)(ac) = a^2b^2c^2 = (abc)^2$, and we borrow the rule that the square of a real number is never negative. (It is proved below, in the section on disproving claims.) So $(abc)^2$ is both negative and non-negative, which is impossible. Therefore some two of $a$, $b$, $c$ have a non-negative product.
 </ProofBlock>
 
-Notice what the proof does not tell us: which pair it is. It rules out the world in which no pair works and stops there, and that is the mark of a non-constructive argument.
+Notice what the proof does not tell us: which pair it is. It shows only that every pair cannot fail at once, which is what makes the argument non-constructive.
 
 Unique existence asks for a second step. We find the object that works, then show it is the only one, which we do by assuming that $x$ and $y$ both work and concluding that $x = y$.
 
@@ -1419,7 +1419,7 @@ There exists a unique real number $x$ such that $3x - 1 = 0$.
 </PropositionBlock>
 
 <DiscussionBlock>
-Unique existence is two claims, so the proof comes in two halves. Existence asks for one real number satisfying $3x - 1 = 0$, and we verify $x = \tfrac{1}{3}$ by substitution rather than display the rearrangement that found it. Uniqueness is the half that gets forgotten: producing a solution says nothing about whether a second one is hiding somewhere, so we suppose that $x$ and $y$ both satisfy the equation and show that the supposition forces $x = y$.
+Unique existence is two claims, so the proof comes in two halves. Existence asks for one real number satisfying $3x - 1 = 0$, and we verify $x = \tfrac{1}{3}$ by substitution rather than display the rearrangement that found it. Uniqueness is the half that is often forgotten: producing a solution says nothing about whether there is a second one, so we suppose that $x$ and $y$ both satisfy the equation and show that the supposition forces $x = y$.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1481,7 +1481,7 @@ For any proposition $p$, $p \lor \neg p$ is a tautology.
 </TheoremBlock>
 
 <DiscussionBlock>
-To call something a tautology is to say it is equivalent to $\top$, so the claim is the single equivalence $p \lor \neg p \equiv \top$. The Complement axiom asserts almost exactly that, but with the disjunction written in the other order, so the only thing standing between the axiom and the statement is Commutativity. That is worth saying plainly rather than passing over: the law has a reputation for depth, and in this system it is an axiom with its arguments swapped.
+To call something a tautology is to say it is equivalent to $\top$, so the claim is the single equivalence $p \lor \neg p \equiv \top$. The Complement axiom asserts almost exactly that, but with the disjunction written in the other order, so the statement follows from the axiom by Commutativity. In this system the law of excluded middle is an axiom with its arguments swapped.
 </DiscussionBlock>
 
 <ProofBlock>
@@ -1534,7 +1534,7 @@ Its validity rests on the tautology $(p \land \neg p) \to q$: since $p \land \ne
 Suppose we accept the false premise $-1 = 1$. Adding $1$ to both sides gives $0 = 2$, a false consequence. Squaring both sides gives $1 = 1$, a true consequence. From a single contradiction, both true and false statements follow. Once a contradiction enters, the proof system can no longer distinguish truth from falsehood, and every proposition becomes derivable.
 </ExampleBlock>
 
-We rarely invoke Ex Falso directly, but it is the logical foundation of every indirect proof above: if assuming the negation of our claim produces a contradiction with our true premises, then that negation cannot coexist with those premises, and the claim must hold.
+We rarely invoke Ex Falso directly, but every indirect proof above rests on it: if assuming the negation of our claim produces a contradiction with our true premises, then that negation cannot coexist with those premises, and the claim must hold.
 
 ### Using Assumptions in Proofs
 
@@ -1550,7 +1550,7 @@ Because $p \lor q$, we have two cases.
 **Case 2.** Suppose $q$ holds. Then ...
 </StrategyBlock>
 
-As long as the goal is reached in both cases, the deduction stands; this is the disjunction elimination rule doing its work. There is no need for a third case in which both hold, since it might not arise at all, and reaching the goal from one or the other on its own shows that assuming both was never necessary.
+As long as the goal is reached in both cases, the deduction stands; this is the disjunction elimination rule. There is no need for a third case in which both hold, since it might not arise at all, and reaching the goal from one or the other on its own shows that assuming both was never necessary.
 
 <RemarkBlock title="Without Loss of Generality">
 It sometimes happens that two cases are identical up to a relabelling of variables. We then handle one case and dismiss the other with the phrase "without loss of generality" (abbreviated **WLOG**). For instance, to prove by contrapositive that "if $x$ and $y$ are whole numbers and both $xy$ and $x + y$ are even, then $x$ and $y$ are both even," we must show that if $x$ or $y$ is odd then $xy$ or $x + y$ is odd. Since the hypotheses are symmetric in $x$ and $y$, we may assume WLOG that $x$ is odd; the remaining case follows by swapping $x$ and $y$.
@@ -1569,7 +1569,7 @@ Therefore $q$ holds.
 </StrategyBlock>
 
 <RemarkBlock title="Mistakes in Proofs">
-A chain of equalities is only as strong as its weakest step. Consider the "proof" that $-1 = 1$:
+A chain of equalities is valid only if every step is. Consider the "proof" that $-1 = 1$:
 $$
 \begin{aligned}
 -1 &= (-1)^1 \\
